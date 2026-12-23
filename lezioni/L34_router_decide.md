@@ -1,4 +1,4 @@
-<a id="L34"></a>
+<a id="l34"></a>
 # Lezione 34 · Come decide un router
 
 *Parte V · Trovare la strada*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti. La pausa naturale è dopo il paragrafo 34.4. |
 | **Ti serve** | Quaderno. Per il laboratorio 34.8, Packet Tracer e il file `L34_tabella.pkt`; per l'attività A-L34-01, il terminale del tuo computer. |
-| **Prima di questa lezione** | [L13 IPv4](L13_ipv4.md) (decisione locale o remota, gateway), [L17 Subnetting 3](L17_subnetting_3.md) (blocchi allineati e riassunti), [L20 ARP](L20_arp.md) (i MAC che cambiano a ogni salto), [L21 ICMP](L21_icmp_ping_traceroute.md) (TTL e messaggi di errore) e [L24 Cisco IOS](L24_ios.md#L24_4) (modalità e comandi `show`). |
+| **Prima di questa lezione** | [L13 IPv4](L13_ipv4.md) (decisione locale o remota, gateway), [L17 Subnetting 3](L17_subnetting_3.md) (blocchi allineati e riassunti), [L20 ARP](L20_arp.md) (i MAC che cambiano a ogni salto), [L21 ICMP](L21_icmp_ping_traceroute.md) (TTL e messaggi di errore) e [L24 Cisco IOS](L24_ios.md#l24_4) (modalità e comandi `show`). |
 | **Esame CCNA v2.0** | 3.1: interpretare i componenti della tabella di routing: codice del protocollo, prefisso, maschera, next hop, distanza amministrativa, metrica, gateway of last resort. È uno degli obiettivi su cui l'esame insiste di più, con domande di lettura di output. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L34_1"></a>
+<a id="l34_1"></a>
 ## 34.1 Il problema di oggi: arriva il router
 
 Sul banco di prova, accanto agli switch nuovi della Parte IV, il tecnico apre una scatola: è il router, un Cisco ISR della serie 1000. Sull'etichetta che gli ha preparato c'è già il nome: `R1-OFFICINA`. Fra qualche settimana porterà fuori dalla rete dell'officina tutti i pacchetti delle VLAN, verso Internet e, un giorno, verso la seconda sede a cui Marta pensa: una carrozzeria.
@@ -41,10 +41,10 @@ S        10.1.0.0/16 [1/0] via 10.1.255.4
 O        10.1.5.0/24 [110/2] via 10.1.255.2, 00:25:13, GigabitEthernet0/0/1
 ```
 
-<a id="L34_P"></a>
+<a id="l34_p"></a>
 ### Prova a indovinare
 
-<a id="P-L34-01"></a>
+<a id="p-l34-01"></a>
 **Prova a indovinare · P-L34-01** · *previsione*
 
 L'indirizzo `10.1.5.200` sta dentro tutte e tre le reti delle righe qui sopra. Quale riga usa il router?
@@ -54,7 +54,7 @@ L'indirizzo `10.1.5.200` sta dentro tutte e tre le reti delle righe qui sopra. Q
 - **C.** La terza, `10.1.5.0/24`: è la più precisa.
 - **D.** Nessuna: con tre righe valide il router è confuso e scarta il pacchetto.
 
-<a id="P-L34-02"></a>
+<a id="p-l34-02"></a>
 **Prova a indovinare · P-L34-02** · *previsione*
 
 Un router riceve un pacchetto per un indirizzo che non sta in **nessuna** riga della sua tabella, e non ha una route di default. Che cosa fa?
@@ -66,10 +66,10 @@ Un router riceve un pacchetto per un indirizzo che non sta in **nessuna** riga d
 
 Le risposte arriveranno nei paragrafi 34.4 e 34.6.
 
-<a id="L34_R"></a>
+<a id="l34_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L34-01"></a>
+<a id="r-l34-01"></a>
 **Controllo lampo · R-L34-01**
 
 L'indirizzo `192.168.10.200` appartiene alla rete `192.168.10.192/28`?
@@ -77,11 +77,11 @@ L'indirizzo `192.168.10.200` appartiene alla rete `192.168.10.192/28`?
 <details>
 <summary>Riscontro</summary>
 
-**Sì.** Un `/28` è un blocco di 16 indirizzi: `192.168.10.192/28` va da .192 a .207, e .200 è dentro. Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6).
+**Sì.** Un `/28` è un blocco di 16 indirizzi: `192.168.10.192/28` va da .192 a .207, e .200 è dentro. Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6).
 
 </details>
 
-<a id="R-L34-02"></a>
+<a id="r-l34-02"></a>
 **Controllo lampo · R-L34-02**
 
 Un PC manda un pacchetto a una destinazione remota. Quale MAC mette come destinazione nel frame, e quale IP nel pacchetto?
@@ -89,11 +89,11 @@ Un PC manda un pacchetto a una destinazione remota. Quale MAC mette come destina
 <details>
 <summary>Riscontro</summary>
 
-Il MAC **del gateway** nel frame; l'IP **della destinazione finale** nel pacchetto. Rileggi [20.5 in L20](L20_arp.md#L20_5) e [13.5 in L13](L13_ipv4.md#L13_5).
+Il MAC **del gateway** nel frame; l'IP **della destinazione finale** nel pacchetto. Rileggi [20.5 in L20](L20_arp.md#l20_5) e [13.5 in L13](L13_ipv4.md#l13_5).
 
 </details>
 
-<a id="R-L34-03"></a>
+<a id="r-l34-03"></a>
 **Controllo lampo · R-L34-03**
 
 Che cosa fa ogni router al campo TTL di un pacchetto IPv4 che inoltra, e che cosa succede quando arriva a zero?
@@ -101,13 +101,13 @@ Che cosa fa ogni router al campo TTL di un pacchetto IPv4 che inoltra, e che cos
 <details>
 <summary>Riscontro</summary>
 
-Lo **diminuisce di 1**. Se arriva a 0, il router scarta il pacchetto e manda al mittente un ICMP **Time Exceeded**. Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#L21_2).
+Lo **diminuisce di 1**. Se arriva a 0, il router scarta il pacchetto e manda al mittente un ICMP **Time Exceeded**. Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#l21_2).
 
 </details>
 
 ---
 
-<a id="L34_2"></a>
+<a id="l34_2"></a>
 ## 34.2 Che cosa fa un router con un pacchetto
 
 Ricordi la decisione dell'host di L13? Prima di spedire, il PC si chiede: «la destinazione è nella mia rete?». Se sì, consegna direttamente; se no, consegna al gateway. È una decisione con **due** possibilità.
@@ -126,7 +126,7 @@ I passi 4 e 5 possono anche essere scambiati, secondo il router: il risultato è
 
 I passi 6 e 7 sono la decisione locale/remota di L13, vista dal router: se la rete di destinazione è **collegata** a una sua interfaccia, la consegna è diretta; altrimenti il pacchetto passa a un altro router. E il passo 7 è il motivo per cui, come hai visto in L20, i MAC cambiano a ogni salto mentre gli IP restano uguali.
 
-<a id="F-L34-01"></a>
+<a id="f-l34-01"></a>
 **Figura 34.1**
 
 ![Un router riceve un frame, lo toglie, abbassa di uno il TTL del pacchetto e cerca l'indirizzo di destinazione nella tabella di routing. Fra le righe che lo contengono sceglie la più precisa e rimette il pacchetto in un frame nuovo, indirizzato al router successivo.](../figure/L34/F-L34-01.svg)
@@ -135,7 +135,7 @@ Il pacchetto davanti al bivio: il router toglie il frame, abbassa il TTL, cerca 
 
 > **Sotto il cofano · La tabella e la scorciatoia.** Sui router veri il passo 5 non scorre davvero la tabella riga per riga: sarebbe troppo lento. Cisco IOS ne ricava una struttura ottimizzata, la **FIB** di **CEF** (*Cisco Express Forwarding*), insieme a una tabella dei MAC dei vicini già pronti. Il risultato è identico a quello che otterresti tu con la regola di 34.4, solo milioni di volte più in fretta. All'esame si ragiona sempre sulla tabella di routing.
 
-<a id="Q-L34-01"></a>
+<a id="q-l34-01"></a>
 **Ferma e prova · Q-L34-01** · *scelta singola*
 
 Un router inoltra un pacchetto dal PC di un ufficio verso un server lontano. Che cosa cambia fra il pacchetto che entra e quello che esce?
@@ -159,7 +159,7 @@ Un router inoltra un pacchetto dal PC di un ufficio verso un server lontano. Che
 
 ---
 
-<a id="L34_3"></a>
+<a id="l34_3"></a>
 ## 34.3 Leggere `show ip route`
 
 Ecco il foglio del tecnico per intero. Lo trovi su qualunque router Cisco con il comando `show ip route`, dalla modalità privilegiata (L24). L'elenco dei codici in testa è lungo: qui è accorciato con `…`.
@@ -196,7 +196,7 @@ L        203.0.113.2/32 is directly connected, GigabitEthernet0/0/0
 
 La prima colonna dice **chi** ha messo la riga nella tabella.
 
-<a id="T-L34-01"></a>
+<a id="t-l34-01"></a>
 **Tabella 34.1 · T-L34-01** · i codici da conoscere
 
 | Codice | Significato | Da dove viene | Lo vedrai in |
@@ -217,7 +217,7 @@ Una riga `C` nasce da sola quando configuri un indirizzo su un'interfaccia e l'i
 
 ### Anatomia di una riga
 
-<a id="F-L34-02"></a>
+<a id="f-l34-02"></a>
 **Figura 34.2**
 
 ![Una riga della tabella di routing divisa in pezzi: il codice O indica OSPF; 10.1.5.0/24 è la rete di destinazione; fra parentesi quadre 110 è la distanza amministrativa e 2 la metrica; via 10.1.255.2 è il next hop; 00:25:13 è da quanto tempo la route è nota; GigabitEthernet0/0/1 è l'interfaccia d'uscita.](../figure/L34/F-L34-02.svg)
@@ -239,7 +239,7 @@ Infine le righe senza codice, come `10.0.0.0/8 is variably subnetted, 8 subnets,
 
 > **Sotto il cofano · La ricerca ricorsiva.** Per la riga `S 10.1.0.0/16 [1/0] via 10.1.255.4` il router sa a chi consegnare, ma non da quale interfaccia uscire. Allora fa una seconda ricerca nella tabella, per `10.1.255.4`: la trova nella connessa `10.1.255.0/29`, su G0/0/1. È la **ricerca ricorsiva** (*recursive lookup*). Se il router non sapesse affatto come raggiungere il next hop, la statica resterebbe fuori dalla tabella. Ne riparlerai in L37.
 
-<a id="Q-L34-02"></a>
+<a id="q-l34-02"></a>
 **Ferma e prova · Q-L34-02** · *lettura di un output*
 
 Nella riga `D        10.0.0.0/8 [90/3072] via 10.1.255.3, 01:12:40, GigabitEthernet0/0/1`, che cosa indica `3072`?
@@ -263,7 +263,7 @@ Nella riga `D        10.0.0.0/8 [90/3072] via 10.1.255.3, 01:12:40, GigabitEther
 
 ---
 
-<a id="L34_4"></a>
+<a id="l34_4"></a>
 ## 34.4 La regola del prefisso più lungo
 
 Torna alla domanda del tecnico: un pacchetto per `10.1.5.200`. Quali righe lo contengono?
@@ -282,14 +282,14 @@ Ecco la risposta a **P-L34-01**: è la **C**. Vince `/24`, anche se `/16` ha una
 
 Il paragone giusto è l'indirizzo di una lettera. Un'indicazione «Italia» è vera, «Lombardia» anche, «via Roma 12» di più: il postino segue l'indicazione più precisa che ha. Le righe meno precise non sono sbagliate: servono per gli indirizzi che quelle più precise non coprono.
 
-<a id="F-L34-03"></a>
+<a id="f-l34-03"></a>
 **Figura 34.3**
 
 ![Una serie di blocchi di indirizzi uno dentro l'altro, dal /0 al /26. L'indirizzo 10.1.5.200 cade nei blocchi /0, /8, /16, /22 e /24 ma non nel /26: il router sceglie il /24, il più piccolo che lo contiene. L'indirizzo 10.1.5.70 cade anche nel /26, che vince. L'indirizzo 172.16.1.1 cade solo nella route di default.](../figure/L34/F-L34-03.svg)
 
 Il prefisso più lungo: l'indirizzo cade dentro blocchi annidati; vince il blocco più piccolo che lo contiene.
 
-<a id="ES-L34-01"></a>
+<a id="es-l34-01"></a>
 **Esempio svolto · ES-L34-01** · sei pacchetti per `R-PALESTRA`
 
 Per ogni destinazione: quali righe la contengono, quale vince, dove va il pacchetto.
@@ -307,7 +307,7 @@ Il caso delicato è `10.1.6.9`: il terzo ottetto 6 sta nel blocco del `/22`, che
 
 **Il ragionamento in breve:** elenca le righe che contengono l'indirizzo → prendi quella con il numero dopo la barra più alto → leggi next hop e interfaccia.
 
-<a id="CG-L34-01"></a>
+<a id="cg-l34-01"></a>
 **Caso guidato · CG-L34-01** · tocca a te, con la stessa tabella
 
 Completa con la riga vincente e il next hop (o «consegna diretta»).
@@ -333,14 +333,14 @@ Completa con la riga vincente e il next hop (o «consegna diretta»).
 
 ---
 
-<a id="L34_5"></a>
+<a id="l34_5"></a>
 ## 34.5 Distanza amministrativa e metrica
 
 Il prefisso più lungo sceglie fra le righe che **ci sono** nella tabella. Ma come ci arrivano? Un router può sentire parlare della **stessa** rete da più fonti: una statica scritta da te, OSPF, EIGRP. Nella tabella però entra **una sola** fonte per ogni prefisso. Per scegliere, il router usa due criteri, in quest'ordine.
 
 **1. La distanza amministrativa.** È un numero da 0 a 255 che misura la **fiducia** nella fonte: **più basso è, meglio è**. Cisco assegna a ogni fonte un valore predefinito.
 
-<a id="T-L34-02"></a>
+<a id="t-l34-02"></a>
 **Tabella 34.2 · T-L34-02** · distanze amministrative predefinite di Cisco IOS
 
 | Fonte | Distanza amministrativa |
@@ -376,7 +376,7 @@ O        10.1.5.0/24 [110/2] via 10.1.255.2, 00:25:13, GigabitEthernet0/0/1
 
 (Qui `10.1.255.6` è un quinto router, ipotetico, sullo stesso segmento.)
 
-<a id="T-L34-03"></a>
+<a id="t-l34-03"></a>
 **Tabella 34.3 · T-L34-03** · chi decide che cosa
 
 | Domanda | Criterio | Quando |
@@ -401,7 +401,7 @@ Leggi: la riga vincente è `10.1.5.0/24`, imparata da OSPF («ospf 1» è il num
 
 > **All'esame.** Le domande sulla tabella di routing si risolvono quasi tutte con tre passi fissi: (1) quali righe contengono l'indirizzo; (2) fra queste, il prefisso più lungo; (3) solo se la domanda chiede quale fonte «entra nella tabella» per un prefisso, la distanza amministrativa, e poi la metrica. Diffida delle opzioni che parlano di «route più veloce» o di «metrica più bassa» quando i prefissi sono diversi.
 
-<a id="Q-L34-03"></a>
+<a id="q-l34-03"></a>
 **Ferma e prova · Q-L34-03** · *scelta singola*
 
 Un router impara `172.16.8.0/24` da OSPF con metrica 20 e da EIGRP con metrica 30720. Nessuna statica. Quale riga entra nella tabella?
@@ -425,7 +425,7 @@ Un router impara `172.16.8.0/24` da OSPF con metrica 20 e da EIGRP con metrica 3
 
 ---
 
-<a id="L34_6"></a>
+<a id="l34_6"></a>
 ## 34.6 La route di default e il gateway of last resort
 
 Che succede a un pacchetto per `172.16.1.1` su `R-PALESTRA`? Nessuna rete specifica lo contiene, ma c'è una riga speciale:
@@ -458,7 +458,7 @@ In un piccolo ufficio la route di default punta verso Internet: è quasi sempre 
 
 > **Nel mondo reale · Il comando che dice «non c'è».** Su IOS, `show ip route 172.16.1.1` per un indirizzo coperto **solo** dalla route di default risponde `% Network not in table`, anche se il router il pacchetto lo inoltrerebbe benissimo verso il gateway of last resort. Non farti spaventare: il comando cerca fra le reti specifiche. Per vedere davvero che cosa farà il router con quell'indirizzo, guarda la riga `S*` oppure usa `show ip cef 172.16.1.1`: interroga la FIB di 34.2, dove vale sempre il prefisso più lungo, quindi ti aspetti di trovare la voce `0.0.0.0/0`.
 
-<a id="Q-L34-04"></a>
+<a id="q-l34-04"></a>
 **Ferma e prova · Q-L34-04** · *scelta singola*
 
 In un router compare `Gateway of last resort is not set`. Arriva un pacchetto per `198.51.100.20`, che non è in nessuna riga. Che cosa succede?
@@ -482,7 +482,7 @@ In un router compare `Gateway of last resort is not set`. Arriva un pacchetto pe
 
 ---
 
-<a id="L34_7"></a>
+<a id="l34_7"></a>
 ## 34.7 La tabella di `R1-OFFICINA`, fra qualche settimana
 
 Il tecnico gira il foglio. Sul retro ha scritto a mano come sarà la tabella di `R1-OFFICINA` **dopo il sabato della migrazione** (L37), quando avrà le sottointerfacce per le VLAN (L36) e la route di default verso la scatoletta. Ci ha messo anche la carrozzeria, la seconda sede prevista in L17, come sarà se e quando Marta la aprirà. È una previsione costruita dal piano di indirizzi di L17 e dal piano delle VLAN: i comandi per ottenerla li scriverai tu nelle prossime tre lezioni.
@@ -521,7 +521,7 @@ Riconosci tutto: le sette reti delle VLAN (ospiti `.0/25`, ufficio `.160/27`, ma
 
 Nota che la tabella **non ha bisogno** di una riga per Internet: tutto ciò che non è dell'officina finisce nella default, e la scatoletta sa il resto.
 
-<a id="CT-L34-01"></a>
+<a id="ct-l34-01"></a>
 **Caso tuo · CT-L34-01** · dove va il pacchetto, in officina
 
 Con la tabella qui sopra, per ogni destinazione scrivi la riga vincente e che cosa fa `R1-OFFICINA`.
@@ -543,7 +543,7 @@ Con la tabella qui sopra, per ogni destinazione scrivi la riga vincente e che co
 5. **Nessuna rete specifica**: .250 sta nel blocco libero del piano (da .248 a .255). Vince la **default**: il pacchetto va alla scatoletta, `192.168.10.246`. Non è ciò che si vorrebbe (quell'indirizzo non esiste in officina), ma è ciò che dice la regola. Ne riparlerai in L37.
 6. Solo la **default**: verso `192.168.10.246`, da G0/0/0.
 
-Se hai sbagliato il 2 o il 5, ripassa i confini dei blocchi in [17.4 in L17](L17_subnetting_3.md#L17_4).
+Se hai sbagliato il 2 o il 5, ripassa i confini dei blocchi in [17.4 in L17](L17_subnetting_3.md#l17_4).
 
 </details>
 
@@ -551,10 +551,10 @@ Se hai sbagliato il 2 o il 5, ripassa i confini dei blocchi in [17.4 in L17](L17
 
 ---
 
-<a id="L34_8"></a>
+<a id="l34_8"></a>
 ## 34.8 Laboratorio: leggere tabelle vere
 
-<a id="A-L34-01"></a>
+<a id="a-l34-01"></a>
 **Attività · A-L34-01** · anche il tuo computer ha una tabella di routing
 
 Sono comandi che **osservano** soltanto.
@@ -578,7 +578,7 @@ Sono comandi che **osservano** soltanto.
 
 </details>
 
-<a id="A-L34-02"></a>
+<a id="a-l34-02"></a>
 **Attività · A-L34-02** · la tabella di `R-PALESTRA` in Packet Tracer
 
 Il file `L34_tabella.pkt` contiene una versione di `R-PALESTRA` già configurata: tre router vicini sul segmento `10.1.255.0/29` (uno parla OSPF, uno EIGRP, uno riceve la statica), un router che fa da provider e un PC nella LAN `10.1.5.64/26`. Tu non configuri niente: leggi.
@@ -598,7 +598,7 @@ Il file `L34_tabella.pkt` contiene una versione di `R-PALESTRA` già configurata
 
 </details>
 
-<a id="A-L34-03"></a>
+<a id="a-l34-03"></a>
 **Attività · A-L34-03** · variante senza istruzioni: prevedi, poi verifica
 
 Nello stesso file, **prima** di usare il router, scrivi sul quaderno per quattro indirizzi a tua scelta (uno per ciascuna delle righe `/26`, `/22`, `/8` e default) la riga vincente e il secondo salto di traceroute dal PC. Attento a quello nel `/26`: è la rete del PC stesso. Poi verifica i primi tre con `show ip route <indirizzo>` e tutti con `tracert` dal PC. Infine prova `show ip route 172.16.1.1`: che cosa risponde, e perché?
@@ -614,10 +614,10 @@ Le tue previsioni devono coincidere con il router: se non coincidono, rifai la r
 
 ---
 
-<a id="L34_9"></a>
+<a id="l34_9"></a>
 ## 34.9 Spiegalo con parole tue
 
-<a id="E-L34-01"></a>
+<a id="e-l34-01"></a>
 **Spiegalo con parole tue · E-L34-01** · *risposta aperta*
 
 Spiega a Marta, in 6–8 righe, che cosa fa `R1-OFFICINA` che gli switch non fanno, e come sceglie la strada per un pacchetto. Usa le parole tabella, prefisso più lungo e route di default. Rispondi anche al cugino: perché «un router nuovo» da solo non bastava?
@@ -639,7 +639,7 @@ Spiega a Marta, in 6–8 righe, che cosa fa `R1-OFFICINA` che gli switch non fan
 
 ---
 
-<a id="L34_R2"></a>
+<a id="l34_r2"></a>
 ## Riepilogo
 
 - Per ogni pacchetto un router: controlla il frame, lo toglie, verifica se il pacchetto è per sé, **abbassa il TTL**, cerca la destinazione nella **tabella di routing**, costruisce un **frame nuovo** per il next hop (ARP se serve).
@@ -653,12 +653,12 @@ Spiega a Marta, in 6–8 righe, che cosa fa `R1-OFFICINA` che gli switch non fan
 
 ---
 
-<a id="L34_V"></a>
+<a id="l34_v"></a>
 ## 34.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L13, L20, L17 e L21. Dove serve, usa la tabella di `R-PALESTRA` di 34.3. Annota la sicurezza, poi controlla nel paragrafo 34.11.
 
-<a id="V-L34-01"></a>
+<a id="v-l34-01"></a>
 ### V-L34-01 · scelta singola
 
 Che cosa contiene la riga `L 10.1.5.65/32 is directly connected, GigabitEthernet0/0/2`?
@@ -668,17 +668,17 @@ Che cosa contiene la riga `L 10.1.5.65/32 is directly connected, GigabitEthernet
 - **C.** L'indirizzo del router stesso sull'interfaccia G0/0/2.
 - **D.** Una route imparata da un vicino su G0/0/2.
 
-<a id="V-L34-02"></a>
+<a id="v-l34-02"></a>
 ### V-L34-02 · lettura di un output
 
 Nella riga `O        10.1.4.0/22 [110/3] via 10.1.255.2, 00:25:13, GigabitEthernet0/0/1`, indica: la fonte della route, la distanza amministrativa, la metrica, il next hop e l'interfaccia d'uscita.
 
-<a id="V-L34-03"></a>
+<a id="v-l34-03"></a>
 ### V-L34-03 · calcolo
 
 Con la tabella di `R-PALESTRA`, quale riga usa un pacchetto per `10.1.4.130`, e verso quale next hop?
 
-<a id="V-L34-04"></a>
+<a id="v-l34-04"></a>
 ### V-L34-04 · scelta multipla (più risposte giuste)
 
 Quali affermazioni sulla distanza amministrativa sono vere? Seleziona tutte le risposte corrette.
@@ -689,17 +689,17 @@ Quali affermazioni sulla distanza amministrativa sono vere? Seleziona tutte le r
 - **D.** Il valore predefinito di OSPF è 120.
 - **E.** Una route con distanza 255 non viene mai usata.
 
-<a id="V-L34-05"></a>
+<a id="v-l34-05"></a>
 ### V-L34-05 · scenario
 
 Un router conosce `10.50.0.0/16` da una statica `[1/0]` e anche da OSPF `[110/2]`. Quale delle due compare in `show ip route`? Che cosa succede se togli la statica?
 
-<a id="V-L34-06"></a>
+<a id="v-l34-06"></a>
 ### V-L34-06 · vero o falso, con motivazione
 
 «Un router che ha una route di default non scarta mai un pacchetto perché manca la route.»
 
-<a id="V-L34-07"></a>
+<a id="v-l34-07"></a>
 ### V-L34-07 · riordino
 
 Metti in ordine, come in 34.2, i passi con cui un router inoltra un pacchetto verso una rete remota.
@@ -710,17 +710,17 @@ Metti in ordine, come in 34.2, i passi con cui un router inoltra un pacchetto ve
 - **D.** Diminuisce di 1 il TTL del pacchetto.
 - **E.** Toglie il frame e legge l'IP di destinazione.
 
-<a id="V-L34-08"></a>
+<a id="v-l34-08"></a>
 ### V-L34-08 · trova l'errore
 
 Uno studente scrive: «Per un pacchetto diretto a `10.1.5.9`, `R-PALESTRA` usa la statica `10.1.0.0/16`, perché la sua distanza amministrativa (1) è più bassa di quella di OSPF (110), che pure conosce `10.1.5.0/24`». Correggi.
 
-<a id="V-L34-09"></a>
+<a id="v-l34-09"></a>
 ### V-L34-09 · ripasso L13 · scenario
 
 Un PC ha `192.168.10.172/27` e gateway `192.168.10.161`. Scrivi la sua «tabella di routing» come due righe in stile Cisco (rete di destinazione e dove consegna) e indica quale riga usa per `192.168.10.201`.
 
-<a id="V-L34-10"></a>
+<a id="v-l34-10"></a>
 ### V-L34-10 · ripasso L20 · scelta singola
 
 `R-PALESTRA` inoltra un pacchetto dalla sua LAN verso `10.1.9.1` (riga `S 10.1.0.0/16 via 10.1.255.4`). Qual è il MAC di destinazione del frame che esce da G0/0/1?
@@ -730,12 +730,12 @@ Un PC ha `192.168.10.172/27` e gateway `192.168.10.161`. Scrivi la sua «tabella
 - **C.** `ff:ff:ff:ff:ff:ff`.
 - **D.** Il MAC del PC che ha spedito il pacchetto.
 
-<a id="V-L34-11"></a>
+<a id="v-l34-11"></a>
 ### V-L34-11 · ripasso L17 · calcolo
 
 Un router lontano conosce, verso l'officina, le quattro reti `192.168.10.192/28`, `192.168.10.208/28`, `192.168.10.224/28` e `192.168.10.240/28`. Con quale **unica** riga le può riassumere esattamente?
 
-<a id="V-L34-12"></a>
+<a id="v-l34-12"></a>
 ### V-L34-12 · ripasso L21 · scelta singola
 
 Un router riceve un pacchetto da inoltrare con TTL uguale a 1. Che cosa fa?
@@ -747,10 +747,10 @@ Un router riceve un pacchetto da inoltrare con TTL uguale a 1. Che cosa fa?
 
 ---
 
-<a id="L34_S"></a>
+<a id="l34_s"></a>
 ## 34.11 Soluzioni ragionate
 
-<a id="S-V-L34-01"></a>
+<a id="s-v-l34-01"></a>
 ### Soluzione V-L34-01
 
 **Risposta corretta: C.**
@@ -760,19 +760,19 @@ Un router riceve un pacchetto da inoltrare con TTL uguale a 1. Che cosa fa?
 - **C.** Corretta: la `L` è l'indirizzo del router su quell'interfaccia, con `/32`.
 - **D.** Le route imparate hanno codici come `O` o `D`, con next hop.
 
-Rileggi [34.3](#L34_3).
+Rileggi [34.3](#l34_3).
 
-<a id="S-V-L34-02"></a>
+<a id="s-v-l34-02"></a>
 ### Soluzione V-L34-02
 
-Fonte **OSPF** (`O`); distanza amministrativa **110**; metrica **3**; next hop **`10.1.255.2`**; interfaccia d'uscita **GigabitEthernet0/0/1**. L'età è `00:25:13`. Rileggi [34.3](#L34_3).
+Fonte **OSPF** (`O`); distanza amministrativa **110**; metrica **3**; next hop **`10.1.255.2`**; interfaccia d'uscita **GigabitEthernet0/0/1**. L'età è `00:25:13`. Rileggi [34.3](#l34_3).
 
-<a id="S-V-L34-03"></a>
+<a id="s-v-l34-03"></a>
 ### Soluzione V-L34-03
 
-`10.1.4.130` sta in `/0`, `/8`, `/16` e `/22` (blocco 4–7 nel terzo ottetto); **non** in `10.1.5.0/24`, perché il terzo ottetto è 4. Vince **`O 10.1.4.0/22`**, next hop **`10.1.255.2`**. Rileggi [34.4](#L34_4).
+`10.1.4.130` sta in `/0`, `/8`, `/16` e `/22` (blocco 4–7 nel terzo ottetto); **non** in `10.1.5.0/24`, perché il terzo ottetto è 4. Vince **`O 10.1.4.0/22`**, next hop **`10.1.255.2`**. Rileggi [34.4](#l34_4).
 
-<a id="S-V-L34-04"></a>
+<a id="s-v-l34-04"></a>
 ### Soluzione V-L34-04
 
 **Risposte corrette: A, C, E.**
@@ -783,39 +783,39 @@ Fonte **OSPF** (`O`); distanza amministrativa **110**; metrica **3**; next hop *
 - **D.** OSPF ha **110**; 120 è RIP.
 - **E.** Corretta: 255 significa «fonte inaffidabile».
 
-Rileggi [34.5](#L34_5).
+Rileggi [34.5](#l34_5).
 
-<a id="S-V-L34-05"></a>
+<a id="s-v-l34-05"></a>
 ### Soluzione V-L34-05
 
-Stesso prefisso, fonti diverse: entra la **statica**, distanza 1 contro 110. In `show ip route` compare `S 10.50.0.0/16 [1/0]`. Se togli la statica, la route OSPF, che il router conosceva ma teneva da parte, entra nella tabella: `O 10.50.0.0/16 [110/2]`. Rileggi [34.5](#L34_5).
+Stesso prefisso, fonti diverse: entra la **statica**, distanza 1 contro 110. In `show ip route` compare `S 10.50.0.0/16 [1/0]`. Se togli la statica, la route OSPF, che il router conosceva ma teneva da parte, entra nella tabella: `O 10.50.0.0/16 [110/2]`. Rileggi [34.5](#l34_5).
 
-<a id="S-V-L34-06"></a>
+<a id="s-v-l34-06"></a>
 ### Soluzione V-L34-06
 
-**Vero.** La default `0.0.0.0/0` contiene tutti gli indirizzi: c'è sempre almeno una riga che corrisponde. Il router può ancora scartare pacchetti per **altri** motivi (TTL a zero, next hop che non risponde all'ARP, un'ACL che lo vieta in L55), ma non per «nessuna route». Rileggi [34.6](#L34_6).
+**Vero.** La default `0.0.0.0/0` contiene tutti gli indirizzi: c'è sempre almeno una riga che corrisponde. Il router può ancora scartare pacchetti per **altri** motivi (TTL a zero, next hop che non risponde all'ARP, un'ACL che lo vieta in L55), ma non per «nessuna route». Rileggi [34.6](#l34_6).
 
-<a id="S-V-L34-07"></a>
+<a id="s-v-l34-07"></a>
 ### Soluzione V-L34-07
 
 **Ordine corretto: C, E, D, A, B**, come in 34.2.
 
-Va bene anche **C, E, A, D, B**: alcuni router cercano prima la riga e poi diminuiscono il TTL, e il risultato è lo stesso. Gli altri passi hanno un posto fisso: prima si controlla e si toglie il frame, alla fine si costruisce quello nuovo. Rileggi [34.2](#L34_2).
+Va bene anche **C, E, A, D, B**: alcuni router cercano prima la riga e poi diminuiscono il TTL, e il risultato è lo stesso. Gli altri passi hanno un posto fisso: prima si controlla e si toglie il frame, alla fine si costruisce quello nuovo. Rileggi [34.2](#l34_2).
 
-<a id="S-V-L34-08"></a>
+<a id="s-v-l34-08"></a>
 ### Soluzione V-L34-08
 
-L'errore è usare la distanza amministrativa fra prefissi **diversi**. `10.1.5.9` sta sia in `10.1.0.0/16` sia in `10.1.5.0/24` (e anche nel `/22` e nell'`/8`): vince il **prefisso più lungo**, cioè **`O 10.1.5.0/24`** via `10.1.255.2`. La distanza amministrativa conta solo se due fonti offrono la **stessa** rete. Rileggi [34.4](#L34_4).
+L'errore è usare la distanza amministrativa fra prefissi **diversi**. `10.1.5.9` sta sia in `10.1.0.0/16` sia in `10.1.5.0/24` (e anche nel `/22` e nell'`/8`): vince il **prefisso più lungo**, cioè **`O 10.1.5.0/24`** via `10.1.255.2`. La distanza amministrativa conta solo se due fonti offrono la **stessa** rete. Rileggi [34.4](#l34_4).
 
-<a id="S-V-L34-09"></a>
+<a id="s-v-l34-09"></a>
 ### Soluzione V-L34-09
 
 - `C 192.168.10.160/27`: consegna diretta (la rete del PC: `.172` con maschera `/27` dà `.160`).
 - `S* 0.0.0.0/0 via 192.168.10.161`: tutto il resto al gateway.
 
-`192.168.10.201` sta nel blocco `.192`–`.207`, fuori dal `/27` del PC (`.160`–`.191`): vince la **default**, il PC consegna al gateway `.161`. È la decisione «remota» di L13, letta come tabella. Rileggi [13.5 in L13](L13_ipv4.md#L13_5).
+`192.168.10.201` sta nel blocco `.192`–`.207`, fuori dal `/27` del PC (`.160`–`.191`): vince la **default**, il PC consegna al gateway `.161`. È la decisione «remota» di L13, letta come tabella. Rileggi [13.5 in L13](L13_ipv4.md#l13_5).
 
-<a id="S-V-L34-10"></a>
+<a id="s-v-l34-10"></a>
 ### Soluzione V-L34-10
 
 **Risposta corretta: A.**
@@ -825,14 +825,14 @@ L'errore è usare la distanza amministrativa fra prefissi **diversi**. `10.1.5.9
 - **C.** Il broadcast si usa per la richiesta ARP, non per consegnare il pacchetto.
 - **D.** Il MAC del PC era l'**origine** del frame del primo tratto, che il router ha buttato.
 
-Rileggi [20.5 in L20](L20_arp.md#L20_5).
+Rileggi [20.5 in L20](L20_arp.md#l20_5).
 
-<a id="S-V-L34-11"></a>
+<a id="s-v-l34-11"></a>
 ### Soluzione V-L34-11
 
-**`192.168.10.192/26`.** Quattro `/28` consecutive sono 64 indirizzi (da .192 a .255), e 192 è multiplo di 64: il blocco è allineato. Quattro reti = 2 bit in meno: da `/28` a `/26`. Rileggi [17.6 in L17](L17_subnetting_3.md#L17_6).
+**`192.168.10.192/26`.** Quattro `/28` consecutive sono 64 indirizzi (da .192 a .255), e 192 è multiplo di 64: il blocco è allineato. Quattro reti = 2 bit in meno: da `/28` a `/26`. Rileggi [17.6 in L17](L17_subnetting_3.md#l17_6).
 
-<a id="S-V-L34-12"></a>
+<a id="s-v-l34-12"></a>
 ### Soluzione V-L34-12
 
 **Risposta corretta: D.**
@@ -842,11 +842,11 @@ Rileggi [20.5 in L20](L20_arp.md#L20_5).
 - **C.** Ogni router diminuisce il TTL, qualunque sia la distanza.
 - **D.** Corretta: è il meccanismo su cui si basa traceroute.
 
-Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#L21_2).
+Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#l21_2).
 
 ---
 
-<a id="L34_K"></a>
+<a id="l34_k"></a>
 ## 34.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -864,7 +864,7 @@ Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#L21_2).
 
 ---
 
-<a id="L34_F"></a>
+<a id="l34_f"></a>
 ## Fonti della lezione
 
 - F. Baker (a cura di), *Requirements for IP Version 4 Routers*, RFC 1812, 1995 (§ 5.2.4, ricerca della route e prefisso più lungo; § 5.3.1, TTL).

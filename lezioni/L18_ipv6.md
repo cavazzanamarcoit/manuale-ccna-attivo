@@ -1,4 +1,4 @@
-<a id="L18"></a>
+<a id="l18"></a>
 # Lezione 18 · IPv6: perché e come si scrive
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L18_1"></a>
+<a id="l18_1"></a>
 ## 18.1 Il problema di oggi: il provider offre IPv6
 
 Una mattina Marta riceve una mail dal provider: «Gentile cliente, la sua linea è ora abilitata a IPv6. Non è richiesta alcuna azione». Incuriosita, apre la pagina di stato della scatoletta, come le hai insegnato, e trova:
@@ -38,10 +38,10 @@ E sul suo PC, con `ipconfig`, oltre al solito `192.168.10.23` compaiono **tre** 
 
 Per ora no: la rete funziona come prima, e in più parla IPv6. Ma un giorno ti capiterà di dover leggere, scrivere e confrontare questi indirizzi, e senza le regole giuste sembrano geroglifici.
 
-<a id="L18_P"></a>
+<a id="l18_p"></a>
 ### Prova a indovinare
 
-<a id="P-L18-01"></a>
+<a id="p-l18-01"></a>
 **Prova a indovinare · P-L18-01** · *previsione*
 
 Quanti indirizzi IPv6 esistono, all'incirca?
@@ -51,7 +51,7 @@ Quanti indirizzi IPv6 esistono, all'incirca?
 - **C.** Circa 3,4 × 10³⁸: un numero di 39 cifre.
 - **D.** Infiniti.
 
-<a id="P-L18-02"></a>
+<a id="p-l18-02"></a>
 **Prova a indovinare · P-L18-02** · *previsione*
 
 In IPv4 il broadcast serve, per esempio, ad ARP. In IPv6 com'è?
@@ -63,10 +63,10 @@ In IPv4 il broadcast serve, per esempio, ad ARP. In IPv6 com'è?
 
 Le risposte arriveranno nei paragrafi 18.2 e 18.5.
 
-<a id="L18_R"></a>
+<a id="l18_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L18-01"></a>
+<a id="r-l18-01"></a>
 **Controllo lampo · R-L18-01**
 
 Quanti bit ha un gruppo di un indirizzo IPv6 come `0db8`, e perché?
@@ -74,11 +74,11 @@ Quanti bit ha un gruppo di un indirizzo IPv6 come `0db8`, e perché?
 <details>
 <summary>Riscontro</summary>
 
-**16 bit**: 4 cifre esadecimali, ciascuna da 4 bit. Rileggi [5.8 in L05](L05_esadecimale.md#L05_8).
+**16 bit**: 4 cifre esadecimali, ciascuna da 4 bit. Rileggi [5.8 in L05](L05_esadecimale.md#l05_8).
 
 </details>
 
-<a id="R-L18-02"></a>
+<a id="r-l18-02"></a>
 **Controllo lampo · R-L18-02**
 
 In `192.168.10.23/24`, che cosa indica il `/24`?
@@ -86,13 +86,13 @@ In `192.168.10.23/24`, che cosa indica il `/24`?
 <details>
 <summary>Riscontro</summary>
 
-Che i primi **24 bit** sono la parte di rete; il resto è la parte di host. In IPv6 il prefisso funziona allo stesso modo. Rileggi [13.3 in L13](L13_ipv4.md#L13_3).
+Che i primi **24 bit** sono la parte di rete; il resto è la parte di host. In IPv6 il prefisso funziona allo stesso modo. Rileggi [13.3 in L13](L13_ipv4.md#l13_3).
 
 </details>
 
 ---
 
-<a id="L18_2"></a>
+<a id="l18_2"></a>
 ## 18.2 128 bit
 
 IPv4 ha esaurito gli indirizzi (L14). Il NAT ha comprato tempo, ma con costi: complica le applicazioni che devono essere raggiunte dall'esterno, nasconde chi sta parlando, richiede apparati che ricordano ogni connessione. La soluzione definitiva, standardizzata già alla fine degli anni '90, è **IPv6**: indirizzi da **128 bit** invece di 32.
@@ -109,7 +109,7 @@ IPv4 e IPv6 convivono: quasi tutte le reti oggi usano **entrambi** insieme (*dua
 
 ---
 
-<a id="L18_3"></a>
+<a id="l18_3"></a>
 ## 18.3 Scrivere e abbreviare
 
 Un indirizzo IPv6 completo è fatto di **8 gruppi** di **4 cifre esadecimali**, separati dai due punti (L05):
@@ -134,7 +134,7 @@ Per avere una forma unica (utile per confrontare e cercare), le linee guida dell
 - un **singolo** gruppo a zero non si sostituisce con `::`, si scrive `0`;
 - le lettere si scrivono **minuscole**.
 
-<a id="T-L18-01"></a>
+<a id="t-l18-01"></a>
 **Tabella 18.1 · T-L18-01** · esempi di abbreviazione
 
 | Forma completa | Forma abbreviata | Che cosa è successo |
@@ -145,7 +145,7 @@ Per avere una forma unica (utile per confrontare e cercare), le linee guida dell
 | `0000:0000:0000:0000:0000:0000:0000:0001` | `::1` | il loopback |
 | `fe80:0000:0000:0000:1c2b:9a4f:6d3e:21a7` | `fe80::1c2b:9a4f:6d3e:21a7` | il link-local di L02 |
 
-<a id="Q-L18-01"></a>
+<a id="q-l18-01"></a>
 **Ferma e prova · Q-L18-01** · *scelta singola*
 
 Qual è la forma abbreviata corretta di `2001:0db8:0a00:0000:0000:0000:0000:00c1`?
@@ -175,7 +175,7 @@ Per tornare alla forma completa si fa il contrario:
 2. il `::` vale tanti gruppi `0000` quanti ne mancano per arrivare a **8**;
 3. si completano a 4 cifre i gruppi più corti, aggiungendo zeri **a sinistra**.
 
-<a id="ES-L18-01"></a>
+<a id="es-l18-01"></a>
 **Esempio svolto · ES-L18-01** · espandere `fd12:3456:789a:1::25`
 
 1. Gruppi scritti: `fd12`, `3456`, `789a`, `1`, `25` → **5**.
@@ -186,7 +186,7 @@ Risultato: **`fd12:3456:789a:0001:0000:0000:0000:0025`**.
 
 **Il ragionamento in breve:** conta i gruppi, il `::` riempie fino a otto, gli zeri si aggiungono a sinistra.
 
-<a id="CG-L18-01"></a>
+<a id="cg-l18-01"></a>
 **Caso guidato · CG-L18-01** · avanti e indietro
 
 Completa.
@@ -212,14 +212,14 @@ Nell'ultima: `0100` diventa `100`, non `1`: gli zeri finali restano.
 
 ---
 
-<a id="L18_4"></a>
+<a id="l18_4"></a>
 ## 18.4 Prefisso e identificativo di interfaccia
 
 Come in IPv4, un indirizzo IPv6 ha una parte di **rete** e una parte che indica il **dispositivo**. In IPv6 non si scrive la maschera: si usa **sempre** il prefisso con la barra.
 
 Nelle reti locali la regola è quasi sempre la stessa: **`/64`**. I primi **64 bit** (i primi 4 gruppi) sono il **prefisso** della rete; gli ultimi **64 bit** (gli ultimi 4 gruppi) sono l'**identificativo di interfaccia** (*interface ID*), l'equivalente della parte di host.
 
-<a id="F-L18-01"></a>
+<a id="f-l18-01"></a>
 **Figura 18.1**
 
 ![L'indirizzo 2001:db8:4f2a:1010::1 con prefisso /64: i primi quattro gruppi formano il prefisso di rete, gli ultimi quattro l'identificativo dell'interfaccia.](../figure/L18/F-L18-01.svg)
@@ -234,7 +234,7 @@ Nell'ufficio di Marta, il prefisso è `2001:db8:4f2a:1010::/64` e la scatoletta 
 
 > **Errore tipico · Contare il prefisso in cifre invece che in bit.** `/64` sono 64 **bit**, cioè **16 cifre** esadecimali, cioè **4 gruppi**. Un `/48` sono 3 gruppi; un `/56` sono 3 gruppi e mezzo (le prime 2 cifre del quarto gruppo).
 
-<a id="Q-L18-02"></a>
+<a id="q-l18-02"></a>
 **Ferma e prova · Q-L18-02** · *calcolo*
 
 Qual è il prefisso `/64` dell'indirizzo `2001:db8:0:a::5`?
@@ -250,12 +250,12 @@ Qual è il prefisso `/64` dell'indirizzo `2001:db8:0:a::5`?
 
 ---
 
-<a id="L18_5"></a>
+<a id="l18_5"></a>
 ## 18.5 I tipi di indirizzo
 
 In IPv6 il **tipo** di un indirizzo si riconosce dalle prime cifre. È la cosa da guardare per prima quando ne leggi uno.
 
-<a id="T-L18-02"></a>
+<a id="t-l18-02"></a>
 **Tabella 18.2 · T-L18-02** · i tipi di indirizzo IPv6
 
 | Tipo | Prefisso | Come comincia | A che cosa serve | L'equivalente IPv4 |
@@ -274,14 +274,14 @@ In IPv6 il **tipo** di un indirizzo si riconosce dalle prime cifre. È la cosa d
 
 **Anycast.** Un indirizzo **anycast** è un indirizzo unicast assegnato a **più** dispositivi, di solito in luoghi diversi: il pacchetto arriva a **quello più vicino**. Non ha un prefisso speciale, si riconosce solo dalla configurazione. Si usa, per esempio, per i grandi server DNS sparsi nel mondo.
 
-<a id="F-L18-02"></a>
+<a id="f-l18-02"></a>
 **Figura 18.2**
 
 ![Mappa dello spazio IPv6: gli indirizzi globali cominciano per 2 o 3, gli unici locali per fd, i link-local per fe80, i multicast per ff; il loopback è ::1 e il non specificato è ::.](../figure/L18/F-L18-02.svg)
 
 Le prime cifre di un indirizzo IPv6 dicono il suo tipo: 2 o 3 globale, fd unico locale, fe80 link-local, ff multicast.
 
-<a id="Q-L18-03"></a>
+<a id="q-l18-03"></a>
 **Ferma e prova · Q-L18-03** · *abbinamento*
 
 Abbina l'indirizzo al tipo.
@@ -302,7 +302,7 @@ Abbina l'indirizzo al tipo.
 
 ---
 
-<a id="L18_6"></a>
+<a id="l18_6"></a>
 ## 18.6 Perché il PC di Marta ha tre indirizzi
 
 Ora possiamo leggere quello che `ipconfig` mostrava sul PC di Marta:
@@ -315,7 +315,7 @@ Ora possiamo leggere quello che `ipconfig` mostrava sul PC di Marta:
 
 Tre indirizzi, tre mestieri: il link-local per i vicini, il globale stabile per essere raggiungibile, il temporaneo per uscire su Internet senza farsi riconoscere sempre con lo stesso identificativo. È normale, ed è il funzionamento previsto.
 
-<a id="ES-L18-02"></a>
+<a id="es-l18-02"></a>
 **Esempio svolto · ES-L18-02** · leggere un indirizzo sconosciuto
 
 Nel registro di un apparato compare `fd3c:91b7:20e4::53`. Che cosa ne sappiamo?
@@ -327,7 +327,7 @@ Nel registro di un apparato compare `fd3c:91b7:20e4::53`. Che cosa ne sappiamo?
 
 **Il ragionamento in breve:** tipo dalle prime cifre → espansione per vedere i gruppi → prefisso e identificativo.
 
-<a id="CT-L18-01"></a>
+<a id="ct-l18-01"></a>
 **Caso tuo · CT-L18-01** · quattro indirizzi in un registro
 
 Per ciascuno: tipo, forma completa e, se è unicast, prefisso `/64`.
@@ -349,10 +349,10 @@ Per ciascuno: tipo, forma completa e, se è unicast, prefisso `/64`.
 
 ---
 
-<a id="L18_7"></a>
+<a id="l18_7"></a>
 ## 18.7 Gli indirizzi IPv6 del tuo computer
 
-<a id="A-L18-01"></a>
+<a id="a-l18-01"></a>
 **Attività · A-L18-01** · contare e classificare
 
 Trova gli indirizzi IPv6 del tuo computer. Sono comandi che **osservano** soltanto.
@@ -378,10 +378,10 @@ Se vedi solo il `fe80`, la tua linea non usa IPv6, o il modem-router non lo dist
 
 ---
 
-<a id="L18_8"></a>
+<a id="l18_8"></a>
 ## 18.8 Spiegalo con parole tue
 
-<a id="E-L18-01"></a>
+<a id="e-l18-01"></a>
 **Spiegalo con parole tue · E-L18-01** · *risposta aperta*
 
 Rispondi a Marta in 5–7 righe: «Perché il mio PC ha tre indirizzi IPv6, e devo preoccuparmi?». Usa le parole link-local, globale e temporaneo.
@@ -401,7 +401,7 @@ Rispondi a Marta in 5–7 righe: «Perché il mio PC ha tre indirizzi IPv6, e de
 
 ---
 
-<a id="L18_R2"></a>
+<a id="l18_r2"></a>
 ## Riepilogo
 
 - **IPv6:** indirizzi da **128 bit**, 2¹²⁸ ≈ 3,4 × 10³⁸. Convive con IPv4 (**dual stack**).
@@ -414,27 +414,27 @@ Rispondi a Marta in 5–7 righe: «Perché il mio PC ha tre indirizzi IPv6, e de
 
 ---
 
-<a id="L18_V"></a>
+<a id="l18_v"></a>
 ## 18.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L05, L13 e L14. Annota la sicurezza, poi controlla nel paragrafo 18.10.
 
-<a id="V-L18-01"></a>
+<a id="v-l18-01"></a>
 ### V-L18-01 · calcolo
 
 Abbrevia `2001:0db8:0000:0000:0000:0000:0000:0001` e `2001:0db8:0001:0000:0000:0000:0000:0000`.
 
-<a id="V-L18-02"></a>
+<a id="v-l18-02"></a>
 ### V-L18-02 · calcolo
 
 Espandi `2001:db8:c::d`. Quanti gruppi vale il `::`?
 
-<a id="V-L18-03"></a>
+<a id="v-l18-03"></a>
 ### V-L18-03 · trova l'errore
 
 Uno studente abbrevia `2001:0db8:0000:00a0:0000:0000:0000:0001` così: `2001:db8::a::1`. Trova i due errori e scrivi la forma corretta.
 
-<a id="V-L18-04"></a>
+<a id="v-l18-04"></a>
 ### V-L18-04 · scelta singola
 
 Quale indirizzo ha **ogni** interfaccia IPv6 attiva, anche senza alcun server o router nella rete?
@@ -444,12 +444,12 @@ Quale indirizzo ha **ogni** interfaccia IPv6 attiva, anche senza alcun server o 
 - **C.** Un link-local `fe80::/10`
 - **D.** Il multicast `ff02::2`
 
-<a id="V-L18-05"></a>
+<a id="v-l18-05"></a>
 ### V-L18-05 · vero o falso, con motivazione
 
 «In IPv6, per mandare un messaggio a tutti i dispositivi della rete locale si usa l'indirizzo `ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff`.»
 
-<a id="V-L18-06"></a>
+<a id="v-l18-06"></a>
 ### V-L18-06 · scelta multipla (più risposte giuste)
 
 Quali indirizzi sono **globali unicast**? Seleziona tutte le risposte corrette. (Conta il tipo di indirizzo, non se è davvero usato su Internet.)
@@ -460,12 +460,12 @@ Quali indirizzi sono **globali unicast**? Seleziona tutte le risposte corrette. 
 - **D.** `fd12::1`
 - **E.** `2001:db8:4f2a:1010::1`
 
-<a id="V-L18-07"></a>
+<a id="v-l18-07"></a>
 ### V-L18-07 · risposta aperta
 
 Perché la regola dice che il `::` si può usare una volta sola?
 
-<a id="V-L18-08"></a>
+<a id="v-l18-08"></a>
 ### V-L18-08 · ripasso L14 · abbinamento
 
 Abbina ogni indirizzo IPv4 al suo «equivalente» IPv6.
@@ -476,37 +476,37 @@ Abbina ogni indirizzo IPv4 al suo «equivalente» IPv6.
 | 2. `0.0.0.0` | b. `::1` |
 | 3. `192.0.2.0/24` | c. `::` |
 
-<a id="V-L18-09"></a>
+<a id="v-l18-09"></a>
 ### V-L18-09 · ripasso L13 · calcolo
 
 Un indirizzo IPv4 ha 32 bit, di cui 24 di rete con `/24`. Un IPv6 `/64` quanti bit ha di identificativo di interfaccia? Quante volte più lungo è l'intero indirizzo IPv6 rispetto all'IPv4?
 
-<a id="V-L18-10"></a>
+<a id="v-l18-10"></a>
 ### V-L18-10 · ripasso L05 · calcolo
 
 Converti in binario il gruppo `fe80`, e dì quante cifre esadecimali corrispondono ai primi 10 bit del prefisso `fe80::/10`.
 
 ---
 
-<a id="L18_S"></a>
+<a id="l18_s"></a>
 ## 18.10 Soluzioni ragionate
 
-<a id="S-V-L18-01"></a>
+<a id="s-v-l18-01"></a>
 ### Soluzione V-L18-01
 
 **`2001:db8::1`** e **`2001:db8:1::`**. Nel secondo il `::` sta in fondo e vale cinque gruppi.
 
-<a id="S-V-L18-02"></a>
+<a id="s-v-l18-02"></a>
 ### Soluzione V-L18-02
 
 `2001:0db8:000c:0000:0000:0000:0000:000d`: gruppi scritti 4, il `::` vale **4** gruppi.
 
-<a id="S-V-L18-03"></a>
+<a id="s-v-l18-03"></a>
 ### Soluzione V-L18-03
 
 Errori: **due `::`** (vietato: non si saprebbe quanti zeri mettere in ciascuno) e **`00a0` scritto come `a`** (lo zero finale ha valore: `00a0` → `a0`). Forma corretta: **`2001:db8:0:a0::1`**. Il gruppo singolo a zero resta `0`; il `::` va sulla sequenza più lunga, i tre gruppi a zero prima dell'`1`.
 
-<a id="S-V-L18-04"></a>
+<a id="s-v-l18-04"></a>
 ### Soluzione V-L18-04
 
 **Risposta corretta: C.**
@@ -516,12 +516,12 @@ Errori: **due `::`** (vietato: non si saprebbe quanti zeri mettere in ciascuno) 
 - **C.** Corretta: il link-local se lo crea ogni interfaccia da sola.
 - **D.** È un gruppo multicast a cui si iscrivono i router, non un indirizzo di ogni interfaccia.
 
-<a id="S-V-L18-05"></a>
+<a id="s-v-l18-05"></a>
 ### Soluzione V-L18-05
 
 **Falso.** In IPv6 il broadcast non esiste. Per «tutti i dispositivi del collegamento» si usa il multicast **`ff02::1`**.
 
-<a id="S-V-L18-06"></a>
+<a id="s-v-l18-06"></a>
 ### Soluzione V-L18-06
 
 **Risposte corrette: A, C, E.**
@@ -532,29 +532,29 @@ Errori: **due `::`** (vietato: non si saprebbe quanti zeri mettere in ciascuno) 
 - **D.** Unico locale.
 - **E.** Corretta: ha la forma di un globale unicast, dentro `2000::/3`. È del blocco riservato alla documentazione, quindi su Internet non viene instradato.
 
-<a id="S-V-L18-07"></a>
+<a id="s-v-l18-07"></a>
 ### Soluzione V-L18-07
 
 Perché il `::` sta per «tanti gruppi a zero quanti ne mancano per arrivare a 8». Con un solo `::` il conto è univoco; con due, i gruppi mancanti si potrebbero dividere fra i due in più modi, e l'indirizzo sarebbe ambiguo. Una buona risposta cita l'ambiguità.
 
-<a id="S-V-L18-08"></a>
+<a id="s-v-l18-08"></a>
 ### Soluzione V-L18-08
 
-**1–b, 2–c, 3–a.** Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+**1–b, 2–c, 3–a.** Rileggi [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
-<a id="S-V-L18-09"></a>
+<a id="s-v-l18-09"></a>
 ### Soluzione V-L18-09
 
-**64 bit** di identificativo di interfaccia (128 − 64). L'indirizzo IPv6 è **4 volte** più lungo (128 ÷ 32). Rileggi [13.3 in L13](L13_ipv4.md#L13_3).
+**64 bit** di identificativo di interfaccia (128 − 64). L'indirizzo IPv6 è **4 volte** più lungo (128 ÷ 32). Rileggi [13.3 in L13](L13_ipv4.md#l13_3).
 
-<a id="S-V-L18-10"></a>
+<a id="s-v-l18-10"></a>
 ### Soluzione V-L18-10
 
-`fe80` = `1111` `1110` `1000` `0000`. I primi 10 bit sono `1111111010`: le prime **due** cifre (`fe`, 8 bit) più 2 bit della terza. Per questo `fe80::/10` comprende anche `fe9…`, `fea…` e `feb…`, ma in pratica si vede quasi solo `fe80`. Rileggi [5.5 in L05](L05_esadecimale.md#L05_5).
+`fe80` = `1111` `1110` `1000` `0000`. I primi 10 bit sono `1111111010`: le prime **due** cifre (`fe`, 8 bit) più 2 bit della terza. Per questo `fe80::/10` comprende anche `fe9…`, `fea…` e `feb…`, ma in pratica si vede quasi solo `fe80`. Rileggi [5.5 in L05](L05_esadecimale.md#l05_5).
 
 ---
 
-<a id="L18_K"></a>
+<a id="l18_k"></a>
 ## 18.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -571,7 +571,7 @@ Perché il `::` sta per «tanti gruppi a zero quanti ne mancano per arrivare a 8
 
 ---
 
-<a id="L18_F"></a>
+<a id="l18_f"></a>
 ## Fonti della lezione
 
 - S. Deering, R. Hinden, *Internet Protocol, Version 6 (IPv6) Specification*, RFC 8200, 2017.

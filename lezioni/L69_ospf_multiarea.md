@@ -1,4 +1,4 @@
-<a id="L69"></a>
+<a id="l69"></a>
 # Lezione 69 · OSPF multi-area
 
 *Parte XI · Oltre l'esame*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore. La pausa naturale è dopo il paragrafo 69.5. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio del paragrafo 69.9 (file `L69_ospf_due_aree.pkt`, variante del triangolo di L39). |
-| **Prima di questa lezione** | [L39 OSPF](L39_ospf.md#L39) (LSA, LSDB, SPF, costo) e [L40 Tipi di rete](L40_ospf_reti.md#L40) (DR, adiacenze). Dei riassunti di reti hai letto in [17.6 in L17](L17_subnetting_3.md#L17_6). |
+| **Prima di questa lezione** | [L39 OSPF](L39_ospf.md#l39) (LSA, LSDB, SPF, costo) e [L40 Tipi di rete](L40_ospf_reti.md#l40) (DR, adiacenze). Dei riassunti di reti hai letto in [17.6 in L17](L17_subnetting_3.md#l17_6). |
 | **Esame CCNA v2.0** | **Oltre l'esame**: il programma chiede OSPF in area singola. È il primo argomento che troverai andando avanti, per esempio verso il CCNP. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,12 +20,12 @@
 
 ---
 
-<a id="L69_1"></a>
+<a id="l69_1"></a>
 ## 69.1 Il problema di oggi: la porta che balla
 
 Hai finito il programma d'esame. Da qui in poi nessuno ti interroga: si va avanti perché la rete dell'officina, e quelle che incontrerai dopo, crescono.
 
-Rossi Gomme, il punto vendita che hai progettato in [L66](L66_progetto_finale.md#L66), ha aperto. Marta guarda il foglio con le tre sedi e fa la domanda che ormai ti aspetti:
+Rossi Gomme, il punto vendita che hai progettato in [L66](L66_progetto_finale.md#l66), ha aperto. Marta guarda il foglio con le tre sedi e fa la domanda che ormai ti aspetti:
 
 > «Tre sedi vanno bene. Ma se un giorno fossero trenta? Questa cosa dei router che si raccontano tutto a vicenda regge ancora?»
 
@@ -37,10 +37,10 @@ Il tecnico non risponde subito. Riapre sul simulatore il triangolo di L39 e speg
 
 Oggi vedi le due medicine: le **aree**, che tengono il rumore dentro un recinto, e i **riassunti**, che accorciano le tabelle.
 
-<a id="L69_P"></a>
+<a id="l69_p"></a>
 ### Prova a indovinare
 
-<a id="P-L69-01"></a>
+<a id="p-l69-01"></a>
 **Prova a indovinare · P-L69-01** · *previsione*
 
 Una rete OSPF è divisa in due aree. Dentro l'area 1 una porta va su e giù di continuo. Quali router rifanno il calcolo completo dei percorsi (SPF) a ogni colpo?
@@ -50,7 +50,7 @@ Una rete OSPF è divisa in due aree. Dentro l'area 1 una porta va su e giù di c
 - **C.** Solo il router con la porta difettosa.
 - **D.** Nessuno: le aree bloccano tutte le novità.
 
-<a id="P-L69-02"></a>
+<a id="p-l69-02"></a>
 **Prova a indovinare · P-L69-02** · *previsione*
 
 Un router annuncia agli altri «tutta `172.16.0.0/22` si raggiunge da me», al posto delle quattro reti `/24` che la compongono. Oggi la rete `172.16.2.0/24` è spenta. Arriva un pacchetto per `172.16.2.50`. Che cosa è giusto che ne faccia quel router?
@@ -62,10 +62,10 @@ Un router annuncia agli altri «tutta `172.16.0.0/22` si raggiunge da me», al p
 
 Le risposte arriveranno nei paragrafi 69.2 e 69.7.
 
-<a id="L69_R"></a>
+<a id="l69_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L69-01"></a>
+<a id="r-l69-01"></a>
 **Controllo lampo · R-L69-01**
 
 Che cosa hanno in comune tutti i router della stessa area OSPF, e che cosa invece calcola ognuno per conto suo?
@@ -73,11 +73,11 @@ Che cosa hanno in comune tutti i router della stessa area OSPF, e che cosa invec
 <details>
 <summary>Riscontro</summary>
 
-Hanno lo **stesso identico LSDB**, la mappa formata dagli LSA. Ognuno calcola per conto suo, con SPF, l'albero dei percorsi più corti partendo da sé stesso, e quindi la propria tabella. Rileggi [39.4 in L39](L39_ospf.md#L39_4) e [39.5](L39_ospf.md#L39_5).
+Hanno lo **stesso identico LSDB**, la mappa formata dagli LSA. Ognuno calcola per conto suo, con SPF, l'albero dei percorsi più corti partendo da sé stesso, e quindi la propria tabella. Rileggi [39.4 in L39](L39_ospf.md#l39_4) e [39.5](L39_ospf.md#l39_5).
 
 </details>
 
-<a id="R-L69-02"></a>
+<a id="r-l69-02"></a>
 **Controllo lampo · R-L69-02**
 
 Chi scrive l'LSA di tipo 2, e su quale tipo di rete?
@@ -85,11 +85,11 @@ Chi scrive l'LSA di tipo 2, e su quale tipo di rete?
 <details>
 <summary>Riscontro</summary>
 
-Il **DR**, sui segmenti di tipo **broadcast**. Su un collegamento punto-punto non c'è DR e non c'è LSA di tipo 2. Rileggi [40.3 in L40](L40_ospf_reti.md#L40_3).
+Il **DR**, sui segmenti di tipo **broadcast**. Su un collegamento punto-punto non c'è DR e non c'è LSA di tipo 2. Rileggi [40.3 in L40](L40_ospf_reti.md#l40_3).
 
 </details>
 
-<a id="R-L69-03"></a>
+<a id="r-l69-03"></a>
 **Controllo lampo · R-L69-03**
 
 In tabella ci sono `172.16.0.0/22` verso un router e `172.16.1.0/24` verso un altro. Dove va un pacchetto per `172.16.1.9`?
@@ -97,13 +97,13 @@ In tabella ci sono `172.16.0.0/22` verso un router e `172.16.1.0/24` verso un al
 <details>
 <summary>Riscontro</summary>
 
-Verso la `/24`: vince il **prefisso più lungo**, sempre, prima di distanza e metrica. Rileggi [34.4 in L34](L34_router_decide.md#L34_4).
+Verso la `/24`: vince il **prefisso più lungo**, sempre, prima di distanza e metrica. Rileggi [34.4 in L34](L34_router_decide.md#l34_4).
 
 </details>
 
 ---
 
-<a id="L69_2"></a>
+<a id="l69_2"></a>
 ## 69.2 Perché dividere
 
 Nell'area singola ogni router possiede la mappa completa. È la forza di OSPF e, quando la rete cresce, anche il suo peso. Tre cose aumentano con il numero di router e di collegamenti:
@@ -122,7 +122,7 @@ Ecco la risposta a **P-L69-01**: è la **B**. La mappa dettagliata dell'area 1 c
 
 > **Nel mondo reale · Quanti router per area?** Vecchie guide consigliavano di non superare i 50 router per area. Gli apparati di oggi ne reggono molti di più, e reti di centinaia di router vivono in area singola. Non c'è un numero magico: contano la stabilità dei collegamenti, la potenza del router più piccolo e quanto vuoi **contenere i guasti**. Dividere costa: più cose da capire, più errori possibili.
 
-<a id="Q-L69-01"></a>
+<a id="q-l69-01"></a>
 **Ferma e prova · Q-L69-01** · *scelta multipla (più risposte giuste)*
 
 Quali sono vantaggi reali di una rete OSPF divisa in aree? Seleziona tutte le risposte corrette.
@@ -148,7 +148,7 @@ Quali sono vantaggi reali di una rete OSPF divisa in aree? Seleziona tutte le ri
 
 ---
 
-<a id="L69_3"></a>
+<a id="l69_3"></a>
 ## 69.3 La dorsale e i router di confine
 
 Le aree non si collegano fra loro come capita. La regola è una sola:
@@ -157,13 +157,13 @@ Le aree non si collegano fra loro come capita. La regola è una sola:
 
 Immagina una stella: l'area 0 al centro, le altre attorno. L'area 1 e l'area 2 non si scambiano le reti direttamente: le notizie passano dal centro. Un router con una porta in area 1 e una in area 2, ma nessuna in area 0, non le collega. Se invece il router in comune tocca **anche** l'area 0, è lui stesso un pezzo del centro, e il traffico fra le due aree lo attraversa.
 
-Perché questa rigidità? **Dentro** un'area ogni router ha la mappa, e con la mappa non si gira in tondo. **Fra** le aree, invece, i router si scambiano solo «questa rete è a tanto da me»: è il ragionamento a cartelli dei protocolli a vettore di distanza ([39.2 in L39](L39_ospf.md#L39_2)), che senza precauzioni può creare anelli. Obbligando tutti a passare dal centro, l'anello non si può formare.
+Perché questa rigidità? **Dentro** un'area ogni router ha la mappa, e con la mappa non si gira in tondo. **Fra** le aree, invece, i router si scambiano solo «questa rete è a tanto da me»: è il ragionamento a cartelli dei protocolli a vettore di distanza ([39.2 in L39](L39_ospf.md#l39_2)), che senza precauzioni può creare anelli. Obbligando tutti a passare dal centro, l'anello non si può formare.
 
-Le aree hanno un numero (`0`, `1`, `51`…), che si può anche scrivere come un indirizzo: `0.0.0.1` è l'area 1. È solo un'etichetta, ma tutti i router dell'area devono usare **la stessa**: l'area è scritta negli Hello e, se non coincide, due router non diventano vicini ([40.6 in L40](L40_ospf_reti.md#L40_6)).
+Le aree hanno un numero (`0`, `1`, `51`…), che si può anche scrivere come un indirizzo: `0.0.0.1` è l'area 1. È solo un'etichetta, ma tutti i router dell'area devono usare **la stessa**: l'area è scritta negli Hello e, se non coincide, due router non diventano vicini ([40.6 in L40](L40_ospf_reti.md#l40_6)).
 
 Nota una cosa che confonde all'inizio: in OSPF all'area appartiene l'**interfaccia**, non il router. Uno stesso router può avere una porta nell'area 0 e una nell'area 1. Da qui nascono i ruoli.
 
-<a id="T-L69-01"></a>
+<a id="t-l69-01"></a>
 **Tabella 69.1 · T-L69-01** · i ruoli dei router in una rete multi-area
 
 | Ruolo | Che cos'è | Nel laboratorio |
@@ -173,9 +173,9 @@ Nota una cosa che confonde all'inizio: in OSPF all'area appartiene l'**interfacc
 | **ABR** (*Area Border Router*, router di confine fra aree) | interfacce in due o più aree, una delle quali è la 0 | `R-CARROZZERIA` |
 | **ASBR** (*Autonomous System Boundary Router*) | porta dentro OSPF route che vengono **da fuori** OSPF | `R1-OFFICINA`, che annuncia la default |
 
-Un router può avere più ruoli insieme. L'ABR ha **una mappa per ogni area** che tocca, le tiene separate e ne pubblica il riassunto di qua e di là. L'ASBR l'hai già conosciuto: è R1 da quando, in [39.7](L39_ospf.md#L39_7), ha ricevuto il comando `default-information originate`.
+Un router può avere più ruoli insieme. L'ABR ha **una mappa per ogni area** che tocca, le tiene separate e ne pubblica il riassunto di qua e di là. L'ASBR l'hai già conosciuto: è R1 da quando, in [39.7](L39_ospf.md#l39_7), ha ricevuto il comando `default-information originate`.
 
-<a id="F-L69-01"></a>
+<a id="f-l69-01"></a>
 **Figura 69.1**
 
 ![Tre router in fila: R1 nell'area 0, R-CARROZZERIA sul confine fra area 0 e area 1, R3 nell'area 1. Quando una rete di R3 cade, ricalcolano i percorsi solo R3 e R-CARROZZERIA, che hanno la mappa dell'area 1. R1 riceve al massimo una breve notizia sulla rete scomparsa.](../figure/L69/F-L69-01.svg)
@@ -184,7 +184,7 @@ Due aree e il loro confine: una rete di R3 che va e viene fa lavorare solo l'are
 
 > **Sotto il cofano · E se un'area non tocca la dorsale?** Capita quando due aziende si fondono e attaccano un'area dove non si potrebbe. OSPF prevede un rimedio, il **virtual link**: un prolungamento dell'area 0 attraverso un'altra area. È una toppa, utile durante una migrazione; nei progetti nuovi non si usa.
 
-<a id="Q-L69-02"></a>
+<a id="q-l69-02"></a>
 **Ferma e prova · Q-L69-02** · *scelta singola*
 
 Un router ha G0/0/0 in area 0, G0/0/1 in area 0 e G0/0/2 in area 5. Non importa route da fuori OSPF. Che ruolo ha?
@@ -208,12 +208,12 @@ Un router ha G0/0/0 in area 0, G0/0/1 in area 0 e G0/0/2 in area 5. Non importa 
 
 ---
 
-<a id="L69_4"></a>
+<a id="l69_4"></a>
 ## 69.4 Le schede degli LSA: 1, 2, 3 e 5
 
 In L39 hai incontrato gli LSA di tipo 1 e 2, e la promessa che gli altri «servono soprattutto con più aree». Eccoli. Continua a pensarli come **schede** di carta: cambia chi le scrive e fin dove possono circolare.
 
-<a id="T-L69-02"></a>
+<a id="t-l69-02"></a>
 **Tabella 69.2 · T-L69-02** · i tipi di LSA in parole semplici
 
 | Tipo | Nome | Lo scrive | Che cosa dice | Fin dove arriva |
@@ -278,9 +278,9 @@ Leggilo un blocco alla volta. *ADV Router* è chi ha scritto la scheda.
 - **Tipo 4** (*Summary ASB*): come arrivare all'ASBR 1.1.1.1.
 - **Tipo 5**: la default, firmata direttamente da 1.1.1.1.
 
-> **Sotto il cofano · Le aree *stub*.** Una sede di periferia con una sola uscita non ha bisogno di conoscere le route esterne: per uscire passa comunque dall'ABR. Se la si dichiara **stub** (`area 1 stub` su **tutti** i router dell'area), gli LSA di tipo 5 e 4 non entrano e l'ABR annuncia al loro posto una route di default. Nella variante **totally stubby** (`area 1 stub no-summary` sull'ABR) spariscono anche i tipi 3: resta solo la default. È il «tipo di area» della tabella dei requisiti di [L40](L40_ospf_reti.md#L40_6): un router stub e uno no, nella stessa area, non diventano vicini. Esiste infine la **NSSA**, una stub che può ospitare un ASBR: lì le route esterne viaggiano come tipo 7.
+> **Sotto il cofano · Le aree *stub*.** Una sede di periferia con una sola uscita non ha bisogno di conoscere le route esterne: per uscire passa comunque dall'ABR. Se la si dichiara **stub** (`area 1 stub` su **tutti** i router dell'area), gli LSA di tipo 5 e 4 non entrano e l'ABR annuncia al loro posto una route di default. Nella variante **totally stubby** (`area 1 stub no-summary` sull'ABR) spariscono anche i tipi 3: resta solo la default. È il «tipo di area» della tabella dei requisiti di [L40](L40_ospf_reti.md#l40_6): un router stub e uno no, nella stessa area, non diventano vicini. Esiste infine la **NSSA**, una stub che può ospitare un ASBR: lì le route esterne viaggiano come tipo 7.
 
-<a id="Q-L69-03"></a>
+<a id="q-l69-03"></a>
 **Ferma e prova · Q-L69-03** · *abbinamento*
 
 Abbina ogni LSA a chi lo scrive.
@@ -301,7 +301,7 @@ Abbina ogni LSA a chi lo scrive.
 
 ---
 
-<a id="L69_5"></a>
+<a id="l69_5"></a>
 ## 69.5 Leggere la tabella: O, O IA, E2
 
 Le schede diventano route, e il codice all'inizio della riga dice da quale tipo di scheda viene. Ecco `R3-LAB`:
@@ -318,7 +318,7 @@ O IA     192.168.10.160/27 [110/3] via 10.0.23.1, 00:03:27, GigabitEthernet0/0/1
 O IA     192.168.10.240/30 [110/2] via 10.0.23.1, 00:03:27, GigabitEthernet0/0/1
 ```
 
-<a id="T-L69-03"></a>
+<a id="t-l69-03"></a>
 **Tabella 69.3 · T-L69-03** · i codici delle route OSPF
 
 | Codice | Nome | Da quale LSA | Metrica |
@@ -340,7 +340,7 @@ Una strada tutta interna all'area vince su una inter-area anche se costa di più
 
 > **Errore tipico · Confondere `IA` ed `E`.** `IA` vuol dire che la rete sta **dentro OSPF**, in un'altra area. `E1` ed `E2` vogliono dire che la rete viene **da fuori OSPF**: una route statica o un altro protocollo, portati dentro da un ASBR. Se la LAN di una sede ti compare come `E2` invece che `IA`, qualcuno l'ha **ridistribuita** invece di accendere OSPF su quell'interfaccia.
 
-<a id="Q-L69-04"></a>
+<a id="q-l69-04"></a>
 **Ferma e prova · Q-L69-04** · *scelta singola*
 
 Un ABR conosce la stessa rete `10.9.0.0/24` in due modi: come route interna all'area 1 a costo 40 e come route inter-area, attraverso l'area 0, a costo 12. Quale mette in tabella?
@@ -366,7 +366,7 @@ Un ABR conosce la stessa rete `10.9.0.0/24` in due modi: come route interna all'
 
 ---
 
-<a id="L69_6"></a>
+<a id="l69_6"></a>
 ## 69.6 Riassumere sull'ABR: `area range`
 
 Con le aree, R1 non rifà più i conti per ogni sussulto di R3. Ma la sua tabella è ancora lunga, perché l'ABR gli racconta le reti una per una:
@@ -417,10 +417,10 @@ Una riga sola. E c'è un secondo effetto, più prezioso del primo: finché **alm
 
 La rete `10.0.23.0/30`, il collegamento fra R-CARROZZERIA e R3, resta a parte: non rientra nel blocco.
 
-<a id="ES-L69-01"></a>
+<a id="es-l69-01"></a>
 **Esempio svolto · ES-L69-01** · trentadue negozi in una riga
 
-I **Supermercati Valli** di [L61](L61_gestione_rete.md#L61_1) e [L62](L62_ansible.md#L62_1) tengono `10.20.0.0/24` per il magazzino centrale e danno a ogni negozio una `/24` con il suo numero: il negozio 1 è `10.20.1.0/24`, il 2 è `10.20.2.0/24` e così via. I 32 negozi della zona Nord sono quelli dal 32 al 63, da `10.20.32.0/24` a `10.20.63.0/24`, e stanno tutti nell'area 10. Qual è il riassunto?
+I **Supermercati Valli** di [L61](L61_gestione_rete.md#l61_1) e [L62](L62_ansible.md#l62_1) tengono `10.20.0.0/24` per il magazzino centrale e danno a ogni negozio una `/24` con il suo numero: il negozio 1 è `10.20.1.0/24`, il 2 è `10.20.2.0/24` e così via. I 32 negozi della zona Nord sono quelli dal 32 al 63, da `10.20.32.0/24` a `10.20.63.0/24`, e stanno tutti nell'area 10. Qual è il riassunto?
 
 1. **Quante reti?** 32 = 2⁵. Servono 5 bit «liberi» in più rispetto alla `/24`: 24 − 5 = **/19**.
 2. **È allineato?** Un blocco di 32 nel terzo ottetto deve cominciare a un multiplo di 32. Comincia a 32: sì.
@@ -432,7 +432,7 @@ Da 32 LSA di tipo 3 a **uno**, in ogni altra area.
 
 **Il ragionamento in breve:** quante reti (potenza di 2), allineamento, maschera, controllo che il blocco non sporga.
 
-<a id="CG-L69-01"></a>
+<a id="cg-l69-01"></a>
 **Caso guidato · CG-L69-01** · otto uffici
 
 Un Comune (inventato) ha otto uffici, da `10.40.8.0/24` a `10.40.15.0/24`, tutti in area 4. Completa.
@@ -458,7 +458,7 @@ Un Comune (inventato) ha otto uffici, da `10.40.8.0/24` a `10.40.15.0/24`, tutti
 
 > **Nel mondo reale · Il piano viene prima.** I riassunti riescono solo se gli indirizzi sono stati dati **a zone contigue**. All'officina non si può: la rete della carrozzeria, `192.168.10.128/27`, sta **in mezzo** a quelle dell'officina, perché in L17 lo spazio era poco e il piano serviva a farci stare tutto. Per tre sedi va benissimo. Per trenta, il blocco di ogni zona si riserva il primo giorno.
 
-<a id="Q-L69-05"></a>
+<a id="q-l69-05"></a>
 **Ferma e prova · Q-L69-05** · *scelta singola*
 
 Le reti da `10.60.16.0/24` a `10.60.19.0/24` stanno in area 2. Quale comando, sull'ABR, le annuncia all'area 0 con una riga sola ed esatta?
@@ -482,7 +482,7 @@ Le reti da `10.60.16.0/24` a `10.60.19.0/24` stanno in area 2. Quale comando, su
 
 ---
 
-<a id="L69_7"></a>
+<a id="l69_7"></a>
 ## 69.7 La route verso `Null0`
 
 Sull'ABR, dopo il comando `range`, compare una riga che non hai scritto tu:
@@ -503,7 +503,7 @@ O        172.16.3.0/24 [110/2] via 10.0.23.2, 00:11:20, GigabitEthernet0/0/2
 O        192.168.10.160/27 [110/2] via 192.168.10.241, 00:12:06, GigabitEthernet0/0/0
 ```
 
-`172.16.0.0/22 is a summary, … Null0`. **`Null0`** lo conosci da [66.7 in L66](L66_progetto_finale.md#L66_7): è un'interfaccia che non esiste fisicamente, il «cestino» del router. Un pacchetto mandato lì viene scartato; al massimo il mittente riceve un messaggio ICMP di destinazione irraggiungibile. È anche il cestino nominato in [37.4 in L37](L37_statiche_ipv4.md#L37_4), parlando del pacchetto che rimbalza.
+`172.16.0.0/22 is a summary, … Null0`. **`Null0`** lo conosci da [66.7 in L66](L66_progetto_finale.md#l66_7): è un'interfaccia che non esiste fisicamente, il «cestino» del router. Un pacchetto mandato lì viene scartato; al massimo il mittente riceve un messaggio ICMP di destinazione irraggiungibile. È anche il cestino nominato in [37.4 in L37](L37_statiche_ipv4.md#l37_4), parlando del pacchetto che rimbalza.
 
 Perché OSPF ne crea una da solo, e proprio quando riassumi? Segui un pacchetto, con la rete `172.16.2.0/24` di R3 **spenta**.
 
@@ -523,14 +523,14 @@ Si chiama **discard route**, route di scarto. La regola vale oltre OSPF, e la ri
 
 Quando il riassunto lo fa OSPF con `area … range`, la route di scarto nasce da sola. Quando lo annunci con una statica, la scrivi tu: `ip route 172.16.0.0 255.255.252.0 Null0`. Era anche il modo di spegnere l'anello di L37 fra R1 e la scatoletta: una statica `ip route 192.168.10.0 255.255.255.0 Null0` su R1 avrebbe mandato nel cestino i pacchetti per gli indirizzi non usati, mentre le sottoreti vere, più lunghe, continuavano a funzionare. La route `192.168.0.0/16` verso `Null0` di R-GOMME, in 66.7, applica la stessa idea a tutte le reti private.
 
-<a id="F-L69-02"></a>
+<a id="f-l69-02"></a>
 **Figura 69.2**
 
 ![Confronto fra due scene. Senza route di scarto, un pacchetto per la rete spenta 172.16.2.0 rimbalza fra R1 e R-CARROZZERIA finché il TTL si esaurisce. Con la route 172.16.0.0/22 verso Null0, R-CARROZZERIA lo scarta subito; i pacchetti per le reti accese proseguono normalmente.](../figure/L69/F-L69-02.svg)
 
 Lo stesso pacchetto per una rete spenta: senza route di scarto rimbalza fra due router finché muore; con la route verso Null0 si ferma subito.
 
-<a id="Q-L69-06"></a>
+<a id="q-l69-06"></a>
 **Ferma e prova · Q-L69-06** · *vero o falso, con motivazione*
 
 «La riga `172.16.0.0/22 is a summary, Null0` sull'ABR significa che il traffico per tutte e quattro le reti viene scartato.»
@@ -544,7 +544,7 @@ Lo stesso pacchetto per una rete spenta: senza route di scarto rimbalza fra due 
 
 ---
 
-<a id="L69_8"></a>
+<a id="l69_8"></a>
 ## 69.8 Configurare due aree
 
 La bella notizia: passare a più aree non richiede comandi nuovi, a parte `range`. Cambia solo il **numero dell'area** scritto per ogni interfaccia. Nel laboratorio tutte le interfacce sono gigabit, con il riferimento predefinito: ogni costo vale 1.
@@ -620,9 +620,9 @@ Routing Protocol is "ospf 1"
 …
 ```
 
-`It is an area border router`: il ruolo, detto da lui stesso. Il collegamento con R1 è `P2P` perché nel laboratorio lo imposti come in [40.8](L40_ospf_reti.md#L40_8); quello con R3 resta broadcast, così nel database vedi anche un LSA di tipo 2.
+`It is an area border router`: il ruolo, detto da lui stesso. Il collegamento con R1 è `P2P` perché nel laboratorio lo imposti come in [40.8](L40_ospf_reti.md#l40_8); quello con R3 resta broadcast, così nel database vedi anche un LSA di tipo 2.
 
-<a id="Q-L69-07"></a>
+<a id="q-l69-07"></a>
 **Ferma e prova · Q-L69-07** · *trova l'errore*
 
 R3 non diventa vicino di R-CARROZZERIA. Su R-CARROZZERIA `show ip ospf interface brief` mostra Gi0/0/2 in area 1. Su R3 trovi:
@@ -639,19 +639,19 @@ Che cosa non va, e che cosa vedresti in `show ip ospf neighbor`?
 <details>
 <summary>Riscontro</summary>
 
-Il collegamento è in area **0** su R3 e in area **1** su R-CARROZZERIA. L'area è scritta nell'Hello e deve coincidere: i due si ignorano, e la tabella dei vicini resta **vuota**. Correzione su R3: `no network 10.0.23.0 0.0.0.3 area 0`, poi `network 10.0.23.0 0.0.0.3 area 1`. IOS di solito lo segnala anche nel registro, con un messaggio `%OSPF-4-ERRRCV` che parla di *mismatch area ID*. Quando uno dei due lati è in area 0, però, il messaggio compare solo sull'altro: qui lo trovi su R-CARROZZERIA, non su R3. Rileggi [40.6 in L40](L40_ospf_reti.md#L40_6).
+Il collegamento è in area **0** su R3 e in area **1** su R-CARROZZERIA. L'area è scritta nell'Hello e deve coincidere: i due si ignorano, e la tabella dei vicini resta **vuota**. Correzione su R3: `no network 10.0.23.0 0.0.0.3 area 0`, poi `network 10.0.23.0 0.0.0.3 area 1`. IOS di solito lo segnala anche nel registro, con un messaggio `%OSPF-4-ERRRCV` che parla di *mismatch area ID*. Quando uno dei due lati è in area 0, però, il messaggio compare solo sull'altro: qui lo trovi su R-CARROZZERIA, non su R3. Rileggi [40.6 in L40](L40_ospf_reti.md#l40_6).
 
 </details>
 
 ---
 
-<a id="L69_9"></a>
+<a id="l69_9"></a>
 ## 69.9 Laboratorio: due aree, un riassunto
 
-<a id="A-L69-01"></a>
+<a id="a-l69-01"></a>
 **Attività · A-L69-01** · dall'area singola alle due aree
 
-Parti da `L39_ospf_tre_router.pkt` (router, cavi e indirizzi della tabella 39.5, **senza** OSPF) e salvalo come `L69_ospf_due_aree.pkt`. È una topologia di **laboratorio**, separata dalla rete in produzione: OSPF, in officina, resta com'è. Se la ricostruisci da zero, ricorda che sull'ISR4331 la G0/0/2 è un alloggiamento SFP: a router spento ci va il modulo **GLC-T**, su tutti e tre i router, come in [39.9](L39_ospf.md#L39_9).
+Parti da `L39_ospf_tre_router.pkt` (router, cavi e indirizzi della tabella 39.5, **senza** OSPF) e salvalo come `L69_ospf_due_aree.pkt`. È una topologia di **laboratorio**, separata dalla rete in produzione: OSPF, in officina, resta com'è. Se la ricostruisci da zero, ricorda che sull'ISR4331 la G0/0/2 è un alloggiamento SFP: a router spento ci va il modulo **GLC-T**, su tutti e tre i router, come in [39.9](L39_ospf.md#l39_9).
 
 1. **La fila.** Togli il cavo fra `R1-OFFICINA` G0/0/0 e `R3-LAB` G0/0/0 (o spegni le due porte con `shutdown`).
 2. **Il collegamento punto-punto.** Su R1 G0/0/2 e su R-CARROZZERIA G0/0/0 scrivi `ip ospf network point-to-point`. Lo fai **prima** di accendere OSPF; se in Packet Tracer più avanti il vicino non sale, salva e riavvia i due router con `reload`.
@@ -680,7 +680,7 @@ I passi 8 e 9 descrivono IOS vero. Con le loopback annunciate come `/32` il rias
 
 </details>
 
-<a id="A-L69-02"></a>
+<a id="a-l69-02"></a>
 **Attività · A-L69-02** · variante senza istruzioni: la periferia leggera
 
 Riparti dal laboratorio finito e riaccendi Loopback2. Obiettivo: `R3-LAB` deve avere in tabella **una sola** route OSPF, una default, e continuare a raggiungere tutto. Non toccare R1. Ti basta il box sulle aree *stub* di 69.4. Prima di scrivere, prevedi: su quali router va il comando? Che cosa succede nei secondi in cui l'hai scritto su uno solo?
@@ -694,7 +694,7 @@ Alla fine, su R3, `show ip route ospf` mostra soltanto `O*IA 0.0.0.0/0 [110/2] v
 
 </details>
 
-<a id="CT-L69-01"></a>
+<a id="ct-l69-01"></a>
 **Caso tuo · CT-L69-01** · la zona Sud
 
 La zona Sud dei Supermercati Valli ha **20** negozi, dal 64 all'83: da `10.20.64.0/24` a `10.20.83.0/24`, area 20. Il loro tecnico propone `area 20 range 10.20.64.0 255.255.224.0`.
@@ -716,7 +716,7 @@ La zona Sud dei Supermercati Valli ha **20** negozi, dal 64 all'83: da `10.20.64
 
 ---
 
-<a id="L69_10"></a>
+<a id="l69_10"></a>
 ## 69.10 E all'officina?
 
 Torniamo alla domanda di Marta: «regge ancora?». La risposta onesta è che **all'officina le aree non servono**. Tre sedi, una manciata di router, collegamenti stabili: l'area singola è più semplice da capire e da riparare, e un'area in più non risolverebbe nessun problema che esiste. Il tecnico scrive sul quaderno della rete due righe:
@@ -726,14 +726,14 @@ Torniamo alla domanda di Marta: «regge ancora?». La risposta onesta è che **a
 
 La seconda riga costa niente oggi e vale molto domani. Rossi Gomme l'ha già: la sua `192.168.30.0/24` è un blocco intero, separato dagli altri.
 
-> **Nel mondo reale · E IPv6?** In OSPFv3 ([L41](L41_ospfv3.md#L41)) le aree, l'ABR e l'ASBR sono identici, e c'è anche il riassunto, `area 1 range` seguito da un prefisso IPv6. Cambiano i nomi di alcuni LSA: il tipo 3, per esempio, si chiama *Inter-Area Prefix*.
+> **Nel mondo reale · E IPv6?** In OSPFv3 ([L41](L41_ospfv3.md#l41)) le aree, l'ABR e l'ASBR sono identici, e c'è anche il riassunto, `area 1 range` seguito da un prefisso IPv6. Cambiano i nomi di alcuni LSA: il tipo 3, per esempio, si chiama *Inter-Area Prefix*.
 
 ---
 
-<a id="L69_11"></a>
+<a id="l69_11"></a>
 ## 69.11 Spiegalo con parole tue
 
-<a id="E-L69-01"></a>
+<a id="e-l69-01"></a>
 **Spiegalo con parole tue · E-L69-01** · *risposta aperta*
 
 Spiega a Marta, in 6–8 righe, che cosa sono le aree e che cosa fa il router di confine, usando l'atlante stradale o un'altra immagine tua. Poi dille perché all'officina, per ora, non le usate.
@@ -754,7 +754,7 @@ Spiega a Marta, in 6–8 righe, che cosa sono le aree e che cosa fa il router di
 
 ---
 
-<a id="L69_R2"></a>
+<a id="l69_r2"></a>
 ## Riepilogo
 
 - Le **aree** limitano la mappa dettagliata e i ricalcoli SPF: un collegamento instabile fa lavorare solo la sua area. Ogni area deve toccare l'**area 0** (*backbone*). L'area appartiene all'**interfaccia**.
@@ -767,12 +767,12 @@ Spiega a Marta, in 6–8 righe, che cosa sono le aree e che cosa fa il router di
 
 ---
 
-<a id="L69_V"></a>
+<a id="l69_v"></a>
 ## 69.12 Verifica della lezione
 
 Undici domande; le ultime quattro ripassano L40, L39, L17 e L34. Annota la sicurezza, poi controlla nel paragrafo 69.13.
 
-<a id="V-L69-01"></a>
+<a id="v-l69-01"></a>
 ### V-L69-01 · scelta singola
 
 Quali LSA dell'area 3 si trovano anche nel database di un router interno dell'area 0?
@@ -782,7 +782,7 @@ Quali LSA dell'area 3 si trovano anche nel database di un router interno dell'ar
 - **C.** Solo i tipi 1, perché i tipi 2 restano sul segmento
 - **D.** Nessuno dei tipi 1 e 2: solo tipi 3 scritti dall'ABR
 
-<a id="V-L69-02"></a>
+<a id="v-l69-02"></a>
 ### V-L69-02 · lettura di un output
 
 ```
@@ -793,12 +793,12 @@ O        10.60.4.0/24 [110/11] via 10.1.2.2, 00:31:40, GigabitEthernet0/0/1
 
 Per ogni riga di' se la rete sta nella stessa area del router, in un'altra area o fuori da OSPF. Quale delle tre è probabilmente un riassunto?
 
-<a id="V-L69-03"></a>
+<a id="v-l69-03"></a>
 ### V-L69-03 · calcolo
 
 In area 7 ci sono 16 reti, da `10.70.64.0/24` a `10.70.79.0/24`. Scrivi il comando di riassunto sull'ABR.
 
-<a id="V-L69-04"></a>
+<a id="v-l69-04"></a>
 ### V-L69-04 · scelta singola
 
 Su un ABR hai configurato `area 1 range 10.8.0.0 255.255.248.0`. In area 1 esistono solo `10.8.0.0/24` e `10.8.1.0/24`. Che cosa fa l'ABR con un pacchetto per `10.8.5.5`, se ha anche una route di default?
@@ -808,7 +808,7 @@ Su un ABR hai configurato `area 1 range 10.8.0.0 255.255.248.0`. In area 1 esist
 - **C.** Lo scarta, per la route verso `Null0`.
 - **D.** Lo restituisce al router che glielo ha mandato.
 
-<a id="V-L69-05"></a>
+<a id="v-l69-05"></a>
 ### V-L69-05 · riordino
 
 Metti in ordine ciò che succede quando si accende una LAN nuova in area 1, finché compare nella tabella di un router interno dell'area 2. (Nessun riassunto.)
@@ -818,17 +818,17 @@ Metti in ordine ciò che succede quando si accende una LAN nuova in area 1, finc
 - **C.** Il router interno dell'area 2 aggiunge una riga `O IA`.
 - **D.** L'ABR fra area 1 e area 0 scrive un tipo 3 per l'area 0.
 
-<a id="V-L69-06"></a>
+<a id="v-l69-06"></a>
 ### V-L69-06 · vero o falso, con motivazione
 
 «Un router ha un'interfaccia in area 1 e una in area 2, e nessuna in area 0. Attraverso di lui le due aree imparano le reti l'una dell'altra e si scambiano il traffico.»
 
-<a id="V-L69-07"></a>
+<a id="v-l69-07"></a>
 ### V-L69-07 · trova l'errore
 
 Su `R3-LAB`, router interno dell'area 1, un collega scrive `area 1 range 172.16.0.0 255.255.252.0`. Su R1 continuano a comparire quattro reti separate. Perché? Che cosa faresti?
 
-<a id="V-L69-08"></a>
+<a id="v-l69-08"></a>
 ### V-L69-08 · ripasso L40 · scelta singola
 
 Nel laboratorio il collegamento R1–R-CARROZZERIA è configurato come punto-punto su entrambi i lati. Quale LSA **non** esiste per quel collegamento?
@@ -838,12 +838,12 @@ Nel laboratorio il collegamento R1–R-CARROZZERIA è configurato come punto-pun
 - **C.** Tipo 3
 - **D.** Nessuno: ci sono tutti
 
-<a id="V-L69-09"></a>
+<a id="v-l69-09"></a>
 ### V-L69-09 · ripasso L39 · calcolo
 
 Riferimento `auto-cost reference-bandwidth 10000` su tutti i router, interfacce gigabit. Da R3 la LAN dell'ufficio si raggiunge passando per R-CARROZZERIA e R1. Qual è il costo totale che vedi su R3?
 
-<a id="V-L69-10"></a>
+<a id="v-l69-10"></a>
 ### V-L69-10 · ripasso L17 · scelta singola
 
 Perché `192.168.10.0/25` (ospiti) e `192.168.10.160/27` (ufficio) non si possono riassumere **esattamente** in un blocco solo?
@@ -853,17 +853,17 @@ Perché `192.168.10.0/25` (ospiti) e `192.168.10.160/27` (ufficio) non si posson
 - **C.** Perché sono indirizzi privati.
 - **D.** Perché il riassunto richiede almeno quattro reti.
 
-<a id="V-L69-11"></a>
+<a id="v-l69-11"></a>
 ### V-L69-11 · ripasso L34 · scenario
 
 Un router ha in tabella `O IA 172.16.0.0/22 [110/3]` e `S 172.16.2.0/24 [200/0]`. Per quale strada va un pacchetto per `172.16.2.50`? E uno per `172.16.3.50`? La distanza amministrativa conta, qui?
 
 ---
 
-<a id="L69_S"></a>
+<a id="l69_s"></a>
 ## 69.13 Soluzioni ragionate
 
-<a id="S-V-L69-01"></a>
+<a id="s-v-l69-01"></a>
 ### Soluzione V-L69-01
 
 **Risposta corretta: D.**
@@ -873,19 +873,19 @@ Un router ha in tabella `O IA 172.16.0.0/22 [110/3]` e `S 172.16.2.0/24 [200/0]`
 - **C.** Anche i tipi 1 si fermano al confine.
 - **D.** Corretta: l'ABR riscrive le reti in LSA di tipo 3.
 
-Rileggi [69.4](#L69_4).
+Rileggi [69.4](#l69_4).
 
-<a id="S-V-L69-02"></a>
+<a id="s-v-l69-02"></a>
 ### Soluzione V-L69-02
 
-`0.0.0.0/0` con `E2`: **fuori da OSPF**, portata dentro da un ASBR. `10.50.0.0/22` con `IA`: in **un'altra area**. `10.60.4.0/24` con `O`: **nella stessa area**. Il probabile riassunto è la `10.50.0.0/22`: una `/22` è una misura insolita per una LAN e tipica di quattro `/24` accorpate da un ABR. Dall'output non puoi averne la certezza. Rileggi [69.5](#L69_5).
+`0.0.0.0/0` con `E2`: **fuori da OSPF**, portata dentro da un ASBR. `10.50.0.0/22` con `IA`: in **un'altra area**. `10.60.4.0/24` con `O`: **nella stessa area**. Il probabile riassunto è la `10.50.0.0/22`: una `/22` è una misura insolita per una LAN e tipica di quattro `/24` accorpate da un ABR. Dall'output non puoi averne la certezza. Rileggi [69.5](#l69_5).
 
-<a id="S-V-L69-03"></a>
+<a id="s-v-l69-03"></a>
 ### Soluzione V-L69-03
 
-16 = 2⁴, quindi 24 − 4 = `/20`, maschera `255.255.240.0`. 64 è multiplo di 16: allineato. Comando: `area 7 range 10.70.64.0 255.255.240.0`, che copre da `10.70.64.0` a `10.70.79.255`. Rileggi [ES-L69-01](#ES-L69-01).
+16 = 2⁴, quindi 24 − 4 = `/20`, maschera `255.255.240.0`. 64 è multiplo di 16: allineato. Comando: `area 7 range 10.70.64.0 255.255.240.0`, che copre da `10.70.64.0` a `10.70.79.255`. Rileggi [ES-L69-01](#es-l69-01).
 
-<a id="S-V-L69-04"></a>
+<a id="s-v-l69-04"></a>
 ### Soluzione V-L69-04
 
 **Risposta corretta: C.**
@@ -895,26 +895,26 @@ Rileggi [69.4](#L69_4).
 - **C.** Corretta: nessuna `/24` corrisponde, corrisponde la `/21` verso `Null0`.
 - **D.** È l'anello che la route di scarto serve a impedire.
 
-Rileggi [69.7](#L69_7).
+Rileggi [69.7](#l69_7).
 
-<a id="S-V-L69-05"></a>
+<a id="s-v-l69-05"></a>
 ### Soluzione V-L69-05
 
 **Ordine corretto: B, D, A, C.**
 
-Dettaglio nell'area 1, poi notizia breve nell'area 0, poi notizia breve riscritta per l'area 2, infine la riga in tabella. Rileggi [69.4](#L69_4).
+Dettaglio nell'area 1, poi notizia breve nell'area 0, poi notizia breve riscritta per l'area 2, infine la riga in tabella. Rileggi [69.4](#l69_4).
 
-<a id="S-V-L69-06"></a>
+<a id="s-v-l69-06"></a>
 ### Soluzione V-L69-06
 
-**Falso.** Lo scambio fra aree passa sempre dall'**area 0**: un router con interfacce solo in area 1 e area 2 non fa da ABR fra loro, e le due aree restano isolate l'una dall'altra. Se lo stesso router avesse anche una porta in area 0, sarebbe un ABR e le collegherebbe. Rileggi [69.3](#L69_3).
+**Falso.** Lo scambio fra aree passa sempre dall'**area 0**: un router con interfacce solo in area 1 e area 2 non fa da ABR fra loro, e le due aree restano isolate l'una dall'altra. Se lo stesso router avesse anche una porta in area 0, sarebbe un ABR e le collegherebbe. Rileggi [69.3](#l69_3).
 
-<a id="S-V-L69-07"></a>
+<a id="s-v-l69-07"></a>
 ### Soluzione V-L69-07
 
-Il riassunto fra aree lo fa solo chi scrive gli LSA di tipo 3, cioè l'**ABR**. R3 è un router interno: il comando viene accettato ma non ha effetto. Va tolto da R3 (`no area 1 range 172.16.0.0 255.255.252.0`) e scritto su `R-CARROZZERIA`. Rileggi [69.6](#L69_6).
+Il riassunto fra aree lo fa solo chi scrive gli LSA di tipo 3, cioè l'**ABR**. R3 è un router interno: il comando viene accettato ma non ha effetto. Va tolto da R3 (`no area 1 range 172.16.0.0 255.255.252.0`) e scritto su `R-CARROZZERIA`. Rileggi [69.6](#l69_6).
 
-<a id="S-V-L69-08"></a>
+<a id="s-v-l69-08"></a>
 ### Soluzione V-L69-08
 
 **Risposta corretta: B.**
@@ -924,14 +924,14 @@ Il riassunto fra aree lo fa solo chi scrive gli LSA di tipo 3, cioè l'**ABR**. 
 - **C.** La rete `192.168.10.240/30` viene annunciata all'area 1 proprio con un tipo 3.
 - **D.** Manca il tipo 2.
 
-Rileggi [40.2 in L40](L40_ospf_reti.md#L40_2).
+Rileggi [40.2 in L40](L40_ospf_reti.md#l40_2).
 
-<a id="S-V-L69-09"></a>
+<a id="s-v-l69-09"></a>
 ### Soluzione V-L69-09
 
-Ogni gigabit costa 10 000 ÷ 1000 = 10. Uscite lungo la strada: R3 verso R-CARROZZERIA (10), R-CARROZZERIA verso R1 (10), LAN di R1 (10): totale **30**. Rileggi [39.5 in L39](L39_ospf.md#L39_5).
+Ogni gigabit costa 10 000 ÷ 1000 = 10. Uscite lungo la strada: R3 verso R-CARROZZERIA (10), R-CARROZZERIA verso R1 (10), LAN di R1 (10): totale **30**. Rileggi [39.5 in L39](L39_ospf.md#l39_5).
 
-<a id="S-V-L69-10"></a>
+<a id="s-v-l69-10"></a>
 ### Soluzione V-L69-10
 
 **Risposta corretta: A.**
@@ -941,16 +941,16 @@ Ogni gigabit costa 10 000 ÷ 1000 = 10. Uscite lungo la strada: R3 verso R-CARRO
 - **C.** Privato o pubblico non conta per il riassunto.
 - **D.** Ne bastano due, se sono contigue e allineate.
 
-Rileggi [17.6 in L17](L17_subnetting_3.md#L17_6).
+Rileggi [17.6 in L17](L17_subnetting_3.md#l17_6).
 
-<a id="S-V-L69-11"></a>
+<a id="s-v-l69-11"></a>
 ### Soluzione V-L69-11
 
-`172.16.2.50` segue la **statica** `/24`; `172.16.3.50` segue la `O IA` `/22`. La distanza amministrativa **non** conta: serve a scegliere fra route con lo **stesso** prefisso, e qui i prefissi sono diversi. Decide il prefisso più lungo, anche se la statica ha distanza 200. Rileggi [34.4 in L34](L34_router_decide.md#L34_4) e [34.5](L34_router_decide.md#L34_5).
+`172.16.2.50` segue la **statica** `/24`; `172.16.3.50` segue la `O IA` `/22`. La distanza amministrativa **non** conta: serve a scegliere fra route con lo **stesso** prefisso, e qui i prefissi sono diversi. Decide il prefisso più lungo, anche se la statica ha distanza 200. Rileggi [34.4 in L34](L34_router_decide.md#l34_4) e [34.5](L34_router_decide.md#l34_5).
 
 ---
 
-<a id="L69_K"></a>
+<a id="l69_k"></a>
 ## 69.14 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -968,7 +968,7 @@ Rileggi [17.6 in L17](L17_subnetting_3.md#L17_6).
 
 ---
 
-<a id="L69_F"></a>
+<a id="l69_f"></a>
 ## Fonti della lezione
 
 - J. Moy, *OSPF Version 2*, RFC 2328, 1998: aree e dorsale (§ 3), tipi di LSA (§ 12 e appendice A.4), ordine di preferenza dei percorsi (§ 11), intervalli di indirizzi dell'area (§ 12.4.3).

@@ -1,4 +1,4 @@
-<a id="L06"></a>
+<a id="l06"></a>
 # Lezione 6 · Velocità e misure
 
 *Parte I · Il linguaggio delle macchine*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L06_1"></a>
+<a id="l06_1"></a>
 ## 6.1 Il problema di oggi: «Internet è lenta»
 
 Marta è arrabbiata con il provider:
@@ -29,10 +29,10 @@ Marta è arrabbiata con il provider:
 
 Prima di cambiare operatore, conviene capire **che cosa** si sta misurando. In quella frase ci sono due unità di misura diverse, e due problemi che probabilmente non c'entrano l'uno con l'altro.
 
-<a id="L06_P"></a>
+<a id="l06_p"></a>
 ### Prova a indovinare
 
-<a id="P-L06-01"></a>
+<a id="p-l06-01"></a>
 **Prova a indovinare · P-L06-01** · *previsione*
 
 Il contratto di Marta è «fino a 100 Mbit/s». Il download dell'aggiornamento mostra **11 MB/s**. Che cosa ne pensi?
@@ -42,7 +42,7 @@ Il contratto di Marta è «fino a 100 Mbit/s». Il download dell'aggiornamento m
 - **C.** È impossibile, uno dei due numeri è sbagliato.
 - **D.** Va meglio del contratto: 11 è più di 10.
 
-<a id="P-L06-02"></a>
+<a id="p-l06-02"></a>
 **Prova a indovinare · P-L06-02** · *previsione*
 
 Per una videochiamata, quale di queste due linee scegli?
@@ -52,10 +52,10 @@ Per una videochiamata, quale di queste due linee scegli?
 
 Le risposte arriveranno nei paragrafi 6.2 e 6.5.
 
-<a id="L06_R"></a>
+<a id="l06_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L06-01"></a>
+<a id="r-l06-01"></a>
 **Controllo lampo · R-L06-01**
 
 Quanti bit ci sono in un byte?
@@ -63,11 +63,11 @@ Quanti bit ci sono in un byte?
 <details>
 <summary>Riscontro</summary>
 
-**8.** Oggi questo numero farà da ponte fra due unità di misura che si confondono spesso. Se non lo ricordavi, rileggi [4.6 in L04](L04_bit_byte_binario.md#L04_6).
+**8.** Oggi questo numero farà da ponte fra due unità di misura che si confondono spesso. Se non lo ricordavi, rileggi [4.6 in L04](L04_bit_byte_binario.md#l04_6).
 
 </details>
 
-<a id="R-L06-02"></a>
+<a id="r-l06-02"></a>
 **Controllo lampo · R-L06-02**
 
 Nel risultato di un ping, che cosa indica `durata=12ms`?
@@ -75,13 +75,13 @@ Nel risultato di un ping, che cosa indica `durata=12ms`?
 <details>
 <summary>Riscontro</summary>
 
-Il **tempo di andata e ritorno** del messaggio: 12 millesimi di secondo. Oggi gli diamo un nome preciso. Se non lo ricordavi, rileggi [2.5 in L02](L02_il_tuo_laboratorio.md#L02_5).
+Il **tempo di andata e ritorno** del messaggio: 12 millesimi di secondo. Oggi gli diamo un nome preciso. Se non lo ricordavi, rileggi [2.5 in L02](L02_il_tuo_laboratorio.md#l02_5).
 
 </details>
 
 ---
 
-<a id="L06_2"></a>
+<a id="l06_2"></a>
 ## 6.2 Bit al secondo e byte al secondo
 
 La **velocità** di un collegamento si misura in **bit al secondo**: quanti bit passano in un secondo. È l'unità di chi costruisce le reti: provider, schede di rete, switch e router dichiarano tutti le loro velocità in bit al secondo.
@@ -104,14 +104,14 @@ Per passare da una all'altra:
 
 Ora possiamo rispondere a **P-L06-01**: è la **B**. 11 MB/s × 8 = **88 Mbit/s**. Su una linea «fino a 100 Mbit/s» è un ottimo risultato. Chi ha risposto **A** ha confrontato direttamente 11 con 100, senza notare la B maiuscola. **C** non ha motivo: i due numeri sono compatibili. E **D** fa lo stesso errore di A al contrario. Marta, per il download, non ha nulla da rimproverare al provider.
 
-<a id="F-L06-01"></a>
+<a id="f-l06-01"></a>
 **Figura 6.1**
 
 ![La lettera b minuscola indica un bit, la B maiuscola un byte, cioè otto bit. Un download a 11 megabyte al secondo corrisponde a 88 megabit al secondo, vicino al massimo di 100.](../figure/L06/F-L06-01.svg)
 
 «Mb» e «MB» differiscono per una sola lettera ma valgono otto volte tanto: 11 MB/s sono 88 Mbit/s.
 
-<a id="Q-L06-01"></a>
+<a id="q-l06-01"></a>
 **Ferma e prova · Q-L06-01** · *calcolo*
 
 Un programma mostra un download a **40 MB/s**. A quanti Mbit/s corrisponde? E una linea da **100 Mbit/s**, al massimo, quanti MB/s può dare?
@@ -128,7 +128,7 @@ Se hai sbagliato la direzione (moltiplicato invece di diviso), ragiona così: i 
 
 ---
 
-<a id="L06_3"></a>
+<a id="l06_3"></a>
 ## 6.3 Kilo, mega, giga
 
 Come per metri e grammi, per i numeri grandi si usano i prefissi.
@@ -144,12 +144,12 @@ Quindi 1 Gbit/s = 1.000 Mbit/s, e 1 Mbit/s = 1.000 kbit/s. Per le velocità di *
 
 > **Sotto il cofano · I prefissi da 1.024.** Per le **dimensioni** di file e memorie, alcuni sistemi contano a multipli di 1.024 invece che di 1.000, perché 1.024 = 2¹⁰ è un numero «tondo» per il computer (L04). Il nome corretto di queste unità è kibibyte (1.024 byte), mebibyte (1.024 × 1.024 = 1.048.576 byte), gibibyte (KiB, MiB, GiB), ma Windows, per esempio, le mostra come «KB», «MB», «GB». Lo fanno anche alcuni programmi di download quando mostrano i «MB/s». La differenza è piccola, circa il 5% al livello dei mega e il 7% a quello dei giga: per le stime di questo libro la ignoriamo e usiamo sempre 1.000.
 
-<a id="L06_4"></a>
+<a id="l06_4"></a>
 ## 6.4 Le velocità di Ethernet
 
 Le porte di rete con il cavo seguono uno standard chiamato **Ethernet**, che conoscerai a fondo nelle lezioni da L09 a L11. Nel tempo le sue velocità sono cresciute, all'inizio di dieci volte in dieci volte, e ogni generazione ha un nome.
 
-<a id="T-L06-01"></a>
+<a id="t-l06-01"></a>
 **Tabella 6.1 · T-L06-01** · le velocità di Ethernet
 
 | Velocità | Nome comune | Dove la trovi oggi |
@@ -162,7 +162,7 @@ Le porte di rete con il cavo seguono uno standard chiamato **Ethernet**, che con
 
 Sugli apparati vedrai spesso scritto **10/100/1000**: vuol dire che la porta sa lavorare a tutte e tre le velocità e si accorda con l'apparato all'altro capo del cavo. Sugli apparati Cisco i nomi delle porte riflettono la velocità: *FastEthernet* per quelle da 100 Mbit/s, *GigabitEthernet* per quelle da 1 Gbit/s. Il nome indica la velocità **massima** della porta: una porta GigabitEthernet collegata a una stampante da 100 Mbit/s lavora a 100. Li incontrerai già nel primo laboratorio di L24.
 
-<a id="Q-L06-02"></a>
+<a id="q-l06-02"></a>
 **Ferma e prova · Q-L06-02** · *scelta singola*
 
 La porta di un PC è indicata come Gigabit Ethernet. Qual è la sua velocità massima?
@@ -188,7 +188,7 @@ La porta di un PC è indicata come Gigabit Ethernet. Qual è la sua velocità ma
 
 ---
 
-<a id="L06_5"></a>
+<a id="l06_5"></a>
 ## 6.5 Banda e latenza: quanto e quanto presto
 
 Torniamo al secondo problema di Marta, la videochiamata. Per capirlo servono **due** misure diverse, che nel linguaggio comune finiscono entrambe sotto la parola «velocità».
@@ -198,7 +198,7 @@ Torniamo al secondo problema di Marta, la videochiamata. Per capirlo servono **d
 
 L'immagine più utile è quella di un **tubo dell'acqua**. La banda è la **larghezza** del tubo: quanta acqua passa ogni secondo. La latenza è la **lunghezza** del tubo: quanto tempo impiega la prima goccia ad arrivare dall'altra parte. Un tubo può essere larghissimo e lunghissimo: passa tantissima acqua, ma la prima goccia arriva tardi.
 
-<a id="F-L06-02"></a>
+<a id="f-l06-02"></a>
 **Figura 6.2**
 
 ![Due tubi: uno largo e lungo, con molta banda e alta latenza; uno stretto e corto, con poca banda e bassa latenza. Il primo riempie prima un secchio grande, il secondo risponde prima a ogni singolo messaggio.](../figure/L06/F-L06-02.svg)
@@ -220,7 +220,7 @@ Ecco la risposta a **P-L06-02**: è la **B**. Per una videochiamata bastano poch
 
 > **Nel mondo reale · Download e upload.** Molti contratti hanno due velocità: per esempio «100/20», cioè 100 Mbit/s per **ricevere** (*download*) e 20 Mbit/s per **inviare** (*upload*). Una videochiamata **invia** la tua immagine e la tua voce: se qualcosa sta già occupando l'upload, per esempio un backup verso il cloud, la videochiamata soffre anche se il download è perfetto. Tienilo a mente: ci servirà fra poco per Marta.
 
-<a id="Q-L06-03"></a>
+<a id="q-l06-03"></a>
 **Ferma e prova · Q-L06-03** · *scelta singola*
 
 Un ping verso un server risponde in **250 ms** invece dei soliti **15 ms**. Quale attività ne soffre di più?
@@ -244,7 +244,7 @@ Un ping verso un server risponde in **250 ms** invece dei soliti **15 ms**. Qual
 
 ---
 
-<a id="L06_6"></a>
+<a id="l06_6"></a>
 ## 6.6 Quanto ci vuole? Stimare un tempo di trasferimento
 
 Una domanda che un tecnico si sente fare spesso: «quanto ci mette?». Con le unità giuste la risposta è una divisione.
@@ -253,7 +253,7 @@ Una domanda che un tecnico si sente fare spesso: «quanto ci mette?». Con le un
 
 Il passaggio che si sbaglia sempre è il primo: la dimensione del file è in **byte**, la velocità in **bit**. Bisogna portarle alla stessa unità, moltiplicando i byte per 8.
 
-<a id="ES-L06-01"></a>
+<a id="es-l06-01"></a>
 **Esempio svolto · ES-L06-01** · l'aggiornamento del gestionale
 
 L'aggiornamento è di **500 MB**. La linea è da **100 Mbit/s**. Quanto ci vuole, al meglio?
@@ -270,7 +270,7 @@ Un secondo esempio, più grande: Marta vuole sapere quanto dura il backup quotid
 
 **Il ragionamento in breve:** byte × 8 → bit; bit : velocità → secondi; poi converti in minuti od ore e aggiungi un margine.
 
-<a id="CG-L06-01"></a>
+<a id="cg-l06-01"></a>
 **Caso guidato · CG-L06-01** · un video da caricare
 
 Devi caricare un video di **2 GB** su una linea con upload di **50 Mbit/s**.
@@ -288,7 +288,7 @@ Devi caricare un video di **2 GB** su una linea con upload di **50 Mbit/s**.
 
 </details>
 
-<a id="CT-L06-01"></a>
+<a id="ct-l06-01"></a>
 **Caso tuo · CT-L06-01** · la videochiamata del mattino
 
 Marta controlla meglio: il backup dell'officina, in realtà, è di **30 GB**. Il servizio di backup è stato impostato per partire **alle 8:00**, quando Marta accende il computer. L'upload della linea è di **20 Mbit/s**, e la videochiamata con il fornitore è di solito alle 9:30.
@@ -310,7 +310,7 @@ Se sei arrivato da solo al legame fra backup e videochiamata, hai fatto un ragio
 
 ---
 
-<a id="L06_7"></a>
+<a id="l06_7"></a>
 ## 6.7 Perché la velocità reale è più bassa
 
 La velocità dichiarata, sia quella del contratto sia quella della porta di rete, è la **velocità nominale**: il massimo teorico. Quella che misuri davvero si chiama **throughput** (si legge *thru-put*), e quasi sempre è più bassa. Le ragioni principali:
@@ -320,14 +320,14 @@ La velocità dichiarata, sia quella del contratto sia quella della porta di rete
 - **Il Wi-Fi rende meno del cavo.** Distanza, muri, interferenze e altri dispositivi abbassano molto la velocità reale rispetto a quella scritta sulla scatola (Parte VII).
 - **Il collo di bottiglia.** Un percorso è fatto di tanti tratti, e **il tratto più lento decide la velocità di tutto il percorso**. Come in autostrada: puoi andare veloce quanto vuoi, ma al casello con una sola corsia rallentano tutti.
 
-<a id="F-L06-03"></a>
+<a id="f-l06-03"></a>
 **Figura 6.3**
 
 ![Un percorso composto da cinque tratti con velocità di 1 Gbit/s, 1 Gbit/s, 100 Mbit/s, 10 Gbit/s e 200 Mbit/s. Il tratto più lento, la linea del provider a 100 Mbit/s, limita l'intero percorso.](../figure/L06/F-L06-03.svg)
 
 Il percorso dal PC al server è una catena di tratti; la velocità massima è quella del tratto più lento, qui la linea del provider.
 
-<a id="Q-L06-04"></a>
+<a id="q-l06-04"></a>
 **Ferma e prova · Q-L06-04** · *scelta singola*
 
 Marta compra per il suo PC una scheda di rete da 10 Gbit/s, che sa lavorare anche a 1 Gbit/s, sperando di scaricare più in fretta da Internet. Il resto non cambia: switch da 1 Gbit/s, linea da 100 Mbit/s. Quanto migliorano i download da Internet?
@@ -351,10 +351,10 @@ Marta compra per il suo PC una scheda di rete da 10 Gbit/s, che sa lavorare anch
 
 ---
 
-<a id="L06_8"></a>
+<a id="l06_8"></a>
 ## 6.8 Misura la tua linea
 
-<a id="A-L06-01"></a>
+<a id="a-l06-01"></a>
 **Attività · A-L06-01** · il tuo speed test
 
 1. Apri un sito di test della velocità, per esempio quello del tuo operatore, o un sito di misura della velocità molto diffuso. Se puoi, collega il computer con il cavo; altrimenti mettiti vicino al modem-router.
@@ -375,10 +375,10 @@ Esempio di calcolo: download 80 Mbit/s → 10 MB/s; 1 GB = 8.000 Mbit; 8.000 : 8
 
 ---
 
-<a id="L06_9"></a>
+<a id="l06_9"></a>
 ## 6.9 Spiegalo con parole tue
 
-<a id="E-L06-01"></a>
+<a id="e-l06-01"></a>
 **Spiegalo con parole tue · E-L06-01** · *risposta aperta*
 
 Scrivi a Marta un messaggio di 5–7 righe che risponda alla sua frase di 6.1: perché gli 11 MB/s non sono un imbroglio, e che cosa probabilmente blocca la videochiamata. Usa le parole bit, byte, banda, latenza, upload.
@@ -399,7 +399,7 @@ Scrivi a Marta un messaggio di 5–7 righe che risponda alla sua frase di 6.1: p
 
 ---
 
-<a id="L06_R2"></a>
+<a id="l06_r2"></a>
 ## Riepilogo
 
 - Le **velocità** si misurano in **bit al secondo** (Mbit/s, Mb/s, Mbps); le **dimensioni** dei file in **byte** (MB). **b minuscola = bit, B maiuscola = byte = 8 bit.**
@@ -414,22 +414,22 @@ Scrivi a Marta un messaggio di 5–7 righe che risponda alla sua frase di 6.1: p
 
 ---
 
-<a id="L06_V"></a>
+<a id="l06_v"></a>
 ## 6.10 Verifica della lezione
 
 Dodici domande; le ultime tre ripassano L03, L04 e L05. Annota la sicurezza, poi controlla nel paragrafo 6.11.
 
-<a id="V-L06-01"></a>
+<a id="v-l06-01"></a>
 ### V-L06-01 · calcolo
 
 Una porta da **1 Gbit/s**, al massimo, quanti **MB/s** può trasferire?
 
-<a id="V-L06-02"></a>
+<a id="v-l06-02"></a>
 ### V-L06-02 · calcolo
 
 Quanto tempo serve, idealmente, per scaricare un file da **5 GB** con una linea da **200 Mbit/s**? Esprimi il risultato in minuti e secondi.
 
-<a id="V-L06-03"></a>
+<a id="v-l06-03"></a>
 ### V-L06-03 · scelta singola
 
 Che cosa misura il tempo indicato da un `ping`?
@@ -439,22 +439,22 @@ Che cosa misura il tempo indicato da un `ping`?
 - **C.** Il tempo necessario a scaricare un file.
 - **D.** La velocità massima della porta di rete.
 
-<a id="V-L06-04"></a>
+<a id="v-l06-04"></a>
 ### V-L06-04 · trova l'errore
 
 Un collega calcola: «Un file da 800 MB su una linea da 100 Mbit/s: 800 : 100 = 8 secondi». Dov'è l'errore, e qual è il tempo corretto?
 
-<a id="V-L06-05"></a>
+<a id="v-l06-05"></a>
 ### V-L06-05 · vero o falso, con motivazione
 
 «Se passo da una linea da 100 Mbit/s a una da 1 Gbit/s, il tempo del ping scende di dieci volte.»
 
-<a id="V-L06-06"></a>
+<a id="v-l06-06"></a>
 ### V-L06-06 · scenario
 
 Il tuo PC è collegato con il cavo a uno switch da 1 Gbit/s; il router dell'ufficio ha una linea da 300 Mbit/s; il server da cui scarichi non concede più di 50 Mbit/s a ogni utente. Qual è la velocità massima del download, e quale tratto la decide?
 
-<a id="V-L06-07"></a>
+<a id="v-l06-07"></a>
 ### V-L06-07 · scelta multipla (più risposte giuste)
 
 Per quali di queste attività la **latenza** conta più della banda? Seleziona tutte le risposte corrette.
@@ -465,47 +465,47 @@ Per quali di queste attività la **latenza** conta più della banda? Seleziona t
 - **D.** Una telefonata via Internet.
 - **E.** Scaricare un film da guardare domani.
 
-<a id="V-L06-08"></a>
+<a id="v-l06-08"></a>
 ### V-L06-08 · calcolo
 
 Il contratto di un ufficio è «200/20». Qual è, al massimo, la velocità di upload in **MB/s**?
 
-<a id="V-L06-09"></a>
+<a id="v-l06-09"></a>
 ### V-L06-09 · risposta aperta
 
 Spiega perché, per una videochiamata, conta anche la velocità di **upload**, e non solo quella di download.
 
-<a id="V-L06-10"></a>
+<a id="v-l06-10"></a>
 ### V-L06-10 · ripasso L04 · calcolo
 
 Un vecchio sistema numerava i suoi messaggi usando 10 bit. Quanti messaggi diversi poteva numerare prima di dover ricominciare da capo?
 
-<a id="V-L06-11"></a>
+<a id="v-l06-11"></a>
 ### V-L06-11 · ripasso L05 · calcolo
 
 Quanto vale in decimale il numero esadecimale **7F**?
 
-<a id="V-L06-12"></a>
+<a id="v-l06-12"></a>
 ### V-L06-12 · ripasso L03 · scenario
 
 Il preventivo si stampa sempre, ma la videochiamata si blocca. In quale parte della strada (LAN o oltre) cerchi per prima la causa del problema della videochiamata, e perché?
 
 ---
 
-<a id="L06_S"></a>
+<a id="l06_s"></a>
 ## 6.11 Soluzioni ragionate
 
-<a id="S-V-L06-01"></a>
+<a id="s-v-l06-01"></a>
 ### Soluzione V-L06-01
 
 **125 MB/s.** 1 Gbit/s = 1.000 Mbit/s; 1.000 : 8 = 125.
 
-<a id="S-V-L06-02"></a>
+<a id="s-v-l06-02"></a>
 ### Soluzione V-L06-02
 
 **200 secondi = 3 minuti e 20 secondi.** 5 GB × 8 = 40 Gbit = 40.000 Mbit; 40.000 : 200 = 200 s. Nella realtà un po' di più.
 
-<a id="S-V-L06-03"></a>
+<a id="s-v-l06-03"></a>
 ### Soluzione V-L06-03
 
 **Risposta corretta: B.**
@@ -515,22 +515,22 @@ Il preventivo si stampa sempre, ma la videochiamata si blocca. In quale parte de
 - **C.** Dipende soprattutto dalla banda e dalla dimensione del file.
 - **D.** La velocità della porta è una caratteristica dell'apparato, non si misura con il ping.
 
-<a id="S-V-L06-04"></a>
+<a id="s-v-l06-04"></a>
 ### Soluzione V-L06-04
 
 Il collega ha diviso **megabyte** per **megabit al secondo** senza convertire. Prima va moltiplicato per 8: 800 MB × 8 = 6.400 Mbit; 6.400 : 100 = **64 secondi**, poco più di un minuto. Il suo risultato era otto volte troppo ottimista.
 
-<a id="S-V-L06-05"></a>
+<a id="s-v-l06-05"></a>
 ### Soluzione V-L06-05
 
-**Falso.** La banda non decide la latenza di base: dieci volte più banda non accorcia il «tubo», e il ping resta più o meno lo stesso. Una linea satellitare può avere molta banda e una latenza altissima; una linea modesta in fibra vicina al server può avere poca banda e latenza bassissima. C'è un caso in cui più banda aiuta il ping: se la vecchia linea era **satura**, la coda sparisce e il ping scende. Rileggi [6.5](#L06_5).
+**Falso.** La banda non decide la latenza di base: dieci volte più banda non accorcia il «tubo», e il ping resta più o meno lo stesso. Una linea satellitare può avere molta banda e una latenza altissima; una linea modesta in fibra vicina al server può avere poca banda e latenza bassissima. C'è un caso in cui più banda aiuta il ping: se la vecchia linea era **satura**, la coda sparisce e il ping scende. Rileggi [6.5](#l06_5).
 
-<a id="S-V-L06-06"></a>
+<a id="s-v-l06-06"></a>
 ### Soluzione V-L06-06
 
 **50 Mbit/s** (circa 6,25 MB/s). Lo decide il **server**, che è il tratto più lento della catena: 1 Gbit/s, 300 Mbit/s, 50 Mbit/s. Il collo di bottiglia non è sempre nella tua rete.
 
-<a id="S-V-L06-07"></a>
+<a id="s-v-l06-07"></a>
 ### Soluzione V-L06-07
 
 **Risposte corrette: A, C, D.**
@@ -541,34 +541,34 @@ Il collega ha diviso **megabyte** per **megabit al secondo** senza convertire. P
 - **D.** Corretta: come la videochiamata.
 - **E.** Conta la banda: il film lo guardi domani.
 
-<a id="S-V-L06-08"></a>
+<a id="s-v-l06-08"></a>
 ### Soluzione V-L06-08
 
 **2,5 MB/s.** «200/20» vuol dire 200 Mbit/s in download e **20 Mbit/s in upload**; 20 : 8 = 2,5 MB/s.
 
-<a id="S-V-L06-09"></a>
+<a id="s-v-l06-09"></a>
 ### Soluzione V-L06-09
 
 In una videochiamata non si riceve soltanto: si **invia** continuamente la propria voce e la propria immagine. Quel flusso usa l'**upload**. Se l'upload è scarso o è già occupato da altro, come un backup, i messaggi in uscita restano in coda, la latenza cresce e gli altri ti vedono e ti sentono a scatti. Una buona risposta nomina sia l'invio continuo sia l'effetto della coda.
 
-<a id="S-V-L06-10"></a>
+<a id="s-v-l06-10"></a>
 ### Soluzione V-L06-10
 
-**1.024** messaggi (da 0 a 1.023), perché con 10 bit ci sono 2¹⁰ = 1.024 combinazioni. È anche il numero che spiega il «kilo» da 1.024 (KiB) del box di 6.3. Se ti sei bloccato, rileggi [4.5 in L04](L04_bit_byte_binario.md#L04_5).
+**1.024** messaggi (da 0 a 1.023), perché con 10 bit ci sono 2¹⁰ = 1.024 combinazioni. È anche il numero che spiega il «kilo» da 1.024 (KiB) del box di 6.3. Se ti sei bloccato, rileggi [4.5 in L04](L04_bit_byte_binario.md#l04_5).
 
-<a id="S-V-L06-11"></a>
+<a id="s-v-l06-11"></a>
 ### Soluzione V-L06-11
 
-**127.** 7 × 16 + 15 = 112 + 15 = 127. Dal binario: 7F = `0111` `1111` = `01111111` = 64 + 32 + 16 + 8 + 4 + 2 + 1 = 127. Rileggi [5.6 in L05](L05_esadecimale.md#L05_6).
+**127.** 7 × 16 + 15 = 112 + 15 = 127. Dal binario: 7F = `0111` `1111` = `01111111` = 64 + 32 + 16 + 8 + 4 + 2 + 1 = 127. Rileggi [5.6 in L05](L05_esadecimale.md#l05_6).
 
-<a id="S-V-L06-12"></a>
+<a id="s-v-l06-12"></a>
 ### Soluzione V-L06-12
 
-**Oltre la LAN**, o comunque sul tratto che porta a Internet. La stampa, che resta dentro la LAN, funziona sempre: la rete locale sembra sana. La videochiamata, invece, attraversa il router, la linea del provider e Internet. In questa lezione hai visto anche un caso concreto: un upload intasato. Rileggi [3.7 in L03](L03_che_cos_e_una_rete.md#L03_7).
+**Oltre la LAN**, o comunque sul tratto che porta a Internet. La stampa, che resta dentro la LAN, funziona sempre: la rete locale sembra sana. La videochiamata, invece, attraversa il router, la linea del provider e Internet. In questa lezione hai visto anche un caso concreto: un upload intasato. Rileggi [3.7 in L03](L03_che_cos_e_una_rete.md#l03_7).
 
 ---
 
-<a id="L06_K"></a>
+<a id="l06_k"></a>
 ## 6.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -585,7 +585,7 @@ In una videochiamata non si riceve soltanto: si **invia** continuamente la propr
 
 ---
 
-<a id="L06_F"></a>
+<a id="l06_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.3-2022, *IEEE Standard for Ethernet*: velocità di Ethernet e autonegoziazione.

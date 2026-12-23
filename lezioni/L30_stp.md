@@ -1,4 +1,4 @@
-<a id="L30"></a>
+<a id="l30"></a>
 # Lezione 30 · Perché servono STP e la root
 
 *Parte IV · Le mani sugli apparati*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L30_1"></a>
+<a id="l30_1"></a>
 ## 30.1 Il problema di oggi: il cavo «di sicurezza» che blocca tutto
 
 Sul banco di prova arriva il terzo switch, `SW3-OFFICINA`: un Catalyst compatto che, a migrazione fatta, starà nell'area dei ponti sollevatori, vicino alla stazione di diagnosi. Lo colleghi a `SW1-UFFICIO` con un trunk, come hai imparato in L28: la `Fa0/23` di SW1, che in L29 avevi lasciato parcheggiata e spenta proprio per questo, alla `Gi0/1` di SW3.
@@ -35,10 +35,10 @@ Marta passa con il caffè. «Avete messo un cavo in più e se n'è spento un alt
 
 Oggi scopri il protocollo che ha deciso quale porta spegnere, lo **Spanning Tree Protocol** (STP), e impari a rifare i suoi calcoli a mano. In L31 lo convincerai a scegliere meglio.
 
-<a id="L30_P"></a>
+<a id="l30_p"></a>
 ### Prova a indovinare
 
-<a id="P-L30-01"></a>
+<a id="p-l30-01"></a>
 **Prova a indovinare · P-L30-01** · *previsione*
 
 Immagina il triangolo **senza** nessuna porta spenta. Un PC collegato a SW1 manda un broadcast. Che cosa succede?
@@ -48,7 +48,7 @@ Immagina il triangolo **senza** nessuna porta spenta. Un PC collegato a SW1 mand
 - **C.** Lo switch che lo vede tornare lo riconosce e lo scarta.
 - **D.** Dopo un certo numero di passaggi, il TTL lo elimina.
 
-<a id="P-L30-02"></a>
+<a id="p-l30-02"></a>
 **Prova a indovinare · P-L30-02** · *previsione*
 
 Come sceglie STP quale porta spegnere?
@@ -60,10 +60,10 @@ Come sceglie STP quale porta spegnere?
 
 Le risposte arriveranno nei paragrafi 30.2 e 30.4.
 
-<a id="L30_R"></a>
+<a id="l30_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L30-01"></a>
+<a id="r-l30-01"></a>
 **Controllo lampo · R-L30-01**
 
 Che cosa fa uno switch con un frame broadcast? E con un frame unicast per un MAC che non ha in tabella?
@@ -71,11 +71,11 @@ Che cosa fa uno switch con un frame broadcast? E con un frame unicast per un MAC
 <details>
 <summary>Riscontro</summary>
 
-In entrambi i casi lo **inonda**: lo manda su tutte le porte tranne quella da cui è entrato. Rileggi [12.3 in L12](L12_switch.md#L12_3).
+In entrambi i casi lo **inonda**: lo manda su tutte le porte tranne quella da cui è entrato. Rileggi [12.3 in L12](L12_switch.md#l12_3).
 
 </details>
 
-<a id="R-L30-02"></a>
+<a id="r-l30-02"></a>
 **Controllo lampo · R-L30-02**
 
 Che cosa impara uno switch da un frame che entra dalla porta 7?
@@ -83,11 +83,11 @@ Che cosa impara uno switch da un frame che entra dalla porta 7?
 <details>
 <summary>Riscontro</summary>
 
-Che il **MAC di origine** del frame si trova dietro la porta 7. Se lo aveva già imparato su un'altra porta, **aggiorna** la riga. Rileggi [12.2 in L12](L12_switch.md#L12_2).
+Che il **MAC di origine** del frame si trova dietro la porta 7. Se lo aveva già imparato su un'altra porta, **aggiorna** la riga. Rileggi [12.2 in L12](L12_switch.md#l12_2).
 
 </details>
 
-<a id="R-L30-03"></a>
+<a id="r-l30-03"></a>
 **Controllo lampo · R-L30-03**
 
 A che cosa serve il TTL di un pacchetto IPv4, e chi lo diminuisce?
@@ -95,13 +95,13 @@ A che cosa serve il TTL di un pacchetto IPv4, e chi lo diminuisce?
 <details>
 <summary>Riscontro</summary>
 
-Evita che un pacchetto giri per sempre: **ogni router** lo diminuisce di 1 e scarta il pacchetto quando arriva a 0. Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#L21_2).
+Evita che un pacchetto giri per sempre: **ogni router** lo diminuisce di 1 e scarta il pacchetto quando arriva a 0. Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#l21_2).
 
 </details>
 
 ---
 
-<a id="L30_2"></a>
+<a id="l30_2"></a>
 ## 30.2 Quando un cavo in più fa danni
 
 L'idea del tecnico è giusta: due strade sono meglio di una. Si chiama **ridondanza** (*redundancy*): se un cavo o uno switch si guasta, il traffico passa dall'altra parte. Il guaio è che, fra switch, due strade fra gli stessi punti formano un **anello** (*loop*), e un anello di livello 2 produce tre danni.
@@ -120,14 +120,14 @@ Ecco la risposta a **P-L30-01**: è la **B**. La **A** varrebbe senza anelli: è
 
 **3. I frame duplicati.** Un frame unicast per un MAC che gli switch non hanno ancora in tabella viene inondato: il destinatario ne riceve una copia da una strada e una dall'altra. Molti programmi non si aspettano doppioni e si confondono.
 
-<a id="F-L30-01"></a>
+<a id="f-l30-01"></a>
 **Figura 30.1**
 
 ![Tre switch collegati a triangolo, senza porte bloccate. Un broadcast inviato da un PC viene inoltrato in entrambe le direzioni dell'anello e continua a girare, perché il frame Ethernet non ha un contatore di vita. Ogni nuovo broadcast aggiunge altre copie, che saturano i collegamenti, e la tabella MAC di uno switch cambia continuamente porta per lo stesso indirizzo.](../figure/L30/F-L30-01.svg)
 
 Senza STP, un solo broadcast entra nel triangolo e non ne esce più: due copie girano nei due sensi, e ogni nuovo broadcast ne aggiunge altre.
 
-<a id="Q-L30-01"></a>
+<a id="q-l30-01"></a>
 **Ferma e prova · Q-L30-01** · *scelta multipla (più risposte giuste)*
 
 Quali sono conseguenze di un anello fra switch senza STP? Seleziona tutte le risposte corrette.
@@ -155,7 +155,7 @@ Quali sono conseguenze di un anello fra switch senza STP? Seleziona tutte le ris
 
 ---
 
-<a id="L30_3"></a>
+<a id="l30_3"></a>
 ## 30.3 L'idea di STP: un albero dentro il triangolo
 
 La soluzione l'ha trovata nel 1985 Radia Perlman, ed è diventata lo standard **IEEE 802.1D**: lo **Spanning Tree Protocol** (STP). L'idea è semplice da dire.
@@ -178,7 +178,7 @@ Il calcolo dell'albero avviene in tre passi, che vedrai uno per paragrafo:
 
 ---
 
-<a id="L30_4"></a>
+<a id="l30_4"></a>
 ## 30.4 Chi comanda: il bridge ID e l'elezione della root
 
 Ogni switch ha un'identità per STP, il **bridge ID** (BID), lungo 8 byte. È fatto di due parti:
@@ -191,7 +191,7 @@ Con PVST+ c'è un dettaglio in più. I 2 byte della priorità sono divisi: i pri
 - la priorità si può impostare solo a **multipli di 4096** (i 4 bit alti valgono 4096, 8192, 16384 e 32768): da 0 a 61440, **16 valori** possibili;
 - la priorità che vedi negli output è **priorità + numero di VLAN**: per la VLAN 10, con il valore predefinito, `32768 + 10 = 32778`.
 
-<a id="F-L30-02"></a>
+<a id="f-l30-02"></a>
 **Figura 30.2**
 
 ![Il bridge ID è lungo 64 bit: 4 bit di priorità, che valgono 32768 per impostazione, 12 bit con il numero di VLAN, qui 10, e 48 bit con il MAC dello switch. Priorità e VLAN sommate danno 32778.](../figure/L30/F-L30-02.svg)
@@ -202,7 +202,7 @@ Il bridge ID di SW1 nella VLAN 10: 4 bit di priorità, 12 bit di VLAN, 48 bit di
 
 All'accensione ogni switch si crede root e manda BPDU in cui nomina sé stesso. Quando riceve una BPDU che nomina una root **migliore** (con BID più basso), smette di proclamarsi root, accetta quella e la ripete. In pochi secondi resta una sola root, la stessa per tutti.
 
-<a id="T-L30-01"></a>
+<a id="t-l30-01"></a>
 **Tabella 30.1 · T-L30-01** · i tre switch del banco di prova, VLAN 10, valori predefiniti
 
 | Switch | Priorità + VLAN | MAC | Chi vince |
@@ -217,7 +217,7 @@ Ecco la risposta a **P-L30-02**: è la **C**. STP non guarda l'ordine dei colleg
 
 > **Errore tipico · «La root la fa lo switch più potente».** No: STP non sa quanto è potente uno switch. Vince il BID più basso, e con le priorità predefinite decide il MAC. Per questo un buon progetto **non lascia** l'elezione al caso: sceglie la root abbassando la priorità (L31).
 
-<a id="Q-L30-02"></a>
+<a id="q-l30-02"></a>
 **Ferma e prova · Q-L30-02** · *calcolo*
 
 Uno switch ha priorità 4096 e il suo `show spanning-tree` riguarda la VLAN 20. Quale numero compare come priorità nel bridge ID? E con la priorità predefinita?
@@ -229,7 +229,7 @@ Uno switch ha priorità 4096 e il suo `show spanning-tree` riguarda la VLAN 20. 
 
 </details>
 
-<a id="Q-L30-03"></a>
+<a id="q-l30-03"></a>
 **Ferma e prova · Q-L30-03** · *scelta singola*
 
 Tre switch nella VLAN 1. Quale diventa root?
@@ -259,14 +259,14 @@ Tre switch nella VLAN 1. Quale diventa root?
 
 ---
 
-<a id="L30_5"></a>
+<a id="l30_5"></a>
 ## 30.5 La strada più economica: costi e root port
 
 Eletta la root, ogni altro switch si chiede: **da quale delle mie porte arrivo alla root spendendo meno?** Per rispondere, STP dà a ogni porta un **costo** (*port cost*) che dipende dalla **velocità**: più è veloce, meno costa.
 
 Esistono due tabelle di costi. Quella **corta** (*short*) è la tabella storica di 802.1D, con numeri piccoli; quella **lunga** (*long*) è nata quando sono arrivate velocità che la tabella corta non sapeva più distinguere. I suoi valori, nella tabella qui sotto, si ricavano tutti con una divisione: **20.000.000.000.000 diviso la velocità in bit/s**.
 
-<a id="T-L30-02"></a>
+<a id="t-l30-02"></a>
 **Tabella 30.2 · T-L30-02** · i costi delle porte
 
 | Velocità | Costo corto (802.1D-1998) | Costo lungo (802.1D-2004, 802.1t) |
@@ -289,7 +289,7 @@ Attenzione a un dettaglio del banco di prova: le porte di SW3 si chiamano `Gi0/1
 
 > **Nota sui nomi delle porte.** Nella storia gli switch sono Catalyst con IOS XE, le cui porte si chiamano per esempio `GigabitEthernet1/0/1`. Nel libro usiamo i nomi del modello di Packet Tracer (2960-24TT): 24 porte `Fa0/1`–`Fa0/24` a 100 Mbit/s e due `Gi0/1`–`Gi0/2` a 1 Gbit/s. Sugli switch veri tutte le porte sono a 1 Gbit/s e i tre collegamenti avrebbero tutti lo stesso costo (4 con la tabella corta, 20.000 con la lunga); l'albero con SW3 root e quello di L31 resterebbero gli stessi. Cambierebbe solo il caso guidato CG-L30-01: SW2 e SW3 sarebbero alla pari sul costo, deciderebbe il MAC più basso, quello di SW3, e si bloccherebbe la porta di SW2. Le velocità diverse del modello servono a farti fare i conti.
 
-<a id="ES-L30-01"></a>
+<a id="es-l30-01"></a>
 **Esempio svolto · ES-L30-01** · le root port del banco di prova
 
 Root: **SW3** (30.4). Costi corti. Collegamenti: SW1 `Gi0/1` – SW2 `Gi0/1` a 1 Gbit/s (costo 4); SW1 `Fa0/23` – SW3 `Gi0/1` a 100 Mbit/s (19); SW2 `Fa0/23` – SW3 `Gi0/2` a 100 Mbit/s (19).
@@ -308,7 +308,7 @@ Root port di SW1: **`Fa0/23`**, costo 19.
 
 **Gli spareggi.** E se due porte hanno lo stesso costo? STP non lascia mai la scelta al caso: confronta, nell'ordine, i dati delle BPDU ricevute su ciascuna porta.
 
-<a id="T-L30-03"></a>
+<a id="t-l30-03"></a>
 **Tabella 30.3 · T-L30-03** · come si sceglie la root port, nell'ordine
 
 | Passo | Vince la porta che… |
@@ -320,7 +320,7 @@ Root port di SW1: **`Fa0/23`**, costo 19.
 
 Il passo 2 serve quando due strade di pari costo passano da vicini diversi. I passi 3 e 4 servono quando ci sono **due cavi paralleli verso lo stesso vicino**: lì il bridge ID del vicino è lo stesso, e decide l'identificativo della porta (*port ID*) **del vicino**, cioè priorità e numero, che negli output trovi come `128.25` (priorità 128, porta numero 25). Negli output di questa lezione le `Fa0/1`–`Fa0/24` hanno i numeri da 1 a 24, la `Gi0/1` il 25 e la `Gi0/2` il 26; su altri modelli i numeri cambiano, quindi leggili sempre nell'output.
 
-<a id="Q-L30-04"></a>
+<a id="q-l30-04"></a>
 **Ferma e prova · Q-L30-04** · *scelta singola*
 
 SW2 ha due cavi da 1 Gbit/s verso la root SW1: la sua `Gi0/1` va alla `Gi0/2` di SW1, la sua `Gi0/2` va alla `Gi0/1` di SW1. Il *port ID* della `Gi0/1` di SW1 è `128.25`, quello della `Gi0/2` di SW1 è `128.26`. Quale porta di SW2 diventa root port?
@@ -346,7 +346,7 @@ SW2 ha due cavi da 1 Gbit/s verso la root SW1: la sua `Gi0/1` va alla `Gi0/2` di
 
 ---
 
-<a id="L30_6"></a>
+<a id="l30_6"></a>
 ## 30.6 Un solo portiere per ogni cavo: designated port e porta bloccata
 
 Le root port portano ogni switch **verso** la root. Ma l'albero deve anche portare il traffico **dalla** root verso tutti i collegamenti. Per questo, su **ogni collegamento** (STP lo chiama *segmento*) c'è una sola porta incaricata di inoltrare verso quel collegamento: la **designated port**. Pensa a un portiere: in ogni corridoio ce n'è uno solo, ed è quello dalla parte della root.
@@ -359,7 +359,7 @@ Tre regole che ti fanno risparmiare tempo:
 2. su un collegamento che ha una root port a un capo, l'altro capo è **designated**;
 3. una porta che non è né root né designated viene **bloccata**. Nel vecchio STP si dice porta *non designata* (*non-designated*) in stato di blocco; negli output Cisco di oggi la trovi come **`Altn BLK`**, porta alternativa bloccata (il nome «alternate» viene da Rapid STP, L31).
 
-<a id="ES-L30-02"></a>
+<a id="es-l30-02"></a>
 **Esempio svolto · ES-L30-02** · chi si blocca sul banco di prova
 
 Continuiamo da ES-L30-01.
@@ -376,7 +376,7 @@ Ecco la porta arancione di 30.1. Ed ecco perché non piace al tecnico: il colleg
 
 **Il ragionamento in breve:** root → root port di ciascuno → designated su ogni collegamento → ciò che resta si blocca.
 
-<a id="F-L30-03"></a>
+<a id="f-l30-03"></a>
 **Figura 30.3**
 
 ![Tre switch a triangolo. SW3 ha il MAC più basso ed è eletto root. SW1 e SW2 scelgono come root port il collegamento diretto con SW3, di costo 19. Sul collegamento da 1 gigabit fra SW1 e SW2 entrambi annunciano costo 19; vince SW1, che ha il bridge ID più basso, e la porta di SW2 viene bloccata. Il traffico fra SW1 e SW2 passa quindi da SW3.](../figure/L30/F-L30-03.svg)
@@ -416,7 +416,7 @@ Come si legge:
 
 Sulla root, al posto di costo e porta, compare la riga `This bridge is the root`, e tutte le porte sono `Desg FWD`.
 
-<a id="Q-L30-05"></a>
+<a id="q-l30-05"></a>
 **Ferma e prova · Q-L30-05** · *lettura di un output*
 
 Questo è SW1, nella stessa VLAN e nello stesso momento (le porte verso i PC sono omesse). Completa le due righe della tabella delle porte: ruolo, stato, costo.
@@ -443,7 +443,7 @@ Gi0/1               ____ ___ __        128.25   P2p
 
 </details>
 
-<a id="CG-L30-01"></a>
+<a id="cg-l30-01"></a>
 **Caso guidato · CG-L30-01** · e se la root fosse SW1?
 
 Il tecnico propone di dare a SW1 la priorità **4096** nella VLAN 10; SW2 e SW3 restano a 32768. Costi corti, stessi collegamenti. Completa.
@@ -467,14 +467,14 @@ Ora il collegamento da 1 Gbit/s inoltra, e in panchina c'è proprio il cavo di s
 
 ---
 
-<a id="L30_7"></a>
+<a id="l30_7"></a>
 ## 30.7 Gli stati della porta e i 30 secondi
 
 In L02, collegando il primo PC allo switch, ti avevamo chiesto di aspettare il verde, che poteva arrivare «poco più di mezzo minuto» dopo. Ti avevamo promesso la spiegazione: eccola.
 
 Una porta che si accende **non può inoltrare subito**: potrebbe chiudere un anello che STP non ha ancora visto. Il vecchio STP la fa passare per una serie di **stati** (*port states*), con tempi fissi.
 
-<a id="T-L30-04"></a>
+<a id="t-l30-04"></a>
 **Tabella 30.4 · T-L30-04** · gli stati di una porta nel vecchio STP (802.1D)
 
 | Stato | Inoltra i frame degli utenti? | Impara i MAC? | Tratta le BPDU? | Quanto dura |
@@ -492,7 +492,7 @@ Perché due attese? Nell'**ascolto** la porta aspetta che le BPDU di tutta la re
 
 Se il collegamento guasto è proprio quello della root port, lo switch si accorge subito che il cavo è spento: la porta di riserva salta l'attesa di 20 s e restano i 30 s.
 
-<a id="T-L30-05"></a>
+<a id="t-l30-05"></a>
 **Tabella 30.5 · T-L30-05** · i tre tempi di STP (valori predefiniti)
 
 | Tempo | Valore | A che cosa serve |
@@ -505,7 +505,7 @@ Sono i tre tempi che vedi in ogni `show spanning-tree`. **Non cambiarli** per ac
 
 > **All'esame · Nomi e stati.** Le domande sul vecchio STP chiedono spesso l'ordine degli stati (*blocking → listening → learning → forwarding*), in quale stato si imparano i MAC (*learning*) e i tempi (2, 20, 15). Il programma v2.0 parla però di **Rapid PVST+**: gli stati di RSTP (L31) contano di più.
 
-<a id="Q-L30-06"></a>
+<a id="q-l30-06"></a>
 **Ferma e prova · Q-L30-06** · *riordino*
 
 Metti in ordine gli stati che attraversa una porta del vecchio STP appena accesa, che diventerà designated.
@@ -526,10 +526,10 @@ Metti in ordine gli stati che attraversa una porta del vecchio STP appena accesa
 
 ---
 
-<a id="L30_8"></a>
+<a id="l30_8"></a>
 ## 30.8 STP nel laboratorio
 
-<a id="A-L30-01"></a>
+<a id="a-l30-01"></a>
 **Attività · A-L30-01** · il triangolo in Packet Tracer
 
 Parti da `L29_bordo_rete.pkt`: SW1 e SW2 sono collegati in trunk dalle `Gi0/1`, la VLAN nativa è la 999, e le porte `Fa0/23` dei due switch sono parcheggiate nella VLAN 998 e spente.
@@ -565,7 +565,7 @@ Sei porte fra switch in tutto (due per switch), più le porte accese dei PC nell
 
 </details>
 
-<a id="A-L30-02"></a>
+<a id="a-l30-02"></a>
 **Attività · A-L30-02** · variante senza istruzioni: i 30 secondi e la tempesta
 
 Fai una **copia** del file (`L30_tempesta.pkt`). Due obiettivi, senza passi guidati.
@@ -581,7 +581,7 @@ Fai una **copia** del file (`L30_tempesta.pkt`). Due obiettivi, senza passi guid
 
 </details>
 
-<a id="CT-L30-01"></a>
+<a id="ct-l30-01"></a>
 **Caso tuo · CT-L30-01** · il quadrato del magazzino all'ingrosso
 
 *Caso inventato.* Un magazzino all'ingrosso ha quattro switch ad anello. Nella VLAN 1:
@@ -616,10 +616,10 @@ Con i costi lunghi (20.000 per 1 Gbit/s, 200.000 per 100 Mbit/s) il risultato è
 
 ---
 
-<a id="L30_9"></a>
+<a id="l30_9"></a>
 ## 30.9 Spiegalo con parole tue
 
-<a id="E-L30-01"></a>
+<a id="e-l30-01"></a>
 **Spiegalo con parole tue · E-L30-01** · *risposta aperta*
 
 Rispondi a Marta, in 5–7 righe: perché il tecnico ha detto «meglio una porta spenta che tutto bloccato», e perché la porta spenta non è quella che ci si aspettava? Usa le parole anello, root e costo.
@@ -639,7 +639,7 @@ Rispondi a Marta, in 5–7 righe: perché il tecnico ha detto «meglio una porta
 
 ---
 
-<a id="L30_R2"></a>
+<a id="l30_r2"></a>
 ## Riepilogo
 
 - Un **anello** di switch provoca **tempesta di broadcast**, **tabella MAC instabile** e **frame duplicati**: il frame Ethernet non ha TTL e gli switch non ricordano i frame.
@@ -652,12 +652,12 @@ Rispondi a Marta, in 5–7 righe: perché il tecnico ha detto «meglio una porta
 
 ---
 
-<a id="L30_V"></a>
+<a id="l30_v"></a>
 ## 30.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L12, L28, L21 e L06. Annota la sicurezza, poi controlla nel paragrafo 30.11.
 
-<a id="V-L30-01"></a>
+<a id="v-l30-01"></a>
 ### V-L30-01 · scelta singola
 
 Perché un broadcast può girare per sempre in un anello di switch?
@@ -667,12 +667,12 @@ Perché un broadcast può girare per sempre in un anello di switch?
 - **C.** Perché la tabella MAC è piena.
 - **D.** Perché il frame Ethernet non ha un campo che si consuma a ogni passaggio.
 
-<a id="V-L30-02"></a>
+<a id="v-l30-02"></a>
 ### V-L30-02 · calcolo
 
 Uno switch nella VLAN 30 mostra `Bridge ID Priority 24606`. Quale priorità è stata impostata? Era un valore ammesso?
 
-<a id="V-L30-03"></a>
+<a id="v-l30-03"></a>
 ### V-L30-03 · scelta singola
 
 Quale di questi bridge ID vince l'elezione della root?
@@ -682,17 +682,17 @@ Quale di questi bridge ID vince l'elezione della root?
 - **C.** 32769 · `0001.4200.0001`
 - **D.** 28673 · `00d0.ffff.fffe`
 
-<a id="V-L30-04"></a>
+<a id="v-l30-04"></a>
 ### V-L30-04 · calcolo
 
 Con i costi corti, quanto costa la strada verso la root di uno switch che attraversa, nell'ordine, una porta a 100 Mbit/s, una a 1 Gbit/s e una a 1 Gbit/s? E con i costi lunghi?
 
-<a id="V-L30-05"></a>
+<a id="v-l30-05"></a>
 ### V-L30-05 · vero o falso, con motivazione
 
 «Ogni switch ha una root port, root compresa.»
 
-<a id="V-L30-06"></a>
+<a id="v-l30-06"></a>
 ### V-L30-06 · lettura di un output
 
 Da questo output di SW3, in un'altra configurazione del banco di prova, ricava: chi è root? Quanto costa a SW3 raggiungerla? Quale porta è bloccata?
@@ -712,7 +712,7 @@ Gi0/1               Root FWD 19        128.25   P2p
 Gi0/2               Altn BLK 19        128.26   P2p
 ```
 
-<a id="V-L30-07"></a>
+<a id="v-l30-07"></a>
 ### V-L30-07 · abbinamento
 
 Abbina lo stato del vecchio STP a ciò che fa la porta.
@@ -724,12 +724,12 @@ Abbina lo stato del vecchio STP a ciò che fa la porta.
 | 3. *learning* | c. riceve le BPDU, non le manda, non inoltra |
 | 4. *forwarding* | d. manda e riceve BPDU, non impara né inoltra |
 
-<a id="V-L30-08"></a>
+<a id="v-l30-08"></a>
 ### V-L30-08 · trova l'errore
 
 Uno studente scrive: «Sul collegamento fra SW1 e SW2 la designated port è quella con il costo di porta più basso: la porta da 1 Gbit/s batte sempre quella da 100 Mbit/s». Correggi.
 
-<a id="V-L30-09"></a>
+<a id="v-l30-09"></a>
 ### V-L30-09 · ripasso L12 · scelta singola
 
 Uno switch riceve lo stesso MAC di origine prima sulla porta `Gi0/1`, poi, un attimo dopo, sulla `Gi0/2`. Che cosa fa con la sua tabella MAC?
@@ -739,7 +739,7 @@ Uno switch riceve lo stesso MAC di origine prima sulla porta `Gi0/1`, poi, un at
 - **C.** Aggiorna la riga: ora il MAC è dietro la `Gi0/2`.
 - **D.** Cancella la tabella intera.
 
-<a id="V-L30-10"></a>
+<a id="v-l30-10"></a>
 ### V-L30-10 · ripasso L28 · scelta singola
 
 Sul banco di prova i trunk usano la VLAN nativa 999. Che cosa significa per i frame della VLAN 999 che attraversano un trunk?
@@ -749,7 +749,7 @@ Sul banco di prova i trunk usano la VLAN nativa 999. Che cosa significa per i fr
 - **C.** Vengono scartati.
 - **D.** Viaggiano con il tag della VLAN 1.
 
-<a id="V-L30-11"></a>
+<a id="v-l30-11"></a>
 ### V-L30-11 · ripasso L21 · scelta singola
 
 Chi diminuisce il TTL di un pacchetto IPv4?
@@ -759,17 +759,17 @@ Chi diminuisce il TTL di un pacchetto IPv4?
 - **C.** Solo il destinatario.
 - **D.** Solo il mittente, prima di spedire.
 
-<a id="V-L30-12"></a>
+<a id="v-l30-12"></a>
 ### V-L30-12 · ripasso L06 · calcolo
 
 Sul banco di prova, con SW3 root, un file da 600 MB va da un PC su SW1 a un server su SW2 e passa per SW3, su collegamenti da 100 Mbit/s. Quanto tempo serve, almeno? E se tutto il percorso, porte dei due computer comprese, fosse a 1 Gbit/s?
 
 ---
 
-<a id="L30_S"></a>
+<a id="l30_s"></a>
 ## 30.11 Soluzioni ragionate
 
-<a id="S-V-L30-01"></a>
+<a id="s-v-l30-01"></a>
 ### Soluzione V-L30-01
 
 **Risposta corretta: D.**
@@ -779,14 +779,14 @@ Sul banco di prova, con SW3 root, un file da 600 MB va da un PC su SW1 a un serv
 - **C.** La tabella MAC non c'entra con i broadcast: vengono inondati comunque.
 - **D.** Corretta: il frame non ha TTL, e lo switch non ricorda i frame già visti.
 
-Rileggi [30.2](#L30_2).
+Rileggi [30.2](#l30_2).
 
-<a id="S-V-L30-02"></a>
+<a id="s-v-l30-02"></a>
 ### Soluzione V-L30-02
 
-24606 − 30 = **24576**, che è 6 × 4096: valore **ammesso** (è anche quello che imposta il comando `root primary` di L31). Rileggi [30.4](#L30_4).
+24606 − 30 = **24576**, che è 6 × 4096: valore **ammesso** (è anche quello che imposta il comando `root primary` di L31). Rileggi [30.4](#l30_4).
 
-<a id="S-V-L30-03"></a>
+<a id="s-v-l30-03"></a>
 ### Soluzione V-L30-03
 
 **Risposta corretta: D.**
@@ -796,34 +796,34 @@ Rileggi [30.2](#L30_2).
 - **C.** Stessa priorità di A e MAC più alto: perde due volte.
 - **D.** Corretta: la priorità si confronta per prima, e 28673 è la più bassa. Il MAC alto non conta.
 
-Rileggi [30.4](#L30_4).
+Rileggi [30.4](#l30_4).
 
-<a id="S-V-L30-04"></a>
+<a id="s-v-l30-04"></a>
 ### Soluzione V-L30-04
 
-Corti: 19 + 4 + 4 = **27**. Lunghi: 200.000 + 20.000 + 20.000 = **240.000**. Rileggi [30.5](#L30_5).
+Corti: 19 + 4 + 4 = **27**. Lunghi: 200.000 + 20.000 + 20.000 = **240.000**. Rileggi [30.5](#l30_5).
 
-<a id="S-V-L30-05"></a>
+<a id="s-v-l30-05"></a>
 ### Soluzione V-L30-05
 
 **Falso.** La **root** non ha root port: è lei il punto di arrivo, e tutte le sue porte attive sono designated. Ogni **altro** switch ne ha esattamente una.
 
-<a id="S-V-L30-06"></a>
+<a id="s-v-l30-06"></a>
 ### Soluzione V-L30-06
 
 Root: lo switch con MAC `5c5a.c7d1.8a00`, cioè **SW1**, con priorità 4096 (4106 − 10). SW3 la raggiunge con costo **19**, dalla root port `Gi0/1`. La porta bloccata è la **`Gi0/2`** (`Altn BLK`). È la situazione del caso guidato CG-L30-01.
 
-<a id="S-V-L30-07"></a>
+<a id="s-v-l30-07"></a>
 ### Soluzione V-L30-07
 
 **1–c, 2–d, 3–b, 4–a.**
 
-<a id="S-V-L30-08"></a>
+<a id="s-v-l30-08"></a>
 ### Soluzione V-L30-08
 
-Il criterio non è il costo **della porta**, ma il costo **verso la root** che ciascuno switch **annuncia** sul collegamento. I due capi di un collegamento lavorano comunque alla stessa velocità. A parità di costo annunciato vince il bridge ID più basso, poi il port ID. Rileggi [30.6](#L30_6).
+Il criterio non è il costo **della porta**, ma il costo **verso la root** che ciascuno switch **annuncia** sul collegamento. I due capi di un collegamento lavorano comunque alla stessa velocità. A parità di costo annunciato vince il bridge ID più basso, poi il port ID. Rileggi [30.6](#l30_6).
 
-<a id="S-V-L30-09"></a>
+<a id="s-v-l30-09"></a>
 ### Soluzione V-L30-09
 
 **Risposta corretta: C.**
@@ -833,9 +833,9 @@ Il criterio non è il costo **della porta**, ma il costo **verso la root** che c
 - **C.** Corretta: la riga viene aggiornata. Se succede di continuo, è il *MAC flapping* di un anello.
 - **D.** Nessuna cancellazione completa.
 
-Rileggi [12.2 in L12](L12_switch.md#L12_2).
+Rileggi [12.2 in L12](L12_switch.md#l12_2).
 
-<a id="S-V-L30-10"></a>
+<a id="s-v-l30-10"></a>
 ### Soluzione V-L30-10
 
 **Risposta corretta: B.**
@@ -845,9 +845,9 @@ Rileggi [12.2 in L12](L12_switch.md#L12_2).
 - **C.** Non vengono scartati: viaggiano normalmente, senza tag.
 - **D.** La VLAN 1 è la nativa solo se non la si cambia.
 
-Rileggi [28.4 in L28](L28_trunk.md#L28_4).
+Rileggi [28.4 in L28](L28_trunk.md#l28_4).
 
-<a id="S-V-L30-11"></a>
+<a id="s-v-l30-11"></a>
 ### Soluzione V-L30-11
 
 **Risposta corretta: A.**
@@ -857,16 +857,16 @@ Rileggi [28.4 in L28](L28_trunk.md#L28_4).
 - **C.** Il destinatario lo legge, non lo diminuisce.
 - **D.** Il mittente lo imposta, non lo diminuisce.
 
-Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#L21_2).
+Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#l21_2).
 
-<a id="S-V-L30-12"></a>
+<a id="s-v-l30-12"></a>
 ### Soluzione V-L30-12
 
-600 MB = 600 × 8 = 4.800 Mbit. A 100 Mbit/s: **48 secondi** almeno (passare da due collegamenti in fila non raddoppia il tempo, ma non lo riduce). A 1 Gbit/s: **4,8 secondi**. Attenzione: sul banco di prova cambiare solo la root non basta per arrivare a 4,8 secondi, perché anche le porte dei computer sono a 100 Mbit/s e comanda sempre il tratto più lento. La root scelta male pesa quando le porte dei computer sono a 1 Gbit/s, o quando più trasferimenti si dividono gli stessi cavi da 100 Mbit/s. Rileggi [6.6 in L06](L06_velocita_e_misure.md#L06_6).
+600 MB = 600 × 8 = 4.800 Mbit. A 100 Mbit/s: **48 secondi** almeno (passare da due collegamenti in fila non raddoppia il tempo, ma non lo riduce). A 1 Gbit/s: **4,8 secondi**. Attenzione: sul banco di prova cambiare solo la root non basta per arrivare a 4,8 secondi, perché anche le porte dei computer sono a 100 Mbit/s e comanda sempre il tratto più lento. La root scelta male pesa quando le porte dei computer sono a 1 Gbit/s, o quando più trasferimenti si dividono gli stessi cavi da 100 Mbit/s. Rileggi [6.6 in L06](L06_velocita_e_misure.md#l06_6).
 
 ---
 
-<a id="L30_K"></a>
+<a id="l30_k"></a>
 ## 30.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -884,7 +884,7 @@ Rileggi [21.2 in L21](L21_icmp_ping_traceroute.md#L21_2).
 
 ---
 
-<a id="L30_F"></a>
+<a id="l30_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.1D-1998 (STP, stati, tempi, costi corti) e IEEE Std 802.1D-2004 (costi lunghi, introdotti da 802.1t); oggi i bridge sono descritti in IEEE Std 802.1Q-2022, clausola 13.

@@ -1,4 +1,4 @@
-<a id="L27"></a>
+<a id="l27"></a>
 # Lezione 27 · VLAN e porte di accesso
 
 *Parte IV · Le mani sugli apparati*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti. La pausa naturale è dopo il paragrafo 27.4. |
 | **Ti serve** | Quaderno e Packet Tracer, con il file `L25_ssh.pkt`, per il laboratorio 27.7. |
-| **Prima di questa lezione** | [L12 Come uno switch impara e inoltra](L12_switch.md) (tabella MAC, dominio di broadcast) e [L25 Configurazione di base e accesso SSH](L25_configurazione_base_ssh.md#L25) (modi di configurazione, nome, salvataggio, SVI di gestione nella VLAN 99). |
+| **Prima di questa lezione** | [L12 Come uno switch impara e inoltra](L12_switch.md) (tabella MAC, dominio di broadcast) e [L25 Configurazione di base e accesso SSH](L25_configurazione_base_ssh.md#l25) (modi di configurazione, nome, salvataggio, SVI di gestione nella VLAN 99). |
 | **Esame CCNA v2.0** | 2.2: configurare le porte verso i dispositivi, a partire dalla VLAN di una porta di accesso. È la base di 2.1.b (trunk, L28) e di tutta la Parte IV. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L27_1"></a>
+<a id="l27_1"></a>
 ## 27.1 Il problema di oggi: le etichette stampate in ufficio
 
 Lunedì mattina la stampante dell'ufficio sputa trenta pagine di etichette per il magazzino. Nessuno in ufficio ha stampato niente: è stato Giorgio, dal tablet del magazzino, che nell'elenco delle stampanti ha scelto quella sbagliata. Il tablet le vede **tutte**, perché nella rete piatta dell'officina (`192.168.10.0/24`, L13) ogni dispositivo sente gli annunci di tutti gli altri.
@@ -33,10 +33,10 @@ Oggi crei le VLAN dell'officina e assegni le prime porte. Il tablet di Giorgio n
 
 > Nello switch vero, un Catalyst con IOS XE, le porte si chiamano `GigabitEthernet1/0/1`, `GigabitEthernet1/0/2`… Nel laboratorio usiamo il 2960-24TT di Packet Tracer, con le porte da `Fa0/1` a `Fa0/24` più `Gi0/1` e `Gi0/2`. Nel testo usiamo i nomi di Packet Tracer; i comandi sono gli stessi.
 
-<a id="L27_P"></a>
+<a id="l27_p"></a>
 ### Prova a indovinare
 
-<a id="P-L27-01"></a>
+<a id="p-l27-01"></a>
 **Prova a indovinare · P-L27-01** · *previsione*
 
 Sullo switch, la porta Fa0/1 è nella VLAN 10 e la porta Fa0/11 nella VLAN 20. Al PC sulla Fa0/1 dai `192.168.10.165/27`, al PC sulla Fa0/11 `192.168.10.167/27`: stessa rete IP, nessun gateway. Il ping fra i due funziona?
@@ -46,7 +46,7 @@ Sullo switch, la porta Fa0/1 è nella VLAN 10 e la porta Fa0/11 nella VLAN 20. A
 - **C.** Sì, ma solo dopo aver configurato un gateway sui due PC.
 - **D.** No: i due PC sono in due VLAN diverse.
 
-<a id="P-L27-02"></a>
+<a id="p-l27-02"></a>
 **Prova a indovinare · P-L27-02** · *previsione*
 
 Su uno switch a 24 porte, sei porte sono nella VLAN 10, due nella VLAN 20, tutte le altre nella VLAN 1. Quanti domini di broadcast ci sono?
@@ -58,10 +58,10 @@ Su uno switch a 24 porte, sei porte sono nella VLAN 10, due nella VLAN 20, tutte
 
 Le risposte arriveranno nei paragrafi 27.2 e 27.5.
 
-<a id="L27_R"></a>
+<a id="l27_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L27-01"></a>
+<a id="r-l27-01"></a>
 **Controllo lampo · R-L27-01**
 
 Che cos'è un dominio di broadcast? Senza VLAN, chi lo ferma?
@@ -69,11 +69,11 @@ Che cos'è un dominio di broadcast? Senza VLAN, chi lo ferma?
 <details>
 <summary>Riscontro</summary>
 
-È l'insieme dei dispositivi raggiunti da un broadcast. Gli switch lo **estendono**, il **router** lo ferma: ogni interfaccia di router delimita un dominio. Rileggi [12.6 in L12](L12_switch.md#L12_6).
+È l'insieme dei dispositivi raggiunti da un broadcast. Gli switch lo **estendono**, il **router** lo ferma: ogni interfaccia di router delimita un dominio. Rileggi [12.6 in L12](L12_switch.md#l12_6).
 
 </details>
 
-<a id="R-L27-02"></a>
+<a id="r-l27-02"></a>
 **Controllo lampo · R-L27-02**
 
 Nel piano di L17 il magazzino ha la rete `192.168.10.192/28`. Qual è il primo host e quale l'ultimo?
@@ -81,11 +81,11 @@ Nel piano di L17 il magazzino ha la rete `192.168.10.192/28`. Qual è il primo h
 <details>
 <summary>Riscontro</summary>
 
-Primo host `192.168.10.193` (il futuro gateway), ultimo `192.168.10.206`; il broadcast è `.207`. Rileggi [17.4 in L17](L17_subnetting_3.md#L17_4).
+Primo host `192.168.10.193` (il futuro gateway), ultimo `192.168.10.206`; il broadcast è `.207`. Rileggi [17.4 in L17](L17_subnetting_3.md#l17_4).
 
 </details>
 
-<a id="R-L27-03"></a>
+<a id="r-l27-03"></a>
 **Controllo lampo · R-L27-03**
 
 Che prompt ha lo switch quando sei in configurazione globale? E come salvi la configurazione perché sopravviva a un riavvio?
@@ -93,13 +93,13 @@ Che prompt ha lo switch quando sei in configurazione globale? E come salvi la co
 <details>
 <summary>Riscontro</summary>
 
-`SW1-UFFICIO(config)#`; si salva da modo privilegiato con `copy running-config startup-config` (o `write memory`). Rileggi [24.4](L24_ios.md#L24_4) e [24.6 in L24](L24_ios.md#L24_6).
+`SW1-UFFICIO(config)#`; si salva da modo privilegiato con `copy running-config startup-config` (o `write memory`). Rileggi [24.4](L24_ios.md#l24_4) e [24.6 in L24](L24_ios.md#l24_6).
 
 </details>
 
 ---
 
-<a id="L27_2"></a>
+<a id="l27_2"></a>
 ## 27.2 Uno switch, tanti switch: che cos'è una VLAN
 
 Ricordi L12? Uno switch inonda i broadcast su **tutte** le porte, e tutti i dispositivi collegati formano un solo **dominio di broadcast**. Per dividere quel dominio serviva un router.
@@ -112,7 +112,7 @@ Una **VLAN** (*Virtual LAN*, rete locale virtuale) è un gruppo di porte dello s
 
 Pensa a un condominio. Il palazzo è lo switch; le VLAN sono gli appartamenti. Chi parla ad alta voce in un appartamento si fa sentire da tutti quelli di casa sua, non dai vicini. Per andare da un appartamento all'altro bisogna uscire sul pianerottolo e bussare: il «pianerottolo» è il router. L'analogia zoppica in un punto: nel condominio i muri sono fissi, mentre le VLAN le sposti con un comando. La porta 5 oggi è nell'«appartamento» ufficio, domani può essere nel magazzino, senza toccare un cavo.
 
-<a id="F-L27-01"></a>
+<a id="f-l27-01"></a>
 **Figura 27.1**
 
 ![Uno switch con porte di due colori: blu per la VLAN 10, arancione per la VLAN 20. Un broadcast inviato da un PC arancione raggiunge solo l'altro PC arancione; non arriva ai PC blu. Lo switch si comporta come due switch separati.](../figure/L27/F-L27-01.svg)
@@ -130,7 +130,7 @@ Ecco la risposta a **P-L27-02**: è la **C**. Ogni VLAN è un dominio di broadca
 
 > **All'esame · Una VLAN, una rete IP.** La regola che userai sempre: **una VLAN = un dominio di broadcast = una sottorete IP**. Se una domanda mostra due VLAN con indirizzi della stessa rete, o una VLAN con due reti, c'è un errore di progetto.
 
-<a id="Q-L27-01"></a>
+<a id="q-l27-01"></a>
 **Ferma e prova · Q-L27-01** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni sulle VLAN sono vere? Seleziona tutte le risposte corrette.
@@ -156,12 +156,12 @@ Quali affermazioni sulle VLAN sono vere? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L27_3"></a>
+<a id="l27_3"></a>
 ## 27.3 I numeri delle VLAN e il piano dell'officina
 
 Ogni VLAN ha un **numero**, il *VLAN ID* (VID), e facoltativamente un **nome**. Il numero è quello che conta: il nome serve a te e ai colleghi. Il VID occupa **12 bit** (vedrai dove in L28): i valori possibili sono 2^12 = 4.096, da 0 a 4095, ma **0 e 4095 sono riservati**. Le VLAN usabili vanno quindi da **1 a 4094**.
 
-<a id="T-L27-01"></a>
+<a id="t-l27-01"></a>
 **Tabella 27.1 · T-L27-01** · i numeri delle VLAN su uno switch Cisco
 
 | Numeri | Nome | Che cosa sono |
@@ -178,7 +178,7 @@ L'intervallo «normale», nei documenti Cisco, è 1–1005; l'esteso 1006–4094
 
 Il piano delle VLAN dell'officina lo avete già scritto, tu e il tecnico, quando avete fatto il piano degli indirizzi (L17). Oggi gli diamo i numeri:
 
-<a id="T-L27-02"></a>
+<a id="t-l27-02"></a>
 **Tabella 27.2 · T-L27-02** · le VLAN dell'Officina Rossi
 
 | VLAN | Nome | Rete IPv4 | Che cosa ci va | Quando |
@@ -196,7 +196,7 @@ Nota la regola di 27.2 applicata: ogni VLAN che ospita dispositivi ha la **sua**
 
 > **Sotto il cofano · Dove finiscono le VLAN, e che cos'è VTP.** Su molti switch Cisco le VLAN dell'intervallo normale non si salvano nella configurazione, ma in un file a parte nella memoria flash, `vlan.dat`. Per questo `show running-config` a volte **non** mostra le righe `vlan 10` / `name UFFICIO`, e cancellare la configurazione salvata non cancella le VLAN: resta `vlan.dat`. Il motivo è un vecchio protocollo Cisco, **VTP** (*VLAN Trunking Protocol*), pensato per copiare l'elenco delle VLAN da uno switch all'altro. In modalità VTP *transparent* o *off* le VLAN compaiono anche nella running-config, e in queste modalità sono disponibili le VLAN estese (con VTP versione 1 e 2). VTP non è negli obiettivi della v2.0 e in molte reti lo si spegne, perché un errore può cancellare le VLAN di tutti gli switch. Il comportamento preciso dipende dal modello e dalla versione: verificalo sul tuo apparato con `show vtp status`.
 
-<a id="Q-L27-02"></a>
+<a id="q-l27-02"></a>
 **Ferma e prova · Q-L27-02** · *scelta singola*
 
 Quale di queste VLAN puoi creare e usare per gli utenti su uno switch Cisco?
@@ -220,7 +220,7 @@ Quale di queste VLAN puoi creare e usare per gli utenti su uno switch Cisco?
 
 ---
 
-<a id="L27_4"></a>
+<a id="l27_4"></a>
 ## 27.4 Creare le VLAN e le porte di accesso
 
 Una **porta di accesso** (*access port*) è una porta che appartiene a **una sola** VLAN. È la porta tipica a cui si collega un PC, una stampante, un server. Il dispositivo non sa niente di VLAN: manda e riceve frame Ethernet normali, come in L11. È lo switch a sapere che quella porta sta nella VLAN 10.
@@ -265,7 +265,7 @@ SW1-UFFICIO(config-if)# switchport access vlan 20
 
 Comodo, ma la VLAN nasce con il nome `VLAN0020`: meglio crearla prima, con il nome giusto.
 
-<a id="ES-L27-01"></a>
+<a id="es-l27-01"></a>
 **Esempio svolto · ES-L27-01** · le VLAN di `SW1-UFFICIO` sul banco di prova
 
 Sul banco, il tecnico ha collegato quattro PC di prova: due alle porte Fa0/1 e Fa0/2 (ufficio), due alle porte Fa0/11 e Fa0/12 (magazzino). Le porte Fa0/1–Fa0/6 sono destinate all'ufficio. Le Fa0/11 e Fa0/12 servono solo per la prova: quando arriverà lo switch del magazzino (L28), i dispositivi del magazzino andranno lì.
@@ -307,7 +307,7 @@ Tre osservazioni:
 
 > **Errore tipico · Dimenticare `switchport mode access`.** La porta funziona lo stesso, e per questo l'errore sfugge: con un PC collegato si comporta da porta di accesso. Ma se un giorno qualcuno ci collega uno switch che chiede un trunk, la porta può diventare un trunk e portare **tutte** le VLAN a chi non dovrebbe vederle. Scrivi sempre i due comandi insieme.
 
-<a id="Q-L27-03"></a>
+<a id="q-l27-03"></a>
 **Ferma e prova · Q-L27-03** · *riordino*
 
 La porta Fa0/7 è già una porta di accesso (`switchport mode access`) nella VLAN 10. Metti in ordine i comandi per spostarla nella VLAN 30, che esiste già, e salvare. Parti dal modo privilegiato.
@@ -331,7 +331,7 @@ Prima la configurazione globale, poi l'interfaccia, dove un nuovo `switchport ac
 
 ---
 
-<a id="L27_5"></a>
+<a id="l27_5"></a>
 ## 27.5 Verificare: chi sta in quale VLAN
 
 Configurare è metà del lavoro; l'altra metà è **controllare**. Tre comandi, dal modo privilegiato.
@@ -414,7 +414,7 @@ Vlan    Mac Address       Type        Ports
 
 La colonna **Vlan**, che in L12 diceva sempre 1, ora ha un senso: ogni MAC è imparato **dentro** una VLAN. Se anche il portatile del tecnico ha appena parlato, trovi pure una riga con la VLAN 99 e la Fa0/22. Uno switch vero aggiunge in testa alcune righe `STATIC`, gli indirizzi che usa per sé. Con `show mac address-table vlan 10` vedi solo le righe della VLAN 10.
 
-<a id="F-L27-02"></a>
+<a id="f-l27-02"></a>
 **Figura 27.2**
 
 ![Pannello dello switch SW1-UFFICIO: le porte da 1 a 6 sono blu, nella VLAN 10 dell'ufficio; le porte 11 e 12 arancioni, nella VLAN 20 del magazzino; la 22 grigio scuro, nella VLAN 99 di gestione; tutte le altre grigio chiaro, nella VLAN 1 predefinita.](../figure/L27/F-L27-02.svg)
@@ -425,7 +425,7 @@ Ora la risposta a **P-L27-01**: è la **D**. Il PC sulla Fa0/1 vuole raggiungere
 
 > **Nel mondo reale · La SVI di gestione vive in una VLAN.** In L25 hai dato a `SW1-UFFICIO` l'indirizzo `192.168.10.226/28` sull'interfaccia `Vlan99`. Ora sai che cosa vuol dire: lo switch ha una «presa» virtuale **dentro la VLAN 99**. La raggiungi da un dispositivo nella VLAN 99 o, dalla Parte V, attraverso un router. E l'interfaccia `Vlan99` è `up` solo se la VLAN 99 esiste e almeno una porta attiva la trasporta: adesso la tiene su la Fa0/22, con il portatile del tecnico. Se lo stacchi, nessuna porta accesa è più nella VLAN 99 e `show ip interface brief` mostra `up` / `down` (o `down` / `down`). Da L28 ci penserà anche un trunk.
 
-<a id="Q-L27-04"></a>
+<a id="q-l27-04"></a>
 **Ferma e prova · Q-L27-04** · *lettura di un output*
 
 Leggi l'estratto e rispondi: in quale VLAN è la porta, e in che stato è adesso?
@@ -459,7 +459,7 @@ Access Mode VLAN: 10 (UFFICIO)
 
 ---
 
-<a id="L27_6"></a>
+<a id="l27_6"></a>
 ## 27.6 Spostare, togliere, cancellare
 
 **Spostare una porta** da una VLAN all'altra è un solo comando: un nuovo `switchport access vlan` sostituisce il precedente. **Riportarla alla VLAN 1** si fa con `no switchport access vlan`.
@@ -470,7 +470,7 @@ La VLAN 1 e le 1002–1005, invece, non si cancellano: lo switch risponde con un
 
 > **Errore tipico · «Ho cancellato la VLAN e le porte sono morte».** Prima di cancellare una VLAN, sposta le sue porte. E se un collega lamenta una porta «che non fa passare niente» con il cavo buono e la porta non spenta, controlla con `show interfaces … switchport` che la sua VLAN esista ancora.
 
-<a id="CG-L27-01"></a>
+<a id="cg-l27-01"></a>
 **Caso guidato · CG-L27-01** · la porta che non compare
 
 Il venerdì il tecnico fa pulizia sul banco e cancella la VLAN 20 «tanto il magazzino avrà il suo switch». Il lunedì colleghi un PC di prova alla Fa0/11: il cavo è buono e la porta non è spenta, ma il PC non riesce a fare ping a PC-MAG2 sulla Fa0/12. Completa.
@@ -490,7 +490,7 @@ Il venerdì il tecnico fa pulizia sul banco e cancella la VLAN 20 «tanto il mag
 
 </details>
 
-<a id="Q-L27-05"></a>
+<a id="q-l27-05"></a>
 **Ferma e prova · Q-L27-05** · *vero o falso*
 
 «Dopo `no vlan 30`, le porte che erano nella VLAN 30 tornano automaticamente nella VLAN 1 e continuano a funzionare.»
@@ -504,10 +504,10 @@ Il venerdì il tecnico fa pulizia sul banco e cancella la VLAN 20 «tanto il mag
 
 ---
 
-<a id="L27_7"></a>
+<a id="l27_7"></a>
 ## 27.7 Laboratorio: le prime VLAN
 
-<a id="A-L27-01"></a>
+<a id="a-l27-01"></a>
 **Attività · A-L27-01** · due VLAN su `SW1-UFFICIO`
 
 Porta in Packet Tracer il banco di prova di ES-L27-01, partendo dallo switch che hai già configurato.
@@ -537,7 +537,7 @@ Se un ping continua a fallire quando dovrebbe funzionare, controlla nell'ordine:
 
 </details>
 
-<a id="A-L27-02"></a>
+<a id="a-l27-02"></a>
 **Attività · A-L27-02** · variante senza istruzioni
 
 Nel file `L27_vlan.pkt` aggiungi due PC di prova per l'officina (VLAN 30, rete `192.168.10.208/28`) sulle porte Fa0/13 e Fa0/14, con indirizzi a tua scelta nella rete giusta. Evita il primo host, che sarà il gateway, e `.210`, che il piano riserva alla stazione di diagnosi. Verifica con un comando che le porte siano nella VLAN 30 e con un ping che i due PC si parlino. Poi dimostra con un ping che **non** raggiungono i PC dell'ufficio.
@@ -551,7 +551,7 @@ Anche il laptop del tecnico, nella VLAN 99, resta separato da tutti: per la stes
 
 </details>
 
-<a id="CT-L27-01"></a>
+<a id="ct-l27-01"></a>
 **Caso tuo · CT-L27-01** · la palestra (caso inventato)
 
 La palestra «Corpo Libero» ha un solo switch a 24 porte e vuole tre gruppi: la reception (4 PC, una stampante), le telecamere (6) e i tornelli d'ingresso (2). Scegli tre numeri di VLAN e tre nomi, assegna gli intervalli di porte, scrivi i comandi completi a partire dal modo privilegiato e il comando con cui controlleresti il risultato. Che cosa faresti con le porte avanzate?
@@ -590,10 +590,10 @@ Cinque porte per la reception (4 PC e la stampante), sei per le telecamere, due 
 
 ---
 
-<a id="L27_8"></a>
+<a id="l27_8"></a>
 ## 27.8 Spiegalo con parole tue
 
-<a id="E-L27-01"></a>
+<a id="e-l27-01"></a>
 **Spiegalo con parole tue · E-L27-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, perché dopo la migrazione il tablet di Giorgio non vedrà più la stampante dell'ufficio, anche se saranno collegati allo stesso switch. Usa le parole VLAN, porta e router.
@@ -613,7 +613,7 @@ Spiega a Marta, in 5–7 righe, perché dopo la migrazione il tablet di Giorgio 
 
 ---
 
-<a id="L27_R2"></a>
+<a id="l27_r2"></a>
 ## Riepilogo
 
 - Una **VLAN** è un gruppo di porte che si comporta come uno switch separato: un **dominio di broadcast** suo, una tabella MAC sua. Fra due VLAN si passa solo con un apparato di **livello 3** (L36).
@@ -626,12 +626,12 @@ Spiega a Marta, in 5–7 righe, perché dopo la migrazione il tablet di Giorgio 
 
 ---
 
-<a id="L27_V"></a>
+<a id="l27_v"></a>
 ## 27.9 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L12, L20, L17 e L11. Annota la sicurezza, poi controlla nel paragrafo 27.10.
 
-<a id="V-L27-01"></a>
+<a id="v-l27-01"></a>
 ### V-L27-01 · scelta singola
 
 Che cosa fa uno switch con un broadcast entrato da una porta di accesso della VLAN 20?
@@ -641,7 +641,7 @@ Che cosa fa uno switch con un broadcast entrato da una porta di accesso della VL
 - **C.** Lo inonda solo sulle porte della VLAN 20, tranne quella di ingresso.
 - **D.** Lo scarta: i broadcast non attraversano le VLAN.
 
-<a id="V-L27-02"></a>
+<a id="v-l27-02"></a>
 ### V-L27-02 · scelta singola
 
 Quante VLAN sono utilizzabili, in teoria, con un VID di 12 bit?
@@ -651,7 +651,7 @@ Quante VLAN sono utilizzabili, in teoria, con un VID di 12 bit?
 - **C.** 1005
 - **D.** 1024
 
-<a id="V-L27-03"></a>
+<a id="v-l27-03"></a>
 ### V-L27-03 · trova l'errore
 
 Un collega vuole mettere la porta Fa0/8 nella VLAN 40 e scrive:
@@ -663,7 +663,7 @@ SW1-UFFICIO(config-vlan)# switchport access vlan 40
 
 Che cosa non va? Scrivi la sequenza giusta.
 
-<a id="V-L27-04"></a>
+<a id="v-l27-04"></a>
 ### V-L27-04 · lettura di un output
 
 In `show vlan brief` la riga della VLAN 20 è `20   MAGAZZINO   active   Fa0/11`. Hai configurato anche la Fa0/12 nella VLAN 20, e il suo cavo è scollegato. Che cosa puoi concludere dall'assenza della Fa0/12?
@@ -673,12 +673,12 @@ In `show vlan brief` la riga della VLAN 20 è `20   MAGAZZINO   active   Fa0/11`
 - **C.** Che la VLAN 20 è piena.
 - **D.** Che la Fa0/12 non è assegnata alla VLAN 20: forse il comando è finito su un'altra porta.
 
-<a id="V-L27-05"></a>
+<a id="v-l27-05"></a>
 ### V-L27-05 · vero o falso, con motivazione
 
 «Se due PC hanno indirizzi della stessa rete IP e sono collegati allo stesso switch, si parlano di sicuro.»
 
-<a id="V-L27-06"></a>
+<a id="v-l27-06"></a>
 ### V-L27-06 · scelta multipla
 
 Quali sono buoni motivi per usare le VLAN? Seleziona tutte le risposte corrette.
@@ -689,12 +689,12 @@ Quali sono buoni motivi per usare le VLAN? Seleziona tutte le risposte corrette.
 - **D.** Applicare regole diverse a gruppi diversi, per esempio agli ospiti.
 - **E.** Non dover più usare un router.
 
-<a id="V-L27-07"></a>
+<a id="v-l27-07"></a>
 ### V-L27-07 · scenario
 
 Dopo `no vlan 10` sullo switch, i PC dell'ufficio non comunicano più, nemmeno fra loro. Spiega perché e indica due modi di rimediare.
 
-<a id="V-L27-08"></a>
+<a id="v-l27-08"></a>
 ### V-L27-08 · abbinamento
 
 Abbina il comando a ciò che mostra.
@@ -705,7 +705,7 @@ Abbina il comando a ciò che mostra.
 | 2. `show interfaces fa0/3 switchport` | b. I MAC imparati, con la VLAN e la porta |
 | 3. `show mac address-table` | c. Le VLAN esistenti con nome, stato e porte di accesso |
 
-<a id="V-L27-09"></a>
+<a id="v-l27-09"></a>
 ### V-L27-09 · ripasso L12 · scelta singola
 
 Due switch senza VLAN sono collegati fra loro e a una sola porta di un router. Quanti domini di broadcast formano?
@@ -715,7 +715,7 @@ Due switch senza VLAN sono collegati fra loro e a una sola porta di un router. Q
 - **C.** Tre
 - **D.** Uno per ogni porta degli switch
 
-<a id="V-L27-10"></a>
+<a id="v-l27-10"></a>
 ### V-L27-10 · ripasso L20 · scelta singola
 
 Nell'esperimento di P-L27-01, quale messaggio del PC sulla Fa0/1 non arriva al PC sulla Fa0/11, facendo fallire il ping fin dall'inizio?
@@ -725,12 +725,12 @@ Nell'esperimento di P-L27-01, quale messaggio del PC sulla Fa0/1 non arriva al P
 - **C.** La richiesta ARP in broadcast.
 - **D.** Il ping stesso, perché ARP non serve fra PC della stessa rete.
 
-<a id="V-L27-11"></a>
+<a id="v-l27-11"></a>
 ### V-L27-11 · ripasso L17 · calcolo
 
 La VLAN 30 OFFICINA ha la rete `192.168.10.208/28`. Quanti host può avere, quale indirizzo è il broadcast, e `192.168.10.224` ne fa parte?
 
-<a id="V-L27-12"></a>
+<a id="v-l27-12"></a>
 ### V-L27-12 · ripasso L11 · scelta singola
 
 Un PC collegato a una porta di accesso della VLAN 10 manda un frame. Che cosa c'è nel campo Tipo del frame che esce dal PC, se trasporta un pacchetto IPv4?
@@ -742,10 +742,10 @@ Un PC collegato a una porta di accesso della VLAN 10 manda un frame. Che cosa c'
 
 ---
 
-<a id="L27_S"></a>
+<a id="l27_s"></a>
 ## 27.10 Soluzioni ragionate
 
-<a id="S-V-L27-01"></a>
+<a id="s-v-l27-01"></a>
 ### Soluzione V-L27-01
 
 **Risposta corretta: C.**
@@ -755,9 +755,9 @@ Un PC collegato a una porta di accesso della VLAN 10 manda un frame. Che cosa c'
 - **C.** Corretta.
 - **D.** Non li scarta: li inonda, ma solo dentro la loro VLAN.
 
-Rileggi [27.2](#L27_2).
+Rileggi [27.2](#l27_2).
 
-<a id="S-V-L27-02"></a>
+<a id="s-v-l27-02"></a>
 ### Soluzione V-L27-02
 
 **Risposta corretta: B.**
@@ -767,9 +767,9 @@ Rileggi [27.2](#L27_2).
 - **C.** 1005 è il limite dell'intervallo normale.
 - **D.** 1024 sarebbe 2^10: i bit del VID sono 12.
 
-Rileggi [27.3](#L27_3).
+Rileggi [27.3](#l27_3).
 
-<a id="S-V-L27-03"></a>
+<a id="s-v-l27-03"></a>
 ### Soluzione V-L27-03
 
 Il comando `switchport access vlan` è un comando **di interfaccia**, non del sottomodo della VLAN (lo switch lo rifiuta con un errore di comando non valido). Manca il passaggio nell'interfaccia, e manca `switchport mode access`:
@@ -783,9 +783,9 @@ SW1-UFFICIO(config-if)# switchport mode access
 SW1-UFFICIO(config-if)# switchport access vlan 40
 ```
 
-Rileggi [27.4](#L27_4).
+Rileggi [27.4](#l27_4).
 
-<a id="S-V-L27-04"></a>
+<a id="s-v-l27-04"></a>
 ### Soluzione V-L27-04
 
 **Risposta corretta: D.**
@@ -795,14 +795,14 @@ Rileggi [27.4](#L27_4).
 - **C.** Una VLAN non si «riempie»: non c'è un numero massimo di porte.
 - **D.** Corretta: se manca dalla riga, non è assegnata alla VLAN 20. La causa tipica: il comando è finito su un'altra porta, o non è mai stato dato. (Con il cavo collegato ci sarebbe anche un'altra possibilità: una porta che lavora come trunk non compare in `show vlan brief`, L28.) Controlla con `show interfaces fastEthernet 0/12 switchport`.
 
-Rileggi [27.5](#L27_5).
+Rileggi [27.5](#l27_5).
 
-<a id="S-V-L27-05"></a>
+<a id="s-v-l27-05"></a>
 ### Soluzione V-L27-05
 
 **Falso.** Se le loro porte sono in **VLAN diverse**, lo switch li tiene separati: la richiesta ARP non attraversa la VLAN e il ping fallisce. Stessa rete IP e stesso switch non bastano: serve anche la stessa VLAN. È l'esperimento di A-L27-01.
 
-<a id="S-V-L27-06"></a>
+<a id="s-v-l27-06"></a>
 ### Soluzione V-L27-06
 
 **Risposte corrette: A, B, D.**
@@ -813,19 +813,19 @@ Rileggi [27.5](#L27_5).
 - **D.** Corretta: per esempio, gli ospiti solo verso Internet.
 - **E.** Al contrario: per far parlare le VLAN fra loro **serve** un router (o uno switch di livello 3).
 
-Rileggi [27.2](#L27_2).
+Rileggi [27.2](#l27_2).
 
-<a id="S-V-L27-07"></a>
+<a id="s-v-l27-07"></a>
 ### Soluzione V-L27-07
 
-Le porte erano nella VLAN 10; cancellando la VLAN restano **assegnate** alla VLAN 10, che non esiste più, e diventano **inattive**: niente passa, neppure fra PC della stessa stanza. Rimedi: **ricreare** la VLAN 10 (`vlan 10`, `name UFFICIO`), e le porte riprendono a funzionare; oppure **spostare** le porte in un'altra VLAN esistente con `switchport access vlan`. Rileggi [27.6](#L27_6).
+Le porte erano nella VLAN 10; cancellando la VLAN restano **assegnate** alla VLAN 10, che non esiste più, e diventano **inattive**: niente passa, neppure fra PC della stessa stanza. Rimedi: **ricreare** la VLAN 10 (`vlan 10`, `name UFFICIO`), e le porte riprendono a funzionare; oppure **spostare** le porte in un'altra VLAN esistente con `switchport access vlan`. Rileggi [27.6](#l27_6).
 
-<a id="S-V-L27-08"></a>
+<a id="s-v-l27-08"></a>
 ### Soluzione V-L27-08
 
-**1–c, 2–a, 3–b.** Rileggi [27.5](#L27_5).
+**1–c, 2–a, 3–b.** Rileggi [27.5](#l27_5).
 
-<a id="S-V-L27-09"></a>
+<a id="s-v-l27-09"></a>
 ### Soluzione V-L27-09
 
 **Risposta corretta: A.**
@@ -835,9 +835,9 @@ Le porte erano nella VLAN 10; cancellando la VLAN restano **assegnate** alla VLA
 - **C.** Non ci sono tre confini.
 - **D.** Uno per porta è il dominio di **collisione**.
 
-Rileggi [12.6 in L12](L12_switch.md#L12_6).
+Rileggi [12.6 in L12](L12_switch.md#l12_6).
 
-<a id="S-V-L27-10"></a>
+<a id="s-v-l27-10"></a>
 ### Soluzione V-L27-10
 
 **Risposta corretta: C.**
@@ -847,14 +847,14 @@ Rileggi [12.6 in L12](L12_switch.md#L12_6).
 - **C.** Corretta: il PC deve prima scoprire il MAC con una richiesta ARP in broadcast, e il broadcast resta nella VLAN 10.
 - **D.** ARP serve proprio fra dispositivi della stessa rete.
 
-Rileggi [20.3 in L20](L20_arp.md#L20_3).
+Rileggi [20.3 in L20](L20_arp.md#l20_3).
 
-<a id="S-V-L27-11"></a>
+<a id="s-v-l27-11"></a>
 ### Soluzione V-L27-11
 
-Un `/28` lascia 4 bit per gli host: 2^4 − 2 = **14 host** (da `.209` a `.222`). Il broadcast è **`192.168.10.223`**. `192.168.10.224` **non** ne fa parte: è l'inizio del blocco successivo, la rete della gestione `192.168.10.224/28` (VLAN 99). Rileggi [17.4 in L17](L17_subnetting_3.md#L17_4).
+Un `/28` lascia 4 bit per gli host: 2^4 − 2 = **14 host** (da `.209` a `.222`). Il broadcast è **`192.168.10.223`**. `192.168.10.224` **non** ne fa parte: è l'inizio del blocco successivo, la rete della gestione `192.168.10.224/28` (VLAN 99). Rileggi [17.4 in L17](L17_subnetting_3.md#l17_4).
 
-<a id="S-V-L27-12"></a>
+<a id="s-v-l27-12"></a>
 ### Soluzione V-L27-12
 
 **Risposta corretta: B.**
@@ -864,11 +864,11 @@ Un `/28` lascia 4 bit per gli host: 2^4 − 2 = **14 host** (da `.209` a `.222`)
 - **C.** `0x0806` è ARP.
 - **D.** Il campo Tipo non contiene numeri di VLAN.
 
-Rileggi [11.3 in L11](L11_ethernet_frame_mac.md#L11_3).
+Rileggi [11.3 in L11](L11_ethernet_frame_mac.md#l11_3).
 
 ---
 
-<a id="L27_K"></a>
+<a id="l27_k"></a>
 ## 27.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -886,7 +886,7 @@ Rileggi [11.3 in L11](L11_ethernet_frame_mac.md#L11_3).
 
 ---
 
-<a id="L27_F"></a>
+<a id="l27_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.1Q-2022, *Bridges and Bridged Networks*: VLAN, VID di 12 bit, valori 0 e 4095 (FFF) riservati.

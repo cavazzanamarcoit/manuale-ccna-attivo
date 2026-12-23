@@ -1,4 +1,4 @@
-<a id="L31"></a>
+<a id="l31"></a>
 # Lezione 31 · Rapid PVST+ in pratica
 
 *Parte IV · Le mani sugli apparati*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L31_1"></a>
+<a id="l31_1"></a>
 ## 31.1 Il caso di oggi: la porta in err-disabled
 
 *Caso inventato.* Lo studio veterinario Mancini ha una piccola rete gestita da una ditta esterna: uno switch Cisco nell'armadio, una presa a muro per ogni postazione. Lunedì mattina il PC dell'accettazione non va in rete. Venerdì funzionava.
@@ -37,10 +37,10 @@ La `Fa0/5` è la porta della presa dell'accettazione. Lo switch l'ha **spenta da
 
 Sul banco di prova dell'Officina Rossi, intanto, ti aspetta il lavoro lasciato in sospeso in L30: SW3 è root per caso, e il collegamento da 1 Gbit/s fra ufficio e magazzino è in panchina. Oggi metti ordine in tutte e due le reti, con lo strumento che Cisco usa al posto del vecchio STP: **Rapid PVST+**.
 
-<a id="L31_P"></a>
+<a id="l31_p"></a>
 ### Prova a indovinare
 
-<a id="P-L31-01"></a>
+<a id="p-l31-01"></a>
 **Prova a indovinare · P-L31-01** · *previsione*
 
 Perché lo switch dello studio ha spento la `Fa0/5`?
@@ -50,7 +50,7 @@ Perché lo switch dello studio ha spento la `Fa0/5`?
 - **C.** Il piccolo switch è diventato root e lo switch dello studio si è arreso.
 - **D.** Il PC dell'accettazione ha chiesto troppi indirizzi.
 
-<a id="P-L31-02"></a>
+<a id="p-l31-02"></a>
 **Prova a indovinare · P-L31-02** · *previsione*
 
 Sul banco di prova SW3 è root con la priorità predefinita (32768). Su SW1 scrivi `spanning-tree vlan 10 root primary`. Quale priorità imposta il comando su SW1?
@@ -62,10 +62,10 @@ Sul banco di prova SW3 è root con la priorità predefinita (32768). Su SW1 scri
 
 Le risposte arriveranno nei paragrafi 31.6 e 31.4.
 
-<a id="L31_R"></a>
+<a id="l31_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L31-01"></a>
+<a id="r-l31-01"></a>
 **Controllo lampo · R-L31-01**
 
 Chi vince l'elezione della root? Che cosa si confronta per primo?
@@ -73,11 +73,11 @@ Chi vince l'elezione della root? Che cosa si confronta per primo?
 <details>
 <summary>Riscontro</summary>
 
-Il **bridge ID più basso**: prima la **priorità** (con la VLAN sommata), poi il MAC. Rileggi [30.4 in L30](L30_stp.md#L30_4).
+Il **bridge ID più basso**: prima la **priorità** (con la VLAN sommata), poi il MAC. Rileggi [30.4 in L30](L30_stp.md#l30_4).
 
 </details>
 
-<a id="R-L31-02"></a>
+<a id="r-l31-02"></a>
 **Controllo lampo · R-L31-02**
 
 Quante root port ha uno switch che non è root? E quante designated port ci sono su un collegamento?
@@ -85,11 +85,11 @@ Quante root port ha uno switch che non è root? E quante designated port ci sono
 <details>
 <summary>Riscontro</summary>
 
-**Una** root port per ogni switch non root; **una** designated port per collegamento. Le porte che non sono né l'una né l'altra vengono bloccate. Rileggi [30.6 in L30](L30_stp.md#L30_6).
+**Una** root port per ogni switch non root; **una** designated port per collegamento. Le porte che non sono né l'una né l'altra vengono bloccate. Rileggi [30.6 in L30](L30_stp.md#l30_6).
 
 </details>
 
-<a id="R-L31-03"></a>
+<a id="r-l31-03"></a>
 **Controllo lampo · R-L31-03**
 
 Nel vecchio STP, quanto aspetta una porta appena accesa prima di inoltrare, e perché?
@@ -97,20 +97,20 @@ Nel vecchio STP, quanto aspetta una porta appena accesa prima di inoltrare, e pe
 <details>
 <summary>Riscontro</summary>
 
-**30 secondi**: 15 in ascolto (*listening*) e 15 in apprendimento (*learning*), per non chiudere un anello e per riempire la tabella MAC. Rileggi [30.7 in L30](L30_stp.md#L30_7).
+**30 secondi**: 15 in ascolto (*listening*) e 15 in apprendimento (*learning*), per non chiudere un anello e per riempire la tabella MAC. Rileggi [30.7 in L30](L30_stp.md#l30_7).
 
 </details>
 
 ---
 
-<a id="L31_2"></a>
+<a id="l31_2"></a>
 ## 31.2 Da STP a Rapid STP: stessa idea, nomi nuovi
 
 Il vecchio STP ha un difetto: è **lento**. Trenta secondi per una porta nuova, fino a cinquanta dopo un guasto. Nel 2001 l'IEEE ha pubblicato il **Rapid Spanning Tree Protocol** (RSTP, 802.1w, oggi dentro lo standard 802.1Q). Cisco lo applica **per VLAN**, come faceva con PVST+: il risultato si chiama **Rapid PVST+**, ed è quello che chiede l'esame.
 
 Una buona notizia: **tutto il calcolo di L30 resta valido**. Stesso bridge ID, stessa elezione della root, stessi costi, stesse regole per root port e designated port, stessi spareggi. Cambiano tre cose: i nomi delle porte che non inoltrano, gli stati, e soprattutto il modo di passare all'inoltro.
 
-<a id="T-L31-01"></a>
+<a id="t-l31-01"></a>
 **Tabella 31.1 · T-L31-01** · i ruoli delle porte in Rapid STP
 
 | Ruolo | Negli output | Che cosa fa |
@@ -123,7 +123,7 @@ Una buona notizia: **tutto il calcolo di L30 resta valido**. Stesso bridge ID, s
 
 La porta bloccata del banco di prova, `Altn BLK`, è dunque una **alternate**: riceve le BPDU di un altro switch e sa già che, se la root port cade, toccherà a lei.
 
-<a id="T-L31-02"></a>
+<a id="t-l31-02"></a>
 **Tabella 31.2 · T-L31-02** · gli stati: da cinque a tre
 
 | Vecchio STP (802.1D) | Rapid STP | Inoltra? | Impara i MAC? |
@@ -142,7 +142,7 @@ Lo stato *discarding* riunisce i tre stati in cui la porta non fa niente per gli
 - **`Shr`**, condiviso (*shared*): half duplex, quindi forse un hub in mezzo. RSTP torna prudente, con i tempi del vecchio STP.
 - **`Edge`**, porta di bordo: verso un dispositivo finale, configurata con PortFast (31.5). Inoltra subito.
 
-<a id="Q-L31-01"></a>
+<a id="q-l31-01"></a>
 **Ferma e prova · Q-L31-01** · *scelta singola*
 
 In un output di Rapid PVST+ leggi `Gi0/2  Altn BLK 4  128.26  P2p`. Che cosa significa?
@@ -166,7 +166,7 @@ In un output di Rapid PVST+ leggi `Gi0/2  Altn BLK 4  128.26  P2p`. Che cosa sig
 
 ---
 
-<a id="L31_3"></a>
+<a id="l31_3"></a>
 ## 31.3 Perché è rapido
 
 RSTP non aspetta i timer: **si mette d'accordo**. Quattro meccanismi.
@@ -179,7 +179,7 @@ RSTP non aspetta i timer: **si mette d'accordo**. Quattro meccanismi.
 
 **4. Le porte edge non aspettano.** Una porta verso un PC non può chiudere un anello: con PortFast inoltra appena si accende, e la sua accensione non scatena ricalcoli né svuotamenti delle tabelle MAC.
 
-<a id="F-L31-01"></a>
+<a id="f-l31-01"></a>
 **Figura 31.1**
 
 ![Quando si accende un collegamento fra due switch, la porta designated a monte invia una proposta. Lo switch a valle mette temporaneamente in stato di scarto le sue porte verso altri switch, lasciando attive quelle verso i PC, e risponde con un accordo. La porta a monte inizia subito a inoltrare, e lo scambio si ripete verso valle. Tutto avviene in pochi millisecondi invece dei 30 secondi del vecchio STP.](../figure/L31/F-L31-01.svg)
@@ -188,7 +188,7 @@ Proposta e accordo: la porta a monte propone, lo switch a valle sincronizza le s
 
 > **Sotto il cofano · Quando l'altro parla la lingua vecchia.** Se su una porta arrivano BPDU del vecchio 802.1D, RSTP le riconosce e su quella porta torna al comportamento e ai tempi del vecchio STP. Funziona, ma è lento: per questo conviene che **tutti** gli switch della rete usino Rapid PVST+.
 
-<a id="Q-L31-02"></a>
+<a id="q-l31-02"></a>
 **Ferma e prova · Q-L31-02** · *scelta multipla (più risposte giuste)*
 
 Quali fra questi sono motivi per cui Rapid STP converge più in fretta? Seleziona tutte le risposte corrette.
@@ -214,7 +214,7 @@ Quali fra questi sono motivi per cui Rapid STP converge più in fretta? Selezion
 
 ---
 
-<a id="L31_4"></a>
+<a id="l31_4"></a>
 ## 31.4 Scegliere la root
 
 Torniamo al banco di prova. Prima di tutto, porta i tre switch in Rapid PVST+. Su **ciascuno**:
@@ -268,7 +268,7 @@ SW1-UFFICIO(config)# spanning-tree vlan 10 priority 10000
   32768 36864 40960 45056 49152 53248 57344 61440
 ```
 
-<a id="ES-L31-01"></a>
+<a id="es-l31-01"></a>
 **Esempio svolto · ES-L31-01** · il nuovo albero del banco di prova
 
 Dopo i comandi, nella VLAN 10: SW1 ha 24576 + 10 = **24586**, SW2 ha 28672 + 10 = **28682**, SW3 resta a **32778**. Root: **SW1**. I calcoli sono quelli di CG-L30-01: SW2 sceglie `Gi0/1` (costo 4), SW3 sceglie `Gi0/1` (costo 19); sul collegamento SW2–SW3 vince SW2 (annuncia 4 contro 19), e si blocca la **`Gi0/2` di SW3**. Ecco SW3:
@@ -313,7 +313,7 @@ La riga `protocol rstp` conferma Rapid PVST+. Il collegamento da 1 Gbit/s inoltr
 
 > **Nel mondo reale · Due root per dividere il carico.** In reti più grandi si sfrutta proprio l'albero per VLAN: uno switch è root primaria delle VLAN pari e secondaria delle dispari, l'altro il contrario. Così ogni collegamento ridondante lavora per metà delle VLAN invece di stare fermo. Nell'officina, con un solo collegamento veloce, non serve.
 
-<a id="CG-L31-01"></a>
+<a id="cg-l31-01"></a>
 **Caso guidato · CG-L31-01** · se si guasta SW1
 
 Una notte SW1 si spegne. Completa, per la VLAN 10.
@@ -337,7 +337,7 @@ Una notte SW1 si spegne. Completa, per la VLAN 10.
 
 ---
 
-<a id="L31_5"></a>
+<a id="l31_5"></a>
 ## 31.5 PortFast: le porte di bordo
 
 Una porta verso un PC, una stampante o un telefono non può creare un anello: dall'altra parte c'è un solo dispositivo, che non inoltra frame di altri. Farla aspettare è solo una seccatura, e a volte un guasto: un PC che si accende e chiede l'indirizzo con DHCP (L43) prima che la porta inoltri può non ottenere risposta.
@@ -371,7 +371,7 @@ Altri modi di scriverlo:
 
 **E se qualcuno collega uno switch a una porta edge?** In RSTP, una porta edge che riceve una BPDU **perde** lo stato edge e torna una porta normale: STP la tratta come un collegamento fra switch. È una protezione, ma lascia comunque entrare nella rete uno switch che nessuno ha previsto. Per questo PortFast va sempre insieme a BPDU Guard.
 
-<a id="Q-L31-03"></a>
+<a id="q-l31-03"></a>
 **Ferma e prova · Q-L31-03** · *scelta multipla (più risposte giuste)*
 
 Su quali porte di SW2-MAGAZZINO ha senso PortFast? Seleziona tutte le risposte corrette.
@@ -397,7 +397,7 @@ Su quali porte di SW2-MAGAZZINO ha senso PortFast? Seleziona tutte le risposte c
 
 ---
 
-<a id="L31_6"></a>
+<a id="l31_6"></a>
 ## 31.6 BPDU Guard e la porta in err-disabled
 
 **BPDU Guard** è una regola semplicissima: «su questa porta non deve **mai** arrivare una BPDU; se ne arriva una, **spegni la porta**». Lo switch la mette in uno stato speciale, **err-disabled** (disabilitata per errore): la porta è spenta come se avessi scritto `shutdown`, ma l'ha spenta lo switch, e lo registra nel log.
@@ -414,7 +414,7 @@ SW1-UFFICIO(config)# spanning-tree portfast bpduguard default
 
 Ecco la risposta a **P-L31-01**: è la **B**. Lo switch usato dell'assistente, come ogni switch gestito con STP attivo, ha mandato BPDU sulla porta; la `Fa0/5` dello studio aveva BPDU Guard, e si è spenta al primo messaggio. Il cavo (**A**) era sano: se una BPDU è arrivata, e il log lo dice, il cavo funzionava. La spia si è spenta dopo, perché lo switch ha chiuso la porta. Il piccolo switch non è diventato root (**C**): BPDU Guard spegne la porta **prima** che qualunque BPDU venga considerata, qualunque cosa contenga. E il DHCP (**D**) non c'entra: la porta si è spenta prima ancora che il PC chiedesse un indirizzo.
 
-<a id="ES-L31-02"></a>
+<a id="es-l31-02"></a>
 **Esempio svolto · ES-L31-02** · rimettere in funzione l'accettazione
 
 **1. Trovare le porte in err-disabled.**
@@ -453,7 +453,7 @@ Con questi comandi, 300 secondi dopo lo spegnimento (il valore predefinito dell'
 
 > **Nel mondo reale · BPDU Filter.** Esiste anche un *BPDU Filter*. Configurato sulla singola porta, non la spegne: **ignora** le BPDU in arrivo e non ne manda. Attivato in modo globale, vale per le porte con PortFast ed è più prudente: se arriva una BPDU, su quella porta il filtro si disattiva e STP torna a lavorare. Usato male, soprattutto sulla singola porta, toglie a STP gli occhi proprio dove servirebbero, e un cavo sbagliato crea un anello. Non è fra gli obiettivi dell'esame v2.0; se lo incontri, chiediti sempre perché è lì.
 
-<a id="Q-L31-04"></a>
+<a id="q-l31-04"></a>
 **Ferma e prova · Q-L31-04** · *scelta singola*
 
 Hai scollegato lo switch abusivo. Che cosa fai perché la porta err-disabled torni a funzionare subito?
@@ -477,7 +477,7 @@ Hai scollegato lo switch abusivo. Che cosa fai perché la porta err-disabled tor
 
 ---
 
-<a id="L31_7"></a>
+<a id="l31_7"></a>
 ## 31.7 Root guard e loop guard
 
 BPDU Guard protegge le porte verso i dispositivi. Le altre due guardie proteggono le porte **fra switch**, dove le BPDU devono arrivare, ma solo di un certo tipo.
@@ -535,7 +535,7 @@ Oppure, per tutte le porte punto-punto dello switch: `spanning-tree loopguard de
 
 Root guard e loop guard **non** si mettono insieme sulla stessa porta: la prima va dove lo switch è designated, la seconda dove non lo è.
 
-<a id="T-L31-03"></a>
+<a id="t-l31-03"></a>
 **Tabella 31.3 · T-L31-03** · PortFast e le tre guardie
 
 | Funzione | Dove | Che cosa fa | Stato in caso di intervento | Come si torna normali |
@@ -545,7 +545,7 @@ Root guard e loop guard **non** si mettono insieme sulla stessa porta: la prima 
 | **Root guard** | porte designated dietro cui la root non deve trovarsi, **nemmeno** se si rompe un cavo | rifiuta BPDU migliori | **root-inconsistent** | da sola, quando le BPDU migliori cessano |
 | **Loop guard** | porte root e alternate fra switch | impedisce l'inoltro se le BPDU spariscono | **loop-inconsistent** | da sola, quando le BPDU tornano |
 
-<a id="F-L31-02"></a>
+<a id="f-l31-02"></a>
 **Figura 31.2**
 
 ![Mappa delle protezioni STP sul banco di prova. Le porte verso i PC e l'etichettatrice hanno PortFast e BPDU Guard. Le porte di SW1 e SW2 verso lo switch di accesso SW3 hanno root guard; quella di SW2 è anche la sua strada di riserva verso la root, quindi la guardia si mette solo dopo aver raddoppiato il collegamento con SW1. Le due porte di SW3 verso SW1 e SW2 hanno loop guard.](../figure/L31/F-L31-02.svg)
@@ -556,7 +556,7 @@ Dove va ogni protezione sul banco di prova: PortFast e BPDU Guard verso i dispos
 
 > **All'esame · Quattro parole da non confondere.** *err-disabled* è solo di BPDU Guard (fra queste funzioni) e richiede un intervento; *root-inconsistent* e *loop-inconsistent* si risolvono da sole. PortFast non protegge niente: accelera.
 
-<a id="Q-L31-05"></a>
+<a id="q-l31-05"></a>
 **Ferma e prova · Q-L31-05** · *abbinamento*
 
 Abbina il problema alla funzione che lo previene.
@@ -577,10 +577,10 @@ Abbina il problema alla funzione che lo previene.
 
 ---
 
-<a id="L31_8"></a>
+<a id="l31_8"></a>
 ## 31.8 Rapid PVST+ nel laboratorio
 
-<a id="A-L31-01"></a>
+<a id="a-l31-01"></a>
 **Attività · A-L31-01** · root, PortFast e BPDU Guard sul banco di prova
 
 Apri `L30_triangolo.pkt`.
@@ -605,7 +605,7 @@ Apri `L30_triangolo.pkt`.
 
 </details>
 
-<a id="A-L31-02"></a>
+<a id="a-l31-02"></a>
 **Attività · A-L31-02** · variante senza istruzioni: la root abusiva e la root guard
 
 Su una copia del file (`L31_guardie.pkt`): metti root guard sulle porte di SW1 e di SW2 verso SW3. Poi simula l'errore di un collega abbassando a 0 la priorità di SW3 per la VLAN 10. Che cosa succede alla root della VLAN 10? Che cosa mostra SW1 sulla porta? Che cosa succede quando rimetti a posto la priorità di SW3 (`no spanning-tree vlan 10 priority 0`)? Poi, con le guardie ancora attive, stacca il cavo SW1–SW2: un PC di SW2 nella VLAN 10 (aggiungilo, se manca) raggiunge `PC-UFF2`? Togli la guardia solo su SW2 (`no spanning-tree guard root`) e riprova. Infine ricollega il cavo, ripeti l'errore di priorità **senza** nessuna root guard e confronta.
@@ -621,7 +621,7 @@ Senza nessuna root guard, con la priorità 0: SW3 diventa root della VLAN 10 e l
 
 </details>
 
-<a id="CT-L31-01"></a>
+<a id="ct-l31-01"></a>
 **Caso tuo · CT-L31-01** · le protezioni di SW2-MAGAZZINO
 
 Per ciascuna porta di SW2 decidi che cosa configurare fra PortFast, BPDU Guard, root guard e loop guard, e motiva in una riga.
@@ -643,10 +643,10 @@ Una buona risposta si chiede sempre: «da questa porta possono arrivare BPDU? Po
 
 ---
 
-<a id="L31_9"></a>
+<a id="l31_9"></a>
 ## 31.9 Spiegalo con parole tue
 
-<a id="E-L31-01"></a>
+<a id="e-l31-01"></a>
 **Spiegalo con parole tue · E-L31-01** · *risposta aperta*
 
 Scrivi il messaggio, 5–7 righe, che il tecnico della ditta manda all'assistente dello studio Mancini: che cosa è successo lunedì, perché lo switch ha «fatto apposta» a spegnere la presa, e che cosa fare la prossima volta. Niente sigle senza spiegazione.
@@ -666,7 +666,7 @@ Scrivi il messaggio, 5–7 righe, che il tecnico della ditta manda all'assistent
 
 ---
 
-<a id="L31_R2"></a>
+<a id="l31_r2"></a>
 ## Riepilogo
 
 - **Rapid PVST+** = RSTP (802.1w) per VLAN. Calcoli identici a STP: bridge ID, root, costi, root port, designated port. Si attiva con `spanning-tree mode rapid-pvst`.
@@ -678,12 +678,12 @@ Scrivi il messaggio, 5–7 righe, che il tecnico della ditta manda all'assistent
 
 ---
 
-<a id="L31_V"></a>
+<a id="l31_v"></a>
 ## 31.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L30, L27 e L28. Annota la sicurezza, poi controlla nel paragrafo 31.11.
 
-<a id="V-L31-01"></a>
+<a id="v-l31-01"></a>
 ### V-L31-01 · scelta singola
 
 Quale ruolo RSTP indica una porta che ha già una strada diversa verso la root, pronta a sostituire la root port?
@@ -693,7 +693,7 @@ Quale ruolo RSTP indica una porta che ha già una strada diversa verso la root, 
 - **C.** Alternate
 - **D.** Edge
 
-<a id="V-L31-02"></a>
+<a id="v-l31-02"></a>
 ### V-L31-02 · abbinamento
 
 Abbina lo stato del vecchio STP allo stato di RSTP.
@@ -705,12 +705,12 @@ Abbina lo stato del vecchio STP allo stato di RSTP.
 | 3. *learning* | c. *discarding* |
 | 4. *forwarding* | |
 
-<a id="V-L31-03"></a>
+<a id="v-l31-03"></a>
 ### V-L31-03 · calcolo
 
 Nella VLAN 20 la root attuale ha priorità impostata 8192. Su un altro switch scrivi `spanning-tree vlan 20 root primary`. Quale priorità imposta? Quale numero vedrai come priorità del bridge ID in `show spanning-tree vlan 20`?
 
-<a id="V-L31-04"></a>
+<a id="v-l31-04"></a>
 ### V-L31-04 · trova l'errore
 
 Un collega vuole fare di SW2 la root della VLAN 30 e scrive:
@@ -721,7 +721,7 @@ SW2-MAGAZZINO(config)# spanning-tree vlan 30 priority 20000
 
 Che cosa risponde IOS? Correggi il comando con un valore che renda SW2 root, sapendo che SW1 ha 24576.
 
-<a id="V-L31-05"></a>
+<a id="v-l31-05"></a>
 ### V-L31-05 · lettura di un output
 
 *Caso inventato.* Dallo switch di una ditta:
@@ -735,12 +735,12 @@ Fa0/12    SALA-RIUNIONI      err-disabled bpduguard
 
 Che cosa è successo alla `Fa0/12`, con ogni probabilità? Quali due passi fai per rimetterla in funzione?
 
-<a id="V-L31-06"></a>
+<a id="v-l31-06"></a>
 ### V-L31-06 · vero o falso, con motivazione
 
 «Una porta in root-inconsistent va riattivata a mano con `shutdown` e `no shutdown`.»
 
-<a id="V-L31-07"></a>
+<a id="v-l31-07"></a>
 ### V-L31-07 · scelta singola
 
 Dove ha senso loop guard?
@@ -750,12 +750,12 @@ Dove ha senso loop guard?
 - **C.** Su tutte le porte della root.
 - **D.** Sulle porte root e alternate fra switch.
 
-<a id="V-L31-08"></a>
+<a id="v-l31-08"></a>
 ### V-L31-08 · scenario
 
 Sul banco di prova, con SW1 root e SW2 secondaria e **senza** le guardie di 31.7, si stacca il cavo SW1–SW2. Chi è root adesso? Quale porta usa SW2 per raggiungerla, e con quale costo? Che cosa succede alla `Gi0/2` di SW3?
 
-<a id="V-L31-09"></a>
+<a id="v-l31-09"></a>
 ### V-L31-09 · ripasso L30 · scelta singola
 
 Due switch hanno priorità uguali. Chi diventa root?
@@ -765,12 +765,12 @@ Due switch hanno priorità uguali. Chi diventa root?
 - **C.** Quello acceso per primo.
 - **D.** Quello con il MAC più alto.
 
-<a id="V-L31-10"></a>
+<a id="v-l31-10"></a>
 ### V-L31-10 · ripasso L30 · calcolo
 
 Con i costi corti, uno switch ha due strade verso la root: la prima esce da una porta a 1 Gbit/s e poi da altre due porte a 1 Gbit/s, sugli switch successivi; la seconda esce da una porta a 100 Mbit/s collegata direttamente alla root. Quale vince, e con quali costi?
 
-<a id="V-L31-11"></a>
+<a id="v-l31-11"></a>
 ### V-L31-11 · ripasso L27 · scelta singola
 
 Quale coppia di comandi mette la `Fa0/1` in accesso nella VLAN 10?
@@ -780,17 +780,17 @@ Quale coppia di comandi mette la `Fa0/1` in accesso nella VLAN 10?
 - **C.** `vlan 10` e `name UFFICIO`
 - **D.** `switchport mode access` e `spanning-tree vlan 10`
 
-<a id="V-L31-12"></a>
+<a id="v-l31-12"></a>
 ### V-L31-12 · ripasso L28 · scenario
 
 Perché PortFast non va configurato sui trunk fra SW1, SW2 e SW3? E in quale caso particolare un trunk può avere `spanning-tree portfast trunk`?
 
 ---
 
-<a id="L31_S"></a>
+<a id="l31_s"></a>
 ## 31.11 Soluzioni ragionate
 
-<a id="S-V-L31-01"></a>
+<a id="s-v-l31-01"></a>
 ### Soluzione V-L31-01
 
 **Risposta corretta: C.**
@@ -800,32 +800,32 @@ Perché PortFast non va configurato sui trunk fra SW1, SW2 e SW3? E in quale cas
 - **C.** Corretta.
 - **D.** Edge è il tipo di una porta verso un dispositivo finale, non un ruolo di riserva.
 
-<a id="S-V-L31-02"></a>
+<a id="s-v-l31-02"></a>
 ### Soluzione V-L31-02
 
-**1–c, 2–c, 3–b, 4–a.** *Blocking* e *listening* confluiscono in *discarding* (con *disabled*). Rileggi [31.2](#L31_2).
+**1–c, 2–c, 3–b, 4–a.** *Blocking* e *listening* confluiscono in *discarding* (con *disabled*). Rileggi [31.2](#l31_2).
 
-<a id="S-V-L31-03"></a>
+<a id="s-v-l31-03"></a>
 ### Soluzione V-L31-03
 
-La root ha 8192, meno di 24576: la macro imposta **4096 in meno**, cioè **4096**. In `show spanning-tree vlan 20` vedrai **4116** (4096 + 20). Rileggi [31.4](#L31_4).
+La root ha 8192, meno di 24576: la macro imposta **4096 in meno**, cioè **4096**. In `show spanning-tree vlan 20` vedrai **4116** (4096 + 20). Rileggi [31.4](#l31_4).
 
-<a id="S-V-L31-04"></a>
+<a id="s-v-l31-04"></a>
 ### Soluzione V-L31-04
 
 IOS rifiuta il comando: la priorità va a passi di 4096, e 20000 non è un multiplo di 4096. Per battere SW1 (24576) serve un valore più basso e ammesso: **`spanning-tree vlan 30 priority 20480`** (o meno: 16384, 12288…). In alternativa, `spanning-tree vlan 30 root primary` farebbe il calcolo da solo e imposterebbe proprio 20480.
 
-<a id="S-V-L31-05"></a>
+<a id="s-v-l31-05"></a>
 ### Soluzione V-L31-05
 
-Sulla `Fa0/12`, porta con BPDU Guard, è arrivata una **BPDU**: qualcuno ha collegato uno switch alla presa della sala riunioni (o un cavo ha creato un anello con un'altra presa). Passi: **1.** trovare e togliere la causa; **2.** `shutdown` e `no shutdown` sulla porta (oppure aspettare `errdisable recovery`, se configurato). Rileggi [31.6](#L31_6).
+Sulla `Fa0/12`, porta con BPDU Guard, è arrivata una **BPDU**: qualcuno ha collegato uno switch alla presa della sala riunioni (o un cavo ha creato un anello con un'altra presa). Passi: **1.** trovare e togliere la causa; **2.** `shutdown` e `no shutdown` sulla porta (oppure aspettare `errdisable recovery`, se configurato). Rileggi [31.6](#l31_6).
 
-<a id="S-V-L31-06"></a>
+<a id="s-v-l31-06"></a>
 ### Soluzione V-L31-06
 
-**Falso.** Root-inconsistent è lo stato della **root guard**: la porta torna a funzionare **da sola** quando smettono di arrivare le BPDU migliori. Lo spegnimento manuale serve per l'**err-disabled** di BPDU Guard. Rileggi [31.7](#L31_7).
+**Falso.** Root-inconsistent è lo stato della **root guard**: la porta torna a funzionare **da sola** quando smettono di arrivare le BPDU migliori. Lo spegnimento manuale serve per l'**err-disabled** di BPDU Guard. Rileggi [31.7](#l31_7).
 
-<a id="S-V-L31-07"></a>
+<a id="s-v-l31-07"></a>
 ### Soluzione V-L31-07
 
 **Risposta corretta: D.**
@@ -835,12 +835,12 @@ Sulla `Fa0/12`, porta con BPDU Guard, è arrivata una **BPDU**: qualcuno ha coll
 - **C.** Le porte della root sono tutte designated: mandano BPDU, non le aspettano.
 - **D.** Corretta: sono le porte che **ricevono** BPDU e che non devono mettersi a inoltrare se spariscono.
 
-<a id="S-V-L31-08"></a>
+<a id="s-v-l31-08"></a>
 ### Soluzione V-L31-08
 
-La root **resta SW1**: si è rotto un cavo, non lo switch. SW2 perde la root port `Gi0/1` e deve raggiungere SW1 passando da SW3: la sua `Fa0/23` diventa **root port**, costo 19 + 19 = **38**. La `Gi0/2` di SW3, che era alternate, diventa **designated** verso SW2 e passa all'inoltro: il cavo di sicurezza fa il suo lavoro. Con la root guard sulla `Fa0/23` di SW2, invece, quella porta andrebbe in root-inconsistent e il magazzino resterebbe isolato: è il prezzo spiegato in 31.7. Rileggi [31.3](#L31_3) e [31.7](#L31_7).
+La root **resta SW1**: si è rotto un cavo, non lo switch. SW2 perde la root port `Gi0/1` e deve raggiungere SW1 passando da SW3: la sua `Fa0/23` diventa **root port**, costo 19 + 19 = **38**. La `Gi0/2` di SW3, che era alternate, diventa **designated** verso SW2 e passa all'inoltro: il cavo di sicurezza fa il suo lavoro. Con la root guard sulla `Fa0/23` di SW2, invece, quella porta andrebbe in root-inconsistent e il magazzino resterebbe isolato: è il prezzo spiegato in 31.7. Rileggi [31.3](#l31_3) e [31.7](#l31_7).
 
-<a id="S-V-L31-09"></a>
+<a id="s-v-l31-09"></a>
 ### Soluzione V-L31-09
 
 **Risposta corretta: B.**
@@ -850,14 +850,14 @@ La root **resta SW1**: si è rotto un cavo, non lo switch. SW2 perde la root por
 - **C.** L'ordine di accensione non conta: chi arriva dopo con un BID migliore prende il posto.
 - **D.** Vince il più basso, non il più alto.
 
-Rileggi [30.4 in L30](L30_stp.md#L30_4).
+Rileggi [30.4 in L30](L30_stp.md#l30_4).
 
-<a id="S-V-L31-10"></a>
+<a id="s-v-l31-10"></a>
 ### Soluzione V-L31-10
 
-Prima strada: 4 + 4 + 4 = **12**. Seconda: **19**. Vince la **prima**, anche se passa da più switch: conta la somma dei costi, non il numero dei salti. Rileggi [30.5 in L30](L30_stp.md#L30_5).
+Prima strada: 4 + 4 + 4 = **12**. Seconda: **19**. Vince la **prima**, anche se passa da più switch: conta la somma dei costi, non il numero dei salti. Rileggi [30.5 in L30](L30_stp.md#l30_5).
 
-<a id="S-V-L31-11"></a>
+<a id="s-v-l31-11"></a>
 ### Soluzione V-L31-11
 
 **Risposta corretta: A.**
@@ -867,16 +867,16 @@ Prima strada: 4 + 4 + 4 = **12**. Seconda: **19**. Vince la **prima**, anche se 
 - **C.** Creano e nominano la VLAN, ma non le assegnano nessuna porta.
 - **D.** Il primo è giusto; `spanning-tree vlan 10` riguarda STP, non l'assegnazione della porta.
 
-Rileggi [27.4 in L27](L27_vlan.md#L27_4).
+Rileggi [27.4 in L27](L27_vlan.md#l27_4).
 
-<a id="S-V-L31-12"></a>
+<a id="s-v-l31-12"></a>
 ### Soluzione V-L31-12
 
-Perché dall'altra parte c'è uno **switch**: una porta che inoltra subito potrebbe chiudere un anello prima che STP se ne accorga. `spanning-tree portfast trunk` si usa solo quando il trunk porta a un **host** con più VLAN, per esempio un server di virtualizzazione (L29), che non inoltra frame fra le sue porte come uno switch. Rileggi [28.2 in L28](L28_trunk.md#L28_2) e [31.5](#L31_5).
+Perché dall'altra parte c'è uno **switch**: una porta che inoltra subito potrebbe chiudere un anello prima che STP se ne accorga. `spanning-tree portfast trunk` si usa solo quando il trunk porta a un **host** con più VLAN, per esempio un server di virtualizzazione (L29), che non inoltra frame fra le sue porte come uno switch. Rileggi [28.2 in L28](L28_trunk.md#l28_2) e [31.5](#l31_5).
 
 ---
 
-<a id="L31_K"></a>
+<a id="l31_k"></a>
 ## 31.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -894,7 +894,7 @@ Perché dall'altra parte c'è uno **switch**: una porta che inoltra subito potre
 
 ---
 
-<a id="L31_F"></a>
+<a id="l31_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.1w-2001 (RSTP), oggi in IEEE Std 802.1Q-2022, clausola 13: ruoli, stati, proposta/accordo.

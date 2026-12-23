@@ -1,4 +1,4 @@
-<a id="L55"></a>
+<a id="l55"></a>
 # Lezione 55 · ACL standard
 
 *Parte VIII · Difendere la rete*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore, laboratorio compreso. La pausa naturale è dopo il paragrafo 55.5. |
 | **Ti serve** | Quaderno per le wildcard e Packet Tracer per il laboratorio 55.9. |
-| **Prima di questa lezione** | [L34 Come decide un router](L34_router_decide.md#L34) e [L53 Pensare la sicurezza](L53_sicurezza_concetti.md#L53) (segmentazione). Ti aiutano anche [L36](L36_inter_vlan.md#L36) (sottointerfacce) e [45.5 in L45](L45_nat.md#L45_5) (la prima ACL che hai scritto). |
+| **Prima di questa lezione** | [L34 Come decide un router](L34_router_decide.md#l34) e [L53 Pensare la sicurezza](L53_sicurezza_concetti.md#l53) (segmentazione). Ti aiutano anche [L36](L36_inter_vlan.md#l36) (sottointerfacce) e [45.5 in L45](L45_nat.md#l45_5) (la prima ACL che hai scritto). |
 | **Esame CCNA v2.0** | 4.6: configurare e verificare le ACL IPv4. Qui le **standard**; le estese sono in L56. |
 
 **Alla fine di questa lezione saprai:**
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L55_1"></a>
+<a id="l55_1"></a>
 ## 55.1 Il problema di oggi: il magazzino non deve vedere l'amministrazione
 
 Venerdì pomeriggio, seconda tappa del piano di Marta (L53). Nella prova di ricognizione, un tablet del magazzino arrivava ovunque: PC dell'ufficio, stampante, server. Le VLAN separano le reti, ma il router le ricollega **senza condizioni**.
@@ -45,10 +45,10 @@ Ecco i dati, che conosci già:
 
 Il tecnico ti lascia la tastiera: «Il punto giusto è il router, perché fra le due VLAN si passa solo da lì. Cominciamo dallo strumento più semplice: una **ACL standard**».
 
-<a id="L55_P"></a>
+<a id="l55_p"></a>
 ### Prova a indovinare
 
-<a id="P-L55-01"></a>
+<a id="p-l55-01"></a>
 **Prova a indovinare · P-L55-01** · *previsione*
 
 Una ACL ha due righe: la prima **permette** la rete del magazzino, la seconda **nega** il tablet `.195`. Arriva un pacchetto dal tablet. Che cosa succede?
@@ -58,7 +58,7 @@ Una ACL ha due righe: la prima **permette** la rete del magazzino, la seconda **
 - **C.** È scartato: vince la riga più precisa, come nella tabella di routing.
 - **D.** È scartato: un `deny` vince sempre su un `permit`.
 
-<a id="P-L55-02"></a>
+<a id="p-l55-02"></a>
 **Prova a indovinare · P-L55-02** · *previsione*
 
 Il router scarta tutto ciò che **dal magazzino** va verso l'ufficio. Il server del gestionale, in ufficio, apre una connessione TCP verso l'etichettatrice, in magazzino. Le etichette escono?
@@ -70,10 +70,10 @@ Il router scarta tutto ciò che **dal magazzino** va verso l'ufficio. Il server 
 
 Le risposte arriveranno nei paragrafi 55.2 e 55.6.
 
-<a id="L55_R"></a>
+<a id="l55_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L55-01"></a>
+<a id="r-l55-01"></a>
 **Controllo lampo · R-L55-01**
 
 Quali sono la maschera, il primo e l'ultimo indirizzo del blocco `192.168.10.192/28`?
@@ -81,11 +81,11 @@ Quali sono la maschera, il primo e l'ultimo indirizzo del blocco `192.168.10.192
 <details>
 <summary>Riscontro</summary>
 
-Maschera `255.255.255.240`; blocco da **16** indirizzi, da `192.168.10.192` a `192.168.10.207`. Rileggi [15.2.1 in L15](L15_subnetting_1.md#L15_2_1) e [15.6](L15_subnetting_1.md#L15_6).
+Maschera `255.255.255.240`; blocco da **16** indirizzi, da `192.168.10.192` a `192.168.10.207`. Rileggi [15.2.1 in L15](L15_subnetting_1.md#l15_2_1) e [15.6](L15_subnetting_1.md#l15_6).
 
 </details>
 
-<a id="R-L55-02"></a>
+<a id="r-l55-02"></a>
 **Controllo lampo · R-L55-02**
 
 Per scegliere dove mandare un pacchetto, quale indirizzo guarda il router: l'origine o la destinazione?
@@ -93,11 +93,11 @@ Per scegliere dove mandare un pacchetto, quale indirizzo guarda il router: l'ori
 <details>
 <summary>Riscontro</summary>
 
-La **destinazione**, cercata nella tabella di routing. Tienilo a mente: la ACL standard di oggi guarda **l'altro** indirizzo. Rileggi [34.2 in L34](L34_router_decide.md#L34_2).
+La **destinazione**, cercata nella tabella di routing. Tienilo a mente: la ACL standard di oggi guarda **l'altro** indirizzo. Rileggi [34.2 in L34](L34_router_decide.md#l34_2).
 
 </details>
 
-<a id="R-L55-03"></a>
+<a id="r-l55-03"></a>
 **Controllo lampo · R-L55-03**
 
 Un tablet della VLAN 20 scrive al server della VLAN 10. Da quale sottointerfaccia di `R1-OFFICINA` entra il pacchetto, e da quale esce?
@@ -105,13 +105,13 @@ Un tablet della VLAN 20 scrive al server della VLAN 10. Da quale sottointerfacci
 <details>
 <summary>Riscontro</summary>
 
-Entra da `G0/0/1.20` ed esce da `G0/0/1.10`, anche se il cavo è lo stesso. Rileggi [36.3 in L36](L36_inter_vlan.md#L36_3).
+Entra da `G0/0/1.20` ed esce da `G0/0/1.10`, anche se il cavo è lo stesso. Rileggi [36.3 in L36](L36_inter_vlan.md#l36_3).
 
 </details>
 
 ---
 
-<a id="L55_2"></a>
+<a id="l55_2"></a>
 ## 55.2 Come il router legge una ACL
 
 Una **ACL** (*Access Control List*, lista di controllo degli accessi) è un elenco di righe. Ogni riga dice **`permit`** (lascia passare) o **`deny`** (scarta), e descrive i pacchetti a cui si applica. Pensa a un portiere con un foglio: legge dall'alto, e appena trova una riga che parla di te fa quello che c'è scritto.
@@ -126,7 +126,7 @@ Una ACL **standard**, il tipo di oggi, descrive i pacchetti con **una sola** inf
 
 Ecco la risposta a **P-L55-01**: è la **A**. La prima riga parla della rete del magazzino, e il tablet ne fa parte: il router permette e si ferma. La seconda riga non viene **mai** raggiunta. Non conta l'ultima riga (**B**) e non esiste una precedenza del `deny` (**D**). La **C** è la trappola più insidiosa: il «più preciso vince» vale per la **tabella di routing** (L34), non per le ACL. Qui la precisione la garantisci **tu**, mettendo le eccezioni **prima** della regola generale.
 
-<a id="F-L55-01"></a>
+<a id="f-l55-01"></a>
 **Figura 55.1**
 
 ![Tre pacchetti scorrono una ACL di tre righe. Quello con origine 192.168.10.201 è permesso dalla prima riga, quello con origine 192.168.10.195 è scartato dalla seconda, quello con origine 192.168.10.210 è permesso dalla terza. Senza la terza riga, l'ultimo pacchetto sarebbe scartato dal deny implicito.](../figure/L55/F-L55-01.svg)
@@ -139,7 +139,7 @@ Il pacchetto scorre le righe dall'alto: la prima che corrisponde decide. Se ness
 - Usata dal **NAT** (L45), sceglie chi tradurre: lì un pacchetto «negato» **non** viene scartato, solo non tradotto.
 - Applicata alle **linee VTY**, decide chi può collegarsi all'apparato (55.8).
 
-<a id="Q-L55-01"></a>
+<a id="q-l55-01"></a>
 **Ferma e prova · Q-L55-01** · *scelta singola*
 
 Una ACL applicata a un'interfaccia contiene una sola riga: `deny 192.168.10.192 0.0.0.15` (la rete del magazzino). Che cosa succede a un pacchetto con origine `192.168.10.210`, in officina?
@@ -165,7 +165,7 @@ Una ACL applicata a un'interfaccia contiene una sola riga: `deny 192.168.10.192 
 
 ---
 
-<a id="L55_3"></a>
+<a id="l55_3"></a>
 ## 55.3 La wildcard: quali bit contano
 
 Per dire «tutta la rete del magazzino» in una riga sola serve un indirizzo più una **wildcard** (*wildcard mask*). L'hai già usata con OSPF (L39) e con il NAT (L45). Si legge bit per bit:
@@ -185,7 +185,7 @@ Guarda l'ultimo ottetto di `192.168.10.192 0.0.0.15`. I primi tre ottetti della 
 
 **Dal prefisso alla wildcard.** Per un blocco intero la wildcard è la maschera capovolta, e il conto è una sottrazione, ottetto per ottetto: **255 meno la maschera**. Per un /28: 255 − 240 = **15**. C'è anche un controllo veloce, per i prefissi da /24 in su: l'ultimo ottetto della wildcard è la **dimensione del blocco meno 1** (16 − 1 = 15).
 
-<a id="T-L55-01"></a>
+<a id="t-l55-01"></a>
 **Tabella 55.1 · T-L55-01** · prefissi, maschere e wildcard
 
 | Prefisso | Maschera | Wildcard | Nell'officina |
@@ -205,7 +205,7 @@ Guarda l'ultimo ottetto di `192.168.10.192 0.0.0.15`. I primi tre ottetti della 
 - `host 192.168.10.201` vale `192.168.10.201 0.0.0.0`: **un** indirizzo, tutti i bit contano;
 - `any` vale `0.0.0.0 255.255.255.255`: **qualunque** indirizzo, nessun bit conta.
 
-<a id="ES-L55-01"></a>
+<a id="es-l55-01"></a>
 **Esempio svolto · ES-L55-01** · da una richiesta a una coppia indirizzo-wildcard
 
 «Scegli gli indirizzi da `172.16.32.0` a `172.16.47.255`.»
@@ -217,7 +217,7 @@ Guarda l'ultimo ottetto di `192.168.10.192 0.0.0.15`. I primi tre ottetti della 
 
 **Il ragionamento in breve:** la wildcard si **somma** all'indirizzo di partenza e dà l'ultimo indirizzo del blocco. È la prova più rapida che puoi fare a mente, purché l'inizio sia un inizio di blocco.
 
-<a id="CG-L55-01"></a>
+<a id="cg-l55-01"></a>
 **Caso guidato · CG-L55-01** · tre wildcard
 
 Completa.
@@ -239,7 +239,7 @@ Completa.
 
 > **Sotto il cofano · Wildcard «bucate».** Nella wildcard gli 1 possono anche non essere tutti in fondo. `192.168.10.0 0.0.0.254`, per esempio, lascia contare solo l'ultimo bit: sceglie gli indirizzi **pari** della rete. È lecito ma raro, perché poco leggibile. Se incontri una wildcard strana, scrivila in binario e cerca gli zeri.
 
-<a id="Q-L55-02"></a>
+<a id="q-l55-02"></a>
 **Ferma e prova · Q-L55-02** · *scelta singola*
 
 Quale riga nega **soltanto** gli ospiti, e **tutti** gli ospiti, `192.168.10.0/25`?
@@ -263,7 +263,7 @@ Quale riga nega **soltanto** gli ospiti, e **tutti** gli ospiti, `192.168.10.0/2
 
 ---
 
-<a id="L55_4"></a>
+<a id="l55_4"></a>
 ## 55.4 Scriverla: numerate e nominate
 
 **Numerata.** Il numero dice a IOS di che tipo è la lista: per le standard **1–99** e **1300–1999**. Ogni riga ripete il numero, e si aggiunge **in fondo** alle precedenti.
@@ -285,7 +285,7 @@ R1-OFFICINA(config-std-nacl)# permit any
 
 `remark` è un commento: il router lo ignora, il collega che leggerà fra due anni no. Se in una standard scrivi un indirizzo **senza** wildcard, IOS lo intende come un host solo: `deny 192.168.10.195` e `deny host 192.168.10.195` sono uguali.
 
-<a id="T-L55-02"></a>
+<a id="t-l55-02"></a>
 **Tabella 55.2 · T-L55-02** · numerate e nominate
 
 | | Numerata | Nominata |
@@ -297,7 +297,7 @@ R1-OFFICINA(config-std-nacl)# permit any
 
 Per il router le due forme valgono lo stesso. In officina due ACL numerate esistono già: la **1** è il selettore del NAT (L45), la **10** dice chi può interrogare gli apparati con SNMP (L47). **Non toccarle**: una riga in più finirebbe in fondo a una lista che fa un altro mestiere. Per i filtri userete i nomi. I numeri **100–199** e **2000–2699** sono delle estese: li vedrai in L56.
 
-<a id="Q-L55-03"></a>
+<a id="q-l55-03"></a>
 **Ferma e prova · Q-L55-03** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
@@ -323,7 +323,7 @@ Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L55_5"></a>
+<a id="l55_5"></a>
 ## 55.5 Applicarla: in che verso e dove
 
 Finché non la applichi, una ACL non filtra niente. Su un'interfaccia il comando è `ip access-group`, con il **verso** visto **dal router**:
@@ -343,7 +343,7 @@ Tre regole d'uso:
 
 > **All'esame.** La regola classica: ACL **standard** vicino alla **destinazione**; ACL **estesa** vicino all'**origine** (L56). La prima non per scelta, ma per miopia: vede solo da dove vieni.
 
-<a id="ES-L55-02"></a>
+<a id="es-l55-02"></a>
 **Esempio svolto · ES-L55-02** · stessa ACL, due posti diversi
 
 La lista `deny 192.168.10.192 0.0.0.15` + `permit any`, applicata in due punti di `R1-OFFICINA`:
@@ -358,14 +358,14 @@ Al centro hai bloccato l'ufficio, ma anche Internet e tutto il resto. A destra s
 
 **Il ragionamento in breve:** «vicino alla destinazione» vuol dire **in uscita** dall'interfaccia che porta alla rete da proteggere: qui `G0/0/1.10`, `out`.
 
-<a id="F-L55-02"></a>
+<a id="f-l55-02"></a>
 **Figura 55.2**
 
 ![Il router con il magazzino a sinistra e, a destra, ufficio, officina e Internet. La ACL è un cancello in uscita verso l'ufficio: ferma il tablet e lascia passare l'etichettatrice. Verso officina e Internet il tablet passa senza incontrare cancelli.](../figure/L55/F-L55-02.svg)
 
 Il tablet entra dalla sottointerfaccia .20 ed esce verso l'ufficio dalla .10: la ACL standard sta in uscita sulla .10, e il resto del traffico del magazzino non la incontra.
 
-<a id="Q-L55-04"></a>
+<a id="q-l55-04"></a>
 **Ferma e prova · Q-L55-04** · *scelta singola*
 
 Immagina una rete senza altri filtri. Vuoi che gli **ospiti** (VLAN 40) non raggiungano la rete di **gestione** (VLAN 99), ma navighino su Internet. Hai una ACL standard che nega gli ospiti e permette il resto. Dove la applichi?
@@ -391,7 +391,7 @@ Immagina una rete senza altri filtri. Vuoi che gli **ospiti** (VLAN 40) non ragg
 
 ---
 
-<a id="L55_6"></a>
+<a id="l55_6"></a>
 ## 55.6 La ACL dell'ufficio
 
 Ora hai tutto. Torniamo al venerdì pomeriggio.
@@ -419,7 +419,7 @@ Perché questo ordine? L'etichettatrice **fa parte** di `192.168.10.192/28`: se 
 
 **La prova a tavolino.** Prima di applicare una ACL, falla girare sulla carta con i flussi che contano. Qui le righe hanno i numeri 10, 20 e 30, quelli che IOS assegna di solito. Per ogni flusso chiediti: il pacchetto di **andata** incontra la ACL? E quello di **ritorno**?
 
-<a id="T-L55-03"></a>
+<a id="t-l55-03"></a>
 **Tabella 55.3 · T-L55-03** · i flussi dell'officina e `PROTEGGI-UFFICIO`
 
 | Chi apre → verso chi | Andata | Ritorno | Funziona? |
@@ -442,11 +442,11 @@ Lo dici a Marta **prima** di applicarla. Lei ci pensa un attimo:
 
 Se ne dimenticherà, e il modo lo troverai in L56.
 
-> **Nel mondo reale · Due router e due protocolli.** In officina i gateway sono condivisi da `R1-OFFICINA` e `R2-OFFICINA` con HSRP ([42.4 in L42](L42_hsrp_vrrp.md#L42_4)). Se la ACL sta solo su R1, il giorno in cui R1 si guasta il filtro sparisce: la configuri subito, **identica**, anche su `R2-OFFICINA`, sulla sua `G0/0/1.10`. Gli Hello che i due router si scambiano non ne risentono: ognuno **genera** i propri (e in uscita la ACL non li vede) e riceve quelli dell'altro in **ingresso**. Secondo buco: da L36 nelle VLAN c'è anche **IPv6**, e una ACL IPv4 non lo vede. Serve una ACL IPv6 gemella: la scriverai in [56.8](L56_acl_estese.md#L56_8).
+> **Nel mondo reale · Due router e due protocolli.** In officina i gateway sono condivisi da `R1-OFFICINA` e `R2-OFFICINA` con HSRP ([42.4 in L42](L42_hsrp_vrrp.md#l42_4)). Se la ACL sta solo su R1, il giorno in cui R1 si guasta il filtro sparisce: la configuri subito, **identica**, anche su `R2-OFFICINA`, sulla sua `G0/0/1.10`. Gli Hello che i due router si scambiano non ne risentono: ognuno **genera** i propri (e in uscita la ACL non li vede) e riceve quelli dell'altro in **ingresso**. Secondo buco: da L36 nelle VLAN c'è anche **IPv6**, e una ACL IPv4 non lo vede. Serve una ACL IPv6 gemella: la scriverai in [56.8](L56_acl_estese.md#l56_8).
 
 > **Sotto il cofano · E se filtrassimo le risposte?** Un'astuzia: applicare in uscita sulla `.20`, verso il magazzino, una standard che ammette l'origine `.170` e nega il resto dell'ufficio. I tablet userebbero il gestionale e non riceverebbero risposta dai PC. Fa fallire le connessioni, ma i pacchetti dei tablet **arrivano** comunque ai PC dell'ufficio: un programma ostile che non ha bisogno di risposta passerebbe. Per proteggere una rete si ferma il traffico **che entra**, non le risposte.
 
-<a id="Q-L55-05"></a>
+<a id="q-l55-05"></a>
 **Ferma e prova · Q-L55-05** · *trova l'errore*
 
 Su un apparato di prova un collega scrive la stessa ACL così:
@@ -470,7 +470,7 @@ Alcune versioni di IOS ti aiutano: in una ACL **standard** rifiutano un host gi�
 
 ---
 
-<a id="L55_7"></a>
+<a id="l55_7"></a>
 ## 55.7 Verificarla e modificarla
 
 **Che cosa c'è, e quanto lavora.** Un'ora dopo:
@@ -504,7 +504,7 @@ GigabitEthernet0/0/1.10 is up, line protocol is up
 
 (`.189` è l'indirizzo reale di R1 nella VLAN 10; `.161` è quello virtuale di HSRP, L42.)
 
-<a id="ES-L55-03"></a>
+<a id="es-l55-03"></a>
 **Esempio svolto · ES-L55-03** · aggiungere e togliere una riga
 
 Il tecnico deve provare il gestionale da un tablet di servizio con indirizzo fisso `192.168.10.194`, per un'ora. In fondo alla lista la riga sarebbe inutile. I numeri di sequenza, di dieci in dieci, lasciano spazio apposta:
@@ -530,7 +530,7 @@ Se lo spazio fra i numeri finisce, `ip access-list resequence PROTEGGI-UFFICIO 1
 
 > **Sotto il cofano · Due sorprese.** In una ACL standard IOS può mostrare le righe dei singoli host in un ordine diverso da quello dei numeri: è un'ottimizzazione interna e **non** cambia il risultato. E se applichi a un'interfaccia una ACL che **non esiste**, per esempio con il nome scritto male, il traffico passa tutto, senza avvisi.
 
-<a id="Q-L55-06"></a>
+<a id="q-l55-06"></a>
 **Ferma e prova · Q-L55-06** · *lettura di un output*
 
 In una prova di laboratorio l'etichettatrice è ferma. Sul router leggi:
@@ -563,7 +563,7 @@ Qual è la causa più probabile?
 
 ---
 
-<a id="L55_8"></a>
+<a id="l55_8"></a>
 ## 55.8 Chi può aprire una sessione SSH: `access-class`
 
 In L53 dal tablet rispondeva anche la rete di gestione. SSH (L25) e AAA (L54) chiedono nome e password, ma a chi non ha motivo di collegarsi è meglio non far vedere nemmeno la richiesta. È la difesa in profondità.
@@ -587,13 +587,13 @@ R1-OFFICINA(config-line)# access-class GESTIONE-VTY in
 
 Lo stesso blocco va su ogni apparato: switch, `R2-OFFICINA` e `R-CARROZZERIA`.
 
-**E voi, da dove entrate?** Da oggi non basta più un PC qualunque dell'officina. Le strade sono tre: `SRV-GESTIONE`, sulla Fa0/9 di `SW1-UFFICIO`, sempre in VLAN 99; la **porta di servizio** Fa0/22 dello stesso switch, di norma in VLAN 998 e spenta (L29), che riaprite in VLAN 99 per il portatile del tecnico o del consulente solo per il tempo che serve; la console, sempre. Così è decisa anche la domanda rimasta aperta in [29.8 in L29](L29_bordo_rete.md#L29_8).
+**E voi, da dove entrate?** Da oggi non basta più un PC qualunque dell'officina. Le strade sono tre: `SRV-GESTIONE`, sulla Fa0/9 di `SW1-UFFICIO`, sempre in VLAN 99; la **porta di servizio** Fa0/22 dello stesso switch, di norma in VLAN 998 e spenta (L29), che riaprite in VLAN 99 per il portatile del tecnico o del consulente solo per il tempo che serve; la console, sempre. Così è decisa anche la domanda rimasta aperta in [29.8 in L29](L29_bordo_rete.md#l29_8).
 
-**Manca IPv6.** `access-class` controlla solo le connessioni IPv4, e `R1-OFFICINA` ha anche indirizzi IPv6 (L36). Serve un secondo comando, con una ACL IPv6: lo aggiungerai in [56.8](L56_acl_estese.md#L56_8).
+**Manca IPv6.** `access-class` controlla solo le connessioni IPv4, e `R1-OFFICINA` ha anche indirizzi IPv6 (L36). Serve un secondo comando, con una ACL IPv6: lo aggiungerai in [56.8](L56_acl_estese.md#l56_8).
 
 > **Errore tipico · Chiudersi fuori, di nuovo.** Se scrivi `access-class` da un PC che la ACL **non** ammette, la prossima connessione viene rifiutata. La sessione già aperta può continuare a funzionare e farti credere che vada tutto bene: il controllo si fa quando la connessione arriva. Come in L54: tieni aperta la prima sessione, provane una seconda, e solo dopo salva. La console non passa dalle VTY e resta la via di riserva.
 
-<a id="Q-L55-07"></a>
+<a id="q-l55-07"></a>
 **Ferma e prova · Q-L55-07** · *scelta singola*
 
 Con `GESTIONE-VTY` applicata alle linee VTY di `R1-OFFICINA`, Marta dal suo PC (`192.168.10.175`) prova due cose: un ping al router e un SSH verso il router. Che cosa succede?
@@ -617,10 +617,10 @@ Con `GESTIONE-VTY` applicata alle linee VTY di `R1-OFFICINA`, Marta dal suo PC (
 
 ---
 
-<a id="L55_9"></a>
+<a id="l55_9"></a>
 ## 55.9 Laboratorio: chiudere la porta giusta
 
-<a id="A-L55-01"></a>
+<a id="a-l55-01"></a>
 **Attività · A-L55-01** · `PROTEGGI-UFFICIO` in Packet Tracer
 
 Apri la rete di L54, o quella di L53, e salvala come `L55_acl_standard.pkt`: `R1-OFFICINA` (ISR4331) collegato in trunk a `SW1-UFFICIO` (2960), senza R2 e senza HSRP. I gateway sono quindi sulle sottointerfacce: `.161` (VLAN 10), `.193` (VLAN 20), `.225` (VLAN 99). Ci sono il gestionale `.170` e il PC di Marta `.175` (VLAN 10); `TABLET-MAG` `.195` e l'etichettatrice `.201` (VLAN 20, due PC-PT); `SRV-GESTIONE` `.234` e `PORTATILE-CONS` `.235` (VLAN 99). Tutti gli indirizzi sono `192.168.10.x`.
@@ -642,7 +642,7 @@ Punto 5: ora fallisce anche **(c)**. Vicino all'origine, il tablet è bloccato v
 
 </details>
 
-<a id="A-L55-02"></a>
+<a id="a-l55-02"></a>
 **Attività · A-L55-02** · proteggere le VTY, senza istruzioni
 
 Nello stesso file SSH è già attivo sul router (utente `tecnico`, password d'esempio `Esempio-Solo-Lab-3`). Fai in modo che solo la VLAN 99 possa aprire sessioni SSH verso `R1-OFFICINA`, lasciando funzionare i ping verso il router da tutte le VLAN. Dimostralo con due prove che riescono e due che falliscono.
@@ -654,7 +654,7 @@ Una ACL standard con il solo `permit 192.168.10.224 0.0.0.15` e `access-class �
 
 </details>
 
-<a id="CT-L55-01"></a>
+<a id="ct-l55-01"></a>
 **Caso tuo · CT-L55-01** · gli ospiti fuori da tutto
 
 Marta vuole che i clienti del Wi-Fi (VLAN 40, `192.168.10.0/25`) navighino su Internet ma non raggiungano ufficio, magazzino, officina e gestione (VLAN 10, 20, 30, 99). Ci pensa già il filtro provvisorio messo dal tecnico in L50, che sostituirai in L56. Qui, come esercizio sulla carta, ottieni lo stesso risultato con sole ACL standard.
@@ -697,10 +697,10 @@ Una buona risposta nota anche che gli ospiti raggiungono ancora gli indirizzi **
 
 ---
 
-<a id="L55_10"></a>
+<a id="l55_10"></a>
 ## 55.10 Spiegalo con parole tue
 
-<a id="E-L55-01"></a>
+<a id="e-l55-01"></a>
 **Spiegalo con parole tue · E-L55-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, che cosa fa la regola di venerdì sera, perché l'etichettatrice funziona ancora e perché i tablet non aprono più il gestionale. Usa le parole ordine, origine ed eccezione.
@@ -721,7 +721,7 @@ Spiega a Marta, in 5–7 righe, che cosa fa la regola di venerdì sera, perché 
 
 ---
 
-<a id="L55_R2"></a>
+<a id="l55_r2"></a>
 ## Riepilogo
 
 - Una **ACL** si legge in **ordine**; decide la **prima corrispondenza**; in fondo c'è un **`deny` implicito**. Eccezioni prima, regola generale dopo, `permit any` se gli altri devono passare.
@@ -735,12 +735,12 @@ Spiega a Marta, in 5–7 righe, che cosa fa la regola di venerdì sera, perché 
 
 ---
 
-<a id="L55_V"></a>
+<a id="l55_v"></a>
 ## 55.11 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L34, L36, L45 e L54. Annota la sicurezza, poi controlla nel paragrafo 55.12.
 
-<a id="V-L55-01"></a>
+<a id="v-l55-01"></a>
 ### V-L55-01 · abbinamento
 
 Abbina ogni indirizzo di origine alla riga di questa ACL che decide.
@@ -760,7 +760,7 @@ Standard IP access list FILTRO
 | 3. `172.16.8.20` | c. riga 30 |
 | 4. `172.16.8.63` | d. riga 40 |
 
-<a id="V-L55-02"></a>
+<a id="v-l55-02"></a>
 ### V-L55-02 · scelta singola
 
 Una ACL standard applicata a un'interfaccia finisce con `permit any`. Qualcuno cancella quella riga. Che cosa succede a un pacchetto che nessun'altra riga descrive?
@@ -770,12 +770,12 @@ Una ACL standard applicata a un'interfaccia finisce con `permit any`. Qualcuno c
 - **C.** È deciso dall'ultima riga rimasta.
 - **D.** Lo decide la tabella di routing.
 
-<a id="V-L55-03"></a>
+<a id="v-l55-03"></a>
 ### V-L55-03 · calcolo
 
 Scrivi la coppia indirizzo-wildcard per: (a) `10.4.0.0/22`; (b) `192.168.50.64/26`; (c) il solo host `192.168.50.9`. Per (a) e (b) indica anche l'ultimo indirizzo.
 
-<a id="V-L55-04"></a>
+<a id="v-l55-04"></a>
 ### V-L55-04 · scelta singola
 
 Quale riga nega tutta la rete `192.168.30.0/24` in una ACL standard?
@@ -785,7 +785,7 @@ Quale riga nega tutta la rete `192.168.30.0/24` in una ACL standard?
 - **C.** `access-list 20 deny 192.168.30.0 255.255.255.0`
 - **D.** `access-list 20 deny 192.168.30.0 0.0.0.255`
 
-<a id="V-L55-05"></a>
+<a id="v-l55-05"></a>
 ### V-L55-05 · riordino
 
 Vuoi: l'host `10.1.1.5` ammesso, il resto della rete `10.1.1.0/24` bloccato, il resto della rete `10.1.0.0/16` ammesso, tutti gli altri bloccati e contati. Metti in ordine le righe.
@@ -795,7 +795,7 @@ Vuoi: l'host `10.1.1.5` ammesso, il resto della rete `10.1.1.0/24` bloccato, il 
 - **C.** `permit host 10.1.1.5`
 - **D.** `deny 10.1.1.0 0.0.0.255`
 
-<a id="V-L55-06"></a>
+<a id="v-l55-06"></a>
 ### V-L55-06 · trova l'errore
 
 Per bloccare il magazzino verso l'ufficio, un collega scrive questo. Subito dopo il magazzino non naviga più e non raggiunge nessun'altra VLAN. Trova i due errori.
@@ -807,7 +807,7 @@ interface GigabitEthernet0/0/1.20
  ip access-group BLOCCO in
 ```
 
-<a id="V-L55-07"></a>
+<a id="v-l55-07"></a>
 ### V-L55-07 · scelta multipla (più risposte giuste)
 
 Quali affermazioni su `access-class … in` sono vere? Seleziona tutte le risposte corrette.
@@ -818,12 +818,12 @@ Quali affermazioni su `access-class … in` sono vere? Seleziona tutte le rispos
 - **D.** Sostituisce la password: chi è ammesso entra senza autenticarsi.
 - **E.** Applicato alle VTY, non limita l'accesso dalla console.
 
-<a id="V-L55-08"></a>
+<a id="v-l55-08"></a>
 ### V-L55-08 · scenario
 
 Hai applicato `PROTEGGI-UFFICIO` solo a `R1-OFFICINA`. Un mese dopo R1 si guasta, `R2-OFFICINA` prende il suo posto, e un tablet del magazzino apre la cartella condivisa di un PC dell'ufficio. Perché? Come lo eviti?
 
-<a id="V-L55-09"></a>
+<a id="v-l55-09"></a>
 ### V-L55-09 · ripasso L34 · scelta singola
 
 Un router ha le route `10.0.0.0/8` e `10.1.1.0/24`, in quest'ordine nella tabella. Un pacchetto va a `10.1.1.5`. Quale usa, e perché?
@@ -833,7 +833,7 @@ Un router ha le route `10.0.0.0/8` e `10.1.1.0/24`, in quest'ordine nella tabell
 - **C.** La `/24`, perché ha il prefisso più lungo.
 - **D.** La `/24`, perché è l'ultima che corrisponde.
 
-<a id="V-L55-10"></a>
+<a id="v-l55-10"></a>
 ### V-L55-10 · ripasso L36 · scelta singola
 
 Quale comando lega la sottointerfaccia `G0/0/1.20` alla VLAN 20?
@@ -843,7 +843,7 @@ Quale comando lega la sottointerfaccia `G0/0/1.20` alla VLAN 20?
 - **C.** `ip access-group 20 in`
 - **D.** Nessuno: basta il `.20` nel nome.
 
-<a id="V-L55-11"></a>
+<a id="v-l55-11"></a>
 ### V-L55-11 · ripasso L45 · scelta singola
 
 Un pacchetto da `192.168.11.70` non corrisponde a nessuna riga della ACL 1, usata **solo** in `ip nat inside source list 1 …`. Che cosa gli fa il router, quando il pacchetto è diretto a Internet?
@@ -853,22 +853,22 @@ Un pacchetto da `192.168.11.70` non corrisponde a nessuna riga della ACL 1, usat
 - **C.** Lo traduce con la prima porta libera.
 - **D.** Lo rimanda al mittente con un errore.
 
-<a id="V-L55-12"></a>
+<a id="v-l55-12"></a>
 ### V-L55-12 · ripasso L54 · vero o falso, con motivazione
 
 «Con la lista `group GESTIONE-TACACS local`, se il server rifiuta la password del consulente, il router prova gli utenti locali.»
 
 ---
 
-<a id="L55_S"></a>
+<a id="l55_s"></a>
 ## 55.12 Soluzioni ragionate
 
-<a id="S-V-L55-01"></a>
+<a id="s-v-l55-01"></a>
 ### Soluzione V-L55-01
 
-**1–c, 2–d, 3–a, 4–b.** `.64` è appena fuori dal blocco della riga 20 (`.0`–`.63`) e cade nella 30: scartato. `172.16.9.5` ha il terzo ottetto diverso: riga 40, passa. `.20` si ferma alla riga 10, anche se la 20 lo permetterebbe. `.63` è l'ultimo indirizzo della riga 20: passa. Rileggi [55.2](#L55_2) e [55.3](#L55_3).
+**1–c, 2–d, 3–a, 4–b.** `.64` è appena fuori dal blocco della riga 20 (`.0`–`.63`) e cade nella 30: scartato. `172.16.9.5` ha il terzo ottetto diverso: riga 40, passa. `.20` si ferma alla riga 10, anche se la 20 lo permetterebbe. `.63` è l'ultimo indirizzo della riga 20: passa. Rileggi [55.2](#l55_2) e [55.3](#l55_3).
 
-<a id="S-V-L55-02"></a>
+<a id="s-v-l55-02"></a>
 ### Soluzione V-L55-02
 
 **Risposta corretta: B.**
@@ -878,14 +878,14 @@ Un pacchetto da `192.168.11.70` non corrisponde a nessuna riga della ACL 1, usat
 - **C.** Una riga decide solo i pacchetti che descrive: essere l'ultima non le dà poteri in più.
 - **D.** La tabella di routing sceglie la strada; non salva un pacchetto scartato da una ACL.
 
-Rileggi [55.2](#L55_2).
+Rileggi [55.2](#l55_2).
 
-<a id="S-V-L55-03"></a>
+<a id="s-v-l55-03"></a>
 ### Soluzione V-L55-03
 
-(a) `10.4.0.0 0.0.3.255`: 255 − 252 = 3; ultimo `10.4.3.255`. (b) `192.168.50.64 0.0.0.63`: 64 + 63 = 127, ultimo `192.168.50.127`. (c) `host 192.168.50.9`, cioè `192.168.50.9 0.0.0.0`. Rileggi [55.3](#L55_3).
+(a) `10.4.0.0 0.0.3.255`: 255 − 252 = 3; ultimo `10.4.3.255`. (b) `192.168.50.64 0.0.0.63`: 64 + 63 = 127, ultimo `192.168.50.127`. (c) `host 192.168.50.9`, cioè `192.168.50.9 0.0.0.0`. Rileggi [55.3](#l55_3).
 
-<a id="S-V-L55-04"></a>
+<a id="s-v-l55-04"></a>
 ### Soluzione V-L55-04
 
 **Risposta corretta: D.**
@@ -895,19 +895,19 @@ Rileggi [55.2](#L55_2).
 - **C.** `255.255.255.0` è la maschera. Come wildcard sceglierebbe gli indirizzi di qualunque rete che finiscono per `.0`.
 - **D.** Corretta: 20 è fra 1 e 99, e la wildcard di una /24 è `0.0.0.255`.
 
-Rileggi [55.4](#L55_4).
+Rileggi [55.4](#l55_4).
 
-<a id="S-V-L55-05"></a>
+<a id="s-v-l55-05"></a>
 ### Soluzione V-L55-05
 
-**Ordine corretto: C, D, B, A.** Dal più preciso al più generale: l'host, la sua /24, la /16 che la contiene, il resto. Con la B prima della D, la rete `10.1.1.0/24` passerebbe tutta. `deny any` ripete il `deny` implicito, ma in più **conta**. Rileggi [55.2](#L55_2) e [55.7](#L55_7).
+**Ordine corretto: C, D, B, A.** Dal più preciso al più generale: l'host, la sua /24, la /16 che la contiene, il resto. Con la B prima della D, la rete `10.1.1.0/24` passerebbe tutta. `deny any` ripete il `deny` implicito, ma in più **conta**. Rileggi [55.2](#l55_2) e [55.7](#l55_7).
 
-<a id="S-V-L55-06"></a>
+<a id="s-v-l55-06"></a>
 ### Soluzione V-L55-06
 
-Primo errore: manca **`permit any`**, quindi la lista scarta tutto. Secondo: è **vicino all'origine**, in ingresso sulla `.20`, e ferma il magazzino verso qualunque destinazione. Aggiungere solo `permit any` non basterebbe: il `deny` continuerebbe a bloccare il magazzino verso Internet e verso le altre VLAN. La soluzione: aggiungere `permit any` e spostare la ACL **in uscita** su `G0/0/1.10` (e ricordare l'eccezione dell'etichettatrice). Rileggi [55.5](#L55_5).
+Primo errore: manca **`permit any`**, quindi la lista scarta tutto. Secondo: è **vicino all'origine**, in ingresso sulla `.20`, e ferma il magazzino verso qualunque destinazione. Aggiungere solo `permit any` non basterebbe: il `deny` continuerebbe a bloccare il magazzino verso Internet e verso le altre VLAN. La soluzione: aggiungere `permit any` e spostare la ACL **in uscita** su `G0/0/1.10` (e ricordare l'eccezione dell'etichettatrice). Rileggi [55.5](#l55_5).
 
-<a id="S-V-L55-07"></a>
+<a id="s-v-l55-07"></a>
 ### Soluzione V-L55-07
 
 **Risposte corrette: A, C, E.**
@@ -918,14 +918,14 @@ Primo errore: manca **`permit any`**, quindi la lista scarta tutto. Secondo: è 
 - **D.** Chi è ammesso deve ancora autenticarsi (L25, L54): sono due strati.
 - **E.** Corretta: la console è una linea diversa.
 
-Rileggi [55.8](#L55_8).
+Rileggi [55.8](#l55_8).
 
-<a id="S-V-L55-08"></a>
+<a id="s-v-l55-08"></a>
 ### Soluzione V-L55-08
 
-Le ACL **non** si copiano da sole fra i router: HSRP condivide l'indirizzo del gateway, non la configurazione. Su `R2-OFFICINA` il filtro non c'è, e quando R2 diventa attivo il magazzino torna a vedere tutto. Si evita configurando la stessa ACL, in uscita sulla `G0/0/1.10` di R2, e provandola con R1 spento in un momento concordato. Rileggi [55.6](#L55_6).
+Le ACL **non** si copiano da sole fra i router: HSRP condivide l'indirizzo del gateway, non la configurazione. Su `R2-OFFICINA` il filtro non c'è, e quando R2 diventa attivo il magazzino torna a vedere tutto. Si evita configurando la stessa ACL, in uscita sulla `G0/0/1.10` di R2, e provandola con R1 spento in un momento concordato. Rileggi [55.6](#l55_6).
 
-<a id="S-V-L55-09"></a>
+<a id="s-v-l55-09"></a>
 ### Soluzione V-L55-09
 
 **Risposta corretta: C.**
@@ -935,9 +935,9 @@ Le ACL **non** si copiano da sole fra i router: HSRP condivide l'indirizzo del g
 - **C.** Corretta: fra le route che contengono la destinazione vince il prefisso più lungo.
 - **D.** La route è giusta, il motivo no: la posizione nell'elenco non conta.
 
-Rileggi [34.4 in L34](L34_router_decide.md#L34_4).
+Rileggi [34.4 in L34](L34_router_decide.md#l34_4).
 
-<a id="S-V-L55-10"></a>
+<a id="s-v-l55-10"></a>
 ### Soluzione V-L55-10
 
 **Risposta corretta: A.**
@@ -947,9 +947,9 @@ Rileggi [34.4 in L34](L34_router_decide.md#L34_4).
 - **C.** Applicherebbe la ACL numero 20: non c'entra con la VLAN.
 - **D.** Il numero nel nome è solo una comodità per chi legge.
 
-Rileggi [36.3 in L36](L36_inter_vlan.md#L36_3).
+Rileggi [36.3 in L36](L36_inter_vlan.md#l36_3).
 
-<a id="S-V-L55-11"></a>
+<a id="s-v-l55-11"></a>
 ### Soluzione V-L55-11
 
 **Risposta corretta: B.**
@@ -959,16 +959,16 @@ Rileggi [36.3 in L36](L36_inter_vlan.md#L36_3).
 - **C.** Il PAT traduce solo chi è scelto dalla lista.
 - **D.** Il router non segnala nessun errore: la regola del NAT semplicemente non lo riguarda.
 
-Rileggi [45.5 in L45](L45_nat.md#L45_5).
+Rileggi [45.5 in L45](L45_nat.md#l45_5).
 
-<a id="S-V-L55-12"></a>
+<a id="s-v-l55-12"></a>
 ### Soluzione V-L55-12
 
-**Falso.** Un rifiuto è una **risposta**: la decisione è presa. Il metodo successivo si prova solo se il server **non risponde**. Somiglia alla logica delle ACL: chi decide per primo chiude la questione. Rileggi [54.5 in L54](L54_aaa.md#L54_5).
+**Falso.** Un rifiuto è una **risposta**: la decisione è presa. Il metodo successivo si prova solo se il server **non risponde**. Somiglia alla logica delle ACL: chi decide per primo chiude la questione. Rileggi [54.5 in L54](L54_aaa.md#l54_5).
 
 ---
 
-<a id="L55_K"></a>
+<a id="l55_k"></a>
 ## 55.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -986,7 +986,7 @@ Rileggi [45.5 in L45](L45_nat.md#L45_5).
 
 ---
 
-<a id="L55_F"></a>
+<a id="l55_f"></a>
 ## Fonti della lezione
 
 - Cisco, *Security and VPN Configuration Guide*, IOS XE 17.x, e *ACLs Configuration Guide*, Catalyst 9000 (panoramica delle ACL, ACL standard numerate e nominate, numeri di sequenza, `access-class`).

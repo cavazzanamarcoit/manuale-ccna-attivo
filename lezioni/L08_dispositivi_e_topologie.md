@@ -1,4 +1,4 @@
-<a id="L08"></a>
+<a id="l08"></a>
 # Lezione 8 · Dispositivi e topologie
 
 *Parte II · Come viaggiano i messaggi*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L08_1"></a>
+<a id="l08_1"></a>
 ## 8.1 Il problema di oggi: «mandami uno schema»
 
 L'Officina Rossi vuole crescere: telecamere nel parcheggio, il Wi-Fi in magazzino, forse un giorno una seconda sede. Marta chiama un installatore per un preventivo, e lui chiede la prima cosa che chiede ogni tecnico:
@@ -29,10 +29,10 @@ L'Officina Rossi vuole crescere: telecamere nel parcheggio, il Wi-Fi in magazzin
 
 Marta non sa da dove cominciare. Tu sì, quasi: in L03 hai fatto l'inventario di casa tua. Oggi impari a scriverlo nella lingua che tutti i tecnici leggono, e a riconoscere le forme che prendono le reti quando diventano grandi.
 
-<a id="L08_P"></a>
+<a id="l08_p"></a>
 ### Prova a indovinare
 
-<a id="P-L08-01"></a>
+<a id="p-l08-01"></a>
 **Prova a indovinare · P-L08-01** · *previsione*
 
 Un'azienda con 500 dipendenti ha bisogno degli stessi servizi della scatoletta di Marta: switch, Wi-Fi, router. Come pensi che sia fatta la sua rete?
@@ -42,7 +42,7 @@ Un'azienda con 500 dipendenti ha bisogno degli stessi servizi della scatoletta d
 - **C.** Cinquecento scatolette, una per dipendente.
 - **D.** Nessun apparato: si collega tutto direttamente a Internet.
 
-<a id="P-L08-02"></a>
+<a id="p-l08-02"></a>
 **Prova a indovinare · P-L08-02** · *previsione*
 
 Oggi, nelle reti locali con il cavo, qual è la forma più comune dei collegamenti?
@@ -54,10 +54,10 @@ Oggi, nelle reti locali con il cavo, qual è la forma più comune dei collegamen
 
 Le risposte arriveranno nei paragrafi 8.2 e 8.4.
 
-<a id="L08_R"></a>
+<a id="l08_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L08-01"></a>
+<a id="r-l08-01"></a>
 **Controllo lampo · R-L08-01**
 
 A che livello lavora lo switch? E il router?
@@ -65,11 +65,11 @@ A che livello lavora lo switch? E il router?
 <details>
 <summary>Riscontro</summary>
 
-Lo **switch** al livello **2** (legge i MAC nei frame), il **router** al livello **3** (legge gli IP nei pacchetti). Rileggi [7.7 in L07](L07_protocolli_e_livelli.md#L07_7).
+Lo **switch** al livello **2** (legge i MAC nei frame), il **router** al livello **3** (legge gli IP nei pacchetti). Rileggi [7.7 in L07](L07_protocolli_e_livelli.md#l07_7).
 
 </details>
 
-<a id="R-L08-02"></a>
+<a id="r-l08-02"></a>
 **Controllo lampo · R-L08-02**
 
 Quali quattro apparati contiene la scatoletta del provider?
@@ -77,18 +77,18 @@ Quali quattro apparati contiene la scatoletta del provider?
 <details>
 <summary>Riscontro</summary>
 
-**Switch**, **access point**, **router** e **modem**. Rileggi [3.5 in L03](L03_che_cos_e_una_rete.md#L03_5).
+**Switch**, **access point**, **router** e **modem**. Rileggi [3.5 in L03](L03_che_cos_e_una_rete.md#l03_5).
 
 </details>
 
 ---
 
-<a id="L08_2"></a>
+<a id="l08_2"></a>
 ## 8.2 Gli apparati, uno per mestiere
 
 In casa e nei piccoli uffici, i mestieri della rete stanno tutti in una scatoletta. Quando una rete cresce, ogni mestiere ha bisogno di più potenza, più porte, più controllo, e soprattutto di **non fermarsi**. Ecco la risposta a **P-L08-01**: è la **B**. Le reti aziendali usano **apparati separati**, uno per ogni compito, e i più importanti sono spesso **doppi**: se uno si guasta, l'altro continua. Una scatoletta più grande (**A**) sarebbe un unico punto di guasto. Cinquecento scatolette (**C**) creerebbero cinquecento reti scollegate. E collegare tutto direttamente a Internet (**D**) non si può: ogni dispositivo ha bisogno di una rete locale per raggiungere il router, e la rete va anche protetta.
 
-<a id="T-L08-01"></a>
+<a id="t-l08-01"></a>
 **Tabella 8.1 · T-L08-01** · gli apparati e il loro mestiere
 
 | Apparato | Mestiere | Livello | Lo approfondisci in |
@@ -107,7 +107,7 @@ Qualche parola in più sui due apparati nuovi.
 - Il **firewall** è il «portiere» della rete: controlla chi entra e chi esce secondo un regolamento. I firewall moderni, detti *next-generation* (NGFW), riconoscono anche le **applicazioni** (non solo gli indirizzi) e spesso integrano un sistema che riconosce gli attacchi noti (IPS, *Intrusion Prevention System*). Nella scatoletta di Marta c'è un firewall semplice, integrato nel router.
 - Il **controller wireless** serve quando gli access point sono tanti. Invece di configurarli uno per uno, li si configura una volta sola sul controller, che distribuisce le impostazioni. Gli access point gestiti così si chiamano *lightweight*; quelli che fanno tutto da soli, come quello di casa, *autonomi*.
 
-<a id="Q-L08-01"></a>
+<a id="q-l08-01"></a>
 **Ferma e prova · Q-L08-01** · *scelta singola*
 
 Un'azienda vuole bloccare l'accesso dall'esterno a tutti i suoi PC, lasciando raggiungibile solo il server del sito web. Quale apparato svolge questo compito?
@@ -131,12 +131,12 @@ Un'azienda vuole bloccare l'accesso dall'esterno a tutti i suoi PC, lasciando ra
 
 ---
 
-<a id="L08_3"></a>
+<a id="l08_3"></a>
 ## 8.3 I simboli standard
 
 Negli schemi di rete ogni apparato ha un simbolo. Quelli di Cisco sono così diffusi da essere diventati uno standard di fatto, e riconoscerli ti serve per leggere qualsiasi schema, anche in una domanda d'esame.
 
-<a id="F-L08-01"></a>
+<a id="f-l08-01"></a>
 **Figura 8.1**
 
 ![Tabella di simboli di rete: switch con frecce in versi opposti, router a cilindro con frecce, access point con onde, firewall a mattoni, server a torre, PC, stampante, nuvola per Internet; linee diverse per cavo, WAN e Wi-Fi.](../figure/L08/F-L08-01.svg)
@@ -150,7 +150,7 @@ Uno schema può mostrare due cose diverse, ed è bene dichiarare quale.
 
 Per ora disegneremo schemi fisici; quelli logici arriveranno nella Parte III, insieme agli indirizzi.
 
-<a id="ES-L08-01"></a>
+<a id="es-l08-01"></a>
 **Esempio svolto · ES-L08-01** · lo schema dell'Officina Rossi
 
 Ecco come si disegna la rete di oggi dell'officina, partendo dall'inventario.
@@ -160,14 +160,14 @@ Ecco come si disegna la rete di oggi dell'officina, partendo dall'inventario.
 3. **Collegamenti.** Linee continue dai tre PC allo switch; linee ondulate da stampante e telefono all'access point; dal router, una linea verso una nuvola «Internet».
 4. **Etichette.** Accanto a ogni apparato, nome e, quando li sapremo, indirizzo e porta.
 
-<a id="F-L08-02"></a>
+<a id="f-l08-02"></a>
 **Figura 8.2**
 
 ![Schema dell'officina: dentro la scatoletta del provider ci sono un router, uno switch e un access point. Tre PC sono collegati allo switch con il cavo, la stampante e il telefono all'access point con il Wi-Fi, e il router è collegato a Internet con una linea da 100/20 Mbit/s.](../figure/L08/F-L08-02.svg)
 
 La rete dell'Officina Rossi disegnata con i simboli standard: la scatoletta del provider contiene router, switch e access point.
 
-<a id="A-L08-01"></a>
+<a id="a-l08-01"></a>
 **Attività · A-L08-01** · il tuo schema, in versione professionale
 
 Riprendi lo schema di casa che hai disegnato in L03 (A-L03-01) e ridisegnalo con i simboli standard:
@@ -186,12 +186,12 @@ Ne verrà uno schema a forma di **stella**: tutti i dispositivi convergono sul m
 
 ---
 
-<a id="L08_4"></a>
+<a id="l08_4"></a>
 ## 8.4 Topologie: le forme delle reti
 
 La **topologia** è la forma dei collegamenti. Ecco le principali.
 
-<a id="F-L08-03"></a>
+<a id="f-l08-03"></a>
 **Figura 8.3**
 
 ![Cinque topologie: a stella con uno switch al centro, a stella estesa con switch collegati a uno switch centrale, a maglia completa con quattro router collegati tutti fra loro, a maglia parziale con solo alcuni collegamenti, punto-punto con due router.](../figure/L08/F-L08-03.svg)
@@ -214,7 +214,7 @@ Ecco la risposta a **P-L08-02**: è la **C**, la **stella**. Le forme **A** (un 
 
 Con 4 router: 4 × 3 : 2 = **6**. Con 10 router: 10 × 9 : 2 = **45**. Con 50: 50 × 49 : 2 = **1.225**. Ecco perché la maglia completa si usa solo per pochi apparati.
 
-<a id="Q-L08-02"></a>
+<a id="q-l08-02"></a>
 **Ferma e prova · Q-L08-02** · *calcolo*
 
 Quanti collegamenti servono per collegare **6** router in maglia completa?
@@ -232,7 +232,7 @@ Se hai ottenuto 30, hai dimenticato di dividere per 2: ogni cavo collega **due**
 
 ---
 
-<a id="L08_5"></a>
+<a id="l08_5"></a>
 ## 8.5 Le architetture delle reti più grandi
 
 Quando le reti crescono, le stelle si organizzano in **livelli gerarchici** (attenzione: qui «livello» indica un gradino della struttura fisica, non i livelli OSI di L07). Le architetture che devi conoscere sono tre.
@@ -253,7 +253,7 @@ Ogni switch di accesso è collegato a **entrambi** gli switch di distribuzione d
 
 In una sede più piccola, per esempio con un solo edificio, un livello di nucleo separato sarebbe sprecato: non ci sono diverse aree di distribuzione da collegare fra loro. Allora si **fondono** distribuzione e nucleo in un'unica coppia di switch: si parla di *collapsed core*, nucleo «compresso». Gli switch di accesso si collegano direttamente a questa coppia. È l'architettura che Cisco consiglia per i campus piccoli. Quando ci sono più edifici, o più aree di distribuzione da collegare, conviene passare ai tre livelli.
 
-<a id="F-L08-04"></a>
+<a id="f-l08-04"></a>
 **Figura 8.4**
 
 ![Due schemi di campus. A tre livelli: switch di accesso collegati a due switch di distribuzione, a loro volta collegati a due switch di nucleo. A due livelli: switch di accesso collegati direttamente a una coppia di switch che fa da distribuzione e nucleo.](../figure/L08/F-L08-04.svg)
@@ -269,7 +269,7 @@ Nei **data center**, dove centinaia di server si parlano continuamente fra loro,
 
 Le regole sono semplici e rigide: **ogni leaf è collegato a ogni spine**; i leaf non si collegano fra loro, e nemmeno gli spine. Risultato: per andare da un server sotto un leaf a un server sotto un altro leaf si passa sempre da **leaf → spine → leaf**, con lo stesso numero di passaggi e lo stesso ritardo prevedibile. E se serve più capacità, si aggiunge uno spine.
 
-<a id="F-L08-05"></a>
+<a id="f-l08-05"></a>
 **Figura 8.5**
 
 ![Due switch spine in alto e quattro switch leaf in basso, ciascun leaf collegato a entrambi gli spine. Un messaggio fra due server sotto leaf diversi attraversa leaf, spine e leaf. Aggiungendo uno spine si aggiungono quattro collegamenti.](../figure/L08/F-L08-05.svg)
@@ -278,7 +278,7 @@ In una rete spine-leaf ogni leaf è collegato a ogni spine; fra due server colle
 
 Quanti collegamenti servono? Ogni leaf a ogni spine: **collegamenti = spine × leaf**. Con 2 spine e 4 leaf: **8**.
 
-<a id="Q-L08-03"></a>
+<a id="q-l08-03"></a>
 **Ferma e prova · Q-L08-03** · *scelta singola*
 
 In una rete spine-leaf, quale collegamento **non** dovresti mai trovare?
@@ -300,7 +300,7 @@ In una rete spine-leaf, quale collegamento **non** dovresti mai trovare?
 
 </details>
 
-<a id="CG-L08-01"></a>
+<a id="cg-l08-01"></a>
 **Caso guidato · CG-L08-01** · far crescere un data center
 
 Un piccolo data center ha 2 spine e 6 leaf.
@@ -320,7 +320,7 @@ Un piccolo data center ha 2 spine e 6 leaf.
 
 ---
 
-<a id="L08_6"></a>
+<a id="l08_6"></a>
 ## 8.6 Dove stanno i servizi: in casa o nel cloud
 
 Un'ultima distinzione, che incontrerai sempre più spesso:
@@ -330,7 +330,7 @@ Un'ultima distinzione, che incontrerai sempre più spesso:
 
 Molte aziende usano entrambi: si parla di soluzione **ibrida**. Per la rete cambia molto: se i servizi sono nel cloud, il collegamento a Internet diventa importante quanto la rete interna. Lo vedrai nella Parte IX.
 
-<a id="CT-L08-01"></a>
+<a id="ct-l08-01"></a>
 **Caso tuo · CT-L08-01** · la scuola su tre piani
 
 Una scuola ha un solo edificio su tre piani. Su ogni piano ci sono circa 40 prese di rete e 4 access point. Nel seminterrato c'è la sala server con il collegamento a Internet. La scuola vuole che un guasto a un singolo switch centrale non fermi tutto l'edificio.
@@ -354,10 +354,10 @@ Se hai proposto tre livelli, non è sbagliato, ma è più costoso del necessario
 
 ---
 
-<a id="L08_7"></a>
+<a id="l08_7"></a>
 ## 8.7 Spiegalo con parole tue
 
-<a id="E-L08-01"></a>
+<a id="e-l08-01"></a>
 **Spiegalo con parole tue · E-L08-01** · *risposta aperta*
 
 L'installatore propone a Marta di sostituire la scatoletta tutto in uno con un router, uno switch e un access point separati. Marta chiede: «Perché tre apparati, se ora ne ho uno?». Rispondi in 4–6 righe, citando almeno due vantaggi.
@@ -378,7 +378,7 @@ L'installatore propone a Marta di sostituire la scatoletta tutto in uno con un r
 
 ---
 
-<a id="L08_R2"></a>
+<a id="l08_r2"></a>
 ## Riepilogo
 
 - Nelle reti aziendali ogni mestiere ha il suo apparato: **switch**, **switch di livello 3**, **router**, **access point**, **controller wireless**, **firewall**, **server**. I più importanti sono **in coppia**.
@@ -392,12 +392,12 @@ L'installatore propone a Marta di sostituire la scatoletta tutto in uno con un r
 
 ---
 
-<a id="L08_V"></a>
+<a id="l08_v"></a>
 ## 8.8 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L03, L06 e L07. Annota la sicurezza, poi controlla nel paragrafo 8.9.
 
-<a id="V-L08-01"></a>
+<a id="v-l08-01"></a>
 ### V-L08-01 · abbinamento
 
 Abbina ogni apparato al suo mestiere.
@@ -409,12 +409,12 @@ Abbina ogni apparato al suo mestiere.
 | 3. Router | c. Blocca o lascia passare il traffico secondo regole |
 | 4. Switch | d. Consegna i frame alla porta giusta nella rete locale |
 
-<a id="V-L08-02"></a>
+<a id="v-l08-02"></a>
 ### V-L08-02 · calcolo
 
 Quanti collegamenti servono per una maglia completa di **5** router? E per una rete spine-leaf con **4** spine e **10** leaf?
 
-<a id="V-L08-03"></a>
+<a id="v-l08-03"></a>
 ### V-L08-03 · scelta singola
 
 In un campus a tre livelli, a quale livello si collegano i PC degli utenti?
@@ -424,22 +424,22 @@ In un campus a tre livelli, a quale livello si collegano i PC degli utenti?
 - **C.** Accesso
 - **D.** Spine
 
-<a id="V-L08-04"></a>
+<a id="v-l08-04"></a>
 ### V-L08-04 · vero o falso, con motivazione
 
 «Nella topologia a stella, se si rompe il cavo di un PC, si ferma tutta la rete.»
 
-<a id="V-L08-05"></a>
+<a id="v-l08-05"></a>
 ### V-L08-05 · trova l'errore
 
 Un progettista descrive il suo data center: «Architettura spine-leaf: 2 spine e 6 leaf. Ogni leaf è collegato a uno spine; per sicurezza ho collegato anche i leaf fra loro, a coppie». Trova i due errori.
 
-<a id="V-L08-06"></a>
+<a id="v-l08-06"></a>
 ### V-L08-06 · scenario
 
 Un'azienda ha tre edifici in un'area industriale, ciascuno con quattro piani di uffici. Architettura a due o a tre livelli? Motiva in due righe.
 
-<a id="V-L08-07"></a>
+<a id="v-l08-07"></a>
 ### V-L08-07 · scelta multipla (più risposte giuste)
 
 Quali di questi elementi sono tipici di uno **schema logico** più che di uno schema fisico? Seleziona tutte le risposte corrette.
@@ -449,7 +449,7 @@ Quali di questi elementi sono tipici di uno **schema logico** più che di uno sc
 - **C.** Dove passano i confini fra una rete e l'altra.
 - **D.** Il colore e la lunghezza dei cavi.
 
-<a id="V-L08-08"></a>
+<a id="v-l08-08"></a>
 ### V-L08-08 · ripasso L07 · scelta singola
 
 Uno switch di livello 3 è chiamato così perché:
@@ -459,12 +459,12 @@ Uno switch di livello 3 è chiamato così perché:
 - **C.** ha tre porte;
 - **D.** è il terzo switch della catena.
 
-<a id="V-L08-09"></a>
+<a id="v-l08-09"></a>
 ### V-L08-09 · ripasso L06 · scenario
 
 Gli switch di accesso di un campus hanno porte da 1 Gbit/s verso i PC. Perché, secondo te, i collegamenti fra accesso e distribuzione sono spesso da 10 Gbit/s?
 
-<a id="V-L08-10"></a>
+<a id="v-l08-10"></a>
 ### V-L08-10 · ripasso L03 · scelta singola
 
 Il gestionale di Marta oggi è installato su un PC in fondo all'ufficio. In che posizione è il gestionale, con il vocabolario di questa lezione e di L03?
@@ -476,21 +476,21 @@ Il gestionale di Marta oggi è installato su un PC in fondo all'ufficio. In che 
 
 ---
 
-<a id="L08_S"></a>
+<a id="l08_s"></a>
 ## 8.9 Soluzioni ragionate
 
-<a id="S-V-L08-01"></a>
+<a id="s-v-l08-01"></a>
 ### Soluzione V-L08-01
 
 **1–c, 2–a, 3–b, 4–d.**
 
-<a id="S-V-L08-02"></a>
+<a id="s-v-l08-02"></a>
 ### Soluzione V-L08-02
 
 - Maglia completa di 5: 5 × 4 : 2 = **10**.
 - Spine-leaf 4 × 10 = **40**.
 
-<a id="S-V-L08-03"></a>
+<a id="s-v-l08-03"></a>
 ### Soluzione V-L08-03
 
 **Risposta corretta: C.**
@@ -500,23 +500,23 @@ Il gestionale di Marta oggi è installato su un PC in fondo all'ufficio. In che 
 - **C.** Corretta: l'accesso è dove si collegano gli utenti.
 - **D.** Spine è un livello dell'architettura spine-leaf, non del campus a tre livelli. E anche lì gli utenti e i server si collegano ai leaf, non agli spine.
 
-<a id="S-V-L08-04"></a>
+<a id="s-v-l08-04"></a>
 ### Soluzione V-L08-04
 
 **Falso.** Nella stella ogni dispositivo ha il **suo** cavo verso il centro: se si rompe, si ferma solo quel dispositivo. La rete si ferma tutta se si guasta il **centro**, cioè lo switch.
 
-<a id="S-V-L08-05"></a>
+<a id="s-v-l08-05"></a>
 ### Soluzione V-L08-05
 
 1. Ogni leaf deve essere collegato a **ogni** spine, non a uno solo: servono 2 × 6 = 12 collegamenti.
 2. I leaf **non** si collegano fra loro: il percorso fra leaf passa sempre da uno spine. Le coppie leaf–leaf rompono la regola e rendono i percorsi diversi fra loro.
 
-<a id="S-V-L08-06"></a>
+<a id="s-v-l08-06"></a>
 ### Soluzione V-L08-06
 
 **A tre livelli** è la scelta naturale: ogni edificio ha la sua coppia di distribuzione per i suoi quattro piani, e un nucleo collega i tre edifici. Una soluzione a due livelli con un'unica coppia centrale per tre edifici è possibile, ma riceverebbe i collegamenti di tutti i piani di tutti gli edifici: più difficile da gestire e da far crescere.
 
-<a id="S-V-L08-07"></a>
+<a id="s-v-l08-07"></a>
 ### Soluzione V-L08-07
 
 **Risposte corrette: A, C.**
@@ -526,7 +526,7 @@ Il gestionale di Marta oggi è installato su un PC in fondo all'ufficio. In che 
 - **C.** Corretta: i confini fra le reti sono logici (li tracciano i router).
 - **D.** È un'informazione fisica.
 
-<a id="S-V-L08-08"></a>
+<a id="s-v-l08-08"></a>
 ### Soluzione V-L08-08
 
 **Risposta corretta: B.**
@@ -536,14 +536,14 @@ Il gestionale di Marta oggi è installato su un PC in fondo all'ufficio. In che 
 - **C.** Il numero di porte non c'entra.
 - **D.** Nemmeno la posizione nella catena.
 
-Rileggi [7.5 in L07](L07_protocolli_e_livelli.md#L07_5).
+Rileggi [7.5 in L07](L07_protocolli_e_livelli.md#l07_5).
 
-<a id="S-V-L08-09"></a>
+<a id="s-v-l08-09"></a>
 ### Soluzione V-L08-09
 
-Perché da quel collegamento passa il traffico di **tutti** i PC dello switch di accesso, magari 48. Se fosse da 1 Gbit/s come le singole porte, diventerebbe il **collo di bottiglia** di L06 appena qualche PC lavora insieme. Rileggi [6.7 in L06](L06_velocita_e_misure.md#L06_7).
+Perché da quel collegamento passa il traffico di **tutti** i PC dello switch di accesso, magari 48. Se fosse da 1 Gbit/s come le singole porte, diventerebbe il **collo di bottiglia** di L06 appena qualche PC lavora insieme. Rileggi [6.7 in L06](L06_velocita_e_misure.md#l06_7).
 
-<a id="S-V-L08-10"></a>
+<a id="s-v-l08-10"></a>
 ### Soluzione V-L08-10
 
 **Risposta corretta: B.**
@@ -553,11 +553,11 @@ Perché da quel collegamento passa il traffico di **tutti** i PC dello switch di
 - **C.** Non è nel cloud, e un PC non è un apparato di rete.
 - **D.** È in sede, ma un PC che ospita il gestionale è un host.
 
-Rileggi [3.3 in L03](L03_che_cos_e_una_rete.md#L03_3).
+Rileggi [3.3 in L03](L03_che_cos_e_una_rete.md#l03_3).
 
 ---
 
-<a id="L08_K"></a>
+<a id="l08_k"></a>
 ## 8.10 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -574,7 +574,7 @@ Rileggi [3.3 in L03](L03_che_cos_e_una_rete.md#L03_3).
 
 ---
 
-<a id="L08_F"></a>
+<a id="l08_f"></a>
 ## Fonti della lezione
 
 - Cisco, *Campus LAN and Wireless LAN Solution Design Guide* (Cisco Validated Design, aggiornata il 4/5/2020): architetture a tre livelli e *collapsed core*.

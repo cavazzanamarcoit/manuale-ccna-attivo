@@ -1,4 +1,4 @@
-<a id="L24"></a>
+<a id="l24"></a>
 # Lezione 24 · Primo incontro con Cisco IOS
 
 *Parte IV · Le mani sugli apparati*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti. La pausa naturale è dopo il paragrafo 24.5. |
 | **Ti serve** | Quaderno e Packet Tracer (dal paragrafo 24.3 in poi tienilo aperto: ogni comando di questa lezione si prova). |
-| **Prima di questa lezione** | [L02 Il tuo laboratorio](L02_il_tuo_laboratorio.md) (Packet Tracer, il terminale) e [L08 Dispositivi e topologie](L08_dispositivi_e_topologie.md) (che mestiere fa uno switch). Utile anche [12.7 in L12](L12_switch.md#L12_7), dove hai scritto il tuo primo comando su uno switch. |
+| **Prima di questa lezione** | [L02 Il tuo laboratorio](L02_il_tuo_laboratorio.md) (Packet Tracer, il terminale) e [L08 Dispositivi e topologie](L08_dispositivi_e_topologie.md) (che mestiere fa uno switch). Utile anche [12.7 in L12](L12_switch.md#l12_7), dove hai scritto il tuo primo comando su uno switch. |
 | **Esame CCNA v2.0** | Base per tutta la Parte IV e per l'obiettivo 2.4: entrare in un apparato, muoversi fra le modalità, usare i comandi `show` e salvare la configurazione. All'esame ci sono simulazioni in cui scrivi comandi veri. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L24_1"></a>
+<a id="l24_1"></a>
 ## 24.1 Il problema di oggi: arriva il primo switch Cisco
 
 Lunedì mattina, sul bancone dell'ufficio, c'è una scatola nuova. Dentro c'è uno **switch Cisco Catalyst a 24 porte**, con l'alimentazione PoE per le telecamere che Marta sogna da tempo (L09). È il primo apparato **gestito** dell'officina: a differenza dello switch da 8 porte di L12, questo si configura, si controlla e si protegge. Marta l'ha comprato perché il piano di indirizzi di L17 non resti sulla carta.
@@ -35,10 +35,10 @@ Marta osserva lo switch con sospetto: niente schermo, niente tasti, solo file di
 
 Alla fine di questa lezione saprai rispondere a tutte e due le domande, e lo switch avrà il suo nome: **`SW1-UFFICIO`**.
 
-<a id="L24_P"></a>
+<a id="l24_p"></a>
 ### Prova a indovinare
 
-<a id="P-L24-01"></a>
+<a id="p-l24-01"></a>
 **Prova a indovinare · P-L24-01** · *previsione*
 
 Lo switch è nuovo, appena acceso, mai configurato. Come ti colleghi la prima volta per configurarlo?
@@ -48,7 +48,7 @@ Lo switch è nuovo, appena acceso, mai configurato. Come ti colleghi la prima vo
 - **C.** Con SSH dal PC di Marta, attraverso la rete dell'ufficio.
 - **D.** Lo colleghi alla scatoletta del provider, che lo configura da sola.
 
-<a id="P-L24-02"></a>
+<a id="p-l24-02"></a>
 **Prova a indovinare · P-L24-02** · *previsione*
 
 Dai allo switch un nome nuovo e lo vedi comparire subito sullo schermo. Un'ora dopo salta la corrente. Quando lo switch si riaccende, che nome ha?
@@ -60,10 +60,10 @@ Dai allo switch un nome nuovo e lo vedi comparire subito sullo schermo. Un'ora d
 
 Le risposte arriveranno nei paragrafi 24.3 e 24.6.
 
-<a id="L24_R"></a>
+<a id="l24_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L24-01"></a>
+<a id="r-l24-01"></a>
 **Controllo lampo · R-L24-01**
 
 Che mestiere fa uno switch, e a quale livello lavora?
@@ -71,11 +71,11 @@ Che mestiere fa uno switch, e a quale livello lavora?
 <details>
 <summary>Riscontro</summary>
 
-Collega i dispositivi di una **rete locale** e consegna ogni frame alla porta giusta; lavora al **livello 2**, con i MAC. Rileggi [8.2 in L08](L08_dispositivi_e_topologie.md#L08_2).
+Collega i dispositivi di una **rete locale** e consegna ogni frame alla porta giusta; lavora al **livello 2**, con i MAC. Rileggi [8.2 in L08](L08_dispositivi_e_topologie.md#l08_2).
 
 </details>
 
-<a id="R-L24-02"></a>
+<a id="r-l24-02"></a>
 **Controllo lampo · R-L24-02**
 
 Che cos'è un terminale (o riga di comando)?
@@ -83,11 +83,11 @@ Che cos'è un terminale (o riga di comando)?
 <details>
 <summary>Riscontro</summary>
 
-Una finestra in cui scrivi **comandi testuali** e il sistema ti risponde con del testo, senza icone né menu. Rileggi [2.3 in L02](L02_il_tuo_laboratorio.md#L02_3).
+Una finestra in cui scrivi **comandi testuali** e il sistema ti risponde con del testo, senza icone né menu. Rileggi [2.3 in L02](L02_il_tuo_laboratorio.md#l02_3).
 
 </details>
 
-<a id="R-L24-03"></a>
+<a id="r-l24-03"></a>
 **Controllo lampo · R-L24-03**
 
 In L12, nella scheda CLI dello switch di Packet Tracer, hai scritto un comando che cominciava con `show`. Quale, e che cosa mostrava?
@@ -95,13 +95,13 @@ In L12, nella scheda CLI dello switch di Packet Tracer, hai scritto un comando c
 <details>
 <summary>Riscontro</summary>
 
-`show mac address-table`: la **tabella MAC**, cioè quale MAC lo switch ha imparato su quale porta. Rileggi [12.7 in L12](L12_switch.md#L12_7).
+`show mac address-table`: la **tabella MAC**, cioè quale MAC lo switch ha imparato su quale porta. Rileggi [12.7 in L12](L12_switch.md#l12_7).
 
 </details>
 
 ---
 
-<a id="L24_2"></a>
+<a id="l24_2"></a>
 ## 24.2 IOS, e com'è fatto lo switch
 
 Uno switch gestito è un piccolo computer specializzato: ha un processore, della memoria e un **sistema operativo**. Sugli apparati Cisco il sistema si chiama **IOS** (*Internetwork Operating System*). Gli apparati più recenti, come lo switch dell'officina e il router che arriverà in L34, usano **IOS XE**: dentro è costruito diversamente (gira sopra un nucleo Linux), ma la riga di comando è quasi identica. Quello che impari qui vale per tutti e due; quando c'è una differenza importante, te la segnalo.
@@ -116,7 +116,7 @@ Lo switch ha tre cose che ti interessano subito. Le prime due sono sul davanti; 
 
 **Le memorie.** Per capire il salvataggio (24.6) ti servono quattro memorie, ognuna con il suo compito.
 
-<a id="T-L24-01"></a>
+<a id="t-l24-01"></a>
 **Tabella 24.1 · T-L24-01** · le memorie di un apparato Cisco
 
 | Memoria | Che cosa contiene | Quando la corrente va via |
@@ -130,7 +130,7 @@ All'accensione succede questo: la ROM fa i controlli e avvia il caricamento, IOS
 
 > **Sotto il cofano · La NVRAM degli apparati moderni.** Non sempre la NVRAM è un chip a parte: per gli switch Catalyst 9300, per esempio, una guida Cisco la descrive come una sezione della memoria flash. Il nome che vedi in IOS resta `nvram:`. Per te non cambia niente: i comandi e il comportamento sono gli stessi.
 
-<a id="Q-L24-01"></a>
+<a id="q-l24-01"></a>
 **Ferma e prova · Q-L24-01** · *scelta singola*
 
 In quale memoria si trova la configurazione che lo switch sta usando **in questo momento**?
@@ -154,7 +154,7 @@ In quale memoria si trova la configurazione che lo switch sta usando **in questo
 
 ---
 
-<a id="L24_3"></a>
+<a id="l24_3"></a>
 ## 24.3 La console: il primo collegamento
 
 Uno switch nuovo non ha un indirizzo IP, non ha utenti, non ha nessun servizio acceso per entrare dalla rete. Per parlargli serve una strada che non dipenda dalla rete: la **console**.
@@ -167,7 +167,7 @@ Ecco la risposta a **P-L24-01**: è la **B**. Ti colleghi con un **cavo console*
 
 **Le impostazioni.** La console di un apparato Cisco parla a **9600 bit/s**, con **8** bit di dati, **nessuna** parità, **1** bit di stop e **nessun** controllo di flusso. Si abbrevia in **9600 8N1**. Se sbagli la velocità vedi caratteri senza senso, oppure niente.
 
-<a id="F-L24-01"></a>
+<a id="f-l24-01"></a>
 **Figura 24.1**
 
 ![Un portatile è collegato alla presa CONSOLE di uno switch con un cavo console azzurro e un adattatore USB–seriale. Il programma di terminale è impostato a 9600 bit al secondo, 8 bit di dati, nessuna parità, 1 bit di stop, nessun controllo di flusso.](../figure/L24/F-L24-01.svg)
@@ -196,7 +196,7 @@ Switch>
 
 > **Nel mondo reale · Perché la console conta anche dopo.** Quando lo switch avrà un indirizzo e SSH (L25), entrerai quasi sempre dalla rete. Ma la console resta la strada **fuori banda** (*out-of-band*): funziona anche se la rete è guasta o se un comando sbagliato ti ha chiuso fuori. Nelle aziende grandi le console di molti apparati arrivano a un *server di console*, raggiungibile da una rete separata, proprio per questo.
 
-<a id="Q-L24-02"></a>
+<a id="q-l24-02"></a>
 **Ferma e prova · Q-L24-02** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni sulla console sono vere? Seleziona tutte le risposte corrette.
@@ -222,12 +222,12 @@ Quali affermazioni sulla console sono vere? Seleziona tutte le risposte corrette
 
 ---
 
-<a id="L24_4"></a>
+<a id="l24_4"></a>
 ## 24.4 Le modalità e il prompt
 
 IOS non ti lascia fare tutto da subito. Funziona come un edificio con stanze sempre più riservate: dall'ingresso guardi soltanto; per cambiare qualcosa devi entrare in stanze precise. Ogni stanza è una **modalità**, e il **prompt** ti dice sempre dove sei.
 
-<a id="T-L24-02"></a>
+<a id="t-l24-02"></a>
 **Tabella 24.2 · T-L24-02** · le modalità principali
 
 | Modalità | Prompt | Come ci entri | Che cosa ci fai |
@@ -265,7 +265,7 @@ Switch>
 
 Due cose da notare. Il messaggio `%SYS-5-CONFIG_I` è un **messaggio di log**: lo switch annota che qualcuno, dalla console, è passato dalla configurazione. Di questi messaggi ne vedrai molti; li imparerai a leggere in L46. E nessun comando qui sopra ha cambiato niente: hai solo attraversato le stanze.
 
-<a id="F-L24-02"></a>
+<a id="f-l24-02"></a>
 **Figura 24.2**
 
 ![Mappa delle modalità di IOS. Dalla EXEC utente si passa con enable alla EXEC privilegiata, con configure terminal alla configurazione globale, e da lì con interface o line alle configurazioni di interfaccia e di linea. Exit sale di un livello, disable torna alla EXEC utente, end o Ctrl+Z riportano direttamente alla EXEC privilegiata.](../figure/L24/F-L24-02.svg)
@@ -284,7 +284,7 @@ Puoi uscire con `end` e ripetere, oppure mettere davanti **`do`**: `do show runn
 
 > **Errore tipico · Scrivere il comando nella stanza sbagliata.** Il messaggio `% Invalid input detected` spaventa, ma nove volte su dieci vuol dire solo «questo comando non esiste **qui**». Prima di pensare a un errore di battitura, guarda il prompt: sei nella modalità giusta?
 
-<a id="Q-L24-03"></a>
+<a id="q-l24-03"></a>
 **Ferma e prova · Q-L24-03** · *scelta singola*
 
 Il prompt è `Switch(config-if)#`. Scrivi `end`. Dove ti trovi?
@@ -308,7 +308,7 @@ Il prompt è `Switch(config-if)#`. Scrivi `end`. Dove ti trovi?
 
 ---
 
-<a id="L24_5"></a>
+<a id="l24_5"></a>
 ## 24.5 Farsi aiutare: punto di domanda, Tab, abbreviazioni, errori
 
 Nessuno ricorda tutti i comandi di IOS. Chi lavora con gli apparati usa di continuo l'aiuto incorporato, e anche tu dovresti farlo, fin da subito.
@@ -331,7 +331,7 @@ Il punto di domanda non vuole Invio: l'elenco compare appena lo scrivi. Subito d
 
 **I messaggi di errore.** Sono pochi, e ognuno ti dice una cosa precisa.
 
-<a id="T-L24-03"></a>
+<a id="t-l24-03"></a>
 **Tabella 24.3 · T-L24-03** · i messaggi di errore della riga di comando
 
 | Messaggio | Che cosa vuol dire | Che cosa fai |
@@ -349,7 +349,7 @@ Switch(config)#no ip domain-lookup
 
 Il prefisso **`no`** davanti a un comando lo disattiva o lo cancella: qui spegne la ricerca dei nomi, e dopo un errore di battitura il messaggio arriva subito, senza attesa. (Sulle versioni recenti di IOS XE il comando si scrive anche `no ip domain lookup`, con lo spazio.) È una regola generale di IOS, e la ritroverai fra poco.
 
-<a id="ES-L24-01"></a>
+<a id="es-l24-01"></a>
 **Esempio svolto · ES-L24-01** · trovare un comando che non conosci
 
 Vuoi sapere quale versione di IOS gira sullo switch, ma non ricordi il comando. Sai solo che per guardare si usa `show`.
@@ -382,7 +382,7 @@ Da qui leggi: la **versione** del sistema (15.0), da quanto tempo lo switch è a
 
 **Il ragionamento in breve:** quando non sai il comando, parti dalla parola che conosci e chiedi a IOS che cosa può venire dopo, con `?`.
 
-<a id="Q-L24-04"></a>
+<a id="q-l24-04"></a>
 **Ferma e prova · Q-L24-04** · *scelta singola*
 
 Nella EXEC privilegiata scrivi `copy running-config` e premi Invio. Lo switch risponde `% Incomplete command.`. Che cosa fai?
@@ -408,7 +408,7 @@ Nella EXEC privilegiata scrivi `copy running-config` e premi Invio. Lo switch ri
 
 ---
 
-<a id="L24_6"></a>
+<a id="l24_6"></a>
 ## 24.6 Running-config e startup-config
 
 Ora puoi dare allo switch il suo nome. In configurazione globale:
@@ -435,7 +435,7 @@ Alla domanda `Destination filename [startup-config]?` basta premere Invio: il no
 
 Ecco la risposta a **P-L24-02**: è la **C**. Se non hai copiato la running-config nella startup-config, alla riaccensione lo switch legge la configurazione salvata, che non contiene il nome nuovo, e torna a chiamarsi `Switch`. IOS **non** registra da solo ogni comando nella memoria permanente (**A**), e all'avvio **non** chiede niente sulle modifiche perse (**B**): semplicemente non le ha. Quello che hai salvato, invece, resta (**D**): la NVRAM non si cancella senza corrente.
 
-<a id="F-L24-03"></a>
+<a id="f-l24-03"></a>
 **Figura 24.3**
 
 ![Ogni comando modifica la running-config, nella RAM. Il comando copy running-config startup-config la copia nella startup-config, nella NVRAM. Se la corrente va via la RAM si cancella; all'accensione lo switch ricarica nella RAM la startup-config. Ciò che non è stato salvato si perde.](../figure/L24/F-L24-03.svg)
@@ -516,7 +516,7 @@ Fai attenzione alla domanda del `reload`, se compare: se rispondi `yes`, IOS **r
 
 > **Errore tipico · «Ho cancellato tutto, ma al riavvio c'è ancora».** È quasi sempre il `yes` dato alla domanda `Save?` dopo `erase startup-config`. Dopo aver cancellato, al `reload` la risposta giusta è **no**.
 
-<a id="Q-L24-05"></a>
+<a id="q-l24-05"></a>
 **Ferma e prova · Q-L24-05** · *scelta singola*
 
 Hai configurato lo switch per un'ora e non hai mai salvato. Scrivi `reload` e alla domanda `Save? [yes/no]` rispondi `no`. Che cosa succede?
@@ -538,7 +538,7 @@ Hai configurato lo switch per un'ora e non hai mai salvato. Scrivi `reload` e al
 
 </details>
 
-<a id="CG-L24-01"></a>
+<a id="cg-l24-01"></a>
 **Caso guidato · CG-L24-01** · dal prompt al salvataggio
 
 Partendo da `Switch>`, vuoi spegnere la ricerca dei nomi, dare il nome `SW1-UFFICIO`, tornare alla EXEC privilegiata e salvare. Completa i comandi e i prompt.
@@ -566,10 +566,10 @@ Partendo da `Switch>`, vuoi spegnere la ricerca dei nomi, dare il nome `SW1-UFFI
 
 ---
 
-<a id="L24_7"></a>
+<a id="l24_7"></a>
 ## 24.7 Laboratorio: il tuo primo switch
 
-<a id="A-L24-01"></a>
+<a id="a-l24-01"></a>
 **Attività · A-L24-01** · console, modalità, help e salvataggio in Packet Tracer
 
 In Packet Tracer lo switch ha anche una scheda **CLI** che fa le veci della console. Qui però usiamo la console vera e propria, con il cavo, perché è la stessa procedura che farai su un apparato reale.
@@ -596,7 +596,7 @@ In Packet Tracer lo switch ha anche una scheda **CLI** che fa le veci della cons
 
 </details>
 
-<a id="A-L24-02"></a>
+<a id="a-l24-02"></a>
 **Attività · A-L24-02** · variante senza istruzioni: ritorno alla fabbrica
 
 Nello stesso file, senza guardare i passi di questa lezione:
@@ -616,7 +616,7 @@ Se dopo il passo 1 lo switch si chiama ancora `SW1-UFFICIO`, rileggi l'errore ti
 
 </details>
 
-<a id="CT-L24-01"></a>
+<a id="ct-l24-01"></a>
 **Caso tuo · CT-L24-01** · il lunedì dopo il temporale
 
 *Caso indipendente, con nomi inventati.* Il venerdì pomeriggio un tecnico della ditta Lanzi configura per tre ore lo switch nuovo di un cliente: nome, porte, tutto. Prima di andare via controlla con `show running-config`: c'è tutto. Nel fine settimana un temporale toglie la corrente. Il lunedì lo switch si chiama `Switch` e non ha più nessuna delle sue configurazioni.
@@ -636,10 +636,10 @@ Una buona risposta distingue le due configurazioni, nomina la RAM e la NVRAM, e 
 
 ---
 
-<a id="L24_8"></a>
+<a id="l24_8"></a>
 ## 24.8 Spiegalo con parole tue
 
-<a id="E-L24-01"></a>
+<a id="e-l24-01"></a>
 **Spiegalo con parole tue · E-L24-01** · *risposta aperta*
 
 Marta ti ha chiesto: «E se sbagli un comando, si rompe?». Rispondile in 5–7 righe, usando le parole configurazione in uso, configurazione salvata e `no`.
@@ -660,7 +660,7 @@ Marta ti ha chiesto: «E se sbagli un comando, si rompe?». Rispondile in 5–7 
 
 ---
 
-<a id="L24_R2"></a>
+<a id="l24_r2"></a>
 ## Riepilogo
 
 - **IOS** (e il più recente **IOS XE**) è il sistema operativo degli apparati Cisco; la riga di comando è quasi la stessa.
@@ -673,12 +673,12 @@ Marta ti ha chiesto: «E se sbagli un comando, si rompe?». Rispondile in 5–7 
 
 ---
 
-<a id="L24_V"></a>
+<a id="l24_v"></a>
 ## 24.9 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L06, L10, L12 e L22. Annota la sicurezza, poi controlla nel paragrafo 24.10.
 
-<a id="V-L24-01"></a>
+<a id="v-l24-01"></a>
 ### V-L24-01 · scelta singola
 
 Il prompt è `Switch#`. In quale modalità sei?
@@ -688,7 +688,7 @@ Il prompt è `Switch#`. In quale modalità sei?
 - **C.** Configurazione globale
 - **D.** Configurazione di interfaccia
 
-<a id="V-L24-02"></a>
+<a id="v-l24-02"></a>
 ### V-L24-02 · riordino
 
 Partendo da `Switch>`, metti in ordine i comandi per dare allo switch un nome e salvarlo.
@@ -699,7 +699,7 @@ Partendo da `Switch>`, metti in ordine i comandi per dare allo switch un nome e 
 - **D.** `end`
 - **E.** `configure terminal`
 
-<a id="V-L24-03"></a>
+<a id="v-l24-03"></a>
 ### V-L24-03 · scelta singola
 
 Che cosa mostra `show ?`, con lo spazio prima del punto di domanda?
@@ -709,7 +709,7 @@ Che cosa mostra `show ?`, con lo spazio prima del punto di domanda?
 - **C.** La spiegazione dettagliata del comando `show`.
 - **D.** Gli ultimi comandi `show` che hai scritto.
 
-<a id="V-L24-04"></a>
+<a id="v-l24-04"></a>
 ### V-L24-04 · lettura di un output
 
 Che cosa è successo, e come rimedi?
@@ -725,12 +725,12 @@ Switch(config)#show interfaces
 - **C.** Manca un pezzo: bisogna scrivere il nome dell'interfaccia.
 - **D.** `show` è un comando EXEC: esci con `end` oppure scrivi `do show interfaces`.
 
-<a id="V-L24-05"></a>
+<a id="v-l24-05"></a>
 ### V-L24-05 · vero o falso, con motivazione
 
 «`copy startup-config running-config` è un altro modo per salvare la configurazione.»
 
-<a id="V-L24-06"></a>
+<a id="v-l24-06"></a>
 ### V-L24-06 · scelta multipla (più risposte giuste)
 
 Lo switch perde la corrente. Che cosa va perso? Seleziona tutte le risposte corrette.
@@ -741,17 +741,17 @@ Lo switch perde la corrente. Che cosa va perso? Seleziona tutte le risposte corr
 - **D.** La startup-config.
 - **E.** La tabella ARP.
 
-<a id="V-L24-07"></a>
+<a id="v-l24-07"></a>
 ### V-L24-07 · scenario
 
 Nella EXEC privilegiata scrivi per sbaglio `sohw`. Il terminale si blocca per qualche secondo con un messaggio che comincia con `Translating "sohw"`. Perché succede? Come eviti che succeda ancora?
 
-<a id="V-L24-08"></a>
+<a id="v-l24-08"></a>
 ### V-L24-08 · risposta aperta
 
 Lo switch avrà presto un indirizzo e l'accesso SSH. Perché la console resta importante? Che cosa vuol dire che è un accesso «fuori banda»?
 
-<a id="V-L24-09"></a>
+<a id="v-l24-09"></a>
 ### V-L24-09 · ripasso L06 · scelta singola
 
 Una porta si chiama `FastEthernet0/5`. Qual è la sua velocità massima?
@@ -761,7 +761,7 @@ Una porta si chiama `FastEthernet0/5`. Qual è la sua velocità massima?
 - **C.** 1 Gbit/s
 - **D.** 10 Gbit/s
 
-<a id="V-L24-10"></a>
+<a id="v-l24-10"></a>
 ### V-L24-10 · ripasso L10 · scelta singola
 
 Gli alloggiamenti uplink dello switch nuovo sono vuoti e accettano moduli SFP. Vuoi collegarne uno a un altro switch a 1 Gbit/s su fibra multimodale, a 200 m. Che cosa inserisci, ai due capi?
@@ -771,12 +771,12 @@ Gli alloggiamenti uplink dello switch nuovo sono vuoti e accettano moduli SFP. V
 - **C.** Un cavo console
 - **D.** Un modulo SFP 1000BASE-SX da un capo e 1000BASE-LX dall'altro
 
-<a id="V-L24-11"></a>
+<a id="v-l24-11"></a>
 ### V-L24-11 · ripasso L12 · lettura di un output
 
 In `show mac address-table` trovi la riga `1    0060.2f84.7c11    DYNAMIC     Fa0/2`. Che cosa vuol dire `DYNAMIC`, e che cosa ti dice `Fa0/2`?
 
-<a id="V-L24-12"></a>
+<a id="v-l24-12"></a>
 ### V-L24-12 · ripasso L22 · scelta singola
 
 Nella prossima lezione entrerai nello switch da remoto con SSH. Quale trasporto e quale porta usa SSH?
@@ -788,10 +788,10 @@ Nella prossima lezione entrerai nello switch da remoto con SSH. Quale trasporto 
 
 ---
 
-<a id="L24_S"></a>
+<a id="l24_s"></a>
 ## 24.10 Soluzioni ragionate
 
-<a id="S-V-L24-01"></a>
+<a id="s-v-l24-01"></a>
 ### Soluzione V-L24-01
 
 **Risposta corretta: B.**
@@ -801,14 +801,14 @@ Nella prossima lezione entrerai nello switch da remoto con SSH. Quale trasporto 
 - **C.** La configurazione globale mostra `(config)#`.
 - **D.** La configurazione di interfaccia mostra `(config-if)#`.
 
-Rileggi [24.4](#L24_4).
+Rileggi [24.4](#l24_4).
 
-<a id="S-V-L24-02"></a>
+<a id="s-v-l24-02"></a>
 ### Soluzione V-L24-02
 
 **Ordine corretto: C, E, B, D, A.** `enable`, `configure terminal`, `hostname SW-PROVA`, `end`, `copy running-config startup-config`. Il salvataggio è un comando EXEC: si fa dopo essere tornati a `#`.
 
-<a id="S-V-L24-03"></a>
+<a id="s-v-l24-03"></a>
 ### Soluzione V-L24-03
 
 **Risposta corretta: A.**
@@ -818,9 +818,9 @@ Rileggi [24.4](#L24_4).
 - **C.** L'aiuto di IOS dà descrizioni di una riga, non spiegazioni dettagliate.
 - **D.** La storia dei comandi si richiama con la freccia su o con `show history`.
 
-Rileggi [24.5](#L24_5).
+Rileggi [24.5](#l24_5).
 
-<a id="S-V-L24-04"></a>
+<a id="s-v-l24-04"></a>
 ### Soluzione V-L24-04
 
 **Risposta corretta: D.**
@@ -830,14 +830,14 @@ Rileggi [24.5](#L24_5).
 - **C.** Un pezzo mancante darebbe `% Incomplete command`, non `Invalid input`; e `show interfaces` da solo è valido.
 - **D.** Corretta: il prompt `(config)#` dice che sei in configurazione globale.
 
-Rileggi [24.4](#L24_4).
+Rileggi [24.4](#l24_4).
 
-<a id="S-V-L24-05"></a>
+<a id="s-v-l24-05"></a>
 ### Soluzione V-L24-05
 
 **Falso.** Il comando copia **dalla** configurazione salvata **verso** quella in uso: fa il contrario di salvare. In più non sostituisce la running-config, la **unisce** a quella salvata. Per salvare si usa `copy running-config startup-config`: il primo nome è l'origine, il secondo la destinazione.
 
-<a id="S-V-L24-06"></a>
+<a id="s-v-l24-06"></a>
 ### Soluzione V-L24-06
 
 **Risposte corrette: A, C, E.**
@@ -848,17 +848,17 @@ Rileggi [24.4](#L24_4).
 - **D.** La startup-config sta in NVRAM, che non si cancella.
 - **E.** Corretta: anche la tabella ARP sta in RAM.
 
-<a id="S-V-L24-07"></a>
+<a id="s-v-l24-07"></a>
 ### Soluzione V-L24-07
 
-In una modalità EXEC, una parola che non è un comando viene presa per il **nome di un computer** a cui collegarsi; IOS prova a tradurlo con il DNS e aspetta una risposta che non arriva. Basta aspettare qualche secondo (a volte Ctrl+Shift+6 accorcia l'attesa). Lo eviti con **`no ip domain-lookup`** in configurazione globale (e poi salvi). Rileggi [24.5](#L24_5).
+In una modalità EXEC, una parola che non è un comando viene presa per il **nome di un computer** a cui collegarsi; IOS prova a tradurlo con il DNS e aspetta una risposta che non arriva. Basta aspettare qualche secondo (a volte Ctrl+Shift+6 accorcia l'attesa). Lo eviti con **`no ip domain-lookup`** in configurazione globale (e poi salvi). Rileggi [24.5](#l24_5).
 
-<a id="S-V-L24-08"></a>
+<a id="s-v-l24-08"></a>
 ### Soluzione V-L24-08
 
 La console non dipende dalla rete: funziona anche se lo switch non ha indirizzo, se la rete è guasta o se un comando sbagliato ha bloccato l'accesso da remoto (per esempio dopo un errore sugli utenti o sugli indirizzi). «Fuori banda» vuol dire proprio questo: la strada di gestione non passa per la rete che stai gestendo. Una buona risposta cita almeno il caso «mi sono chiuso fuori» e il primo avvio.
 
-<a id="S-V-L24-09"></a>
+<a id="s-v-l24-09"></a>
 ### Soluzione V-L24-09
 
 **Risposta corretta: B.**
@@ -868,9 +868,9 @@ La console non dipende dalla rete: funziona anche se lo switch non ha indirizzo,
 - **C.** 1 Gbit/s è GigabitEthernet.
 - **D.** 10 Gbit/s è TenGigabitEthernet.
 
-Rileggi [6.4 in L06](L06_velocita_e_misure.md#L06_4).
+Rileggi [6.4 in L06](L06_velocita_e_misure.md#l06_4).
 
-<a id="S-V-L24-10"></a>
+<a id="s-v-l24-10"></a>
 ### Soluzione V-L24-10
 
 **Risposta corretta: A.**
@@ -880,14 +880,14 @@ Rileggi [6.4 in L06](L06_velocita_e_misure.md#L06_4).
 - **C.** Il cavo console non va nelle porte uplink e non porta traffico.
 - **D.** I due capi devono combaciare: SX con SX.
 
-Rileggi [10.6 in L10](L10_fibra_e_moduli.md#L10_6).
+Rileggi [10.6 in L10](L10_fibra_e_moduli.md#l10_6).
 
-<a id="S-V-L24-11"></a>
+<a id="s-v-l24-11"></a>
 ### Soluzione V-L24-11
 
-`DYNAMIC` vuol dire che lo switch ha **imparato** quel MAC dai frame, leggendo il MAC di origine; `Fa0/2` è la porta da cui sono arrivati quei frame, cioè la porta dietro cui si trova il dispositivo con MAC `0060.2f84.7c11`. Rileggi [12.7 in L12](L12_switch.md#L12_7).
+`DYNAMIC` vuol dire che lo switch ha **imparato** quel MAC dai frame, leggendo il MAC di origine; `Fa0/2` è la porta da cui sono arrivati quei frame, cioè la porta dietro cui si trova il dispositivo con MAC `0060.2f84.7c11`. Rileggi [12.7 in L12](L12_switch.md#l12_7).
 
-<a id="S-V-L24-12"></a>
+<a id="s-v-l24-12"></a>
 ### Soluzione V-L24-12
 
 **Risposta corretta: C.**
@@ -897,11 +897,11 @@ Rileggi [10.6 in L10](L10_fibra_e_moduli.md#L10_6).
 - **C.** Corretta.
 - **D.** La 443 è HTTPS.
 
-Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
 ---
 
-<a id="L24_K"></a>
+<a id="l24_k"></a>
 ## 24.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -919,7 +919,7 @@ Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
 
 ---
 
-<a id="L24_F"></a>
+<a id="l24_f"></a>
 ## Fonti della lezione
 
 - Cisco, *Security Configuration Guide, Cisco IOS XE Cupertino 17.7.x (Catalyst 9500 Switches)*, capitolo *Controlling Switch Access with Passwords and Privilege Levels* (password di *enable* obbligatoria al primo avvio).

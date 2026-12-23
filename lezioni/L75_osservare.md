@@ -1,4 +1,4 @@
-<a id="L75"></a>
+<a id="l75"></a>
 # Lezione 75 · Osservare la rete
 
 *Parte XI · Oltre l'esame*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore. La pausa naturale è dopo il paragrafo 75.4. |
 | **Ti serve** | Quaderno, calcolatrice e Packet Tracer, per il laboratorio 75.8. |
-| **Prima di questa lezione** | [L47 SNMP](L47_snmp.md#L47). Aiutano anche [L46](L46_syslog_ntp.md#L46) (syslog e NTP) e [L71](L71_qos.md#L71) (la coda sull'upload). |
+| **Prima di questa lezione** | [L47 SNMP](L47_snmp.md#l47). Aiutano anche [L46](L46_syslog_ntp.md#l46) (syslog e NTP) e [L71](L71_qos.md#l71) (la coda sull'upload). |
 | **Esame CCNA v2.0** | Oltre l'esame. Riprende l'obiettivo 5.4 (SNMP) e lo porta più avanti: dal «quanto» al «chi», e dal dato all'allarme. |
 
 **Alla fine di questa lezione saprai:**
@@ -21,14 +21,14 @@
 
 ---
 
-<a id="L75_1"></a>
+<a id="l75_1"></a>
 ## 75.1 Il problema di oggi: chi consuma la banda?
 
 Mercoledì, ore 10. Chiama Nadia, dal negozio di gomme:
 
 > «Ogni mattina il gestionale è una lumaca. Dopo pranzo torna normale. I clienti aspettano.»
 
-Il gestionale sta in officina; Nadia lo raggiunge con il tunnel su Internet di [66.7](L66_progetto_finale.md#L66_7). Apri il pannello di L47 e guardi l'interfaccia di `R1-OFFICINA` verso il provider. L'upload è un altopiano: **19 Mbit/s** dalle 8 fin quasi all'una. È tutto quello che lo shaping di L71 lascia passare.
+Il gestionale sta in officina; Nadia lo raggiunge con il tunnel su Internet di [66.7](L66_progetto_finale.md#l66_7). Apri il pannello di L47 e guardi l'interfaccia di `R1-OFFICINA` verso il provider. L'upload è un altopiano: **19 Mbit/s** dalle 8 fin quasi all'una. È tutto quello che lo shaping di L71 lascia passare.
 
 Marta ha già un colpevole: «I clienti in sala d'attesa. Guardano video tutto il giorno. Da domani il Wi-Fi lo spengo».
 
@@ -36,10 +36,10 @@ Tu ti fermi un momento. I video che i clienti **guardano** riempiono il download
 
 «Dammi un giorno», dici. «Prima guardiamo.»
 
-<a id="L75_P"></a>
+<a id="l75_p"></a>
 ### Prova a indovinare
 
-<a id="P-L75-01"></a>
+<a id="p-l75-01"></a>
 **Prova a indovinare · P-L75-01** · *previsione*
 
 Vuoi sapere **quale dispositivo** riempie la linea. Quale informazione basta raccogliere?
@@ -49,7 +49,7 @@ Vuoi sapere **quale dispositivo** riempie la linea. Quale informazione basta rac
 - **C.** Per ogni conversazione: chi, con chi, su quali porte, quanti byte.
 - **D.** I messaggi syslog del router.
 
-<a id="P-L75-02"></a>
+<a id="p-l75-02"></a>
 **Prova a indovinare · P-L75-02** · *previsione*
 
 Il pannello manda un'e-mail ogni volta che una linea supera l'80%. Ne arrivano circa quaranta al giorno. Che cosa succede dopo un mese?
@@ -61,10 +61,10 @@ Il pannello manda un'e-mail ogni volta che una linea supera l'80%. Ne arrivano c
 
 Le risposte arriveranno nei paragrafi 75.2 e 75.7.
 
-<a id="L75_R"></a>
+<a id="l75_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L75-01"></a>
+<a id="r-l75-01"></a>
 **Controllo lampo · R-L75-01**
 
 Come fa il pannello a ricavare i Mbit/s dai contatori SNMP di un'interfaccia?
@@ -72,11 +72,11 @@ Come fa il pannello a ricavare i Mbit/s dai contatori SNMP di un'interfaccia?
 <details>
 <summary>Riscontro</summary>
 
-Legge due volte il contatore dei byte, fa la **differenza**, la moltiplica per 8 e la divide per i secondi trascorsi. Il risultato è una **media** su quell'intervallo. Rileggi [47.3 in L47](L47_snmp.md#L47_3).
+Legge due volte il contatore dei byte, fa la **differenza**, la moltiplica per 8 e la divide per i secondi trascorsi. Il risultato è una **media** su quell'intervallo. Rileggi [47.3 in L47](L47_snmp.md#l47_3).
 
 </details>
 
-<a id="R-L75-02"></a>
+<a id="r-l75-02"></a>
 **Controllo lampo · R-L75-02**
 
 Quali valori distinguono una conversazione TCP da tutte le altre?
@@ -84,11 +84,11 @@ Quali valori distinguono una conversazione TCP da tutte le altre?
 <details>
 <summary>Riscontro</summary>
 
-Indirizzo IP e porta di origine, indirizzo IP e porta di destinazione, più il protocollo (TCP). Rileggi [22.2 in L22](L22_tcp_udp.md#L22_2).
+Indirizzo IP e porta di origine, indirizzo IP e porta di destinazione, più il protocollo (TCP). Rileggi [22.2 in L22](L22_tcp_udp.md#l22_2).
 
 </details>
 
-<a id="R-L75-03"></a>
+<a id="r-l75-03"></a>
 **Controllo lampo · R-L75-03**
 
 Guardando i pacchetti che escono **dalla porta WAN** di R1 dopo il PAT, riconosceresti il PC di Marta?
@@ -96,13 +96,13 @@ Guardando i pacchetti che escono **dalla porta WAN** di R1 dopo il PAT, riconosc
 <details>
 <summary>Riscontro</summary>
 
-No: dopo la traduzione l'origine è per tutti `198.51.100.37`. Per sapere chi è, devi guardare **prima** del NAT, sulle interfacce interne. Rileggi [45.5 in L45](L45_nat.md#L45_5).
+No: dopo la traduzione l'origine è per tutti `198.51.100.37`. Per sapere chi è, devi guardare **prima** del NAT, sulle interfacce interne. Rileggi [45.5 in L45](L45_nat.md#l45_5).
 
 </details>
 
 ---
 
-<a id="L75_2"></a>
+<a id="l75_2"></a>
 ## 75.2 Il flusso: la bolletta delle conversazioni
 
 Pensa alla bolletta telefonica dettagliata. Non contiene le parole dette: contiene chi ha chiamato chi, quando, per quanto tempo. Per scoprire chi ha speso tanto, basta quella.
@@ -113,7 +113,7 @@ Un flusso ha **un verso**. Una conversazione fra due dispositivi ne produce quin
 
 Ecco la risposta a **P-L75-01**: è la **C**. Bastano i dati della bolletta. Copiare tutti i pacchetti (**A**) risponderebbe, ma a che prezzo: a 19 Mbit/s sono circa 8,5 GB all'ora, con dentro le comunicazioni di tutti. Leggere il contatore più spesso (**B**) dà un grafico più fine dello **stesso** totale. I messaggi syslog (**D**) raccontano eventi, non volumi.
 
-<a id="T-L75-01"></a>
+<a id="t-l75-01"></a>
 **Tabella 75.1 · T-L75-01** · il giro di NetFlow
 
 | Pezzo | Dove sta | Che cosa fa |
@@ -125,7 +125,7 @@ Ecco la risposta a **P-L75-01**: è la **C**. Bastano i dati della bolletta. Cop
 
 Le righe partono in pacchetti **UDP**. Non esiste una porta obbligatoria: si usano spesso la 2055 o la 9996, basta che router e collettore siano d'accordo. I formati che incontrerai sono **NetFlow versione 9** e **IPFIX**, lo standard IETF che ne è nato.
 
-<a id="F-L75-01"></a>
+<a id="f-l75-01"></a>
 **Figura 75.1**
 
 ![Il router inoltra i pacchetti di tre dispositivi verso Internet e, per ogni conversazione, tiene una riga con indirizzi, porte e byte. Le righe, non i pacchetti, vengono spedite in UDP al collettore su SRV-GESTIONE, che mostra una classifica: il server del gestionale è il primo.](../figure/L75/F-L75-01.svg)
@@ -134,7 +134,7 @@ I pacchetti passano, il router aggiorna la riga del loro flusso. Al collettore a
 
 > **Errore tipico · «NetFlow legge quello che scrivo».** No: indirizzi, porte e quantità, non il contenuto. Ma **non è innocuo**. Sapere che una certa persona parla ogni giorno con un certo servizio, e a che ora, è un'informazione personale. Si raccoglie per uno scopo dichiarato, si conserva per il tempo che serve, si limita chi può vederla. Nelle aziende, controlli di questo tipo hanno regole precise: prima di attivarli Marta chiede al suo consulente.
 
-<a id="Q-L75-01"></a>
+<a id="q-l75-01"></a>
 **Ferma e prova · Q-L75-01** · *scelta singola*
 
 Il PC di Marta scarica un file da un sito con una sola connessione TCP. Quanti flussi registra un router che osserva **tutti e due** i versi?
@@ -158,7 +158,7 @@ Il PC di Marta scarica un file da un sito con una sola connessione TCP. Quanti f
 
 ---
 
-<a id="L75_3"></a>
+<a id="l75_3"></a>
 ## 75.3 Configurare la raccolta su `R1-OFFICINA`
 
 Su IOS XE la versione attuale si chiama **Flexible NetFlow**: scegli tu chiavi e contatori. I pezzi da scrivere sono tre, più l'applicazione.
@@ -201,7 +201,7 @@ C'è un limite: da lì passa **tutto** ciò che il router instrada, anche il tra
 
 Altri due dettagli: `R2-OFFICINA` può diventare il gateway in ogni momento, quindi vuole la stessa configurazione; e i flussi IPv6 richiedono un record e un monitor gemelli, con `match ipv6 …`.
 
-<a id="Q-L75-02"></a>
+<a id="q-l75-02"></a>
 **Ferma e prova · Q-L75-02** · *scelta singola*
 
 Un collega cattura con Wireshark i pacchetti **sul cavo** fra `R1-OFFICINA` e il provider. In quelli diretti verso Internet vede un'unica origine, `198.51.100.37`. Perché?
@@ -225,7 +225,7 @@ Un collega cattura con Wireshark i pacchetti **sul cavo** fra `R1-OFFICINA` e il
 
 ---
 
-<a id="L75_4"></a>
+<a id="l75_4"></a>
 ## 75.4 Il colpevole
 
 Il giorno dopo, alle 10:30, guardi la cache del router:
@@ -248,7 +248,7 @@ Quattro righe hanno la stessa origine e la stessa destinazione: sono connessioni
 
 Eccola: traffico verso l'esterno, dalle 10:20 alle 10:30, sommato per origine.
 
-<a id="T-L75-02"></a>
+<a id="t-l75-02"></a>
 **Tabella 75.2 · T-L75-02** · dieci minuti di upload
 
 | Chi | Byte in 10 minuti | Velocità media | Quota |
@@ -260,7 +260,7 @@ Eccola: traffico verso l'esterno, dalle 10:20 alle 10:30, sommato per origine.
 | tutti gli altri | 60 MB | 0,8 Mbit/s | 4,2% |
 | **Totale** | **1425 MB** | **19,0 Mbit/s** | **100%** |
 
-<a id="ES-L75-01"></a>
+<a id="es-l75-01"></a>
 **Esempio svolto · ES-L75-01** · dai byte alla risposta
 
 **Domanda:** il server del gestionale ha mandato 1020 MB in dieci minuti. A che velocità? E quanto durerà, se deve spedire 30 GB?
@@ -272,7 +272,7 @@ Eccola: traffico verso l'esterno, dalle 10:20 alle 10:30, sommato per origine.
 
 **Il ragionamento in breve:** un'ipotesi è buona quando spiega **anche** l'orario, non solo la quantità.
 
-30 GB, alle 8 di mattina, verso un servizio di backup. Ti suona familiare? Sfoglia il quaderno fino alla lezione 6: è **lo stesso backup** del caso di [6.6 in L06](L06_velocita_e_misure.md#L06_6). Lo avevi fatto spostare alla sera. Chiami il fornitore del programma: un aggiornamento, dieci giorni fa, ha rimesso le impostazioni di fabbrica, compreso l'orario. Le otto del mattino.
+30 GB, alle 8 di mattina, verso un servizio di backup. Ti suona familiare? Sfoglia il quaderno fino alla lezione 6: è **lo stesso backup** del caso di [6.6 in L06](L06_velocita_e_misure.md#l06_6). Lo avevi fatto spostare alla sera. Chiami il fornitore del programma: un aggiornamento, dieci giorni fa, ha rimesso le impostazioni di fabbrica, compreso l'orario. Le otto del mattino.
 
 Riportate l'orario alle 20:00. Il giorno dopo l'upload del mattino sta fra 4 e 6 Mbit/s e Nadia manda un messaggio di una parola sola: «Vola».
 
@@ -284,23 +284,23 @@ I clienti in sala d'attesa pesavano per il 4,7%. Il Wi-Fi resta acceso. Marta ri
 
 ---
 
-<a id="L75_5"></a>
+<a id="l75_5"></a>
 ## 75.5 Chiedere o ricevere: la telemetria
 
-SNMP funziona a domande: ogni cinque minuti il pannello chiede, il router risponde ([47.3](L47_snmp.md#L47_3)). Per l'officina va benissimo. Con trecento apparati e migliaia di interfacce, chiedere in continuazione diventa pesante; così si chiede di rado, e ciò che succede fra una domanda e l'altra sparisce.
+SNMP funziona a domande: ogni cinque minuti il pannello chiede, il router risponde ([47.3](L47_snmp.md#l47_3)). Per l'officina va benissimo. Con trecento apparati e migliaia di interfacce, chiedere in continuazione diventa pesante; così si chiede di rado, e ciò che succede fra una domanda e l'altra sparisce.
 
 Facciamo il conto. In cinque minuti la linea sta a 19 Mbit/s per **un** minuto e a 4 per gli altri quattro. La media è (19 + 4 × 4) ÷ 5 = **7 Mbit/s**. Sul grafico è una mattina tranquilla. Chi era al telefono in quel minuto non sarebbe d'accordo.
 
 La **telemetria** (*streaming telemetry*) rovescia il rapporto: ci si abbona **una volta sola** ai dati che interessano, e da lì in poi è l'apparato a **spingerli** verso il collettore. L'abbonamento può chiederlo il collettore, oppure lo scrivi tu nella configurazione dell'apparato.
 
-<a id="T-L75-03"></a>
+<a id="t-l75-03"></a>
 **Tabella 75.3 · T-L75-03** · interrogare e ricevere
 
 | | SNMP, interrogazioni | Telemetria |
 | --- | --- | --- |
 | Chi comincia | il manager, a ogni giro | l'apparato, dopo l'abbonamento |
 | Intervallo tipico | minuti | secondi, oppure **a ogni cambiamento** |
-| Come sono descritti i dati | MIB e OID | modelli **YANG** ([74.8](L74_python_api.md#L74_8)) |
+| Come sono descritti i dati | MIB e OID | modelli **YANG** ([74.8](L74_python_api.md#l74_8)) |
 | Trasporto | UDP | di solito connessioni TCP, spesso gRPC, anche cifrate |
 | Serve | quasi ogni apparato lo parla | apparati recenti e un collettore adatto |
 
@@ -324,7 +324,7 @@ Non impararlo a memoria. Leggi le tre righe che contano: **che cosa** (`filter x
 
 **Serve all'officina?** Per ora no, e dirlo fa parte del mestiere. Quattro switch, quattro router, un pannello che funziona. Accorciare il giro SNMP a un minuto sulla sola WAN costa niente e risolve quasi tutto. Per i Supermercati Valli, con centinaia di switch, il conto è diverso.
 
-<a id="Q-L75-03"></a>
+<a id="q-l75-03"></a>
 **Ferma e prova · Q-L75-03** · *scelta singola*
 
 Vuoi un campione ogni 30 secondi. Che valore scrivi in `update-policy periodic`?
@@ -348,12 +348,12 @@ Vuoi un campione ogni 30 secondi. Che valore scrivi in `update-policy periodic`?
 
 ---
 
-<a id="L75_6"></a>
+<a id="l75_6"></a>
 ## 75.6 Quale strumento per quale domanda
 
 Ora hai quattro sorgenti. Nessuna sostituisce le altre.
 
-<a id="T-L75-04"></a>
+<a id="t-l75-04"></a>
 **Tabella 75.4 · T-L75-04** · le quattro sorgenti
 
 | Sorgente | Risponde a | Non dice |
@@ -363,15 +363,15 @@ Ora hai quattro sorgenti. Nessuna sostituisce le altre.
 | **NetFlow** | chi, con chi, quanto? | se un'interfaccia ha errori; il contenuto |
 | **Telemetria** | le stesse cose di SNMP e altre, più spesso | niente da sola: serve chi la legge |
 
-Insieme raccontano una storia, a una condizione: che gli orologi siano d'accordo. Senza NTP ([46.6](L46_syslog_ntp.md#L46_6)) non puoi accostare il picco delle 10:20 al messaggio delle 10:21.
+Insieme raccontano una storia, a una condizione: che gli orologi siano d'accordo. Senza NTP ([46.6](L46_syslog_ntp.md#l46_6)) non puoi accostare il picco delle 10:20 al messaggio delle 10:21.
 
-<a id="CG-L75-01"></a>
+<a id="cg-l75-01"></a>
 **Caso guidato · CG-L75-01** · anche la carrozzeria
 
 Vuoi i flussi di `R-CARROZZERIA`. Configuri record, esportatore verso `192.168.10.234` porta UDP 2055 e monitor. Sul router la cache si riempie; al collettore non arriva **niente**. Completa.
 
-1. I pacchetti di esportazione partono da `192.168.10.242` ed entrano in R1, dove `CARROZZERIA-IN` li ammette con la riga 7 ([L65](L65_troubleshooting.md#CT-L65-03)). Poi escono dalla sottointerfaccia **____** verso `SRV-GESTIONE`.
-2. Lì, da [L73](L73_sicurezza_avanzata.md#ES-L73-01), c'è in uscita l'ACL **____**. Fra le righe per la carrozzeria ci sono syslog, Trap, risposte SNMP, TACACS+ e SSH. La riga per la porta 2055 **____**.
+1. I pacchetti di esportazione partono da `192.168.10.242` ed entrano in R1, dove `CARROZZERIA-IN` li ammette con la riga 7 ([L65](L65_troubleshooting.md#ct-l65-03)). Poi escono dalla sottointerfaccia **____** verso `SRV-GESTIONE`.
+2. Lì, da [L73](L73_sicurezza_avanzata.md#es-l73-01), c'è in uscita l'ACL **____**. Fra le righe per la carrozzeria ci sono syslog, Trap, risposte SNMP, TACACS+ e SSH. La riga per la porta 2055 **____**.
 3. Li scarta la riga **____**, che ha l'opzione `log`: il fatto ha lasciato una traccia.
 4. La correzione, su R1 e R2: `95 permit udp 192.168.10.240 0.0.0.7 host 192.168.10.234 eq ____`.
 5. Perché i flussi di **R1** arrivavano lo stesso? Perché un'ACL in uscita non controlla i pacchetti **____**.
@@ -389,7 +389,7 @@ Due lezioni. Aprire un servizio nuovo vuol dire anche rivedere le regole che lo 
 
 ---
 
-<a id="L75_7"></a>
+<a id="l75_7"></a>
 ## 75.7 Dal dato all'allarme utile
 
 Raccogliere è facile. Il difficile è che qualcuno **guardi**, al momento giusto, la cosa giusta.
@@ -403,7 +403,7 @@ Raccogliere è facile. Il difficile è che qualcuno **guardi**, al momento giust
 3. chi consuma: i primi cinque dell'ultima ora;
 4. che cosa è cambiato: gli ultimi messaggi syslog importanti e le ultime modifiche.
 
-<a id="F-L75-02"></a>
+<a id="f-l75-02"></a>
 **Figura 75.2**
 
 ![Grafico dell'upload nelle 24 ore. Di solito è fra 4 e 6 megabit al secondo di giorno e 19 dalle 20 alle 23:30. Il giorno anomalo è a 19 dalle 8 alle 12:54. La soglia diurna di 15 viene superata alle 8 e l'allarme parte alle 8:15. La sera il traffico atteso del backup manca.](../figure/L75/F-L75-02.svg)
@@ -421,7 +421,7 @@ Prima di accendere un allarme, rispondi a quattro domande:
 3. **Quanto deve durare** la condizione prima di avvisare?
 4. Che cosa deve esserci **scritto**, per cominciare senza cercare altrove?
 
-<a id="T-L75-05"></a>
+<a id="t-l75-05"></a>
 **Tabella 75.5 · T-L75-05** · prima e dopo
 
 | Prima | Dopo |
@@ -433,7 +433,7 @@ Prima di accendere un allarme, rispondi a quattro domande:
 
 **Soglia più durata** è la ricetta di base. Un picco di trenta secondi non interessa a nessuno; quindici minuti sì. E quando la condizione finisce, un messaggio di **rientro**. Se un allarme è scattato tre volte e tre volte nessuno ha fatto niente, si corregge o si spegne.
 
-<a id="Q-L75-04"></a>
+<a id="q-l75-04"></a>
 **Ferma e prova · Q-L75-04** · *scelta multipla (più risposte giuste)*
 
 Quali di questi meritano una notifica **immediata** a una persona? Seleziona tutte le risposte corrette.
@@ -457,7 +457,7 @@ Quali di questi meritano una notifica **immediata** a una persona? Seleziona tut
 
 </details>
 
-<a id="CT-L75-01"></a>
+<a id="ct-l75-01"></a>
 **Caso tuo · CT-L75-01** · la piscina comunale
 
 *(Caso inventato.)* Una piscina ha una linea 50/10 Mbit/s, un pannello SNMP con un giro di cinque minuti e 60 allarmi al giorno, tutti ignorati. Ogni sabato alle 15 i tornelli, che interrogano un server su Internet, si bloccano per qualche minuto. Il grafico dell'upload, alle 15, mostra 6 Mbit/s: «la linea è libera», dice il gestore.
@@ -477,12 +477,12 @@ Quali di questi meritano una notifica **immediata** a una persona? Seleziona tut
 
 ---
 
-<a id="L75_8"></a>
+<a id="l75_8"></a>
 ## 75.8 Laboratorio: i flussi in Packet Tracer
 
 Packet Tracer non conosce Flexible NetFlow in tutti i modelli né la telemetria. Offre però, su alcuni router, la forma **classica** di NetFlow e un piccolo collettore. I concetti sono gli stessi; i comandi no.
 
-<a id="A-L75-01"></a>
+<a id="a-l75-01"></a>
 **Attività · A-L75-01** · la classifica di chi parla
 
 Usa `L75_netflow.pkt`, oppure costruisci: un router **2811** `R-LAB`; su Fa0/0 (`192.168.10.161/27`) uno switch con `PC-UFFICIO` `.175`, `GESTIONALE` (Server-PT) `.170` e `SRV-GESTIONE` (Server-PT) `.180` *(solo per il laboratorio: così basta una rete)*; su Fa0/1 (`203.0.113.1/24`) un Server-PT `BACKUP` `203.0.113.140`, con HTTP e FTP attivi. Gateway a tutti.
@@ -512,7 +512,7 @@ Menu, modelli e comandi disponibili cambiano fra versioni di Packet Tracer. Se i
 
 </details>
 
-<a id="A-L75-02"></a>
+<a id="a-l75-02"></a>
 **Attività · A-L75-02** · variante senza istruzioni: la tua linea di base
 
 Sulla **tua** rete di casa, senza installare niente: per tre giorni, a tre ore fisse, misura la velocità di upload e download e il tempo di un ping verso il router e verso un sito. Segna i valori. Poi scrivi **un** allarme che avrebbe senso per casa tua, con le quattro risposte di 75.7.
@@ -528,10 +528,10 @@ Un allarme ragionevole: «Il router non raggiunge Internet da 10 minuti; guardo 
 
 ---
 
-<a id="L75_9"></a>
+<a id="l75_9"></a>
 ## 75.9 Spiegalo con parole tue
 
-<a id="E-L75-01"></a>
+<a id="e-l75-01"></a>
 **Spiegalo con parole tue · E-L75-01** · *risposta aperta*
 
 Nadia chiede: «Avevate già il pannello. Perché non si vedeva che era il backup?». Rispondi in 6–8 righe. Usa: quanto, chi, linea di base, allarme.
@@ -552,7 +552,7 @@ Nadia chiede: «Avevate già il pannello. Perché non si vedeva che era il backu
 
 ---
 
-<a id="L75_R2"></a>
+<a id="l75_r2"></a>
 ## Riepilogo
 
 - **Flusso:** pacchetti con le stesse chiavi (indirizzi, protocollo, porte, interfaccia). Ha **un** verso. Niente contenuto, ma sono comunque dati delicati.
@@ -566,12 +566,12 @@ Nadia chiede: «Avevate già il pannello. Perché non si vedeva che era il backu
 
 ---
 
-<a id="L75_V"></a>
+<a id="l75_v"></a>
 ## 75.10 Verifica della lezione
 
 Undici domande; le ultime quattro ripassano L47, L46, L06 e L71. Annota la sicurezza, poi controlla nel paragrafo 75.11.
 
-<a id="V-L75-01"></a>
+<a id="v-l75-01"></a>
 ### V-L75-01 · scelta singola
 
 Quale domanda trova risposta in NetFlow ma non nei contatori SNMP di un'interfaccia?
@@ -581,12 +581,12 @@ Quale domanda trova risposta in NetFlow ma non nei contatori SNMP di un'interfac
 - **C.** Chi ha mandato più dati?
 - **D.** Da quanto tempo il router è acceso?
 
-<a id="V-L75-02"></a>
+<a id="v-l75-02"></a>
 ### V-L75-02 · calcolo
 
 Un dispositivo risulta aver mandato 450 MB in 5 minuti. Qual è la sua velocità media? Quale quota occupa di un upload da 20 Mbit/s?
 
-<a id="V-L75-03"></a>
+<a id="v-l75-03"></a>
 ### V-L75-03 · abbinamento
 
 | Comando | Che cosa definisce |
@@ -595,7 +595,7 @@ Un dispositivo risulta aver mandato 450 MB in 5 minuti. Qual è la sua velocità
 | 2. `flow exporter` | b. l'unione dei pezzi, da applicare a un'interfaccia |
 | 3. `flow monitor` | c. chiavi e contatori |
 
-<a id="V-L75-04"></a>
+<a id="v-l75-04"></a>
 ### V-L75-04 · scelta singola
 
 Una copia di file dura due ore. Con il timeout attivo lasciato a 30 minuti, che cosa vede il collettore?
@@ -605,17 +605,17 @@ Una copia di file dura due ore. Con il timeout attivo lasciato a 30 minuti, che 
 - **C.** Una riga per ogni pacchetto.
 - **D.** Solo i primi 30 minuti, poi più niente.
 
-<a id="V-L75-05"></a>
+<a id="v-l75-05"></a>
 ### V-L75-05 · vero o falso, con motivazione
 
 «NetFlow non registra il contenuto, quindi si può attivare senza preoccuparsi della riservatezza.»
 
-<a id="V-L75-06"></a>
+<a id="v-l75-06"></a>
 ### V-L75-06 · trova l'errore
 
 Un'azienda ha questo allarme: «Interfaccia verso Internet oltre il 50%: e-mail a tutto l'ufficio, ogni cinque minuti, finché dura». Trova tre difetti e riscrivilo.
 
-<a id="V-L75-07"></a>
+<a id="v-l75-07"></a>
 ### V-L75-07 · scelta singola
 
 Quale situazione giustifica di più la telemetria al posto delle interrogazioni SNMP?
@@ -625,7 +625,7 @@ Quale situazione giustifica di più la telemetria al posto delle interrogazioni 
 - **C.** Un router che sa parlare solo SNMP.
 - **D.** Centinaia di apparati recenti, di cui servono dati ogni pochi secondi.
 
-<a id="V-L75-08"></a>
+<a id="v-l75-08"></a>
 ### V-L75-08 · ripasso L47 · scelta singola
 
 Un'interfaccia cade. Quale messaggio fa sì che il manager lo sappia subito, con una **conferma** di ricezione?
@@ -635,7 +635,7 @@ Un'interfaccia cade. Quale messaggio fa sì che il manager lo sappia subito, con
 - **C.** GetBulk
 - **D.** Set
 
-<a id="V-L75-09"></a>
+<a id="v-l75-09"></a>
 ### V-L75-09 · ripasso L46 · scelta singola
 
 Il picco sul grafico è alle 10:20. Il messaggio syslog che potrebbe spiegarlo è alle 8:47, su uno switch che non usa NTP. Che cosa concludi?
@@ -645,12 +645,12 @@ Il picco sul grafico è alle 10:20. Il messaggio syslog che potrebbe spiegarlo �
 - **C.** Il grafico è sbagliato.
 - **D.** Ancora niente: prima controlli l'orologio dello switch.
 
-<a id="V-L75-10"></a>
+<a id="v-l75-10"></a>
 ### V-L75-10 · ripasso L06 · calcolo
 
 Con l'upload della sera tutto libero, a 19 Mbit/s, quanto dura il backup da 30 GB? Partendo alle 20:00, finisce prima di mezzanotte?
 
-<a id="V-L75-11"></a>
+<a id="v-l75-11"></a>
 ### V-L75-11 · ripasso L71 · scelta singola
 
 Durante il backup del mattino le telefonate erano perfette e il gestionale di Nadia lentissimo. Perché?
@@ -662,10 +662,10 @@ Durante il backup del mattino le telefonate erano perfette e il gestionale di Na
 
 ---
 
-<a id="L75_S"></a>
+<a id="l75_s"></a>
 ## 75.11 Soluzioni ragionate
 
-<a id="S-V-L75-01"></a>
+<a id="s-v-l75-01"></a>
 ### Soluzione V-L75-01
 
 **Risposta corretta: C.**
@@ -675,19 +675,19 @@ Durante il backup del mattino le telefonate erano perfette e il gestionale di Na
 - **C.** Corretta: servono gli indirizzi, e li ha solo il flusso.
 - **D.** È una variabile SNMP classica.
 
-Rileggi [75.6](#L75_6).
+Rileggi [75.6](#l75_6).
 
-<a id="S-V-L75-02"></a>
+<a id="s-v-l75-02"></a>
 ### Soluzione V-L75-02
 
-450 MB × 8 = 3600 Mbit; 3600 ÷ 300 s = **12 Mbit/s**. Su 20 Mbit/s è il **60%**. Rileggi [75.4](#L75_4).
+450 MB × 8 = 3600 Mbit; 3600 ÷ 300 s = **12 Mbit/s**. Su 20 Mbit/s è il **60%**. Rileggi [75.4](#l75_4).
 
-<a id="S-V-L75-03"></a>
+<a id="s-v-l75-03"></a>
 ### Soluzione V-L75-03
 
-**1–c, 2–a, 3–b.** Rileggi [75.3](#L75_3).
+**1–c, 2–a, 3–b.** Rileggi [75.3](#l75_3).
 
-<a id="S-V-L75-04"></a>
+<a id="s-v-l75-04"></a>
 ### Soluzione V-L75-04
 
 **Risposta corretta: B.**
@@ -697,19 +697,19 @@ Rileggi [75.6](#L75_6).
 - **C.** Un flusso raggruppa i pacchetti.
 - **D.** Dopo ogni riga parziale il conteggio riprende.
 
-Rileggi [75.3](#L75_3).
+Rileggi [75.3](#l75_3).
 
-<a id="S-V-L75-05"></a>
+<a id="s-v-l75-05"></a>
 ### Soluzione V-L75-05
 
-**Falso.** Chi parla con chi, quando e quanto è già un'informazione sulle persone. Serve uno scopo dichiarato, una durata di conservazione, pochi che possono leggere, e il parere di chi segue gli obblighi dell'azienda. Rileggi [75.2](#L75_2).
+**Falso.** Chi parla con chi, quando e quanto è già un'informazione sulle persone. Serve uno scopo dichiarato, una durata di conservazione, pochi che possono leggere, e il parere di chi segue gli obblighi dell'azienda. Rileggi [75.2](#l75_2).
 
-<a id="S-V-L75-06"></a>
+<a id="s-v-l75-06"></a>
 ### Soluzione V-L75-06
 
-Difetti: la **soglia** è bassa e senza confronto con il solito; manca la **durata**; si ripete ogni cinque minuti; lo riceve **chi non può farci niente**; non dice che cosa fare. (Ne bastano tre.) Una riscrittura: «Linea Internet oltre il 90% da 15 minuti in orario di lavoro (di solito 35%). Primo: … Apri la classifica e verifica se il traffico è previsto». A **una** persona, una volta sola, con un messaggio di rientro. Rileggi [75.7](#L75_7).
+Difetti: la **soglia** è bassa e senza confronto con il solito; manca la **durata**; si ripete ogni cinque minuti; lo riceve **chi non può farci niente**; non dice che cosa fare. (Ne bastano tre.) Una riscrittura: «Linea Internet oltre il 90% da 15 minuti in orario di lavoro (di solito 35%). Primo: … Apri la classifica e verifica se il traffico è previsto». A **una** persona, una volta sola, con un messaggio di rientro. Rileggi [75.7](#l75_7).
 
-<a id="S-V-L75-07"></a>
+<a id="s-v-l75-07"></a>
 ### Soluzione V-L75-07
 
 **Risposta corretta: D.**
@@ -719,9 +719,9 @@ Difetti: la **soglia** è bassa e senza confronto con il solito; manca la **dura
 - **C.** Se non la supporta, la domanda è chiusa.
 - **D.** Corretta: molti apparati, dati fitti, modelli adatti.
 
-Rileggi [75.5](#L75_5).
+Rileggi [75.5](#l75_5).
 
-<a id="S-V-L75-08"></a>
+<a id="s-v-l75-08"></a>
 ### Soluzione V-L75-08
 
 **Risposta corretta: A.**
@@ -731,9 +731,9 @@ Rileggi [75.5](#L75_5).
 - **C.** È una domanda del manager, non un avviso.
 - **D.** Scrive un valore.
 
-Rileggi [47.3 in L47](L47_snmp.md#L47_3).
+Rileggi [47.3 in L47](L47_snmp.md#l47_3).
 
-<a id="S-V-L75-09"></a>
+<a id="s-v-l75-09"></a>
 ### Soluzione V-L75-09
 
 **Risposta corretta: D.**
@@ -743,14 +743,14 @@ Rileggi [47.3 in L47](L47_snmp.md#L47_3).
 - **C.** Non hai nessun indizio contro il grafico.
 - **D.** Corretta: senza NTP l'orologio può sbagliare di molto. Confronta l'ora dello switch con quella vera e correggi gli orari. Poi configura NTP.
 
-Rileggi [46.5 in L46](L46_syslog_ntp.md#L46_5).
+Rileggi [46.5 in L46](L46_syslog_ntp.md#l46_5).
 
-<a id="S-V-L75-10"></a>
+<a id="s-v-l75-10"></a>
 ### Soluzione V-L75-10
 
-30 GB × 8 = 240 000 Mbit; 240 000 ÷ 19 ≈ 12 632 s ≈ **3 ore e 31 minuti**. Dalle 20:00 finisce verso le **23:31**: sì, se nient'altro usa la linea. L'allarme «non completato entro le 2:00» lascia un buon margine. Rileggi [6.6 in L06](L06_velocita_e_misure.md#L06_6).
+30 GB × 8 = 240 000 Mbit; 240 000 ÷ 19 ≈ 12 632 s ≈ **3 ore e 31 minuti**. Dalle 20:00 finisce verso le **23:31**: sì, se nient'altro usa la linea. L'allarme «non completato entro le 2:00» lascia un buon margine. Rileggi [6.6 in L06](L06_velocita_e_misure.md#l06_6).
 
-<a id="S-V-L75-11"></a>
+<a id="s-v-l75-11"></a>
 ### Soluzione V-L75-11
 
 **Risposta corretta: C.**
@@ -760,11 +760,11 @@ Rileggi [46.5 in L46](L46_syslog_ntp.md#L46_5).
 - **C.** Corretta: la voce ha una coda a priorità, mentre il gestionale divideva la classe comune con il backup. La QoS ha protetto ciò che le avevi detto di proteggere, e niente altro.
 - **D.** Lo shaping riguarda tutta l'uscita verso Internet.
 
-Rileggi [71.8 in L71](L71_qos.md#L71_8).
+Rileggi [71.8 in L71](L71_qos.md#l71_8).
 
 ---
 
-<a id="L75_K"></a>
+<a id="l75_k"></a>
 ## 75.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -781,7 +781,7 @@ Rileggi [71.8 in L71](L71_qos.md#L71_8).
 
 ---
 
-<a id="L75_F"></a>
+<a id="l75_f"></a>
 ## Fonti della lezione
 
 - B. Claise (a cura di), *Cisco Systems NetFlow Services Export Version 9*, RFC 3954, 2004; B. Claise, B. Trammell, P. Aitken, *IPFIX Protocol*, RFC 7011, 2013.

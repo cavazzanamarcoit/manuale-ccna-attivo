@@ -1,4 +1,4 @@
-<a id="L39"></a>
+<a id="l39"></a>
 # Lezione 39 · OSPF: come i router si parlano
 
 *Parte V · Trovare la strada*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa tre ore e mezza. È una delle lezioni più impegnative del manuale: falla in **quattro sedute**, come indicato qui sotto. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio del paragrafo 39.9 (file `L39_ospf_tre_router.pkt`). |
-| **Prima di questa lezione** | [L37 Route statiche IPv4](L37_statiche_ipv4.md#L37) (route di rete e di default, prossimo salto) e, dietro di lei, [L34 Come decide un router](L34_router_decide.md#L34) (distanza amministrativa e metrica). |
+| **Prima di questa lezione** | [L37 Route statiche IPv4](L37_statiche_ipv4.md#l37) (route di rete e di default, prossimo salto) e, dietro di lei, [L34 Come decide un router](L34_router_decide.md#l34) (distanza amministrativa e metrica). |
 | **Esame CCNA v2.0** | 3.3.a (vicini e adiacenze) e 3.3.d (router ID). Servono anche per tutto il resto del punto 3.3: costo, configurazione e verifica di OSPFv2 in area singola. |
 
 **Alla fine di questa lezione saprai:**
@@ -23,7 +23,7 @@
 
 ---
 
-<a id="L39_1"></a>
+<a id="l39_1"></a>
 ## 39.1 Il problema di oggi: tre sedi, troppe route statiche
 
 La carrozzeria funziona da qualche settimana. In L37 hai scritto a mano le route statiche che servono: su `R1-OFFICINA` quella verso la LAN della carrozzeria, su `R-CARROZZERIA` la route di default verso l'officina. Due router, poche righe, nessun problema.
@@ -51,10 +51,10 @@ Ecco il triangolo di prova. Copialo sul quaderno: ti servirà per tutta la lezio
                     LAN di prova 172.16.3.0/24
 ```
 
-<a id="L39_P"></a>
+<a id="l39_p"></a>
 ### Prova a indovinare
 
-<a id="P-L39-01"></a>
+<a id="p-l39-01"></a>
 **Prova a indovinare · P-L39-01** · *previsione*
 
 Nel triangolo di prova `R1-OFFICINA` raggiunge la LAN di `R3-LAB` con una route statica che passa dal collegamento diretto R1–R3. Il collegamento R1–R3 si guasta. Non ci sono altre route statiche di riserva. Che cosa succede al traffico da R1 verso la LAN di R3?
@@ -64,7 +64,7 @@ Nel triangolo di prova `R1-OFFICINA` raggiunge la LAN di `R3-LAB` con una route 
 - **C.** R1 lo manda in broadcast a tutti i router vicini.
 - **D.** R1 aspetta che il collegamento torni e poi lo spedisce.
 
-<a id="P-L39-02"></a>
+<a id="p-l39-02"></a>
 **Prova a indovinare · P-L39-02** · *previsione*
 
 Fra due strade possibili, secondo te OSPF sceglie quella…
@@ -76,10 +76,10 @@ Fra due strade possibili, secondo te OSPF sceglie quella…
 
 Le risposte arriveranno nei paragrafi 39.2 e 39.5.
 
-<a id="L39_R"></a>
+<a id="l39_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L39-01"></a>
+<a id="r-l39-01"></a>
 **Controllo lampo · R-L39-01**
 
 Un router conosce la stessa rete da due fonti diverse: una route statica e una route imparata da un protocollo di routing. Con quale criterio sceglie, e chi vince di solito?
@@ -87,11 +87,11 @@ Un router conosce la stessa rete da due fonti diverse: una route statica e una r
 <details>
 <summary>Riscontro</summary>
 
-Sceglie con la **distanza amministrativa** (*administrative distance*, AD): la fiducia nella fonte, più bassa è meglio. Una statica ha AD **1** e vince su qualunque protocollo di routing dinamico (OSPF ha **110**). Rileggi [34.5 in L34](L34_router_decide.md#L34_5).
+Sceglie con la **distanza amministrativa** (*administrative distance*, AD): la fiducia nella fonte, più bassa è meglio. Una statica ha AD **1** e vince su qualunque protocollo di routing dinamico (OSPF ha **110**). Rileggi [34.5 in L34](L34_router_decide.md#l34_5).
 
 </details>
 
-<a id="R-L39-02"></a>
+<a id="r-l39-02"></a>
 **Controllo lampo · R-L39-02**
 
 Che maschera decimale corrisponde a `/30`, e quanti host ha una rete `/30`?
@@ -99,11 +99,11 @@ Che maschera decimale corrisponde a `/30`, e quanti host ha una rete `/30`?
 <details>
 <summary>Riscontro</summary>
 
-`255.255.255.252`; **2** host (4 indirizzi meno rete e broadcast). È la misura classica dei collegamenti fra due router. Rileggi [15.2.1 in L15](L15_subnetting_1.md#L15_2_1).
+`255.255.255.252`; **2** host (4 indirizzi meno rete e broadcast). È la misura classica dei collegamenti fra due router. Rileggi [15.2.1 in L15](L15_subnetting_1.md#l15_2_1).
 
 </details>
 
-<a id="R-L39-03"></a>
+<a id="r-l39-03"></a>
 **Controllo lampo · R-L39-03**
 
 Che cosa dice al router il comando `ip route 172.16.3.0 255.255.255.0 10.0.13.2`?
@@ -111,13 +111,13 @@ Che cosa dice al router il comando `ip route 172.16.3.0 255.255.255.0 10.0.13.2`
 <details>
 <summary>Riscontro</summary>
 
-«Per raggiungere la rete `172.16.3.0/24` manda i pacchetti al **prossimo salto** `10.0.13.2`.» È una route statica di rete. Rileggi [37.5 in L37](L37_statiche_ipv4.md#L37_5).
+«Per raggiungere la rete `172.16.3.0/24` manda i pacchetti al **prossimo salto** `10.0.13.2`.» È una route statica di rete. Rileggi [37.5 in L37](L37_statiche_ipv4.md#l37_5).
 
 </details>
 
 ---
 
-<a id="L39_2"></a>
+<a id="l39_2"></a>
 ## 39.2 Statiche o dinamiche?
 
 Una route statica è un cartello stradale piantato da te: funziona finché la strada c'è, ma non sa che ne esiste un'altra.
@@ -126,7 +126,7 @@ Ecco la risposta a **P-L39-01**: è la **A**. Quando il collegamento R1–R3 cad
 
 Un **protocollo di routing dinamico** risolve proprio questo. I router imparano le reti gli uni dagli altri, si accorgono dei guasti e ricalcolano le strade da soli. Il prezzo è un po' di traffico, di memoria e di calcolo, e qualcosa in più da capire.
 
-<a id="T-L39-01"></a>
+<a id="t-l39-01"></a>
 **Tabella 39.1 · T-L39-01** · route statiche e routing dinamico a confronto
 
 | | Route statiche | Routing dinamico (OSPF) |
@@ -146,7 +146,7 @@ I protocolli di routing usati **dentro** un'organizzazione si chiamano **IGP** (
 
 **OSPF è un protocollo link-state.** È uno standard aperto (lo implementano Cisco e tutti gli altri costruttori), descritto per IPv4 nella RFC 2328 (OSPF versione 2). Lo vedrai in tre lezioni: oggi il funzionamento e la configurazione di base, in L40 i tipi di rete e le adiacenze, in L41 la versione per IPv6.
 
-<a id="Q-L39-01"></a>
+<a id="q-l39-01"></a>
 **Ferma e prova · Q-L39-01** · *scelta singola*
 
 Che cosa distingue un protocollo **link-state** come OSPF da uno a vettore di distanza?
@@ -170,7 +170,7 @@ Che cosa distingue un protocollo **link-state** come OSPF da uno a vettore di di
 
 ---
 
-<a id="L39_3"></a>
+<a id="l39_3"></a>
 ## 39.3 Hello: farsi conoscere dai vicini
 
 Prima di scambiarsi le mappe, due router devono **conoscersi**. OSPF lo fa con un messaggio piccolissimo, l'**Hello**.
@@ -191,16 +191,16 @@ Ogni router tiene l'elenco dei suoi vicini nella **tabella dei vicini** (*neighb
 
 Essere vicini non basta. Due vicini, dopo essersi riconosciuti, **sincronizzano** i loro database: si scambiano le descrizioni di ciò che sanno e si chiedono a vicenda i pezzi mancanti. Quando hanno lo stesso identico database, sono **adiacenti** (*adjacent*) e lo stato finale si chiama **FULL**. Nella maggior parte dei collegamenti fra due router, vicino e adiacente finiscono per coincidere. In L40 vedrai i casi in cui due vicini restano volutamente un passo prima, e tutti gli stati intermedi.
 
-Due router diventano vicini solo se alcuni parametri dell'Hello **coincidono**: la stessa area, la stessa subnet e la stessa maschera, gli stessi timer Hello e dead, la stessa autenticazione. Se uno di questi non torna, i due non diventano vicini. La lista completa, con le diagnosi, è in [40.6 in L40](L40_ospf_reti.md#L40_6).
+Due router diventano vicini solo se alcuni parametri dell'Hello **coincidono**: la stessa area, la stessa subnet e la stessa maschera, gli stessi timer Hello e dead, la stessa autenticazione. Se uno di questi non torna, i due non diventano vicini. La lista completa, con le diagnosi, è in [40.6 in L40](L40_ospf_reti.md#l40_6).
 
-<a id="F-L39-01"></a>
+<a id="f-l39-01"></a>
 **Figura 39.1**
 
 ![R1 e R3 si mandano messaggi Hello in multicast ogni 10 secondi. Quando ciascuno trova il proprio identificativo nell'Hello dell'altro, diventano vicini; poi sincronizzano i database e raggiungono lo stato FULL. Se un vicino tace per 40 secondi, viene considerato morto.](../figure/L39/F-L39-01.svg)
 
 Due router si scambiano Hello; quando ciascuno legge il proprio router ID nell'Hello dell'altro, sono vicini. Poi sincronizzano il database e diventano adiacenti (FULL).
 
-<a id="Q-L39-02"></a>
+<a id="q-l39-02"></a>
 **Ferma e prova · Q-L39-02** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni sugli Hello di OSPF, su un'interfaccia Ethernet con i valori predefiniti, sono vere? Seleziona tutte le risposte corrette.
@@ -226,7 +226,7 @@ Quali affermazioni sugli Hello di OSPF, su un'interfaccia Ethernet con i valori 
 
 ---
 
-<a id="L39_4"></a>
+<a id="l39_4"></a>
 ## 39.4 La mappa comune: LSA e LSDB
 
 Una volta vicini, i router si scambiano la cosa che conta: la descrizione dei collegamenti.
@@ -248,7 +248,7 @@ Esistono altri tipi (per esempio quelli che descrivono le reti di altre aree o l
 
 Gli LSA non vengono rimandati di continuo: un router rimanda il proprio quando qualcosa cambia (un collegamento che cade, una rete nuova) e comunque lo rinfresca ogni **30 minuti**. Fra un cambiamento e l'altro la rete è silenziosa, salvo gli Hello.
 
-<a id="Q-L39-03"></a>
+<a id="q-l39-03"></a>
 **Ferma e prova · Q-L39-03** · *vero o falso, con motivazione*
 
 «Nel triangolo di prova, ogni router ha un LSDB diverso, perché ciascuno vede la rete dal proprio punto di vista.»
@@ -260,11 +260,11 @@ Gli LSA non vengono rimandati di continuo: un router rimanda il proprio quando q
 
 </details>
 
-> **Pausa · fine della prima seduta.** Fermati qui. Quando riprendi, rispondi senza guardare: ogni quanto partono gli Hello su Ethernet, e dopo quanto silenzio un vicino è considerato morto? Che differenza c'è fra un LSA e l'LSDB? Le risposte sono in [39.3](#L39_3) e [39.4](#L39_4).
+> **Pausa · fine della prima seduta.** Fermati qui. Quando riprendi, rispondi senza guardare: ogni quanto partono gli Hello su Ethernet, e dopo quanto silenzio un vicino è considerato morto? Che differenza c'è fra un LSA e l'LSDB? Le risposte sono in [39.3](#l39_3) e [39.4](#l39_4).
 
 ---
 
-<a id="L39_5"></a>
+<a id="l39_5"></a>
 ## 39.5 Il percorso più corto: SPF e costo
 
 Ogni router, sulla mappa, cerca la strada migliore per ogni rete. Lo fa con l'algoritmo **SPF** (*Shortest Path First*), detto anche **algoritmo di Dijkstra** dal nome del matematico che lo ha inventato.
@@ -299,7 +299,7 @@ R1-OFFICINA(config-router)# auto-cost reference-bandwidth 10000
 
 Il valore si scrive in **Mbit/s**: `10000` vuol dire 10 Gbit/s. Il messaggio di IOS è un avvertimento importante: il riferimento va cambiato **su tutti i router**, con lo stesso valore.
 
-<a id="T-L39-02"></a>
+<a id="t-l39-02"></a>
 **Tabella 39.2 · T-L39-02** · costo OSPF per velocità, con due riferimenti
 
 | Interfaccia | Banda | Riferimento 100 Mbit/s (predefinito) | Riferimento 10 000 Mbit/s (`auto-cost reference-bandwidth 10000`) |
@@ -328,14 +328,14 @@ L'algoritmo, a parole, è quello che faresti tu con una cartina e una matita:
 
 Il risultato è un **albero dei percorsi più corti** con la radice in te: per ogni rete sai il costo totale e il **primo salto**, cioè il vicino a cui consegnare.
 
-<a id="F-L39-02"></a>
+<a id="f-l39-02"></a>
 **Figura 39.2**
 
 ![Animazione dell'algoritmo SPF sul triangolo: partendo da R1, i router e le reti vengono confermati uno alla volta in ordine di costo totale. Con tutti i costi a 1 la LAN di R3 si raggiunge direttamente a costo 2; con il collegamento R1–R3 a costo 100, la strada migliore passa dalla carrozzeria a costo 30.](../figure/L39/F-L39-02.svg)
 
 L'algoritmo SPF eseguito da R1 sul triangolo di prova: i nodi vengono confermati in ordine di costo crescente, e alla fine resta l'albero dei percorsi più corti.
 
-<a id="ES-L39-01"></a>
+<a id="es-l39-01"></a>
 **Esempio svolto · ES-L39-01** · SPF sul triangolo, con due riferimenti
 
 Riprendi il triangolo di 39.1: collegamenti e LAN sono tutti GigabitEthernet. Calcoliamo, **da R1**, il costo verso la LAN di R3 (`172.16.3.0/24`) e verso il collegamento R-CARROZZERIA–R3 (`10.0.23.0/30`).
@@ -376,7 +376,7 @@ Il primo salto verso R3-LAB è quello annotato al giro 2, R-CARROZZERIA, e la LA
 
 **Il ragionamento in breve:** costo di ogni interfaccia = riferimento ÷ banda (minimo 1); costo di una strada = somma delle interfacce di uscita, LAN finale compresa; vince la somma più bassa; a parità, ECMP.
 
-<a id="Q-L39-04"></a>
+<a id="q-l39-04"></a>
 **Ferma e prova · Q-L39-04** · *scelta singola*
 
 Con la banda di riferimento predefinita, quanto costano un'interfaccia FastEthernet e una GigabitEthernet?
@@ -398,7 +398,7 @@ Con la banda di riferimento predefinita, quanto costano un'interfaccia FastEther
 
 </details>
 
-<a id="Q-L39-05"></a>
+<a id="q-l39-05"></a>
 **Ferma e prova · Q-L39-05** · *calcolo*
 
 Un'azienda usa `auto-cost reference-bandwidth 100000` (100 Gbit/s) su tutti i router. Quanto costa un'interfaccia GigabitEthernet?
@@ -412,7 +412,7 @@ Un'azienda usa `auto-cost reference-bandwidth 100000` (100 Gbit/s) su tutti i ro
 
 ---
 
-<a id="L39_6"></a>
+<a id="l39_6"></a>
 ## 39.6 Il router ID
 
 Ogni router OSPF ha un nome unico nel protocollo: il **router ID** (RID). È un numero a **32 bit** scritto come un indirizzo IPv4, per esempio `1.1.1.1`. Compare negli Hello, negli LSA, nella tabella dei vicini: è il modo con cui gli altri router lo riconoscono. Due router con lo stesso router ID nella stessa area creano guai seri (L40).
@@ -444,7 +444,7 @@ Il comando `clear ip ospf process` riavvia OSPF (IOS chiede conferma: `Reset ALL
 
 Questo è il comportamento classico, quello da sapere per l'esame. Da IOS XE 17.13.1a il nuovo router ID vale **subito**, senza `clear` né riavvio, e le adiacenze attive cadono e si riformano da sole: su un router recente, quindi, anche il solo comando `router-id` va dato con prudenza.
 
-<a id="Q-L39-06"></a>
+<a id="q-l39-06"></a>
 **Ferma e prova · Q-L39-06** · *scelta singola*
 
 Un router non ha il comando `router-id`. Ha due loopback attive, `10.0.0.9` e `10.0.0.10`, e un'interfaccia GigabitEthernet attiva con `192.168.50.1`. Qual è il suo router ID?
@@ -466,11 +466,11 @@ Un router non ha il comando `router-id`. Ha due loopback attive, `10.0.0.9` e `1
 
 </details>
 
-> **Pausa · fine della seconda seduta.** Fermati qui. Quando riprendi, rispondi senza guardare: perché FastEthernet e GigabitEthernet costano uguale con il riferimento predefinito? Nel triangolo con la linea lenta, perché R1 passa dalla carrozzeria? In che ordine IOS sceglie il router ID? Le risposte sono in [39.5](#L39_5) e [39.6](#L39_6). La prossima volta accendi Packet Tracer.
+> **Pausa · fine della seconda seduta.** Fermati qui. Quando riprendi, rispondi senza guardare: perché FastEthernet e GigabitEthernet costano uguale con il riferimento predefinito? Nel triangolo con la linea lenta, perché R1 passa dalla carrozzeria? In che ordine IOS sceglie il router ID? Le risposte sono in [39.5](#l39_5) e [39.6](#l39_6). La prossima volta accendi Packet Tracer.
 
 ---
 
-<a id="L39_7"></a>
+<a id="l39_7"></a>
 ## 39.7 Accendere OSPF: network, wildcard e interfacce
 
 La configurazione di OSPF ha due parti: si crea il **processo** e si dice **su quali interfacce** OSPF deve lavorare. Le interfacce scelte faranno due cose: manderanno Hello per cercare vicini, e la loro rete verrà annunciata agli altri.
@@ -494,7 +494,7 @@ L'intervallo si scrive con un indirizzo e una **wildcard** (maschera inversa, *w
 
 I ruoli di 0 e 1 sono scambiati rispetto alla maschera di rete. Per trasformare una maschera nella wildcard corrispondente basta sottrarre ogni ottetto da 255: la maschera `255.255.255.252` diventa `0.0.0.3`, la `255.255.255.224` diventa `0.0.0.31`.
 
-<a id="T-L39-03"></a>
+<a id="t-l39-03"></a>
 **Tabella 39.3 · T-L39-03** · maschere e wildcard dei prefissi che userai
 
 | Prefisso | Maschera | Wildcard | Esempio di `network` | Che cosa attiva |
@@ -509,7 +509,7 @@ L'ultima riga è comoda in laboratorio, pericolosa in produzione: accende OSPF a
 
 > **Errore tipico · La maschera al posto della wildcard.** Scrivere `network 10.0.13.0 255.255.255.252 area 0` è l'errore più comune. Non contare sul router perché la corregga: la forma corretta, anche all'esame, è **sempre** la wildcard. Dopo ogni modifica controlla con `show ip protocols` (39.8) che cosa è stato scritto davvero e su quali interfacce OSPF lavora.
 
-<a id="CG-L39-01"></a>
+<a id="cg-l39-01"></a>
 **Caso guidato · CG-L39-01** · i comandi network di R3-LAB
 
 `R3-LAB` ha tre interfacce: G0/0/0 `10.0.13.2/30` (verso R1), G0/0/1 `10.0.23.2/30` (verso R-CARROZZERIA), G0/0/2 `172.16.3.1/24` (la sua LAN). Vuoi attivare OSPF in area 0 su tutte e tre, con un comando `network` preciso per ciascuna. Completa.
@@ -571,7 +571,7 @@ R1-OFFICINA(config-router)# default-information originate
 
 Il comando funziona solo se R1 ha già una route di default nella sua tabella. Gli altri router imparano `0.0.0.0/0` come **route esterna** a OSPF e la vedono in tabella con il codice `O*E2` (39.10). Se un giorno la route di default di R1 sparisce, sparisce anche l'annuncio. Il router che porta dentro OSPF informazioni esterne si chiama **ASBR** (*Autonomous System Boundary Router*).
 
-<a id="Q-L39-07"></a>
+<a id="q-l39-07"></a>
 **Ferma e prova · Q-L39-07** · *scelta singola*
 
 Che cosa fa `passive-interface GigabitEthernet0/0/1` nella configurazione di OSPF?
@@ -595,12 +595,12 @@ Che cosa fa `passive-interface GigabitEthernet0/0/1` nella configurazione di OSP
 
 ---
 
-<a id="L39_8"></a>
+<a id="l39_8"></a>
 ## 39.8 Verificare: quattro comandi
 
 Immagina il triangolo già configurato (lo farai tu fra poco, in 39.9): R1 con i comandi `network`, R-CARROZZERIA con `ip ospf 1 area 0` sulle interfacce, R3 come nel caso guidato CG-L39-01, e in ognuno la LAN passiva. Ecco che cosa vedi su R1, con il riferimento predefinito.
 
-<a id="T-L39-04"></a>
+<a id="t-l39-04"></a>
 **Tabella 39.4 · T-L39-04** · i comandi di verifica di OSPFv2
 
 | Comando | A che domanda risponde |
@@ -681,7 +681,7 @@ Gi0/0/2      1     0               192.168.10.241/30  1     DR    1/1
 
 La colonna **Cost** è quella da guardare quando una strada non è quella che ti aspetti. `Nbrs F/C` dice quanti vicini sono in FULL sul totale: la LAN passiva ne ha 0, com'è giusto. La colonna *State* la capirai in L40.
 
-<a id="Q-L39-08"></a>
+<a id="q-l39-08"></a>
 **Ferma e prova · Q-L39-08** · *lettura di un output*
 
 Nella riga `O 172.16.3.0 [110/2] via 10.0.13.2, 00:02:38, GigabitEthernet0/0/0`, che cosa sono 110 e 2? E chi è `10.0.13.2`?
@@ -695,21 +695,21 @@ Nella riga `O 172.16.3.0 [110/2] via 10.0.13.2, 00:02:38, GigabitEthernet0/0/0`,
 
 ---
 
-<a id="L39_9"></a>
+<a id="l39_9"></a>
 ## 39.9 Laboratorio: il triangolo
 
 In Packet Tracer usi tre router **ISR4331**, come nel resto della Parte V: le porte si chiamano `GigabitEthernet0/0/0`, `0/0/1`, `0/0/2`. Nel laboratorio la scatoletta non c'è: la G0/0/0 di `R1-OFFICINA`, che nella storia va a lei, qui va a R3-LAB. Le LAN sono ridotte all'essenziale: un PC per router, collegato direttamente.
 
 I passi 1–6 chiudono la terza seduta, i passi 7–9 aprono la quarta.
 
-<a id="F-L39-03"></a>
+<a id="f-l39-03"></a>
 **Figura 39.3**
 
 ![Tre router collegati a triangolo in area 0 OSPF: R1-OFFICINA, R-CARROZZERIA e R3-LAB, con router ID 1.1.1.1, 2.2.2.2 e 3.3.3.3. Ogni router ha una LAN con un PC.](../figure/L39/F-L39-03.svg)
 
 Il triangolo di prova: R1-OFFICINA, R-CARROZZERIA e R3-LAB in area 0, ciascuno con un PC sulla propria LAN.
 
-<a id="T-L39-05"></a>
+<a id="t-l39-05"></a>
 **Tabella 39.5 · T-L39-05** · indirizzi del laboratorio
 
 | Router | Interfaccia | Indirizzo | Verso |
@@ -724,10 +724,10 @@ Il triangolo di prova: R1-OFFICINA, R-CARROZZERIA e R3-LAB in area 0, ciascuno c
 | R3-LAB | G0/0/1 | `10.0.23.2/30` | R-CARROZZERIA |
 | R3-LAB | G0/0/2 | `172.16.3.1/24` | PC-LAB `172.16.3.10`, gateway `.1` |
 
-<a id="A-L39-01"></a>
+<a id="a-l39-01"></a>
 **Attività · A-L39-01** · OSPF sul triangolo, passo passo
 
-Apri `L39_ospf_tre_router.pkt`: se non l'hai ancora, costruiscilo con router, PC, cavi e indirizzi della tabella 39.5 (gli indirizzi li sai mettere da L35): su tutti e tre i router la G0/0/2 è un alloggiamento SFP e vuole il modulo **GLC-T**, montato a router spento come in [A-L35-02](L35_primo_router.md#A-L35-02). Se la porta di R3-LAB collegata direttamente a PC-LAB resta spenta, metti in mezzo uno switch 2960.
+Apri `L39_ospf_tre_router.pkt`: se non l'hai ancora, costruiscilo con router, PC, cavi e indirizzi della tabella 39.5 (gli indirizzi li sai mettere da L35): su tutti e tre i router la G0/0/2 è un alloggiamento SFP e vuole il modulo **GLC-T**, montato a router spento come in [A-L35-02](L35_primo_router.md#a-l35-02). Se la porta di R3-LAB collegata direttamente a PC-LAB resta spenta, metti in mezzo uno switch 2960.
 
 1. **Controllo di partenza.** Su R1, `show ip interface brief`: le tre interfacce devono essere `up/up`. Poi `show ip route`: solo reti `C` e `L`. Da PC-UFFICIO, `ping 172.16.3.10`: fallisce, perché R1 non conosce la LAN di R3.
 2. **R1 con network.** In configurazione globale:
@@ -772,9 +772,9 @@ In Packet Tracer il messaggio `ADJCHG` può avere un formato leggermente diverso
 
 </details>
 
-> **Pausa · fine della terza seduta (dopo il passo 6).** OSPF funziona: ti sei guadagnato lo stop. Quando riprendi, riapri il file, aspetta un minuto e, prima di toccare qualcosa, rispondi: che cosa fa `network 10.0.13.0 0.0.0.3 area 0`? Nella riga `[110/2]`, che cosa sono i due numeri? Le risposte sono in [39.7](#L39_7) e [39.8](#L39_8). Poi riparti dal passo 7.
+> **Pausa · fine della terza seduta (dopo il passo 6).** OSPF funziona: ti sei guadagnato lo stop. Quando riprendi, riapri il file, aspetta un minuto e, prima di toccare qualcosa, rispondi: che cosa fa `network 10.0.13.0 0.0.0.3 area 0`? Nella riga `[110/2]`, che cosa sono i due numeri? Le risposte sono in [39.7](#l39_7) e [39.8](#l39_8). Poi riparti dal passo 7.
 
-<a id="A-L39-02"></a>
+<a id="a-l39-02"></a>
 **Attività · A-L39-02** · variante senza istruzioni: una strada scelta da te
 
 Lavora su una **copia** del file salvato (*Save As*, `L39_variante.pkt`): l'originale ti serve intatto in L40. Togli la linea lenta: sulla G0/0/0 di R1 e di R3 scrivi `ip ospf cost 10`, e lascia il riferimento a 10 000 su tutti. Ora ogni interfaccia costa 10.
@@ -790,7 +790,7 @@ Il ritorno, da R3 verso `192.168.10.160/27`, **non cambia**: G0/0/0 di R3 (10) p
 
 </details>
 
-<a id="CT-L39-01"></a>
+<a id="ct-l39-01"></a>
 **Caso tuo · CT-L39-01** · quattro sedi su carta
 
 Un'azienda (inventata) ha una sede centrale H e tre sedi S1, S2, S3, tutte con OSPF in area 0 e `auto-cost reference-bandwidth 10000` su tutti i router. Collegamenti: H–S1 a 1 Gbit/s; H–S2 a 100 Mbit/s; S1–S2 a 1 Gbit/s; S1–S3 a 100 Mbit/s; S2–S3 a 1 Gbit/s. La LAN di S3 è gigabit.
@@ -810,7 +810,7 @@ Un'azienda (inventata) ha una sede centrale H e tre sedi S1, S2, S3, tutte con O
 
 ---
 
-<a id="L39_10"></a>
+<a id="l39_10"></a>
 ## 39.10 In officina: dalla prova alla rete vera
 
 La prova sul simulatore convince Marta: «Una rete che trova la strada da sola la voglio anche fra officina e carrozzeria. La terza sede, intanto, resta sulla carta.» Il tecnico propone di farlo a fine giornata, quando la carrozzeria chiude. Tu prepari i comandi, lui controlla.
@@ -879,7 +879,7 @@ Ultimo controllo: un ping dal PC della carrozzeria al server del gestionale (`19
 
 > **Nel mondo reale · Il riferimento in produzione.** In officina la strada fra le sedi è una sola, quindi il riferimento predefinito non crea problemi e lo lasci com'è. Molte aziende, però, lo alzano fin dal primo giorno (a 10 000 o a 100 000, cioè 10 o 100 Gbit/s) su **tutti** i router, per non doverci tornare quando le strade diventano tante.
 
-<a id="Q-L39-09"></a>
+<a id="q-l39-09"></a>
 **Ferma e prova · Q-L39-09** · *scelta singola*
 
 Dopo aver acceso OSPF, su R1 `show ip route ospf` non mostra la LAN della carrozzeria, anche se il vicino 2.2.2.2 è FULL. Qual è la causa più probabile?
@@ -895,7 +895,7 @@ Dopo aver acceso OSPF, su R1 `show ip route ospf` non mostra la LAN della carroz
 **Risposta corretta: B.**
 
 - **A.** Un'interfaccia passiva non manda Hello, ma la sua rete viene annunciata lo stesso (39.7).
-- **B.** Giusto: a parità di prefisso decide la distanza amministrativa ([34.5 in L34](L34_router_decide.md#L34_5)), e la statica di L37 vince.
+- **B.** Giusto: a parità di prefisso decide la distanza amministrativa ([34.5 in L34](L34_router_decide.md#l34_5)), e la statica di L37 vince.
 - **C.** La route di default non c'entra con l'imparare le altre reti.
 - **D.** Il process ID è locale: se il vicino è FULL, i due si parlano benissimo.
 
@@ -903,10 +903,10 @@ Dopo aver acceso OSPF, su R1 `show ip route ospf` non mostra la LAN della carroz
 
 ---
 
-<a id="L39_11"></a>
+<a id="l39_11"></a>
 ## 39.11 Spiegalo con parole tue
 
-<a id="E-L39-01"></a>
+<a id="e-l39-01"></a>
 **Spiegalo con parole tue · E-L39-01** · *risposta aperta*
 
 Marta ti chiede: «Quindi adesso i router si parlano. Ma che cosa si dicono, e come decidono la strada?». Rispondile in 6–8 righe, senza sigle non spiegate. Usa le parole vicini, mappa e costo.
@@ -927,7 +927,7 @@ Marta ti chiede: «Quindi adesso i router si parlano. Ma che cosa si dicono, e c
 
 ---
 
-<a id="L39_R2"></a>
+<a id="l39_r2"></a>
 ## Riepilogo
 
 - Le route **statiche** non si adattano ai guasti; un protocollo di routing **dinamico** fa imparare le reti ai router e ricalcola le strade. **OSPF** è un IGP **link-state** e standard aperto (OSPFv2, RFC 2328), AD **110**.
@@ -940,22 +940,22 @@ Marta ti chiede: «Quindi adesso i router si parlano. Ma che cosa si dicono, e c
 
 ---
 
-<a id="L39_V"></a>
+<a id="l39_v"></a>
 ## 39.12 Verifica della lezione
 
 Dieci domande; le ultime quattro ripassano L14, L15, L17 e L06. Annota la sicurezza, poi controlla nel paragrafo 39.13.
 
-<a id="V-L39-01"></a>
+<a id="v-l39-01"></a>
 ### V-L39-01 · calcolo
 
 Con `auto-cost reference-bandwidth 1000` su tutti i router, quanto costano un'interfaccia FastEthernet (100 Mbit/s) e una GigabitEthernet?
 
-<a id="V-L39-02"></a>
+<a id="v-l39-02"></a>
 ### V-L39-02 · scenario
 
 Quattro router in area 0. Costi delle interfacce (uguali ai due capi): A–B 1, B–D 100, A–C 10, C–D 10; l'interfaccia LAN di D costa 1. Da A, quale strada sceglie OSPF verso la LAN di D, con che costo totale e quale primo salto?
 
-<a id="V-L39-03"></a>
+<a id="v-l39-03"></a>
 ### V-L39-03 · scelta singola
 
 Un router senza comando `router-id` ha: Loopback0 `10.255.255.1` (attiva), G0/0/0 `192.168.1.1` (attiva), G0/0/1 `172.16.0.1` (attiva). Qual è il suo router ID OSPF?
@@ -965,7 +965,7 @@ Un router senza comando `router-id` ha: Loopback0 `10.255.255.1` (attiva), G0/0/
 - **C.** `10.255.255.1`
 - **D.** Nessuno, finché non si scrive `router-id`.
 
-<a id="V-L39-04"></a>
+<a id="v-l39-04"></a>
 ### V-L39-04 · trova l'errore
 
 R3-LAB non diventa vicino di R-CARROZZERIA, mentre con R1 è tutto FULL. Indirizzi: G0/0/0 `10.0.13.2/30`, G0/0/1 `10.0.23.2/30`, G0/0/2 `172.16.3.1/24`. Configurazione:
@@ -981,7 +981,7 @@ router ospf 1
 
 Trova l'errore e scrivi la correzione.
 
-<a id="V-L39-05"></a>
+<a id="v-l39-05"></a>
 ### V-L39-05 · lettura di un output
 
 ```
@@ -994,7 +994,7 @@ Neighbor ID     Pri   State           Dead Time   Address         Interface
 
 Quanti vicini ha R-CARROZZERIA? Con quali router? I database sono sincronizzati? Da quale interfaccia di R-CARROZZERIA si raggiunge R3-LAB?
 
-<a id="V-L39-06"></a>
+<a id="v-l39-06"></a>
 ### V-L39-06 · scelta multipla (più risposte giuste)
 
 Su R1 scrivi `passive-interface GigabitEthernet0/0/1` (la LAN dell'ufficio). Quali effetti ha? Seleziona tutte le risposte corrette.
@@ -1005,7 +1005,7 @@ Su R1 scrivi `passive-interface GigabitEthernet0/0/1` (la LAN dell'ufficio). Qua
 - **D.** Un router collegato per errore alla LAN dell'ufficio non può diventare vicino di R1.
 - **E.** I PC dell'ufficio non possono più usare R1 come gateway.
 
-<a id="V-L39-07"></a>
+<a id="v-l39-07"></a>
 ### V-L39-07 · ripasso L14 · scelta singola
 
 Gli Hello vanno a `224.0.0.5`. Che tipo di indirizzo è?
@@ -1015,7 +1015,7 @@ Gli Hello vanno a `224.0.0.5`. Che tipo di indirizzo è?
 - **C.** Un indirizzo di broadcast
 - **D.** Un indirizzo multicast
 
-<a id="V-L39-08"></a>
+<a id="v-l39-08"></a>
 ### V-L39-08 · ripasso L15 · scelta singola
 
 La VLAN 99 dell'officina è `192.168.10.224/28`. Quale comando attiva OSPF esattamente sull'interfaccia di quella rete, e su nient'altro di più largo?
@@ -1025,12 +1025,12 @@ La VLAN 99 dell'officina è `192.168.10.224/28`. Quale comando attiva OSPF esatt
 - **C.** `network 192.168.10.224 0.0.0.16 area 0`
 - **D.** `network 192.168.10.224 0.0.0.31 area 0`
 
-<a id="V-L39-09"></a>
+<a id="v-l39-09"></a>
 ### V-L39-09 · ripasso L17 · vero o falso, con motivazione
 
 «Su `R1-OFFICINA`, il comando `network 192.168.10.0 0.0.0.255 area 0` attiva OSPF anche sull'interfaccia G0/0/0 verso la scatoletta, `192.168.10.245/30`.»
 
-<a id="V-L39-10"></a>
+<a id="v-l39-10"></a>
 ### V-L39-10 · ripasso L06 · scelta singola
 
 Vuoi una banda di riferimento di **10 Gbit/s**. Quale valore scrivi in `auto-cost reference-bandwidth`?
@@ -1042,20 +1042,20 @@ Vuoi una banda di riferimento di **10 Gbit/s**. Quale valore scrivi in `auto-cos
 
 ---
 
-<a id="L39_S"></a>
+<a id="l39_s"></a>
 ## 39.13 Soluzioni ragionate
 
-<a id="S-V-L39-01"></a>
+<a id="s-v-l39-01"></a>
 ### Soluzione V-L39-01
 
-FastEthernet: 1000 ÷ 100 = **10**. GigabitEthernet: 1000 ÷ 1000 = **1**. Con questo riferimento le gigabit e le 10 Gigabit tornerebbero a costare uguale (1). Rileggi [39.5](#L39_5).
+FastEthernet: 1000 ÷ 100 = **10**. GigabitEthernet: 1000 ÷ 1000 = **1**. Con questo riferimento le gigabit e le 10 Gigabit tornerebbero a costare uguale (1). Rileggi [39.5](#l39_5).
 
-<a id="S-V-L39-02"></a>
+<a id="s-v-l39-02"></a>
 ### Soluzione V-L39-02
 
-Via B: 1 + 100 + 1 = 102. Via C: 10 + 10 + 1 = **21**. OSPF sceglie **A → C → D**, costo **21**, primo salto **C**. La strada via B ha un primo tratto più economico, ma il tratto B–D la rovina: conta la somma. Rileggi [ES-L39-01](#ES-L39-01).
+Via B: 1 + 100 + 1 = 102. Via C: 10 + 10 + 1 = **21**. OSPF sceglie **A → C → D**, costo **21**, primo salto **C**. La strada via B ha un primo tratto più economico, ma il tratto B–D la rovina: conta la somma. Rileggi [ES-L39-01](#es-l39-01).
 
-<a id="S-V-L39-03"></a>
+<a id="s-v-l39-03"></a>
 ### Soluzione V-L39-03
 
 **Risposta corretta: C.**
@@ -1065,9 +1065,9 @@ Via B: 1 + 100 + 1 = 102. Via C: 10 + 10 + 1 = **21**. OSPF sceglie **A → C �
 - **C.** Corretta: senza `router-id`, vince la loopback attiva con l'indirizzo più alto, anche se è più basso delle interfacce fisiche.
 - **D.** In OSPFv2 il router ID si sceglie da solo, se c'è almeno un indirizzo IPv4 attivo.
 
-Rileggi [39.6](#L39_6).
+Rileggi [39.6](#l39_6).
 
-<a id="S-V-L39-04"></a>
+<a id="s-v-l39-04"></a>
 ### Soluzione V-L39-04
 
 Il secondo `network` contiene `10.0.32.0` invece di `10.0.23.0`: due cifre invertite. L'indirizzo di G0/0/1, `10.0.23.2`, non rientra nell'intervallo `10.0.32.0`–`10.0.32.3`, quindi OSPF **non è attivo** su G0/0/1: niente Hello verso R-CARROZZERIA e rete `10.0.23.0/30` non annunciata da R3. Correzione:
@@ -1078,14 +1078,14 @@ router ospf 1
  network 10.0.23.0 0.0.0.3 area 0
 ```
 
-`show ip protocols` avrebbe mostrato l'intervallo sbagliato sotto *Routing for Networks*. Rileggi [39.7](#L39_7).
+`show ip protocols` avrebbe mostrato l'intervallo sbagliato sotto *Routing for Networks*. Rileggi [39.7](#l39_7).
 
-<a id="S-V-L39-05"></a>
+<a id="s-v-l39-05"></a>
 ### Soluzione V-L39-05
 
-**Due** vicini: **1.1.1.1** (R1-OFFICINA) e **3.3.3.3** (R3-LAB). Entrambi in **FULL**: database sincronizzati. R3-LAB si raggiunge da **GigabitEthernet0/0/2**, all'indirizzo `10.0.23.2`. `DR` e `BDR` dopo la barra sono i ruoli dei vicini su quei collegamenti: li vedrai in L40. Rileggi [39.8](#L39_8).
+**Due** vicini: **1.1.1.1** (R1-OFFICINA) e **3.3.3.3** (R3-LAB). Entrambi in **FULL**: database sincronizzati. R3-LAB si raggiunge da **GigabitEthernet0/0/2**, all'indirizzo `10.0.23.2`. `DR` e `BDR` dopo la barra sono i ruoli dei vicini su quei collegamenti: li vedrai in L40. Rileggi [39.8](#l39_8).
 
-<a id="S-V-L39-06"></a>
+<a id="s-v-l39-06"></a>
 ### Soluzione V-L39-06
 
 **Risposte corrette: A, B, D.**
@@ -1096,9 +1096,9 @@ router ospf 1
 - **D.** Corretta: senza Hello non nasce nessun vicino, ed è un vantaggio di sicurezza.
 - **E.** Il traffico degli utenti non c'entra: G0/0/1 continua a fare da gateway.
 
-Rileggi [39.7](#L39_7).
+Rileggi [39.7](#l39_7).
 
-<a id="S-V-L39-07"></a>
+<a id="s-v-l39-07"></a>
 ### Soluzione V-L39-07
 
 **Risposta corretta: D.**
@@ -1108,9 +1108,9 @@ Rileggi [39.7](#L39_7).
 - **C.** Il broadcast limitato è `255.255.255.255`; OSPF usa il multicast proprio per non disturbare tutti.
 - **D.** Corretta: `224.0.0.0/4` è il multicast; `224.0.0.5` è il gruppo «tutti i router OSPF».
 
-Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+Rileggi [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
-<a id="S-V-L39-08"></a>
+<a id="s-v-l39-08"></a>
 ### Soluzione V-L39-08
 
 **Risposta corretta: A.**
@@ -1120,14 +1120,14 @@ Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
 - **C.** 16 è la dimensione del blocco; la wildcard è il blocco meno 1.
 - **D.** `0.0.0.31` è la wildcard di un `/27`: coprirebbe anche `.240`–`.255`, cioè il collegamento con la carrozzeria e il transito.
 
-Rileggi [15.2.1 in L15](L15_subnetting_1.md#L15_2_1).
+Rileggi [15.2.1 in L15](L15_subnetting_1.md#l15_2_1).
 
-<a id="S-V-L39-09"></a>
+<a id="s-v-l39-09"></a>
 ### Soluzione V-L39-09
 
-**Vero.** `192.168.10.245` rientra in `192.168.10.0`–`192.168.10.255`: il comando `network` con wildcard `0.0.0.255` copre l'intero blocco `/24`, che contiene **tutte** le reti del piano VLSM di L17 in `192.168.10.x`, transito compreso. Per questo in 39.10 R1 usa `passive-interface default`: la rete di transito viene annunciata, ma la scatoletta non riceve Hello. Rileggi [17.6 in L17](L17_subnetting_3.md#L17_6).
+**Vero.** `192.168.10.245` rientra in `192.168.10.0`–`192.168.10.255`: il comando `network` con wildcard `0.0.0.255` copre l'intero blocco `/24`, che contiene **tutte** le reti del piano VLSM di L17 in `192.168.10.x`, transito compreso. Per questo in 39.10 R1 usa `passive-interface default`: la rete di transito viene annunciata, ma la scatoletta non riceve Hello. Rileggi [17.6 in L17](L17_subnetting_3.md#l17_6).
 
-<a id="S-V-L39-10"></a>
+<a id="s-v-l39-10"></a>
 ### Soluzione V-L39-10
 
 **Risposta corretta: B.**
@@ -1137,11 +1137,11 @@ Rileggi [15.2.1 in L15](L15_subnetting_1.md#L15_2_1).
 - **C.** Sarebbero 10 000 000 Mbit/s, cioè 10 Tbit/s: hai usato i kbit/s.
 - **D.** Hai diviso per 8: confusione fra bit e byte.
 
-Rileggi [6.3 in L06](L06_velocita_e_misure.md#L06_3).
+Rileggi [6.3 in L06](L06_velocita_e_misure.md#l06_3).
 
 ---
 
-<a id="L39_K"></a>
+<a id="l39_k"></a>
 ## 39.14 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1159,7 +1159,7 @@ Rileggi [6.3 in L06](L06_velocita_e_misure.md#L06_3).
 
 ---
 
-<a id="L39_F"></a>
+<a id="l39_f"></a>
 ## Fonti della lezione
 
 - J. Moy, *OSPF Version 2*, RFC 2328, 1998: Hello, stati dei vicini, LSA di tipo 1 e 2, flooding, LSRefreshTime di 30 minuti, calcolo SPF.

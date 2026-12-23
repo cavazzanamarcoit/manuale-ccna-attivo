@@ -1,4 +1,4 @@
-<a id="L25"></a>
+<a id="l25"></a>
 # Lezione 25 · Configurazione di base e accesso SSH
 
 *Parte IV · Le mani sugli apparati*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore. La pausa naturale è dopo il paragrafo 25.4. |
 | **Ti serve** | Quaderno, Packet Tracer e il file `L24_primo_switch.pkt` dell'attività A-L24-01. |
-| **Prima di questa lezione** | [L24 Primo incontro con Cisco IOS](L24_ios.md) (modalità, salvataggio). Ti servono anche le porte di SSH e Telnet di [22.5 in L22](L22_tcp_udp.md#L22_5) e la rete di gestione del piano di [17.4 in L17](L17_subnetting_3.md#L17_4). |
+| **Prima di questa lezione** | [L24 Primo incontro con Cisco IOS](L24_ios.md) (modalità, salvataggio). Ti servono anche le porte di SSH e Telnet di [22.5 in L22](L22_tcp_udp.md#l22_5) e la rete di gestione del piano di [17.4 in L17](L17_subnetting_3.md#l17_4). |
 | **Esame CCNA v2.0** | 4.1: configurare gli apparati con **utenti locali** per la gestione (la parte AAA, con server centrali, è in L54). 2.1.d: l'interfaccia virtuale dello switch (**SVI**). È anche la configurazione di partenza di quasi tutte le simulazioni d'esame. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L25_1"></a>
+<a id="l25_1"></a>
 ## 25.1 Il problema di oggi: «nessuno deve entrare nello switch»
 
 Il giorno dopo il primo incontro con lo switch, Marta torna sul discorso. Ieri ha visto una cosa che non le è piaciuta: hai collegato il cavo azzurro, hai premuto Invio, hai scritto `enable`, e lo switch ti ha dato il prompt con il `#`. Nessuna password, nessuna domanda.
@@ -31,10 +31,10 @@ Il tecnico aggiunge la sua richiesta: quando lo switch sarà nell'armadio, lui v
 
 Oggi chiudi le porte dello switch, una per una, e ne apri una sola, sicura.
 
-<a id="L25_P"></a>
+<a id="l25_p"></a>
 ### Prova a indovinare
 
-<a id="P-L25-01"></a>
+<a id="p-l25-01"></a>
 **Prova a indovinare · P-L25-01** · *previsione*
 
 Il tecnico entra nello switch dalla rete con **Telnet** e scrive la sua password. Un curioso, sulla stessa rete, registra il traffico con un programma come quello di L20. Che cosa vede?
@@ -44,7 +44,7 @@ Il tecnico entra nello switch dalla rete con **Telnet** e scrive la sua password
 - **C.** Solo che c'è stata una connessione sulla porta 22.
 - **D.** La password, ma nella forma cifrata «tipo 7».
 
-<a id="P-L25-02"></a>
+<a id="p-l25-02"></a>
 **Prova a indovinare · P-L25-02** · *previsione*
 
 Dopo il comando `service password-encryption`, nella configurazione una password compare così: `password 7 08045F4B04090C185F38030825660829317870`. Quanto è protetta?
@@ -56,10 +56,10 @@ Dopo il comando `service password-encryption`, nella configurazione una password
 
 Le risposte arriveranno nei paragrafi 25.3 e 25.6.
 
-<a id="L25_R"></a>
+<a id="l25_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L25-01"></a>
+<a id="r-l25-01"></a>
 **Controllo lampo · R-L25-01**
 
 Partendo da `SW1-UFFICIO>`, con quali comandi arrivi alla configurazione globale? Come si chiama il prompt che vedi?
@@ -67,11 +67,11 @@ Partendo da `SW1-UFFICIO>`, con quali comandi arrivi alla configurazione globale
 <details>
 <summary>Riscontro</summary>
 
-`enable` e poi `configure terminal`: il prompt diventa `SW1-UFFICIO(config)#`. Rileggi [24.4 in L24](L24_ios.md#L24_4).
+`enable` e poi `configure terminal`: il prompt diventa `SW1-UFFICIO(config)#`. Rileggi [24.4 in L24](L24_ios.md#l24_4).
 
 </details>
 
-<a id="R-L25-02"></a>
+<a id="r-l25-02"></a>
 **Controllo lampo · R-L25-02**
 
 Su quale trasporto e quale porta lavorano Telnet e SSH?
@@ -79,11 +79,11 @@ Su quale trasporto e quale porta lavorano Telnet e SSH?
 <details>
 <summary>Riscontro</summary>
 
-Entrambi su **TCP**: Telnet sulla porta **23**, SSH sulla porta **22**. Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Entrambi su **TCP**: Telnet sulla porta **23**, SSH sulla porta **22**. Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
 </details>
 
-<a id="R-L25-03"></a>
+<a id="r-l25-03"></a>
 **Controllo lampo · R-L25-03**
 
 Nel piano VLSM dell'officina, qual è la rete di **gestione**, e quale indirizzo fa da gateway?
@@ -91,13 +91,13 @@ Nel piano VLSM dell'officina, qual è la rete di **gestione**, e quale indirizzo
 <details>
 <summary>Riscontro</summary>
 
-`192.168.10.224/28`, con gateway il primo host, **`192.168.10.225`**. Gli host vanno da `.225` a `.238`; il broadcast è `.239`. Rileggi [17.4 in L17](L17_subnetting_3.md#L17_4).
+`192.168.10.224/28`, con gateway il primo host, **`192.168.10.225`**. Gli host vanno da `.225` a `.238`; il broadcast è `.239`. Rileggi [17.4 in L17](L17_subnetting_3.md#l17_4).
 
 </details>
 
 ---
 
-<a id="L25_2"></a>
+<a id="l25_2"></a>
 ## 25.2 Le porte d'ingresso di uno switch
 
 Prima di mettere lucchetti, conviene contare le porte. Uno switch si può comandare da tre ingressi.
@@ -106,7 +106,7 @@ Prima di mettere lucchetti, conviene contare le porte. Uno switch si può comand
 - **Gli accessi remoti**, attraverso la rete, con Telnet o SSH. Ogni sessione remota occupa una **linea virtuale** (*vty*, *virtual teletype*). Il 2960 ne ha sedici, numerate da 0 a 15: per questo nella running-config di L24 c'erano `line vty 0 4` e `line vty 5 15`. Sedici linee vogliono dire al massimo sedici sessioni remote contemporanee (con SSH il 2960 si ferma prima, a cinque).
 - **La EXEC privilegiata**: non è un ingresso fisico, ma una porta interna. Chi entra da console o da remoto arriva in `>`; per arrivare in `#`, dove si può cambiare tutto, serve `enable`.
 
-<a id="T-L25-01"></a>
+<a id="t-l25-01"></a>
 **Tabella 25.1 · T-L25-01** · gli ingressi e i loro lucchetti
 
 | Ingresso | Dove si configura | Switch nuovo | Dopo questa lezione |
@@ -121,7 +121,7 @@ Due lucchetti, quindi, uno dopo l'altro: **chi sei** (all'ingresso) e **se puoi 
 
 ---
 
-<a id="L25_3"></a>
+<a id="l25_3"></a>
 ## 25.3 Le password: `enable secret`, la console e il testo in chiaro
 
 **Una parola sulle password del libro.** Tutte le password di questa lezione sono **d'esempio**: `Esempio-Solo-Lab-1`, `Esempio-Solo-Lab-2` e così via. Servono solo in laboratorio. Su un apparato vero usa password lunghe, diverse per ogni apparato e per ogni persona, conservate in un gestore di password, e **non** usare mai quelle di un libro.
@@ -188,7 +188,7 @@ line con 0
 
 Ecco la risposta a **P-L25-02**: è la **D**. Il «tipo 7» è una codifica con una chiave **nota a tutti**: protegge solo da chi sbircia lo schermo da dietro le tue spalle; qualunque programma, o una pagina web, la riporta in chiaro in un istante. Non è vero che senza la password non si possa risalire al testo (**A**): la chiave per farlo è nota da decenni. Non è la protezione di `enable secret` (**C**), che è un hash a senso unico. E non è la password scritta lettera per lettera in esadecimale (**B**): un'offuscatura c'è, ma è debolissima.
 
-<a id="T-L25-02"></a>
+<a id="t-l25-02"></a>
 **Tabella 25.2 · T-L25-02** · come può comparire una password nella configurazione
 
 | Nella configurazione | Che cos'è | Quanto protegge |
@@ -200,7 +200,7 @@ Ecco la risposta a **P-L25-02**: è la **D**. Il «tipo 7» è una codifica con 
 
 > **Errore tipico · «Ho attivato la cifratura delle password, sono al sicuro».** `service password-encryption` non cambia nulla di ciò che viaggia in rete e non rende robuste le password: le rende solo illeggibili a colpo d'occhio. Usalo, perché non costa niente, ma la protezione vera viene da `secret`, da password lunghe e da SSH.
 
-<a id="Q-L25-01"></a>
+<a id="q-l25-01"></a>
 **Ferma e prova · Q-L25-01** · *scelta singola*
 
 Nella configurazione ci sono sia `enable password Esempio-Solo-Lab-8` sia `enable secret Esempio-Solo-Lab-1`. Scrivi `enable`: quale password ti fa entrare?
@@ -222,7 +222,7 @@ Nella configurazione ci sono sia `enable password Esempio-Solo-Lab-8` sia `enabl
 
 </details>
 
-<a id="Q-L25-02"></a>
+<a id="q-l25-02"></a>
 **Ferma e prova · Q-L25-02** · *scelta multipla (più risposte giuste)*
 
 Che cosa fa `service password-encryption`? Seleziona tutte le risposte corrette.
@@ -248,7 +248,7 @@ Che cosa fa `service password-encryption`? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L25_4"></a>
+<a id="l25_4"></a>
 ## 25.4 Gli utenti locali
 
 Una password condivisa ha due difetti. Chi la conosce la può passare ad altri, e se qualcuno combina un guaio non sai chi è stato. Meglio che ognuno entri con il **suo nome** e la **sua password**. Lo switch tiene un piccolo elenco di **utenti locali**, cioè scritti nella sua configurazione.
@@ -283,7 +283,7 @@ SW1-UFFICIO#
 
 La password non compare mentre la scrivi: è normale. Prima `allievo` con la sua password, poi l'`enable secret`.
 
-<a id="T-L25-03"></a>
+<a id="t-l25-03"></a>
 **Tabella 25.3 · T-L25-03** · che cosa chiede una linea
 
 | Nella linea | Che cosa succede all'accesso |
@@ -298,7 +298,7 @@ La password non compare mentre la scrivi: è normale. Prima `allievo` con la sua
 
 > **Nel mondo reale · Un elenco per ogni apparato?** Con tre switch, un elenco di utenti su ciascuno si gestisce. Con trenta diventa un incubo: ogni volta che qualcuno cambia password o lascia l'azienda bisogna ripassarli tutti. Per questo le reti più grandi usano un server centrale degli utenti (**AAA**, con TACACS+ o RADIUS), e tengono sull'apparato un solo utente locale di emergenza, per quando il server non risponde. È quello che farete per il consulente esterno in L54.
 
-<a id="Q-L25-03"></a>
+<a id="q-l25-03"></a>
 **Ferma e prova · Q-L25-03** · *scenario*
 
 Sulla console c'è `password Esempio-Solo-Lab-2` e niente altro. Esiste l'utente `tecnico`. Il tecnico collega il cavo e preme Invio: che cosa gli chiede lo switch? E che cosa bisogna scrivere nella linea perché gli chieda il suo nome utente?
@@ -314,7 +314,7 @@ Sulla console c'è `password Esempio-Solo-Lab-2` e niente altro. Esiste l'utente
 
 ---
 
-<a id="L25_5"></a>
+<a id="l25_5"></a>
 ## 25.5 Un indirizzo per lo switch: la SVI di gestione
 
 Per entrare dalla rete, lo switch deve avere un **indirizzo IP**, come un qualunque host. Ma su quale porta? Ricordi L12: uno switch inoltra i frame guardando i MAC, e per farlo non ha bisogno di alcun indirizzo IP. Le sue porte di accesso sono porte di **livello 2**, e non hanno indirizzi.
@@ -381,7 +381,7 @@ Se la porta del portatile fosse scollegata, `Vlan99` comparirebbe **`up` / `down
 
 **E oggi il gateway c'è?** No: `192.168.10.225` sarà l'indirizzo del router, che arriva in L34 e comincia a lavorare per le VLAN in L36. Lo configuri adesso perché fa parte del piano e perché, quando il router arriverà, lo switch sarà già pronto. Sul banco di prova, intanto, il portatile del tecnico è nella **stessa rete** dello switch e non ha bisogno del gateway per raggiungerlo.
 
-<a id="Q-L25-04"></a>
+<a id="q-l25-04"></a>
 **Ferma e prova · Q-L25-04** · *lettura di un output*
 
 Il tecnico ha scollegato il portatile per portarlo in macchina. Tu scrivi `show ip interface brief` e vedi:
@@ -409,7 +409,7 @@ Qual è la spiegazione più probabile?
 
 </details>
 
-<a id="CG-L25-01"></a>
+<a id="cg-l25-01"></a>
 **Caso guidato · CG-L25-01** · gli indirizzi di gestione degli altri switch
 
 Nel piano dell'officina arriveranno altri due switch: `SW2-MAGAZZINO` (L28) con `.227` e `SW3-OFFICINA` (L30) con `.228`, entrambi nella rete `192.168.10.224/28`. Completa.
@@ -427,13 +427,13 @@ Nel piano dell'officina arriveranno altri due switch: `SW2-MAGAZZINO` (L28) con 
 2. `ip address 192.168.10.227 255.255.255.240`.
 3. `ip default-gateway 192.168.10.225`.
 4. Il blocco è di 16 indirizzi, da `.224` a `.239`: l'ultimo host è **`.238`**, il broadcast **`.239`**.
-5. **No**: `.240` è fuori dal blocco `.224`–`.239`. È il primo indirizzo del blocco successivo, che nel piano di L17 è il **collegamento** `192.168.10.240/30` fra l'officina e la carrozzeria. Inoltre, con la maschera `/28`, `.240` è l'indirizzo **di rete** di quel blocco, non un host: IOS rifiuterebbe il comando `ip address`. Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6).
+5. **No**: `.240` è fuori dal blocco `.224`–`.239`. È il primo indirizzo del blocco successivo, che nel piano di L17 è il **collegamento** `192.168.10.240/30` fra l'officina e la carrozzeria. Inoltre, con la maschera `/28`, `.240` è l'indirizzo **di rete** di quel blocco, non un host: IOS rifiuterebbe il comando `ip address`. Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6).
 
 </details>
 
 ---
 
-<a id="L25_6"></a>
+<a id="l25_6"></a>
 ## 25.6 SSH: entrare da remoto, ma cifrato
 
 Per entrare da remoto esistono due protocolli.
@@ -443,7 +443,7 @@ Per entrare da remoto esistono due protocolli.
 
 Ecco la risposta a **P-L25-01**: è la **B**. Con Telnet chi registra il traffico vede la password **lettera per lettera** e ogni comando, perché nulla è cifrato. Gli apparati Cisco non cifrano il normale traffico Telnet (**A**): Telnet, così come si usa di solito, trasmette tutto in chiaro. La porta 22 (**C**) è quella di SSH; con Telnet si vedrebbe la 23, e tutto il contenuto. Il tipo 7 (**D**) riguarda solo come la password è scritta nella configurazione, non come viaggia.
 
-<a id="F-L25-01"></a>
+<a id="f-l25-01"></a>
 **Figura 25.1**
 
 ![Con Telnet, nome utente, password e comandi viaggiano in chiaro e chi intercetta il traffico li legge. Con SSH client e server si accordano su una chiave, lo switch si fa riconoscere con la sua chiave pubblica, e da quel momento chi intercetta vede solo dati cifrati.](../figure/L25/F-L25-01.svg)
@@ -452,7 +452,7 @@ Telnet e SSH a confronto: con Telnet chi ascolta legge password e comandi; con S
 
 **La ricetta di SSH.** Per attivare SSH su IOS servono alcuni ingredienti, in quest'ordine.
 
-<a id="T-L25-04"></a>
+<a id="t-l25-04"></a>
 **Tabella 25.4 · T-L25-04** · gli ingredienti di SSH
 
 | N. | Ingrediente | Comando | Perché |
@@ -543,7 +543,7 @@ E se il tecnico prova con Telnet, la connessione viene **rifiutata**: è esattam
 
 > **All'esame.** Sono domande classiche: gli ingredienti di SSH (nome non predefinito, `ip domain-name`, `crypto key generate rsa`, utenti, `login local`, `transport input ssh`); la differenza fra `login` e `login local`; `enable secret` contro `enable password`; i limiti di `service password-encryption`; una SVI `up/down` o un `ip default-gateway` mancante. Nelle simulazioni, ricordati di **salvare**.
 
-<a id="Q-L25-05"></a>
+<a id="q-l25-05"></a>
 **Ferma e prova · Q-L25-05** · *scelta singola*
 
 Sulle linee `vty` c'è `login local`, ma non c'è `transport input ssh`. Su questo apparato le linee accettano sia Telnet sia SSH. Che cosa rischi?
@@ -567,7 +567,7 @@ Sulle linee `vty` c'è `login local`, ma non c'è `transport input ssh`. Su ques
 
 ---
 
-<a id="L25_7"></a>
+<a id="l25_7"></a>
 ## 25.7 Il quadro completo
 
 Manca un ultimo ritocco: il **banner**, un messaggio che compare a chiunque si colleghi.
@@ -578,7 +578,7 @@ SW1-UFFICIO(config)#banner motd # Accesso riservato al personale autorizzato. #
 
 `motd` sta per *message of the day*. Dalla console lo vedi **prima** della richiesta del nome; con SSH, di solito, compare solo **dopo** la password, come nell'esempio di 25.6. (Se vuoi un avviso che si veda prima della password anche con SSH, esiste `banner login`, che si scrive allo stesso modo; non tutti i client lo mostrano.) Il carattere `#` fa da **delimitatore**: il messaggio è tutto ciò che sta fra il primo e il secondo `#`, e quindi non può contenere quel carattere. Nella running-config IOS mostra il delimitatore come `^C`. Due consigli: scrivi un **avviso**, non un benvenuto (in molti paesi un avviso chiaro aiuta in caso di accessi abusivi); e non mettere nel banner informazioni utili a un intruso, come il modello o gli indirizzi. Meglio evitare le lettere accentate, che alcuni terminali mostrano male.
 
-<a id="ES-L25-01"></a>
+<a id="es-l25-01"></a>
 **Esempio svolto · ES-L25-01** · la configurazione di base di `SW1-UFFICIO`
 
 Ecco tutto quello che hai fatto in questa lezione, nell'ordine in cui conviene farlo su uno switch nuovo, partendo dalla configurazione di fabbrica. Le password sono d'esempio.
@@ -689,7 +689,7 @@ Come si legge, e che cosa **non** c'è:
 
 **Il ragionamento in breve:** prima l'identità (nome, dominio), poi i lucchetti (enable, utenti), poi l'indirizzo (VLAN, SVI, gateway), poi SSH, e la console per ultima. Alla fine, **salva** e **prova** da una seconda sessione.
 
-<a id="CT-L25-01"></a>
+<a id="ct-l25-01"></a>
 **Caso tuo · CT-L25-01** · tre errori in una configurazione
 
 *Caso indipendente, con nomi inventati.* In un ufficio, uno switch è configurato così (estratto). Il titolare non riesce a entrare con SSH dal suo portatile, che sta in **un'altra rete**, `10.20.30.0/24`; dai portatili della rete di gestione si entra, ma con Telnet. Trova **tre** problemi e scrivi come correggerli.
@@ -724,10 +724,10 @@ Una buona risposta collega ogni sintomo alla sua causa: «si entra in chiaro» �
 
 ---
 
-<a id="L25_8"></a>
+<a id="l25_8"></a>
 ## 25.8 Laboratorio: chiudere e aprire le porte
 
-<a id="A-L25-01"></a>
+<a id="a-l25-01"></a>
 **Attività · A-L25-01** · utenti, SVI di gestione e SSH in Packet Tracer
 
 1. **Il file.** Apri `L24_primo_switch.pkt` e salvalo subito con il nome `L25_ssh.pkt`. Lo switch si chiama già `SW1-UFFICIO` e ha `no ip domain-lookup`; il PC è collegato alla console.
@@ -757,7 +757,7 @@ Se SSH non risponde, ripercorri gli ingredienti della tabella 25.4 nell'ordine: 
 
 </details>
 
-<a id="A-L25-02"></a>
+<a id="a-l25-02"></a>
 **Attività · A-L25-02** · variante senza istruzioni: la prova generale per il magazzino
 
 In L28 arriverà `SW2-MAGAZZINO`. Fai una prova generale, senza guardare i passi. Lavora su una **copia**: salva il file con il nome `L25_prova_sw2.pkt`, così `L25_ssh.pkt` resta com'è per L26.
@@ -777,10 +777,10 @@ Se hai lasciato SW1 senza il laptop, la sua `Vlan99` è ora `up/down`: è normal
 
 ---
 
-<a id="L25_9"></a>
+<a id="l25_9"></a>
 ## 25.9 Spiegalo con parole tue
 
-<a id="E-L25-01"></a>
+<a id="e-l25-01"></a>
 **Spiegalo con parole tue · E-L25-01** · *risposta aperta*
 
 Marta ti chiede: «Allora, adesso chi può entrare nello switch, e come?». Rispondile in 6–8 righe, usando le parole console, utente, password di enable, SSH e Telnet.
@@ -801,7 +801,7 @@ Marta ti chiede: «Allora, adesso chi può entrare nello switch, e come?». Risp
 
 ---
 
-<a id="L25_R2"></a>
+<a id="l25_r2"></a>
 ## Riepilogo
 
 - Tre ingressi: **console** (`line console 0`), **accessi remoti** (`line vty 0 15`), **EXEC privilegiata** (`enable`). Due lucchetti: chi sei, e se puoi modificare.
@@ -815,12 +815,12 @@ Marta ti chiede: «Allora, adesso chi può entrare nello switch, e come?». Risp
 
 ---
 
-<a id="L25_V"></a>
+<a id="l25_v"></a>
 ## 25.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L15, L20, L22 e L24. Annota la sicurezza, poi controlla nel paragrafo 25.11.
 
-<a id="V-L25-01"></a>
+<a id="v-l25-01"></a>
 ### V-L25-01 · scelta singola
 
 Quale comando, nelle linee `vty`, impedisce gli accessi con Telnet?
@@ -830,7 +830,7 @@ Quale comando, nelle linee `vty`, impedisce gli accessi con Telnet?
 - **C.** `transport input ssh`
 - **D.** `service password-encryption`
 
-<a id="V-L25-02"></a>
+<a id="v-l25-02"></a>
 ### V-L25-02 · trova l'errore
 
 Uno studente scrive, su uno switch nuovo:
@@ -843,7 +843,7 @@ SW-LAB(config)#crypto key generate rsa
 
 Che cosa manca, e quale comando lo risolve?
 
-<a id="V-L25-03"></a>
+<a id="v-l25-03"></a>
 ### V-L25-03 · scelta multipla (più risposte giuste)
 
 Quali di questi passi sono **necessari** per generare le chiavi RSA con il comando di 25.6, senza altre opzioni, e accendere SSH su uno switch? Seleziona tutte le risposte corrette.
@@ -854,7 +854,7 @@ Quali di questi passi sono **necessari** per generare le chiavi RSA con il coman
 - **D.** `service password-encryption`
 - **E.** `ip domain-name …`
 
-<a id="V-L25-04"></a>
+<a id="v-l25-04"></a>
 ### V-L25-04 · lettura di un output
 
 In una running-config trovi queste due righe. Quale password funziona per `enable`, e perché?
@@ -869,17 +869,17 @@ enable password 7 112C0A001A02020349192428277E1923114A4E
 - **C.** Tutte e due, a scelta.
 - **D.** Nessuna: il tipo 7 blocca l'altra.
 
-<a id="V-L25-05"></a>
+<a id="v-l25-05"></a>
 ### V-L25-05 · vero o falso, con motivazione
 
 «Con `service password-encryption`, anche le password che il tecnico digita in una sessione Telnet viaggiano cifrate.»
 
-<a id="V-L25-06"></a>
+<a id="v-l25-06"></a>
 ### V-L25-06 · scenario
 
 Lo switch ha la SVI `192.168.10.226/28` `up/up`. Dal portatile `192.168.10.233` SSH funziona. Da un PC dell'ufficio, che in futuro starà in un'altra rete, nessuna risposta, anche se il router fra le due reti funziona. Che cosa controlli per primo sullo switch?
 
-<a id="V-L25-07"></a>
+<a id="v-l25-07"></a>
 ### V-L25-07 · riordino
 
 Vuoi passare la console a `login local` senza rischiare di chiuderti fuori. Metti in ordine i passi.
@@ -889,22 +889,22 @@ Vuoi passare la console a `login local` senza rischiare di chiuderti fuori. Mett
 - **C.** Crei l'utente con `username … secret …`.
 - **D.** Provi a entrare con il nuovo utente, tenendo aperta una seconda sessione.
 
-<a id="V-L25-08"></a>
+<a id="v-l25-08"></a>
 ### V-L25-08 · risposta aperta
 
 Perché conviene che ognuno abbia il suo utente invece di condividere una sola password? Dai almeno due motivi.
 
-<a id="V-L25-09"></a>
+<a id="v-l25-09"></a>
 ### V-L25-09 · ripasso L15 · calcolo
 
 La SVI di `SW3-OFFICINA` avrà `192.168.10.228/28`. Scrivi la maschera in decimale puntato, l'indirizzo di rete, il broadcast e il numero di host utilizzabili.
 
-<a id="V-L25-10"></a>
+<a id="v-l25-10"></a>
 ### V-L25-10 · ripasso L20 · scenario
 
 Il portatile del tecnico (`192.168.10.233/28`) fa il primo ping allo switch (`192.168.10.226`) con la tabella ARP vuota. Per quale indirizzo IP fa la richiesta ARP: per lo switch o per il gateway `.225`? Perché?
 
-<a id="V-L25-11"></a>
+<a id="v-l25-11"></a>
 ### V-L25-11 · ripasso L22 · scelta singola
 
 Che cosa hanno in comune Telnet e SSH?
@@ -914,7 +914,7 @@ Che cosa hanno in comune Telnet e SSH?
 - **C.** Usano entrambi la porta 22.
 - **D.** Usano entrambi TCP, su porte diverse.
 
-<a id="V-L25-12"></a>
+<a id="v-l25-12"></a>
 ### V-L25-12 · ripasso L24 · scelta singola
 
 Hai configurato tutto quello di questa lezione ma non hai salvato. Il tecnico stacca la spina per spostare lo switch. Alla riaccensione, che cosa trovi?
@@ -926,10 +926,10 @@ Hai configurato tutto quello di questa lezione ma non hai salvato. Il tecnico st
 
 ---
 
-<a id="L25_S"></a>
+<a id="l25_s"></a>
 ## 25.11 Soluzioni ragionate
 
-<a id="S-V-L25-01"></a>
+<a id="s-v-l25-01"></a>
 ### Soluzione V-L25-01
 
 **Risposta corretta: C.**
@@ -939,14 +939,14 @@ Hai configurato tutto quello di questa lezione ma non hai salvato. Il tecnico st
 - **C.** Corretta: le linee accettano solo SSH.
 - **D.** Riguarda come sono scritte le password nella configurazione.
 
-Rileggi [25.6](#L25_6).
+Rileggi [25.6](#l25_6).
 
-<a id="S-V-L25-02"></a>
+<a id="s-v-l25-02"></a>
 ### Soluzione V-L25-02
 
 Manca il **nome di dominio**, che insieme al nome dello switch forma il nome delle chiavi. Si risolve con `ip domain-name` seguito da un dominio, per esempio `ip domain-name officinarossi.example`, e poi si ripete `crypto key generate rsa`. Rileggi la tabella 25.4.
 
-<a id="S-V-L25-03"></a>
+<a id="s-v-l25-03"></a>
 ### Soluzione V-L25-03
 
 **Risposte corrette: A, C, E.**
@@ -961,7 +961,7 @@ Esiste anche la forma `crypto key generate rsa label NOME`, che dà un nome alle
 
 Per **entrare** con SSH servono poi anche un utente e le linee `vty` configurate.
 
-<a id="S-V-L25-04"></a>
+<a id="s-v-l25-04"></a>
 ### Soluzione V-L25-04
 
 **Risposta corretta: A.**
@@ -971,22 +971,22 @@ Per **entrare** con SSH servono poi anche un utente e le linee `vty` configurate
 - **C.** IOS usa solo `enable secret` quando c'è.
 - **D.** Nessun blocco. Conviene però togliere la riga inutile con `no enable password`: tra l'altro, quel tipo 7 si decifra in un istante.
 
-<a id="S-V-L25-05"></a>
+<a id="s-v-l25-05"></a>
 ### Soluzione V-L25-05
 
-**Falso.** `service password-encryption` cambia solo il modo in cui le password sono **scritte nella configurazione**. Ciò che viaggia in una sessione Telnet resta in chiaro; per cifrare la sessione serve SSH. Rileggi [25.3](#L25_3) e [25.6](#L25_6).
+**Falso.** `service password-encryption` cambia solo il modo in cui le password sono **scritte nella configurazione**. Ciò che viaggia in una sessione Telnet resta in chiaro; per cifrare la sessione serve SSH. Rileggi [25.3](#l25_3) e [25.6](#l25_6).
 
-<a id="S-V-L25-06"></a>
+<a id="s-v-l25-06"></a>
 ### Soluzione V-L25-06
 
-Per prima cosa **`ip default-gateway`**: dalla stessa rete lo switch risponde anche senza, ma per rispondere a un host di un'altra rete deve sapere a chi consegnare la risposta. Controlli che ci sia (`show running-config | include default-gateway`, se il filtro è disponibile, oppure scorrendo la configurazione) e che l'indirizzo sia quello giusto, `192.168.10.225`, **nella stessa rete** della SVI. Rileggi [25.5](#L25_5).
+Per prima cosa **`ip default-gateway`**: dalla stessa rete lo switch risponde anche senza, ma per rispondere a un host di un'altra rete deve sapere a chi consegnare la risposta. Controlli che ci sia (`show running-config | include default-gateway`, se il filtro è disponibile, oppure scorrendo la configurazione) e che l'indirizzo sia quello giusto, `192.168.10.225`, **nella stessa rete** della SVI. Rileggi [25.5](#l25_5).
 
-<a id="S-V-L25-07"></a>
+<a id="s-v-l25-07"></a>
 ### Soluzione V-L25-07
 
 **Ordine corretto: C, B, D, A.** Prima l'utente, poi `login local`, poi la prova (con una sessione ancora aperta, per correggere se qualcosa non va), e solo alla fine il salvataggio: se la prova fallisce e non hai salvato, un riavvio ti riporta alla configurazione di prima.
 
-<a id="S-V-L25-08"></a>
+<a id="s-v-l25-08"></a>
 ### Soluzione V-L25-08
 
 Motivi possibili:
@@ -997,17 +997,17 @@ Motivi possibili:
 
 Una buona risposta ne dà almeno due.
 
-<a id="S-V-L25-09"></a>
+<a id="s-v-l25-09"></a>
 ### Soluzione V-L25-09
 
-Maschera **255.255.255.240**; il blocco è di 16 indirizzi, e `.228` sta nel blocco che comincia a **`192.168.10.224`** (224 è il multiplo di 16 più vicino sotto 228). Broadcast **`192.168.10.239`**; host utilizzabili 16 − 2 = **14** (da `.225` a `.238`). È la stessa rete di SW1. Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6).
+Maschera **255.255.255.240**; il blocco è di 16 indirizzi, e `.228` sta nel blocco che comincia a **`192.168.10.224`** (224 è il multiplo di 16 più vicino sotto 228). Broadcast **`192.168.10.239`**; host utilizzabili 16 − 2 = **14** (da `.225` a `.238`). È la stessa rete di SW1. Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6).
 
-<a id="S-V-L25-10"></a>
+<a id="s-v-l25-10"></a>
 ### Soluzione V-L25-10
 
-Per lo **switch**, `192.168.10.226`. Il portatile confronta le reti: `.226` con maschera `/28` è nella sua stessa rete `192.168.10.224/28`, quindi la destinazione è **locale** e il gateway non serve. Risponde la SVI dello switch, con il suo MAC. Rileggi [20.4 in L20](L20_arp.md#L20_4).
+Per lo **switch**, `192.168.10.226`. Il portatile confronta le reti: `.226` con maschera `/28` è nella sua stessa rete `192.168.10.224/28`, quindi la destinazione è **locale** e il gateway non serve. Risponde la SVI dello switch, con il suo MAC. Rileggi [20.4 in L20](L20_arp.md#l20_4).
 
-<a id="S-V-L25-11"></a>
+<a id="s-v-l25-11"></a>
 ### Soluzione V-L25-11
 
 **Risposta corretta: D.**
@@ -1017,9 +1017,9 @@ Per lo **switch**, `192.168.10.226`. Il portatile confronta le reti: `.226` con 
 - **C.** La 22 è solo di SSH.
 - **D.** Corretta: Telnet 23, SSH 22.
 
-Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
-<a id="S-V-L25-12"></a>
+<a id="s-v-l25-12"></a>
 ### Soluzione V-L25-12
 
 **Risposta corretta: B.**
@@ -1029,11 +1029,11 @@ Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
 - **C.** Il nome di L24 era stato salvato, quindi resta.
 - **D.** `login local` non era stato salvato: la console torna come in L24, senza richiesta di utente.
 
-Rileggi [24.6 in L24](L24_ios.md#L24_6).
+Rileggi [24.6 in L24](L24_ios.md#l24_6).
 
 ---
 
-<a id="L25_K"></a>
+<a id="l25_k"></a>
 ## 25.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1051,7 +1051,7 @@ Rileggi [24.6 in L24](L24_ios.md#L24_6).
 
 ---
 
-<a id="L25_F"></a>
+<a id="l25_f"></a>
 ## Fonti della lezione
 
 - Cisco, *Security Configuration Guide, Cisco IOS XE Dublin 17.12.x (Catalyst 9300 Switches)* (password, `enable secret`, tipi 5/7/9, utenti locali, linee); banner e valore predefinito di `transport input` (non riscontrato).

@@ -1,16 +1,16 @@
-<a id="B"></a>
+<a id="b"></a>
 
 # Appendice B · Tavole
 
 Qui trovi, in una pagina sola, i numeri che servono di continuo: per il calcolo degli indirizzi, per riconoscere un servizio dalla porta, per scegliere fra due route. Usale per **controllare** un calcolo, non per saltarlo: ogni tavola rimanda alla lezione che spiega da dove vengono i numeri (per esempio **15.3** è la lezione 15, sezione 3). Tutti i valori calcolabili sono stati ricalcolati con un programma e confrontati con le tabelle delle lezioni.
 
-**Le tavole:** [Potenze di due e pesi binari](#B_1) · [Maschere e prefissi da /8 a /32](#B_2) · [Dividere un /24](#B_3) · [Esadecimale](#B_4) · [Porte e protocolli](#B_5) · [Distanze amministrative](#B_6) · [Costi di OSPF e di STP](#B_7) · [Livelli di syslog](#B_8) · [Indirizzi speciali IPv4](#B_9) · [Indirizzi speciali IPv6](#B_10) · [Messaggi ICMP e numeri utili](#B_11) · [Cavi, fibre e moduli](#B_12) · [Wi-Fi: bande, canali, segnale](#B_13) · [PoE](#B_14) · [DSCP](#B_15)
+**Le tavole:** [Potenze di due e pesi binari](#b_1) · [Maschere e prefissi da /8 a /32](#b_2) · [Dividere un /24](#b_3) · [Esadecimale](#b_4) · [Porte e protocolli](#b_5) · [Distanze amministrative](#b_6) · [Costi di OSPF e di STP](#b_7) · [Livelli di syslog](#b_8) · [Indirizzi speciali IPv4](#b_9) · [Indirizzi speciali IPv6](#b_10) · [Messaggi ICMP e numeri utili](#b_11) · [Cavi, fibre e moduli](#b_12) · [Wi-Fi: bande, canali, segnale](#b_13) · [PoE](#b_14) · [DSCP](#b_15)
 
-<a id="B_1"></a>
+<a id="b_1"></a>
 
 ## Potenze di due e pesi binari
 
-Con *n* bit si scrivono 2ⁿ combinazioni, da 0 a 2ⁿ − 1. I pesi di un ottetto sono le potenze da 2⁷ a 2⁰. Spiegato in [4.5](../lezioni/L04_bit_byte_binario.md#L04_5), [4.7](../lezioni/L04_bit_byte_binario.md#L04_7); tabelle [T-L04-02](../lezioni/L04_bit_byte_binario.md#T-L04-02) e [T-L04-03](../lezioni/L04_bit_byte_binario.md#T-L04-03).
+Con *n* bit si scrivono 2ⁿ combinazioni, da 0 a 2ⁿ − 1. I pesi di un ottetto sono le potenze da 2⁷ a 2⁰. Spiegato in [4.5](../lezioni/L04_bit_byte_binario.md#l04_5), [4.7](../lezioni/L04_bit_byte_binario.md#l04_7); tabelle [T-L04-02](../lezioni/L04_bit_byte_binario.md#t-l04-02) e [T-L04-03](../lezioni/L04_bit_byte_binario.md#t-l04-03).
 
 | n | 2ⁿ | valori possibili con n bit |
 | --- | --- | --- |
@@ -41,11 +41,11 @@ Con *n* bit si scrivono 2ⁿ combinazioni, da 0 a 2ⁿ − 1. I pesi di un ottet
 | peso | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
 | somma da sinistra | 128 | 192 | 224 | 240 | 248 | 252 | 254 | 255 |
 
-<a id="B_2"></a>
+<a id="b_2"></a>
 
 ## Maschere e prefissi da /8 a /32
 
-Host utilizzabili = 2ʰ − 2, dove *h* sono i bit di host: si tolgono l'indirizzo di rete e il broadcast. Il **blocco** è il passo fra una rete e la successiva, nell'ottetto dove finisce la maschera; la **wildcard** (L55) è la maschera rovesciata. Eccezioni: un `/31` sui collegamenti punto-punto usa tutti e due gli indirizzi ([16.6](../lezioni/L16_subnetting_2.md#L16_6)), un `/32` indica un solo indirizzo. Spiegato in [15.3](../lezioni/L15_subnetting_1.md#L15_3), [15.6](../lezioni/L15_subnetting_1.md#L15_6), [16.2](../lezioni/L16_subnetting_2.md#L16_2), [55.3](../lezioni/L55_acl_standard.md#L55_3); tabelle [T-L15-01](../lezioni/L15_subnetting_1.md#T-L15-01), [T-L55-01](../lezioni/L55_acl_standard.md#T-L55-01).
+Host utilizzabili = 2ʰ − 2, dove *h* sono i bit di host: si tolgono l'indirizzo di rete e il broadcast. Il **blocco** è il passo fra una rete e la successiva, nell'ottetto dove finisce la maschera; la **wildcard** (L55) è la maschera rovesciata. Eccezioni: un `/31` sui collegamenti punto-punto usa tutti e due gli indirizzi ([16.6](../lezioni/L16_subnetting_2.md#l16_6)), un `/32` indica un solo indirizzo. Spiegato in [15.3](../lezioni/L15_subnetting_1.md#l15_3), [15.6](../lezioni/L15_subnetting_1.md#l15_6), [16.2](../lezioni/L16_subnetting_2.md#l16_2), [55.3](../lezioni/L55_acl_standard.md#l55_3); tabelle [T-L15-01](../lezioni/L15_subnetting_1.md#t-l15-01), [T-L55-01](../lezioni/L55_acl_standard.md#t-l55-01).
 
 | prefisso | maschera | wildcard | bit di host | indirizzi | host utilizzabili | blocco |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -75,11 +75,11 @@ Host utilizzabili = 2ʰ − 2, dove *h* sono i bit di host: si tolgono l'indiriz
 | /31 | `255.255.255.254` | `0.0.0.1` | 1 | 2 | 2 (solo punto-punto) | 2 nel quarto ottetto |
 | /32 | `255.255.255.255` | `0.0.0.0` | 0 | 1 | 1 (un indirizzo) | 1 nel quarto ottetto |
 
-<a id="B_3"></a>
+<a id="b_3"></a>
 
 ## Dividere un /24
 
-Prendere *b* bit in prestito da un `/24` dà 2ᵇ sottoreti. L'ultima colonna elenca dove comincia ogni sottorete (il quarto ottetto): è la tabellina del blocco. Spiegato in [16.2](../lezioni/L16_subnetting_2.md#L16_2), [16.3](../lezioni/L16_subnetting_2.md#L16_3); tabella [T-L16-01](../lezioni/L16_subnetting_2.md#T-L16-01).
+Prendere *b* bit in prestito da un `/24` dà 2ᵇ sottoreti. L'ultima colonna elenca dove comincia ogni sottorete (il quarto ottetto): è la tabellina del blocco. Spiegato in [16.2](../lezioni/L16_subnetting_2.md#l16_2), [16.3](../lezioni/L16_subnetting_2.md#l16_3); tabella [T-L16-01](../lezioni/L16_subnetting_2.md#t-l16-01).
 
 | bit in prestito | prefisso | maschera | sottoreti | indirizzi | host | le reti cominciano a |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -91,11 +91,11 @@ Prendere *b* bit in prestito da un `/24` dà 2ᵇ sottoreti. L'ultima colonna el
 | 5 | /29 | `255.255.255.248` | 32 | 8 | 6 | 0, 8, 16, 24, … 248 |
 | 6 | /30 | `255.255.255.252` | 64 | 4 | 2 | 0, 4, 8, 12, … 252 |
 
-<a id="B_4"></a>
+<a id="b_4"></a>
 
 ## Esadecimale
 
-Una cifra esadecimale vale 4 bit (un *nibble*, pesi 8 4 2 1); due cifre fanno un byte. Spiegato in [5.3](../lezioni/L05_esadecimale.md#L05_3), [5.6](../lezioni/L05_esadecimale.md#L05_6); tabella [T-L05-01](../lezioni/L05_esadecimale.md#T-L05-01).
+Una cifra esadecimale vale 4 bit (un *nibble*, pesi 8 4 2 1); due cifre fanno un byte. Spiegato in [5.3](../lezioni/L05_esadecimale.md#l05_3), [5.6](../lezioni/L05_esadecimale.md#l05_6); tabella [T-L05-01](../lezioni/L05_esadecimale.md#t-l05-01).
 
 | decimale | binario | esadecimale |  | decimale | binario | esadecimale |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -108,49 +108,49 @@ Una cifra esadecimale vale 4 bit (un *nibble*, pesi 8 4 2 1); due cifre fanno un
 | 6 | `0110` | 6 |  | 14 | `1110` | E |
 | 7 | `0111` | 7 |  | 15 | `1111` | F |
 
-Valori che ricorrono: `0xFF` = 255 = `11111111`; `0x80` = 128; `0x0A` = 10; `0xFFFF` = 65.535 (un gruppo IPv6 pieno); `0x0800`, `0x0806`, `0x86DD` e `0x8100` sono gli EtherType di IPv4, ARP, IPv6 e del tag 802.1Q ([11.3](../lezioni/L11_ethernet_frame_mac.md#L11_3), [28.3](../lezioni/L28_trunk.md#L28_3)).
+Valori che ricorrono: `0xFF` = 255 = `11111111`; `0x80` = 128; `0x0A` = 10; `0xFFFF` = 65.535 (un gruppo IPv6 pieno); `0x0800`, `0x0806`, `0x86DD` e `0x8100` sono gli EtherType di IPv4, ARP, IPv6 e del tag 802.1Q ([11.3](../lezioni/L11_ethernet_frame_mac.md#l11_3), [28.3](../lezioni/L28_trunk.md#l28_3)).
 
-<a id="B_5"></a>
+<a id="b_5"></a>
 
 ## Porte e protocolli
 
-Le porte vanno da 0 a 65.535: **0–1023** note, **1024–49151** registrate, **49152–65535** dinamiche, le porte temporanee dei client ([22.2](../lezioni/L22_tcp_udp.md#L22_2)). La tabella base è [T-L22-03](../lezioni/L22_tcp_udp.md#T-L22-03); le altre righe vengono dalle lezioni indicate.
+Le porte vanno da 0 a 65.535: **0–1023** note, **1024–49151** registrate, **49152–65535** dinamiche, le porte temporanee dei client ([22.2](../lezioni/L22_tcp_udp.md#l22_2)). La tabella base è [T-L22-03](../lezioni/L22_tcp_udp.md#t-l22-03); le altre righe vengono dalle lezioni indicate.
 
 | servizio | porta | trasporto | dove |
 | --- | --- | --- | --- |
-| FTP (dati / controllo) | 20 / 21 | TCP | [22.5](../lezioni/L22_tcp_udp.md#L22_5) |
-| SSH | 22 | TCP | [22.5](../lezioni/L22_tcp_udp.md#L22_5), [25.6](../lezioni/L25_configurazione_base_ssh.md#L25_6) |
-| Telnet | 23 | TCP | [22.5](../lezioni/L22_tcp_udp.md#L22_5), [25.6](../lezioni/L25_configurazione_base_ssh.md#L25_6) |
-| SMTP (invio posta) | 25 | TCP | [22.5](../lezioni/L22_tcp_udp.md#L22_5) |
-| TACACS+ | 49 | TCP | [54.4](../lezioni/L54_aaa.md#L54_4) |
-| DNS | 53 | UDP (TCP per risposte grandi) | [22.5](../lezioni/L22_tcp_udp.md#L22_5), [44.3](../lezioni/L44_dns.md#L44_3) |
-| DHCP (server / client) | 67 / 68 | UDP | [22.5](../lezioni/L22_tcp_udp.md#L22_5), [43.3](../lezioni/L43_dhcpv4.md#L43_3) |
-| TFTP | 69 | UDP | [22.5](../lezioni/L22_tcp_udp.md#L22_5), [48.3](../lezioni/L48_configurazioni_software.md#L48_3) |
-| HTTP | 80 | TCP | [22.5](../lezioni/L22_tcp_udp.md#L22_5) |
-| POP3 | 110 | TCP | [22.5](../lezioni/L22_tcp_udp.md#L22_5) |
-| NTP | 123 | UDP | [22.5](../lezioni/L22_tcp_udp.md#L22_5), [46.6](../lezioni/L46_syslog_ntp.md#L46_6) |
-| IMAP | 143 | TCP | [22.5](../lezioni/L22_tcp_udp.md#L22_5) |
-| SNMP (interrogazioni / avvisi: Trap e Inform) | 161 / 162 | UDP | [22.5](../lezioni/L22_tcp_udp.md#L22_5), [47.3](../lezioni/L47_snmp.md#L47_3) |
-| BGP | 179 | TCP | [70.2](../lezioni/L70_bgp.md#L70_2) |
-| HTTPS | 443 | TCP (UDP con HTTP/3) | [22.5](../lezioni/L22_tcp_udp.md#L22_5) |
-| IKE (IPsec), con NAT-T | 500 e 4500 | UDP | [59.5](../lezioni/L59_vpn_ipsec.md#L59_5) |
-| Syslog | 514 | UDP | [22.5](../lezioni/L22_tcp_udp.md#L22_5), [46.4](../lezioni/L46_syslog_ntp.md#L46_4) |
-| NETCONF | 830 | TCP (su SSH) | [74.8](../lezioni/L74_python_api.md#L74_8) |
-| RADIUS (autenticazione / accounting) | 1812 / 1813 (vecchie 1645 / 1646) | UDP | [54.4](../lezioni/L54_aaa.md#L54_4) |
-| HSRP | 1985 (per IPv6 **2029**) | UDP | [42.3](../lezioni/L42_hsrp_vrrp.md#L42_3) |
-| NetFlow (esportazione, valori usuali) | 2055 o 9996 | UDP | [75.2](../lezioni/L75_osservare.md#L75_2), [75.8](../lezioni/L75_osservare.md#L75_8) |
-| RDP (desktop remoto) | 3389 | TCP (e UDP) | [22.5](../lezioni/L22_tcp_udp.md#L22_5) |
-| CAPWAP (controllo / dati) | 5246 / 5247 | UDP | [50.3](../lezioni/L50_architetture_wireless.md#L50_3) |
+| FTP (dati / controllo) | 20 / 21 | TCP | [22.5](../lezioni/L22_tcp_udp.md#l22_5) |
+| SSH | 22 | TCP | [22.5](../lezioni/L22_tcp_udp.md#l22_5), [25.6](../lezioni/L25_configurazione_base_ssh.md#l25_6) |
+| Telnet | 23 | TCP | [22.5](../lezioni/L22_tcp_udp.md#l22_5), [25.6](../lezioni/L25_configurazione_base_ssh.md#l25_6) |
+| SMTP (invio posta) | 25 | TCP | [22.5](../lezioni/L22_tcp_udp.md#l22_5) |
+| TACACS+ | 49 | TCP | [54.4](../lezioni/L54_aaa.md#l54_4) |
+| DNS | 53 | UDP (TCP per risposte grandi) | [22.5](../lezioni/L22_tcp_udp.md#l22_5), [44.3](../lezioni/L44_dns.md#l44_3) |
+| DHCP (server / client) | 67 / 68 | UDP | [22.5](../lezioni/L22_tcp_udp.md#l22_5), [43.3](../lezioni/L43_dhcpv4.md#l43_3) |
+| TFTP | 69 | UDP | [22.5](../lezioni/L22_tcp_udp.md#l22_5), [48.3](../lezioni/L48_configurazioni_software.md#l48_3) |
+| HTTP | 80 | TCP | [22.5](../lezioni/L22_tcp_udp.md#l22_5) |
+| POP3 | 110 | TCP | [22.5](../lezioni/L22_tcp_udp.md#l22_5) |
+| NTP | 123 | UDP | [22.5](../lezioni/L22_tcp_udp.md#l22_5), [46.6](../lezioni/L46_syslog_ntp.md#l46_6) |
+| IMAP | 143 | TCP | [22.5](../lezioni/L22_tcp_udp.md#l22_5) |
+| SNMP (interrogazioni / avvisi: Trap e Inform) | 161 / 162 | UDP | [22.5](../lezioni/L22_tcp_udp.md#l22_5), [47.3](../lezioni/L47_snmp.md#l47_3) |
+| BGP | 179 | TCP | [70.2](../lezioni/L70_bgp.md#l70_2) |
+| HTTPS | 443 | TCP (UDP con HTTP/3) | [22.5](../lezioni/L22_tcp_udp.md#l22_5) |
+| IKE (IPsec), con NAT-T | 500 e 4500 | UDP | [59.5](../lezioni/L59_vpn_ipsec.md#l59_5) |
+| Syslog | 514 | UDP | [22.5](../lezioni/L22_tcp_udp.md#l22_5), [46.4](../lezioni/L46_syslog_ntp.md#l46_4) |
+| NETCONF | 830 | TCP (su SSH) | [74.8](../lezioni/L74_python_api.md#l74_8) |
+| RADIUS (autenticazione / accounting) | 1812 / 1813 (vecchie 1645 / 1646) | UDP | [54.4](../lezioni/L54_aaa.md#l54_4) |
+| HSRP | 1985 (per IPv6 **2029**) | UDP | [42.3](../lezioni/L42_hsrp_vrrp.md#l42_3) |
+| NetFlow (esportazione, valori usuali) | 2055 o 9996 | UDP | [75.2](../lezioni/L75_osservare.md#l75_2), [75.8](../lezioni/L75_osservare.md#l75_8) |
+| RDP (desktop remoto) | 3389 | TCP (e UDP) | [22.5](../lezioni/L22_tcp_udp.md#l22_5) |
+| CAPWAP (controllo / dati) | 5246 / 5247 | UDP | [50.3](../lezioni/L50_architetture_wireless.md#l50_3) |
 
-**Protocolli che viaggiano direttamente dentro IP** (numero di protocollo, non porta): OSPF **89** ([39.3](../lezioni/L39_ospf.md#L39_3)), ESP **50** e AH **51** ([59.4](../lezioni/L59_vpn_ipsec.md#L59_4)), TCP **6** e UDP **17** ([59.4](../lezioni/L59_vpn_ipsec.md#L59_4)), VRRP **112** ([42.7](../lezioni/L42_hsrp_vrrp.md#L42_7)).
+**Protocolli che viaggiano direttamente dentro IP** (numero di protocollo, non porta): OSPF **89** ([39.3](../lezioni/L39_ospf.md#l39_3)), ESP **50** e AH **51** ([59.4](../lezioni/L59_vpn_ipsec.md#l59_4)), TCP **6** e UDP **17** ([59.4](../lezioni/L59_vpn_ipsec.md#l59_4)), VRRP **112** ([42.7](../lezioni/L42_hsrp_vrrp.md#l42_7)).
 
 Per verificare le porte nel dettaglio vedi le sezioni citate: alcune righe valgono solo per l'uso descritto nella lezione (per esempio la porta di NetFlow non è fissa, va solo concordata fra router e collettore).
 
-<a id="B_6"></a>
+<a id="b_6"></a>
 
 ## Distanze amministrative
 
-A parità di prefisso, il router preferisce la fonte con la distanza più **bassa**. Una route statica con una distanza più alta di quella del protocollo diventa una route di riserva (*floating*, [37.7](../lezioni/L37_statiche_ipv4.md#L37_7)). Spiegato in [34.5](../lezioni/L34_router_decide.md#L34_5); tabella [T-L34-02](../lezioni/L34_router_decide.md#T-L34-02).
+A parità di prefisso, il router preferisce la fonte con la distanza più **bassa**. Una route statica con una distanza più alta di quella del protocollo diventa una route di riserva (*floating*, [37.7](../lezioni/L37_statiche_ipv4.md#l37_7)). Spiegato in [34.5](../lezioni/L34_router_decide.md#l34_5); tabella [T-L34-02](../lezioni/L34_router_decide.md#t-l34-02).
 
 | fonte | distanza amministrativa |
 | --- | --- |
@@ -166,11 +166,11 @@ A parità di prefisso, il router preferisce la fonte con la distanza più **bass
 | BGP interno (iBGP) | 200 |
 | Fonte inaffidabile: la route non si usa | 255 |
 
-<a id="B_7"></a>
+<a id="b_7"></a>
 
 ## Costi di OSPF e di STP
 
-**OSPF:** costo = banda di riferimento ÷ banda dell'interfaccia, con la parte decimale tolta e minimo 1 ([39.5](../lezioni/L39_ospf.md#L39_5), [T-L39-02](../lezioni/L39_ospf.md#T-L39-02)). **STP:** costi fissi dello standard; il costo «lungo» è 20.000.000.000 ÷ velocità in kbit/s ([30.5](../lezioni/L30_stp.md#L30_5), [T-L30-02](../lezioni/L30_stp.md#T-L30-02)). Il costo di un percorso si somma sulle porte di **uscita** verso la destinazione (in STP, verso la root): le porte all'altro capo dei cavi non si contano. Quale delle due tabelle STP usa uno switch dipende da modello e versione (il 2960 usa la corta; sui Catalyst 9000 cambia da una versione di IOS XE all'altra): lo dice `show spanning-tree summary`, alla riga *Pathcost method used*, e la tabella deve essere la stessa su tutti gli switch.
+**OSPF:** costo = banda di riferimento ÷ banda dell'interfaccia, con la parte decimale tolta e minimo 1 ([39.5](../lezioni/L39_ospf.md#l39_5), [T-L39-02](../lezioni/L39_ospf.md#t-l39-02)). **STP:** costi fissi dello standard; il costo «lungo» è 20.000.000.000 ÷ velocità in kbit/s ([30.5](../lezioni/L30_stp.md#l30_5), [T-L30-02](../lezioni/L30_stp.md#t-l30-02)). Il costo di un percorso si somma sulle porte di **uscita** verso la destinazione (in STP, verso la root): le porte all'altro capo dei cavi non si contano. Quale delle due tabelle STP usa uno switch dipende da modello e versione (il 2960 usa la corta; sui Catalyst 9000 cambia da una versione di IOS XE all'altra): lo dice `show spanning-tree summary`, alla riga *Pathcost method used*, e la tabella deve essere la stessa su tutti gli switch.
 
 | velocità | OSPF, riferimento 100 Mbit/s (predefinito) | OSPF, riferimento 10.000 Mbit/s | STP corto (802.1D-1998) | STP lungo (802.1D-2004, 802.1t) |
 | --- | --- | --- | --- | --- |
@@ -182,13 +182,13 @@ A parità di prefisso, il router preferisce la fonte con la distanza più **bass
 | 40 Gbit/s | 1 | 1 | — | 500 |
 | 100 Gbit/s | 1 | 1 | — | 200 |
 
-Altri numeri di STP: priorità predefinita **32768** (più il numero della VLAN, *extended system ID*), modificabile a passi di **4096**; timer di 802.1D: hello **2 s**, max age **20 s**, forward delay **15 s** ([30.4](../lezioni/L30_stp.md#L30_4), [30.7](../lezioni/L30_stp.md#L30_7)).
+Altri numeri di STP: priorità predefinita **32768** (più il numero della VLAN, *extended system ID*), modificabile a passi di **4096**; timer di 802.1D: hello **2 s**, max age **20 s**, forward delay **15 s** ([30.4](../lezioni/L30_stp.md#l30_4), [30.7](../lezioni/L30_stp.md#l30_7)).
 
-<a id="B_8"></a>
+<a id="b_8"></a>
 
 ## Livelli di syslog
 
-Più il numero è **basso**, più il messaggio è grave. `logging trap 4` (o `warnings`) manda i livelli da 0 a 4. Per ricordarli in ordine: «**E**very **A**wesome **C**isco **E**ngineer **W**ill **N**eed **I**ce cream **D**aily». Spiegato in [46.3](../lezioni/L46_syslog_ntp.md#L46_3), [46.4](../lezioni/L46_syslog_ntp.md#L46_4); tabella [T-L46-03](../lezioni/L46_syslog_ntp.md#T-L46-03).
+Più il numero è **basso**, più il messaggio è grave. `logging trap 4` (o `warnings`) manda i livelli da 0 a 4. Per ricordarli in ordine: «**E**very **A**wesome **C**isco **E**ngineer **W**ill **N**eed **I**ce cream **D**aily». Spiegato in [46.3](../lezioni/L46_syslog_ntp.md#l46_3), [46.4](../lezioni/L46_syslog_ntp.md#l46_4); tabella [T-L46-03](../lezioni/L46_syslog_ntp.md#t-l46-03).
 
 | livello | parola chiave IOS | significato |
 | --- | --- | --- |
@@ -201,11 +201,11 @@ Più il numero è **basso**, più il messaggio è grave. `logging trap 4` (o `wa
 | 6 | `informational` | informazione |
 | 7 | `debugging` | dettagli per la diagnosi |
 
-<a id="B_9"></a>
+<a id="b_9"></a>
 
 ## Indirizzi speciali IPv4
 
-Spiegato in [14.3](../lezioni/L14_indirizzi_speciali.md#L14_3), [14.4](../lezioni/L14_indirizzi_speciali.md#L14_4), [14.6](../lezioni/L14_indirizzi_speciali.md#L14_6); tabelle [T-L14-01](../lezioni/L14_indirizzi_speciali.md#T-L14-01), [T-L14-02](../lezioni/L14_indirizzi_speciali.md#T-L14-02). Il primo e l'ultimo indirizzo sono calcolati.
+Spiegato in [14.3](../lezioni/L14_indirizzi_speciali.md#l14_3), [14.4](../lezioni/L14_indirizzi_speciali.md#l14_4), [14.6](../lezioni/L14_indirizzi_speciali.md#l14_6); tabelle [T-L14-01](../lezioni/L14_indirizzi_speciali.md#t-l14-01), [T-L14-02](../lezioni/L14_indirizzi_speciali.md#t-l14-02). Il primo e l'ultimo indirizzo sono calcolati.
 
 | blocco | da | a | indirizzi | significato |
 | --- | --- | --- | --- | --- |
@@ -220,15 +220,15 @@ Spiegato in [14.3](../lezioni/L14_indirizzi_speciali.md#L14_3), [14.4](../lezion
 | `203.0.113.0/24` | 203.0.113.0 | 203.0.113.255 | 256 | documentazione |
 | `224.0.0.0/4` | 224.0.0.0 | 239.255.255.255 | 268.435.456 | multicast |
 
-Indirizzi singoli: `0.0.0.0` «nessun indirizzo» (o, come `0.0.0.0/0`, «qualsiasi destinazione»); `255.255.255.255` broadcast limitato, non attraversa i router. Classi storiche, oggi solo da riconoscere: A 1–126, B 128–191, C 192–223, D (multicast) 224–239, E 240–255 nel primo ottetto ([14.6](../lezioni/L14_indirizzi_speciali.md#L14_6)).
+Indirizzi singoli: `0.0.0.0` «nessun indirizzo» (o, come `0.0.0.0/0`, «qualsiasi destinazione»); `255.255.255.255` broadcast limitato, non attraversa i router. Classi storiche, oggi solo da riconoscere: A 1–126, B 128–191, C 192–223, D (multicast) 224–239, E 240–255 nel primo ottetto ([14.6](../lezioni/L14_indirizzi_speciali.md#l14_6)).
 
-**Multicast IPv4 che incontri nel libro:** `224.0.0.5` tutti i router OSPF, `224.0.0.6` DR e BDR ([39.3](../lezioni/L39_ospf.md#L39_3), [40.3](../lezioni/L40_ospf_reti.md#L40_3)); `224.0.0.2` HSRP v1, `224.0.0.102` HSRP v2 e GLBP, `224.0.0.18` VRRP ([T-L42-04](../lezioni/L42_hsrp_vrrp.md#T-L42-04)).
+**Multicast IPv4 che incontri nel libro:** `224.0.0.5` tutti i router OSPF, `224.0.0.6` DR e BDR ([39.3](../lezioni/L39_ospf.md#l39_3), [40.3](../lezioni/L40_ospf_reti.md#l40_3)); `224.0.0.2` HSRP v1, `224.0.0.102` HSRP v2 e GLBP, `224.0.0.18` VRRP ([T-L42-04](../lezioni/L42_hsrp_vrrp.md#t-l42-04)).
 
-<a id="B_10"></a>
+<a id="b_10"></a>
 
 ## Indirizzi speciali IPv6
 
-Spiegato in [18.5](../lezioni/L18_ipv6.md#L18_5), [19.2](../lezioni/L19_ipv6_prefissi.md#L19_2) e [21.6](../lezioni/L21_icmp_ping_traceroute.md#L21_6); tabella [T-L18-02](../lezioni/L18_ipv6.md#T-L18-02).
+Spiegato in [18.5](../lezioni/L18_ipv6.md#l18_5), [19.2](../lezioni/L19_ipv6_prefissi.md#l19_2) e [21.6](../lezioni/L21_icmp_ping_traceroute.md#l21_6); tabella [T-L18-02](../lezioni/L18_ipv6.md#t-l18-02).
 
 | tipo | prefisso | note |
 | --- | --- | --- |
@@ -240,7 +240,7 @@ Spiegato in [18.5](../lezioni/L18_ipv6.md#L18_5), [19.2](../lezioni/L19_ipv6_pre
 | Non specificato | `::/128` | «nessun indirizzo» |
 | Documentazione | `2001:db8::/32` | esempi e libri |
 
-**Multicast IPv6 che incontri nel libro:** `ff02::1` tutti i nodi, `ff02::2` tutti i router ([18.5](../lezioni/L18_ipv6.md#L18_5)); `ff02::5` tutti i router OSPFv3, `ff02::6` DR e BDR ([41.3](../lezioni/L41_ospfv3.md#L41_3)); `ff02::66` HSRP per IPv6 ([42.3](../lezioni/L42_hsrp_vrrp.md#L42_3)); `ff02::1:ffXX:XXXX` multicast del nodo sollecitato, con le ultime 24 cifre binarie dell'indirizzo ([21.6](../lezioni/L21_icmp_ping_traceroute.md#L21_6)).
+**Multicast IPv6 che incontri nel libro:** `ff02::1` tutti i nodi, `ff02::2` tutti i router ([18.5](../lezioni/L18_ipv6.md#l18_5)); `ff02::5` tutti i router OSPFv3, `ff02::6` DR e BDR ([41.3](../lezioni/L41_ospfv3.md#l41_3)); `ff02::66` HSRP per IPv6 ([42.3](../lezioni/L42_hsrp_vrrp.md#l42_3)); `ff02::1:ffXX:XXXX` multicast del nodo sollecitato, con le ultime 24 cifre binarie dell'indirizzo ([21.6](../lezioni/L21_icmp_ping_traceroute.md#l21_6)).
 
 **Quante `/64` ci stanno** in un prefisso più corto: 2^(64 − prefisso).
 
@@ -252,11 +252,11 @@ Spiegato in [18.5](../lezioni/L18_ipv6.md#L18_5), [19.2](../lezioni/L19_ipv6_pre
 | /60 | 16 |
 | /64 | 1 |
 
-<a id="B_11"></a>
+<a id="b_11"></a>
 
 ## Messaggi ICMP e numeri utili
 
-Spiegato in [21.2](../lezioni/L21_icmp_ping_traceroute.md#L21_2), [21.6](../lezioni/L21_icmp_ping_traceroute.md#L21_6); tabelle [T-L21-01](../lezioni/L21_icmp_ping_traceroute.md#T-L21-01) e [T-L21-03](../lezioni/L21_icmp_ping_traceroute.md#T-L21-03).
+Spiegato in [21.2](../lezioni/L21_icmp_ping_traceroute.md#l21_2), [21.6](../lezioni/L21_icmp_ping_traceroute.md#l21_6); tabelle [T-L21-01](../lezioni/L21_icmp_ping_traceroute.md#t-l21-01) e [T-L21-03](../lezioni/L21_icmp_ping_traceroute.md#t-l21-03).
 
 | ICMP (IPv4) | tipo |  | ICMPv6 (Neighbor Discovery) | tipo |
 | --- | --- | --- | --- | --- |
@@ -266,24 +266,24 @@ Spiegato in [21.2](../lezioni/L21_icmp_ping_traceroute.md#L21_2), [21.6](../lezi
 | Echo Request | 8 |  | Neighbor Advertisement (NA) | 136 |
 | Time Exceeded | 11 |  | Redirect | 137 |
 
-ICMPv6 usa per il ping Echo Request **128** ed Echo Reply **129** ([21.2](../lezioni/L21_icmp_ping_traceroute.md#L21_2)).
+ICMPv6 usa per il ping Echo Request **128** ed Echo Reply **129** ([21.2](../lezioni/L21_icmp_ping_traceroute.md#l21_2)).
 
 **Altri intervalli da riconoscere:**
 
 | che cosa | valori | dove |
 | --- | --- | --- |
-| VLAN | 0 e 4095 riservate; 1 predefinita; 2–1001 normali; 1002–1005 riservate; 1006–4094 estese | [27.3](../lezioni/L27_vlan.md#L27_3), [T-L27-01](../lezioni/L27_vlan.md#T-L27-01) |
-| ACL numerate | standard 1–99 e 1300–1999; estese 100–199 e 2000–2699 | [55.4](../lezioni/L55_acl_standard.md#L55_4), [56.4](../lezioni/L56_acl_estese.md#L56_4) |
-| ASN di BGP | 1–64495 pubblici (con qualche riservato); 64496–64511 documentazione; 64512–65534 privati; 65535 riservato; oltre 65535 ASN a 32 bit | [70.2](../lezioni/L70_bgp.md#L70_2), [T-L70-01](../lezioni/L70_bgp.md#T-L70-01) |
-| MAC virtuali dei FHRP | HSRP v1 `0000.0c07.acXX`, v2 `0000.0c9f.fXXX`; VRRP `0000.5e00.01XX`; GLBP `0007.b400.XXYY` | [T-L42-04](../lezioni/L42_hsrp_vrrp.md#T-L42-04) |
-| Timer dei FHRP | HSRP hello 3 s, hold 10 s; VRRP annuncio ogni 1 s; priorità predefinita 100 (in HSRP si sceglie da 1 a 255) | [T-L42-04](../lezioni/L42_hsrp_vrrp.md#T-L42-04) |
-| EtherType | IPv4 `0x0800`, ARP `0x0806`, IPv6 `0x86DD`, tag 802.1Q `0x8100` | [11.3](../lezioni/L11_ethernet_frame_mac.md#L11_3) |
+| VLAN | 0 e 4095 riservate; 1 predefinita; 2–1001 normali; 1002–1005 riservate; 1006–4094 estese | [27.3](../lezioni/L27_vlan.md#l27_3), [T-L27-01](../lezioni/L27_vlan.md#t-l27-01) |
+| ACL numerate | standard 1–99 e 1300–1999; estese 100–199 e 2000–2699 | [55.4](../lezioni/L55_acl_standard.md#l55_4), [56.4](../lezioni/L56_acl_estese.md#l56_4) |
+| ASN di BGP | 1–64495 pubblici (con qualche riservato); 64496–64511 documentazione; 64512–65534 privati; 65535 riservato; oltre 65535 ASN a 32 bit | [70.2](../lezioni/L70_bgp.md#l70_2), [T-L70-01](../lezioni/L70_bgp.md#t-l70-01) |
+| MAC virtuali dei FHRP | HSRP v1 `0000.0c07.acXX`, v2 `0000.0c9f.fXXX`; VRRP `0000.5e00.01XX`; GLBP `0007.b400.XXYY` | [T-L42-04](../lezioni/L42_hsrp_vrrp.md#t-l42-04) |
+| Timer dei FHRP | HSRP hello 3 s, hold 10 s; VRRP annuncio ogni 1 s; priorità predefinita 100 (in HSRP si sceglie da 1 a 255) | [T-L42-04](../lezioni/L42_hsrp_vrrp.md#t-l42-04) |
+| EtherType | IPv4 `0x0800`, ARP `0x0806`, IPv6 `0x86DD`, tag 802.1Q `0x8100` | [11.3](../lezioni/L11_ethernet_frame_mac.md#l11_3) |
 
-<a id="B_12"></a>
+<a id="b_12"></a>
 
 ## Cavi, fibre e moduli
 
-Spiegato in [6.4](../lezioni/L06_velocita_e_misure.md#L06_4), [9.3](../lezioni/L09_rame.md#L09_3), [9.4](../lezioni/L09_rame.md#L09_4), [9.5](../lezioni/L09_rame.md#L09_5), [10.3](../lezioni/L10_fibra_e_moduli.md#L10_3), [10.4](../lezioni/L10_fibra_e_moduli.md#L10_4), [10.6](../lezioni/L10_fibra_e_moduli.md#L10_6); tabelle [T-L06-01](../lezioni/L06_velocita_e_misure.md#T-L06-01), [T-L09-01](../lezioni/L09_rame.md#T-L09-01), [T-L09-02](../lezioni/L09_rame.md#T-L09-02), [T-L10-02](../lezioni/L10_fibra_e_moduli.md#T-L10-02), [T-L10-03](../lezioni/L10_fibra_e_moduli.md#T-L10-03). Le distanze della fibra sono indicative.
+Spiegato in [6.4](../lezioni/L06_velocita_e_misure.md#l06_4), [9.3](../lezioni/L09_rame.md#l09_3), [9.4](../lezioni/L09_rame.md#l09_4), [9.5](../lezioni/L09_rame.md#l09_5), [10.3](../lezioni/L10_fibra_e_moduli.md#l10_3), [10.4](../lezioni/L10_fibra_e_moduli.md#l10_4), [10.6](../lezioni/L10_fibra_e_moduli.md#l10_6); tabelle [T-L06-01](../lezioni/L06_velocita_e_misure.md#t-l06-01), [T-L09-01](../lezioni/L09_rame.md#t-l09-01), [T-L09-02](../lezioni/L09_rame.md#t-l09-02), [T-L10-02](../lezioni/L10_fibra_e_moduli.md#t-l10-02), [T-L10-03](../lezioni/L10_fibra_e_moduli.md#t-l10-03). Le distanze della fibra sono indicative.
 
 | categoria del rame | velocità tipica | distanza massima |
 | --- | --- | --- |
@@ -303,7 +303,7 @@ Spiegato in [6.4](../lezioni/L06_velocita_e_misure.md#L06_4), [9.3](../lezioni/L
 | 7 | bianco-marrone | bianco-marrone |
 | 8 | marrone | marrone |
 
-Un cavo con la stessa sequenza ai due capi è **dritto**; con T568A da un lato e T568B dall'altro è **incrociato**. Oggi quasi tutte le porte si adattano da sole (Auto-MDIX, [9.5](../lezioni/L09_rame.md#L09_5)).
+Un cavo con la stessa sequenza ai due capi è **dritto**; con T568A da un lato e T568B dall'altro è **incrociato**. Oggi quasi tutte le porte si adattano da sole (Auto-MDIX, [9.5](../lezioni/L09_rame.md#l09_5)).
 
 | standard in fibra | velocità | fibra | distanza indicativa |
 | --- | --- | --- | --- |
@@ -321,13 +321,13 @@ Un cavo con la stessa sequenza ai due capi è **dritto**; con T568A da un lato e
 | QSFP+ (*Quad SFP*) | 40 Gbit/s |
 | QSFP28 | 100 Gbit/s |
 
-Fibra **multimodale**: nucleo 50 µm (62,5 nelle vecchie), luce a 850 nm, guaina acqua o arancione, distanze fino a circa 1 km. **Monomodale**: nucleo circa 9 µm, laser a 1.310 o 1.550 nm, guaina gialla, da qualche km a decine di km ([T-L10-01](../lezioni/L10_fibra_e_moduli.md#T-L10-01)).
+Fibra **multimodale**: nucleo 50 µm (62,5 nelle vecchie), luce a 850 nm, guaina acqua o arancione, distanze fino a circa 1 km. **Monomodale**: nucleo circa 9 µm, laser a 1.310 o 1.550 nm, guaina gialla, da qualche km a decine di km ([T-L10-01](../lezioni/L10_fibra_e_moduli.md#t-l10-01)).
 
-<a id="B_13"></a>
+<a id="b_13"></a>
 
 ## Wi-Fi: bande, canali, segnale
 
-Spiegato in [49.4](../lezioni/L49_wifi_radio.md#L49_4), [49.5](../lezioni/L49_wifi_radio.md#L49_5), [49.8](../lezioni/L49_wifi_radio.md#L49_8), [51.3](../lezioni/L51_sicurezza_wifi.md#L51_3); tabelle [T-L49-03](../lezioni/L49_wifi_radio.md#T-L49-03), [T-L49-04](../lezioni/L49_wifi_radio.md#T-L49-04), [T-L49-06](../lezioni/L49_wifi_radio.md#T-L49-06), [T-L49-07](../lezioni/L49_wifi_radio.md#T-L49-07), [T-L51-01](../lezioni/L51_sicurezza_wifi.md#T-L51-01).
+Spiegato in [49.4](../lezioni/L49_wifi_radio.md#l49_4), [49.5](../lezioni/L49_wifi_radio.md#l49_5), [49.8](../lezioni/L49_wifi_radio.md#l49_8), [51.3](../lezioni/L51_sicurezza_wifi.md#l51_3); tabelle [T-L49-03](../lezioni/L49_wifi_radio.md#t-l49-03), [T-L49-04](../lezioni/L49_wifi_radio.md#t-l49-04), [T-L49-06](../lezioni/L49_wifi_radio.md#t-l49-06), [T-L49-07](../lezioni/L49_wifi_radio.md#t-l49-07), [T-L51-01](../lezioni/L51_sicurezza_wifi.md#t-l51-01).
 
 **Canali a 2,4 GHz (Europa).** I centri distano 5 MHz: centro = 2.407 + 5 × canale (MHz). Un canale è largo circa 20–22 MHz, quindi si sovrappone ai vicini: il piano consigliato, e la risposta d'esame, è **1, 6 e 11**, tre canali che non si sovrappongono fra loro.
 
@@ -384,11 +384,11 @@ Spiegato in [49.4](../lezioni/L49_wifi_radio.md#L49_4), [49.5](../lezioni/L49_wi
 | WPA2 | AES-CCMP | PSK | Sì, con una password robusta |
 | WPA3 | AES-CCMP, oppure AES-GCMP | SAE | Sì, è la scelta da preferire |
 
-<a id="B_14"></a>
+<a id="b_14"></a>
 
 ## PoE
 
-Lo switch (PSE) riserva più potenza di quella garantita al dispositivo (PD): la differenza si perde nel cavo. Spiegato in [29.5](../lezioni/L29_bordo_rete.md#L29_5); tabelle [T-L29-02](../lezioni/L29_bordo_rete.md#T-L29-02), [T-L29-03](../lezioni/L29_bordo_rete.md#T-L29-03). **Packet Tracer:** il 2960 non ha PoE.
+Lo switch (PSE) riserva più potenza di quella garantita al dispositivo (PD): la differenza si perde nel cavo. Spiegato in [29.5](../lezioni/L29_bordo_rete.md#l29_5); tabelle [T-L29-02](../lezioni/L29_bordo_rete.md#t-l29-02), [T-L29-03](../lezioni/L29_bordo_rete.md#t-l29-03). **Packet Tracer:** il 2960 non ha PoE.
 
 | norma | nome comune | tipo | alla porta (PSE) | al dispositivo (PD) | coppie |
 | --- | --- | --- | --- | --- | --- |
@@ -409,11 +409,11 @@ Lo switch (PSE) riserva più potenza di quella garantita al dispositivo (PD): la
 | 7 | 75 W | 62 W | 802.3bt |
 | 8 | 90 W | 71,3 W | 802.3bt |
 
-<a id="B_15"></a>
+<a id="b_15"></a>
 
 ## DSCP
 
-Il DSCP sta nei primi 6 bit del byte ToS dell'intestazione IP. Regole per ricostruirli: **CSn = 8 × n**; **AFxy = 8x + 2y** (x = classe, y = probabilità di scarto). Spiegato in [71.4](../lezioni/L71_qos.md#L71_4); tabella [T-L71-02](../lezioni/L71_qos.md#T-L71-02).
+Il DSCP sta nei primi 6 bit del byte ToS dell'intestazione IP. Regole per ricostruirli: **CSn = 8 × n**; **AFxy = 8x + 2y** (x = classe, y = probabilità di scarto). Spiegato in [71.4](../lezioni/L71_qos.md#l71_4); tabella [T-L71-02](../lezioni/L71_qos.md#t-l71-02).
 
 | nome | DSCP | bit | uso tipico |
 | --- | --- | --- | --- |
@@ -427,7 +427,7 @@ Il DSCP sta nei primi 6 bit del byte ToS dell'intestazione IP. Regole per ricost
 | CS1 | 8 | `001000` | traffico di scarto, meno di tutti |
 | BE | 0 | `000000` | tutto il resto: il valore predefinito |
 
-Sugli switch si incontra anche il **CoS** di 802.1Q, da 0 a 7, con la voce a **5** ([71.4](../lezioni/L71_qos.md#L71_4)).
+Sugli switch si incontra anche il **CoS** di 802.1Q, da 0 a 7, con la voce a **5** ([71.4](../lezioni/L71_qos.md#l71_4)).
 
 ---
 

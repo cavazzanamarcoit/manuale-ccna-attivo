@@ -1,4 +1,4 @@
-<a id="L35"></a>
+<a id="l35"></a>
 # Lezione 35 · Primo router e collegamenti L3
 
 *Parte V · Trovare la strada*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti, laboratorio compreso. La pausa naturale è dopo il paragrafo 35.4. |
 | **Ti serve** | Packet Tracer e il quaderno. |
-| **Prima di questa lezione** | [L24 Cisco IOS](L24_ios.md#L24_4) (modalità, `configure terminal`, salvare la configurazione), [L26 Interfacce](L26_interfacce.md#L26_3) (stato delle interfacce), [L34 Come decide un router](L34_router_decide.md) (route `C` e `L`). Utili anche [L19](L19_ipv6_prefissi.md) (link-local e SLAAC) e [L09](L09_rame.md) (cavi dritti e incrociati). |
+| **Prima di questa lezione** | [L24 Cisco IOS](L24_ios.md#l24_4) (modalità, `configure terminal`, salvare la configurazione), [L26 Interfacce](L26_interfacce.md#l26_3) (stato delle interfacce), [L34 Come decide un router](L34_router_decide.md) (route `C` e `L`). Utili anche [L19](L19_ipv6_prefissi.md) (link-local e SLAAC) e [L09](L09_rame.md) (cavi dritti e incrociati). |
 | **Esame CCNA v2.0** | 2.1.a: configurare e verificare interfacce fisiche di livello 3 (indirizzi IPv4 e IPv6, stato, descrizione). È la base pratica di tutta la Parte V. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L35_1"></a>
+<a id="l35_1"></a>
 ## 35.1 Il problema di oggi: collegare la LAN al provider
 
 Da oggi il tecnico ti lascia la tastiera anche del router. Lui si siede accanto al banco di prova, con il caffè.
@@ -35,10 +35,10 @@ Anche il server del gestionale vero resta al suo posto, nella rete vecchia. Sul 
 
 Colleghi il cavo fra la G0/0/1 del router e la porta Fa0/24 di `SW1-UFFICIO`, che avete appena tolto dal parcheggio di L29 e riacceso (i comandi sono in 35.7). Configuri l'indirizzo sul router e guardi la spia della porta. Resta spenta.
 
-<a id="L35_P"></a>
+<a id="l35_p"></a>
 ### Prova a indovinare
 
-<a id="P-L35-01"></a>
+<a id="p-l35-01"></a>
 **Prova a indovinare · P-L35-01** · *previsione*
 
 Hai appena scritto, su un router nuovo, l'indirizzo IP dell'interfaccia G0/0/1, e il cavo verso lo switch è collegato. Che cosa dice `show ip interface brief` per G0/0/1?
@@ -48,7 +48,7 @@ Hai appena scritto, su un router nuovo, l'indirizzo IP dell'interfaccia G0/0/1, 
 - **C.** `up` e `down`: il cavo c'è, ma manca il protocollo di routing.
 - **D.** `down` e `down`: lo switch rifiuta il router finché non configuri un trunk.
 
-<a id="P-L35-02"></a>
+<a id="p-l35-02"></a>
 **Prova a indovinare · P-L35-02** · *previsione*
 
 Quando G0/0/1 funziona, con `192.168.10.161/27`, quali righe compaiono nella tabella di routing, senza che tu scriva altro?
@@ -60,10 +60,10 @@ Quando G0/0/1 funziona, con `192.168.10.161/27`, quali righe compaiono nella tab
 
 Le risposte arriveranno nei paragrafi 35.2 e 35.5.
 
-<a id="L35_R"></a>
+<a id="l35_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L35-01"></a>
+<a id="r-l35-01"></a>
 **Controllo lampo · R-L35-01**
 
 Da quale modalità di IOS si entra nella configurazione di un'interfaccia, e con quale comando si arriva a quella modalità dalla modalità privilegiata?
@@ -71,11 +71,11 @@ Da quale modalità di IOS si entra nella configurazione di un'interfaccia, e con
 <details>
 <summary>Riscontro</summary>
 
-Dalla **configurazione globale**, `(config)#`, con `interface <nome>`; alla configurazione globale si arriva da `#` con **`configure terminal`**. Rileggi [24.4 in L24](L24_ios.md#L24_4).
+Dalla **configurazione globale**, `(config)#`, con `interface <nome>`; alla configurazione globale si arriva da `#` con **`configure terminal`**. Rileggi [24.4 in L24](L24_ios.md#l24_4).
 
 </details>
 
-<a id="R-L35-02"></a>
+<a id="r-l35-02"></a>
 **Controllo lampo · R-L35-02**
 
 Quale maschera in notazione decimale corrisponde a `/27`, e a `/30`?
@@ -83,11 +83,11 @@ Quale maschera in notazione decimale corrisponde a `/27`, e a `/30`?
 <details>
 <summary>Riscontro</summary>
 
-`/27` = **255.255.255.224**; `/30` = **255.255.255.252**. Rileggi [15.3 in L15](L15_subnetting_1.md#L15_3).
+`/27` = **255.255.255.224**; `/30` = **255.255.255.252**. Rileggi [15.3 in L15](L15_subnetting_1.md#l15_3).
 
 </details>
 
-<a id="R-L35-03"></a>
+<a id="r-l35-03"></a>
 **Controllo lampo · R-L35-03**
 
 Con quale prefisso comincia un indirizzo IPv6 link-local, e a che cosa serve il link-local del router per i PC che usano SLAAC?
@@ -95,13 +95,13 @@ Con quale prefisso comincia un indirizzo IPv6 link-local, e a che cosa serve il 
 <details>
 <summary>Riscontro</summary>
 
-Comincia con **`fe80::`** (`fe80::/10`). I PC lo usano come **gateway**: è l'indirizzo da cui arriva l'annuncio del router. Rileggi [19.4 in L19](L19_ipv6_prefissi.md#L19_4).
+Comincia con **`fe80::`** (`fe80::/10`). I PC lo usano come **gateway**: è l'indirizzo da cui arriva l'annuncio del router. Rileggi [19.4 in L19](L19_ipv6_prefissi.md#l19_4).
 
 </details>
 
 ---
 
-<a id="L35_2"></a>
+<a id="l35_2"></a>
 ## 35.2 Le interfacce del router
 
 Le porte di un router si chiamano **interfacce**, come quelle di uno switch, e il nome segue lo stesso schema: tipo e posizione. Sul router del laboratorio, un **ISR4331** di Packet Tracer, le tre porte Gigabit integrate sono:
@@ -116,7 +116,7 @@ Le porte non sono tutte uguali. Su tre porte, l'ISR4331 ha due prese in rame RJ-
 
 Che cosa distingue un'interfaccia di router da una porta di switch?
 
-<a id="T-L35-01"></a>
+<a id="t-l35-01"></a>
 **Tabella 35.1 · T-L35-01** · porta di switch e interfaccia di router
 
 | | Porta di switch (L2) | Interfaccia di router (L3) |
@@ -131,7 +131,7 @@ L'ultima riga è la risposta al mistero della spia spenta.
 
 Ecco la risposta a **P-L35-01**: è la **B**. Sui router Cisco le interfacce nascono **spente dall'amministratore** (*administratively down*): finché non scrivi `no shutdown`, l'interfaccia non trasmette niente, anche con il cavo collegato e l'indirizzo configurato. È una scelta prudente: un router collega reti diverse, e un'interfaccia accesa per sbaglio potrebbe unire ciò che doveva restare separato. Indirizzo e cavo non bastano (**A**). Nessun protocollo di routing serve perché l'interfaccia salga (**C**): le reti collegate funzionano senza. E lo switch non rifiuta il router (**D**): una porta di accesso va benissimo per una sola VLAN, il trunk servirà in L36.
 
-<a id="Q-L35-01"></a>
+<a id="q-l35-01"></a>
 **Ferma e prova · Q-L35-01** · *scelta singola*
 
 Quale differenza fra uno switch e un router spiega perché il router «separa» i domini di broadcast?
@@ -155,7 +155,7 @@ Quale differenza fra uno switch e un router spiega perché il router «separa» 
 
 ---
 
-<a id="L35_3"></a>
+<a id="l35_3"></a>
 ## 35.3 Dare un indirizzo a un'interfaccia
 
 La configurazione di un'interfaccia L3 si fa in quattro comandi, dalla modalità di configurazione dell'interfaccia.
@@ -167,7 +167,7 @@ La configurazione di un'interfaccia L3 si fa in quattro comandi, dalla modalità
 | `ipv6 address <indirizzo>/<prefisso>` | un indirizzo IPv6; qui il prefisso si scrive **con la barra** |
 | `no shutdown` | accende l'interfaccia |
 
-<a id="ES-L35-01"></a>
+<a id="es-l35-01"></a>
 **Esempio svolto · ES-L35-01** · le due interfacce di `R1-OFFICINA`
 
 Il piano: G0/0/0 verso la scatoletta, `192.168.10.245/30`; G0/0/1 verso l'ufficio, `192.168.10.161/27`, che è il **primo host** della rete dell'ufficio e sarà il **gateway** dei suoi PC (L17). La parte IPv6 la aggiungi in 35.6.
@@ -203,7 +203,7 @@ Il primo dice che il **collegamento fisico** è salito, il secondo che è salito
 
 **Il ragionamento in breve:** entra nell'interfaccia → etichetta → indirizzo con maschera decimale → accendi → salva.
 
-<a id="F-L35-01"></a>
+<a id="f-l35-01"></a>
 **Figura 35.1**
 
 ![Il router R1-OFFICINA ha l'interfaccia G0/0/0 collegata a un portatile che simula la scatoletta, sulla rete 192.168.10.244/30, e l'interfaccia G0/0/1 collegata alla porta Fa0/24 dello switch SW1-UFFICIO, nella rete dell'ufficio 192.168.10.160/27. Allo switch è collegato il computer di prova che fa da server del gestionale, 192.168.10.170.](../figure/L35/F-L35-01.svg)
@@ -216,7 +216,7 @@ Il primo dice che il **collegamento fisico** è salito, il secondo che è salito
 
 Un'interfaccia ha **un** indirizzo IPv4 principale: se scrivi un secondo `ip address`, **sostituisce** il primo. (Esiste la parola chiave `secondary` per aggiungerne altri, ma non ti serve.)
 
-<a id="Q-L35-02"></a>
+<a id="q-l35-02"></a>
 **Ferma e prova · Q-L35-02** · *scelta singola*
 
 Quale comando dà a G0/0/1 il primo host della rete `192.168.10.192/28`?
@@ -240,7 +240,7 @@ Quale comando dà a G0/0/1 il primo host della rete `192.168.10.192/28`?
 
 ---
 
-<a id="L35_4"></a>
+<a id="l35_4"></a>
 ## 35.4 Controllare: `show ip interface brief`
 
 Il comando che userai più spesso su un router è anche il più corto da leggere:
@@ -263,7 +263,7 @@ Una riga per interfaccia. Sul router reale vedrai anche altre righe, per esempio
 
 Le colonne Status e Protocol, lette insieme, dicono dove guardare. Le hai già incontrate sugli switch (L26): sul router valgono allo stesso modo.
 
-<a id="T-L35-02"></a>
+<a id="t-l35-02"></a>
 **Tabella 35.2 · T-L35-02** · le quattro combinazioni di stato
 
 | Status | Protocol | Che cosa vuol dire | Che cosa controllare |
@@ -305,7 +305,7 @@ end
 
 La riga `negotiation auto` è un valore predefinito delle porte dell'ISR4331: velocità e duplex si negoziano da soli. In Packet Tracer potresti vedere `duplex auto` e `speed auto` al suo posto.
 
-<a id="CG-L35-01"></a>
+<a id="cg-l35-01"></a>
 **Caso guidato · CG-L35-01** · leggere le colonne
 
 Dopo la pausa pranzo, `show ip interface brief` su `R1-OFFICINA` dice:
@@ -338,7 +338,7 @@ Completa.
 
 ---
 
-<a id="L35_5"></a>
+<a id="l35_5"></a>
 ## 35.5 Route connesse e locali
 
 Appena le due interfacce sono `up/up`, guarda la tabella:
@@ -358,7 +358,7 @@ L        192.168.10.245/32 is directly connected, GigabitEthernet0/0/0
 
 Ecco la risposta a **P-L35-02**: è la **D**. Per ogni interfaccia accesa con un indirizzo, IOS mette **due** righe da solo: la **`C`**, con la **rete** (l'indirizzo con i bit di host a zero: `.161/27` → `.160/27`), e la **`L`**, con l'indirizzo **del router** come `/32`. Manca la `L` nella **A**. La **C** usa il `/24` dell'officina, ma il router calcola la rete con la maschera **dell'interfaccia**, `/27`. E le route connesse non hanno bisogno di nessun protocollo (**B**): il router conosce le reti a cui è collegato perché è lì.
 
-<a id="F-L35-02"></a>
+<a id="f-l35-02"></a>
 **Figura 35.2**
 
 ![Quando l'interfaccia G0/0/1 con indirizzo 192.168.10.161/27 è attiva, la tabella di routing contiene la rete collegata 192.168.10.160/27 e l'indirizzo locale 192.168.10.161/32. Se l'interfaccia si disattiva, entrambe le righe spariscono.](../figure/L35/F-L35-02.svg)
@@ -370,7 +370,7 @@ Due conseguenze pratiche:
 - **Una route connessa esiste solo se l'interfaccia è `up/up`.** Se stacchi il cavo di G0/0/0, le righe `.244/30` e `.245/32` spariscono dalla tabella; quando lo ricolleghi, ritornano. Un'interfaccia con l'indirizzo ma spenta non produce route.
 - **Fra reti collegate allo stesso router il routing funziona subito.** Il server del gestionale (`192.168.10.170`, gateway `.161`) può già raggiungere il portatile sul transito (`192.168.10.246`, gateway `.245`): entrambe le reti sono `C` sullo stesso router, e nessuna altra configurazione serve. Lo proverai nel laboratorio.
 
-<a id="Q-L35-03"></a>
+<a id="q-l35-03"></a>
 **Ferma e prova · Q-L35-03** · *scelta singola*
 
 Configuri G0/0/2 con `192.168.10.241 255.255.255.252`, ma dimentichi `no shutdown`. Quali righe nuove compaiono nella tabella di routing?
@@ -394,7 +394,7 @@ Configuri G0/0/2 con `192.168.10.241 255.255.255.252`, ma dimentichi `no shutdow
 
 ---
 
-<a id="L35_6"></a>
+<a id="l35_6"></a>
 ## 35.6 IPv6 sul router
 
 Per IPv6 servono due passi: uno **globale** e uno per **interfaccia**.
@@ -453,7 +453,7 @@ Le stesse idee di IPv4 (L34): la `C` con la rete `/64`, la `L` con l'indirizzo d
 
 > **Errore tipico · Gli indirizzi IPv6 ci sono, ma i PC non prendono l'indirizzo.** Senza `ipv6 unicast-routing` gli indirizzi dell'interfaccia funzionano (il router risponde al ping sul suo indirizzo), ma il router non manda gli annunci RA. I PC che usano SLAAC restano con il solo link-local e **senza gateway** IPv6, e il router non inoltrerebbe comunque i loro pacchetti verso altre reti. Il sintomo tipico: «IPv6 funziona solo fino al router».
 
-<a id="Q-L35-04"></a>
+<a id="q-l35-04"></a>
 **Ferma e prova · Q-L35-04** · *scelta singola*
 
 Quale sequenza dà a G0/0/1 l'indirizzo globale `2001:db8:4f2a:1010::1/64` e il link-local `fe80::1`, con il router che inoltra IPv6?
@@ -477,7 +477,7 @@ Quale sequenza dà a G0/0/1 l'indirizzo globale `2001:db8:4f2a:1010::1/64` e il 
 
 ---
 
-<a id="L35_7"></a>
+<a id="l35_7"></a>
 ## 35.7 Collegare router e switch
 
 Il collegamento fra router e switch ha tre ingredienti.
@@ -502,7 +502,7 @@ Per lo switch il router è un dispositivo come un altro: il suo MAC compare nell
 
 Questa configurazione è **provvisoria**. Il router, con una porta di accesso, entra in **una** VLAN soltanto. Le altre (magazzino, officina, gestione…) restano isolate. Nella prossima lezione la porta Fa0/24 diventerà un trunk e il router servirà tutte le VLAN con un solo cavo.
 
-<a id="Q-L35-05"></a>
+<a id="q-l35-05"></a>
 **Ferma e prova · Q-L35-05** · *scelta singola*
 
 Immagina di collegare a `SW1-UFFICIO` l'etichettatrice del magazzino, con l'indirizzo che avrà dopo la migrazione (`192.168.10.201/28`, VLAN 20). Con la configurazione di oggi, può usare `R1-OFFICINA` come gateway?
@@ -526,10 +526,10 @@ Immagina di collegare a `SW1-UFFICIO` l'etichettatrice del magazzino, con l'indi
 
 ---
 
-<a id="L35_8"></a>
+<a id="l35_8"></a>
 ## 35.8 Laboratorio: il primo router
 
-<a id="A-L35-01"></a>
+<a id="a-l35-01"></a>
 **Attività · A-L35-01** · costruisci il banco di prova
 
 In Packet Tracer, in un file nuovo:
@@ -554,7 +554,7 @@ Se il ping dal server non va: controlla il gateway del server (`.161`), la masch
 
 </details>
 
-<a id="A-L35-02"></a>
+<a id="a-l35-02"></a>
 **Attività · A-L35-02** · variante senza istruzioni: la porta della carrozzeria
 
 Lavora su una copia del file di A-L35-01, salvata come `L35_carrozzeria.pkt`: l'originale ti serve intatto in L36. Aggiungi un secondo ISR4331, `R-CARROZZERIA`, e collegalo dalla sua G0/0/0 alla G0/0/2 di `R1-OFFICINA`.
@@ -576,7 +576,7 @@ Perché `fe80::2` e non `fe80::1` su `R-CARROZZERIA`? Il link-local deve essere 
 
 </details>
 
-<a id="CT-L35-01"></a>
+<a id="ct-l35-01"></a>
 **Caso tuo · CT-L35-01** · il forno che non va su Internet
 
 Il Panificio Gallo ha un router con tre interfacce. Il titolare dice che «da stamattina nessuno della produzione e nessuno del negozio va su Internet». Il router mostra:
@@ -604,10 +604,10 @@ Il Panificio Gallo è un caso inventato.
 
 ---
 
-<a id="L35_9"></a>
+<a id="l35_9"></a>
 ## 35.9 Spiegalo con parole tue
 
-<a id="E-L35-01"></a>
+<a id="e-l35-01"></a>
 **Spiegalo con parole tue · E-L35-01** · *risposta aperta*
 
 Il tecnico ti chiede di scrivere, sul quaderno del banco di prova, una «ricetta» di 5–7 righe per accendere un'interfaccia di router e controllare che funzioni, da lasciare a chi verrà dopo. Includi IPv4 e IPv6 e spiega che cosa guardare se qualcosa non va.
@@ -629,7 +629,7 @@ Il tecnico ti chiede di scrivere, sul quaderno del banco di prova, una «ricetta
 
 ---
 
-<a id="L35_R2"></a>
+<a id="l35_r2"></a>
 ## Riepilogo
 
 - Le interfacce dell'ISR4331 si chiamano `GigabitEthernet0/0/0`, `0/0/1`, `0/0/2` (slot/sottoslot/porta). Ogni interfaccia di router è in una **rete diversa** e non inoltra i broadcast.
@@ -642,12 +642,12 @@ Il tecnico ti chiede di scrivere, sul quaderno del banco di prova, una «ricetta
 
 ---
 
-<a id="L35_V"></a>
+<a id="l35_v"></a>
 ## 35.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L19, L34, L09 e L15. Annota la sicurezza, poi controlla nel paragrafo 35.11.
 
-<a id="V-L35-01"></a>
+<a id="v-l35-01"></a>
 ### V-L35-01 · scelta singola
 
 Quale comando permette a un router Cisco di inoltrare pacchetti IPv6 e di mandare gli annunci RA?
@@ -657,7 +657,7 @@ Quale comando permette a un router Cisco di inoltrare pacchetti IPv6 e di mandar
 - **C.** `ip routing`
 - **D.** `ipv6 unicast-routing`
 
-<a id="V-L35-02"></a>
+<a id="v-l35-02"></a>
 ### V-L35-02 · lettura di un output
 
 Che cosa ti dice questa riga, e che cosa devi fare perché l'interfaccia funzioni?
@@ -666,7 +666,7 @@ Che cosa ti dice questa riga, e che cosa devi fare perché l'interfaccia funzion
 GigabitEthernet0/0/2   192.168.10.241  YES manual administratively down down
 ```
 
-<a id="V-L35-03"></a>
+<a id="v-l35-03"></a>
 ### V-L35-03 · trova l'errore
 
 Un collega configura l'interfaccia verso la VLAN dell'officina (`192.168.10.208/28`, gateway al primo host):
@@ -679,7 +679,7 @@ R1-OFFICINA(config-if)#no shutdown
 
 Che cosa non va, e qual è il comando giusto?
 
-<a id="V-L35-04"></a>
+<a id="v-l35-04"></a>
 ### V-L35-04 · scelta singola
 
 L'interfaccia G0/0/0 è `up/up` con `192.168.10.245 255.255.255.252`. Quali righe ha prodotto nella tabella di routing?
@@ -689,12 +689,12 @@ L'interfaccia G0/0/0 è `up/up` con `192.168.10.245 255.255.255.252`. Quali righ
 - **C.** `C 192.168.10.0/24` e `L 192.168.10.245/32`
 - **D.** `C 192.168.10.244/30` e `L 192.168.10.246/32`
 
-<a id="V-L35-05"></a>
+<a id="v-l35-05"></a>
 ### V-L35-05 · vero o falso, con motivazione
 
 «Come le porte di uno switch, le interfacce di un router Cisco appena acceso sono attive e aspettano solo un indirizzo.»
 
-<a id="V-L35-06"></a>
+<a id="v-l35-06"></a>
 ### V-L35-06 · scelta multipla (più risposte giuste)
 
 Che cosa serve perché la rete di un'interfaccia compaia come `C` nella tabella di routing? Seleziona tutte le risposte corrette.
@@ -705,7 +705,7 @@ Che cosa serve perché la rete di un'interfaccia compaia come `C` nella tabella 
 - **D.** Un protocollo di routing come OSPF.
 - **E.** Il comando `ipv6 unicast-routing`.
 
-<a id="V-L35-07"></a>
+<a id="v-l35-07"></a>
 ### V-L35-07 · abbinamento
 
 Abbina lo stato di `show ip interface brief` alla causa più probabile.
@@ -716,7 +716,7 @@ Abbina lo stato di `show ip interface brief` alla causa più probabile.
 | 2. `down` / `down` | b. funziona fino al livello 2 |
 | 3. `up` / `up` | c. manca `no shutdown` |
 
-<a id="V-L35-08"></a>
+<a id="v-l35-08"></a>
 ### V-L35-08 · riordino
 
 Metti in ordine i passi per configurare e salvare l'indirizzo di G0/0/1 partendo dalla modalità utente.
@@ -728,7 +728,7 @@ Metti in ordine i passi per configurare e salvare l'indirizzo di G0/0/1 partendo
 - **E.** `ip address 192.168.10.161 255.255.255.224` e `no shutdown`
 - **F.** `end`
 
-<a id="V-L35-09"></a>
+<a id="v-l35-09"></a>
 ### V-L35-09 · ripasso L19 · scelta singola
 
 Su G0/0/1 scrivi solo `ipv6 address 2001:db8:4f2a:1010::1/64`, senza il comando del link-local. Che link-local avrà l'interfaccia?
@@ -738,12 +738,12 @@ Su G0/0/1 scrivi solo `ipv6 address 2001:db8:4f2a:1010::1/64`, senza il comando 
 - **C.** `fe80::` seguito da un identificativo EUI-64 ricavato dal MAC.
 - **D.** `2001:db8:4f2a:1010::1`, perché quello globale vale anche sul collegamento.
 
-<a id="V-L35-10"></a>
+<a id="v-l35-10"></a>
 ### V-L35-10 · ripasso L34 · scenario
 
 Dopo il laboratorio, la tabella di `R1-OFFICINA` contiene solo le quattro righe di 35.5 e `Gateway of last resort is not set`. Dal server del gestionale lanci `ping 203.0.113.80`. Che cosa fa il router con il pacchetto, e che cosa vede il server?
 
-<a id="V-L35-11"></a>
+<a id="v-l35-11"></a>
 ### V-L35-11 · ripasso L09 · scelta singola
 
 Fra la G0/0/0 del router e la scheda del portatile del tecnico, senza Auto-MDIX su nessuno dei due, quale cavo serve?
@@ -753,17 +753,17 @@ Fra la G0/0/0 del router e la scheda del portatile del tecnico, senza Auto-MDIX 
 - **C.** Un cavo console.
 - **D.** Qualunque: i router si adattano sempre.
 
-<a id="V-L35-12"></a>
+<a id="v-l35-12"></a>
 ### V-L35-12 · ripasso L15 · calcolo
 
 Scrivi il comando `ip address` per dare all'interfaccia del router il **primo host** della rete della gestione, `192.168.10.224/28`. Qual è l'ultimo host utilizzabile della stessa rete?
 
 ---
 
-<a id="L35_S"></a>
+<a id="l35_s"></a>
 ## 35.11 Soluzioni ragionate
 
-<a id="S-V-L35-01"></a>
+<a id="s-v-l35-01"></a>
 ### Soluzione V-L35-01
 
 **Risposta corretta: D.**
@@ -773,19 +773,19 @@ Scrivi il comando `ip address` per dare all'interfaccia del router il **primo ho
 - **C.** `ip routing` riguarda IPv4 (sui router è già attivo; lo rivedrai sugli switch L3 in L36).
 - **D.** Corretta: è il comando globale per il routing IPv6.
 
-Rileggi [35.6](#L35_6).
+Rileggi [35.6](#l35_6).
 
-<a id="S-V-L35-02"></a>
+<a id="s-v-l35-02"></a>
 ### Soluzione V-L35-02
 
-L'interfaccia ha l'indirizzo `192.168.10.241`, scritto a mano (`manual`), ma è **spenta dall'amministratore**. Serve `no shutdown` in modalità interfaccia. Finché è spenta, la sua rete non compare nella tabella. Rileggi [35.4](#L35_4).
+L'interfaccia ha l'indirizzo `192.168.10.241`, scritto a mano (`manual`), ma è **spenta dall'amministratore**. Serve `no shutdown` in modalità interfaccia. Finché è spenta, la sua rete non compare nella tabella. Rileggi [35.4](#l35_4).
 
-<a id="S-V-L35-03"></a>
+<a id="s-v-l35-03"></a>
 ### Soluzione V-L35-03
 
-`192.168.10.208` è l'**indirizzo di rete** del `/28`: IOS rifiuta il comando. Il primo host è `.209`: `ip address 192.168.10.209 255.255.255.240`. Rileggi [35.3](#L35_3).
+`192.168.10.208` è l'**indirizzo di rete** del `/28`: IOS rifiuta il comando. Il primo host è `.209`: `ip address 192.168.10.209 255.255.255.240`. Rileggi [35.3](#l35_3).
 
-<a id="S-V-L35-04"></a>
+<a id="s-v-l35-04"></a>
 ### Soluzione V-L35-04
 
 **Risposta corretta: A.**
@@ -795,14 +795,14 @@ L'interfaccia ha l'indirizzo `192.168.10.241`, scritto a mano (`manual`), ma è 
 - **C.** Il router usa la maschera dell'interfaccia, `/30`, non il `/24`.
 - **D.** `.246` è il portatile, non il router.
 
-Rileggi [35.5](#L35_5).
+Rileggi [35.5](#l35_5).
 
-<a id="S-V-L35-05"></a>
+<a id="s-v-l35-05"></a>
 ### Soluzione V-L35-05
 
-**Falso.** Le interfacce dei router Cisco nascono `administratively down`: servono l'indirizzo **e** `no shutdown`. Sugli switch, invece, le porte sono accese per impostazione predefinita. Rileggi [35.2](#L35_2).
+**Falso.** Le interfacce dei router Cisco nascono `administratively down`: servono l'indirizzo **e** `no shutdown`. Sugli switch, invece, le porte sono accese per impostazione predefinita. Rileggi [35.2](#l35_2).
 
-<a id="S-V-L35-06"></a>
+<a id="s-v-l35-06"></a>
 ### Soluzione V-L35-06
 
 **Risposte corrette: A, B, C.**
@@ -813,21 +813,21 @@ Rileggi [35.5](#L35_5).
 - **D.** Le connesse non hanno bisogno di protocolli di routing.
 - **E.** Riguarda IPv6, e non serve nemmeno per le connesse IPv6.
 
-Rileggi [35.5](#L35_5).
+Rileggi [35.5](#l35_5).
 
-<a id="S-V-L35-07"></a>
+<a id="s-v-l35-07"></a>
 ### Soluzione V-L35-07
 
-**1–c, 2–a, 3–b.** Rileggi [35.4](#L35_4).
+**1–c, 2–a, 3–b.** Rileggi [35.4](#l35_4).
 
-<a id="S-V-L35-08"></a>
+<a id="s-v-l35-08"></a>
 ### Soluzione V-L35-08
 
 **Ordine corretto: D, C, B, E, F, A.**
 
-`copy running-config startup-config` si dà dalla modalità privilegiata, dopo `end`. Rileggi [35.3](#L35_3).
+`copy running-config startup-config` si dà dalla modalità privilegiata, dopo `end`. Rileggi [35.3](#l35_3).
 
-<a id="S-V-L35-09"></a>
+<a id="s-v-l35-09"></a>
 ### Soluzione V-L35-09
 
 **Risposta corretta: C.**
@@ -837,14 +837,14 @@ Rileggi [35.5](#L35_5).
 - **C.** Corretta: `fe80::` più l'identificativo EUI-64 modificato costruito dal MAC dell'interfaccia.
 - **D.** Il globale e il link-local sono due indirizzi distinti, con ruoli diversi.
 
-Rileggi [19.3 in L19](L19_ipv6_prefissi.md#L19_3).
+Rileggi [19.3 in L19](L19_ipv6_prefissi.md#l19_3).
 
-<a id="S-V-L35-10"></a>
+<a id="s-v-l35-10"></a>
 ### Soluzione V-L35-10
 
-Il router cerca `203.0.113.80` nella tabella: nessuna riga lo contiene e non c'è default. **Scarta** il pacchetto e manda al server un ICMP **Destination Unreachable**. Il server vede risposte del tipo «Host di destinazione non raggiungibile» (in Packet Tracer `Reply from 192.168.10.161: Destination host unreachable.`), che arrivano dall'indirizzo del router. Rileggi [34.6 in L34](L34_router_decide.md#L34_6).
+Il router cerca `203.0.113.80` nella tabella: nessuna riga lo contiene e non c'è default. **Scarta** il pacchetto e manda al server un ICMP **Destination Unreachable**. Il server vede risposte del tipo «Host di destinazione non raggiungibile» (in Packet Tracer `Reply from 192.168.10.161: Destination host unreachable.`), che arrivano dall'indirizzo del router. Rileggi [34.6 in L34](L34_router_decide.md#l34_6).
 
-<a id="S-V-L35-11"></a>
+<a id="s-v-l35-11"></a>
 ### Soluzione V-L35-11
 
 **Risposta corretta: A.**
@@ -854,16 +854,16 @@ Il router cerca `203.0.113.80` nella tabella: nessuna riga lo contiene e non c'�
 - **C.** Il cavo console serve a configurare il router dal PC, non a far passare traffico di rete.
 - **D.** Si adattano solo le porte con Auto-MDIX, che qui per ipotesi non c'è.
 
-Rileggi [9.5 in L09](L09_rame.md#L09_5).
+Rileggi [9.5 in L09](L09_rame.md#l09_5).
 
-<a id="S-V-L35-12"></a>
+<a id="s-v-l35-12"></a>
 ### Soluzione V-L35-12
 
-`ip address 192.168.10.225 255.255.255.240`. Il `/28` è un blocco di 16: da .224 (rete) a .239 (broadcast). L'ultimo host è **`.238`**. Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6).
+`ip address 192.168.10.225 255.255.255.240`. Il `/28` è un blocco di 16: da .224 (rete) a .239 (broadcast). L'ultimo host è **`.238`**. Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6).
 
 ---
 
-<a id="L35_K"></a>
+<a id="l35_k"></a>
 ## 35.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -881,7 +881,7 @@ Rileggi [9.5 in L09](L09_rame.md#L09_5).
 
 ---
 
-<a id="L35_F"></a>
+<a id="l35_f"></a>
 ## Fonti della lezione
 
 - Cisco, *Cisco 4000 Series ISRs Software Configuration Guide, Cisco IOS XE 17*: nomi delle interfacce, `shutdown`, `negotiation auto`.

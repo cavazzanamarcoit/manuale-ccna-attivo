@@ -1,4 +1,4 @@
-<a id="L23"></a>
+<a id="l23"></a>
 # Lezione 23 · Il client: configurare e controllare
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L23_1"></a>
+<a id="l23_1"></a>
 ## 23.1 Il caso di oggi: tre client, tre errori
 
 Lo **Studio Ferri**, lo studio di commercialisti che hai conosciuto in L14, ha la rete `192.168.1.0/24`. Il modem-router è `192.168.1.1`: fa da gateway, da server DNS e da server DHCP, e assegna gli indirizzi da `.100` a `.199`. La multifunzione grande del corridoio sta a `192.168.1.230`, scritto a mano.
@@ -33,10 +33,10 @@ Un lunedì, tre persone si lamentano.
 
 Tre client, tre sistemi diversi, tre sintomi diversi. Alla fine della lezione avrai una scaletta che li risolve tutti e tre, e che userai per il resto della tua vita professionale.
 
-<a id="L23_P"></a>
+<a id="l23_p"></a>
 ### Prova a indovinare
 
-<a id="P-L23-01"></a>
+<a id="p-l23-01"></a>
 **Prova a indovinare · P-L23-01** · *previsione*
 
 Il portatile del tirocinante risponde a `ping 1.1.1.1` ma non apre nessun sito. Qual è il parametro più probabilmente sbagliato?
@@ -46,7 +46,7 @@ Il portatile del tirocinante risponde a `ping 1.1.1.1` ma non apre nessun sito. 
 - **C.** Il gateway.
 - **D.** Il server DNS.
 
-<a id="P-L23-02"></a>
+<a id="p-l23-02"></a>
 **Prova a indovinare · P-L23-02** · *previsione*
 
 Su un Mac, il terminale mostra `netmask 0xffffff80`. Che maschera è?
@@ -58,10 +58,10 @@ Su un Mac, il terminale mostra `netmask 0xffffff80`. Che maschera è?
 
 Le risposte arriveranno nei paragrafi 23.4 e 23.5.
 
-<a id="L23_R"></a>
+<a id="l23_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L23-01"></a>
+<a id="r-l23-01"></a>
 **Controllo lampo · R-L23-01**
 
 Un client ha `192.168.1.60/25` e gateway `192.168.1.1`. Il gateway è nella sua rete? E `192.168.1.230`?
@@ -69,11 +69,11 @@ Un client ha `192.168.1.60/25` e gateway `192.168.1.1`. Il gateway è nella sua 
 <details>
 <summary>Riscontro</summary>
 
-`/25` → rete `192.168.1.0/25`, host da `.1` a `.126`. Il gateway `.1` **sì**; `.230` **no**, è nell'altra metà (`192.168.1.128/25`). Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6).
+`/25` → rete `192.168.1.0/25`, host da `.1` a `.126`. Il gateway `.1` **sì**; `.230` **no**, è nell'altra metà (`192.168.1.128/25`). Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6).
 
 </details>
 
-<a id="R-L23-02"></a>
+<a id="r-l23-02"></a>
 **Controllo lampo · R-L23-02**
 
 Che cosa vuol dire un indirizzo `169.254.x.x` su un client?
@@ -81,18 +81,18 @@ Che cosa vuol dire un indirizzo `169.254.x.x` su un client?
 <details>
 <summary>Riscontro</summary>
 
-Che il client **non ha ricevuto risposta dal DHCP** e si è dato da solo un indirizzo link-local IPv4: parla solo con i vicini nella stessa situazione. Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+Che il client **non ha ricevuto risposta dal DHCP** e si è dato da solo un indirizzo link-local IPv4: parla solo con i vicini nella stessa situazione. Rileggi [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
 </details>
 
 ---
 
-<a id="L23_2"></a>
+<a id="l23_2"></a>
 ## 23.2 I parametri di un client, in una tabella
 
 Tutto ciò che hai imparato nella Parte III, visto dal lato del computer, si riduce a una manciata di parametri.
 
-<a id="T-L23-01"></a>
+<a id="t-l23-01"></a>
 **Tabella 23.1 · T-L23-01** · i parametri di rete di un client
 
 | Parametro | A che cosa serve | Da dove arriva, di solito | Lezione |
@@ -111,7 +111,7 @@ Ogni parametro scritto a mano è un'occasione di errore. I tre casi di oggi sono
 
 ---
 
-<a id="L23_3"></a>
+<a id="l23_3"></a>
 ## 23.3 Windows: leggere e configurare
 
 **Dal terminale.** Il comando principale è `ipconfig /all`. Ecco l'output, abbreviato, del PC di Marta nell'officina.
@@ -152,7 +152,7 @@ Altri comandi utili: `ipconfig` (senza `/all`, solo l'essenziale), `ipconfig /re
 
 > **Attenzione.** Le etichette esatte cambiano fra le versioni di Windows e fra le lingue. Il significato resta: cerca indirizzo, maschera o prefisso, gateway, DNS.
 
-<a id="Q-L23-01"></a>
+<a id="q-l23-01"></a>
 **Ferma e prova · Q-L23-01** · *scelta singola*
 
 In `ipconfig /all` leggi «DHCP abilitato: No» e «Server DNS: 8.8.8.8». Che cosa ne deduci?
@@ -176,7 +176,7 @@ In `ipconfig /all` leggi «DHCP abilitato: No» e «Server DNS: 8.8.8.8». Che c
 
 ---
 
-<a id="L23_4"></a>
+<a id="l23_4"></a>
 ## 23.4 Linux: leggere e configurare
 
 **Dal terminale.** I comandi moderni sono quelli della famiglia `ip`. Ecco la stazione di diagnosi dell'officina, che usa Linux.
@@ -229,7 +229,7 @@ Ecco la risposta a **P-L23-01**: è la **D**. Se `ping 1.1.1.1` risponde, l'indi
 
 ---
 
-<a id="L23_5"></a>
+<a id="l23_5"></a>
 ## 23.5 macOS: leggere e configurare
 
 **Dall'interfaccia grafica:** *Impostazioni di Sistema → Rete → (Wi-Fi o Ethernet) → Dettagli → TCP/IP* mostra indirizzo, maschera e router (il gateway); la scheda **DNS** mostra i server. Per configurare a mano: in **Configura IPv4** scegli **Manualmente** (o **Manuale**: la guida di Apple usa tutte e due le parole).
@@ -265,7 +265,7 @@ Ecco la risposta a **P-L23-02**: è la **B**. `ff` = 255, e `80` in esadecimale 
 
 Altri comandi: `ipconfig getifaddr en0` (solo l'indirizzo, L13), `netstat -rn -f inet` (la riga `default` è il gateway), `scutil --dns` (i server DNS), `arp -a` (L20). Per configurare dal terminale: `networksetup -setmanual "Wi-Fi" 192.168.1.60 255.255.255.0 192.168.1.1` e `networksetup -setdhcp "Wi-Fi"` per tornare al DHCP.
 
-<a id="T-L23-02"></a>
+<a id="t-l23-02"></a>
 **Tabella 23.2 · T-L23-02** · i comandi per sistema
 
 | Che cosa | Windows | macOS | Linux |
@@ -279,12 +279,12 @@ Altri comandi: `ipconfig getifaddr en0` (solo l'indirizzo, L13), `netstat -rn -f
 
 ---
 
-<a id="L23_6"></a>
+<a id="l23_6"></a>
 ## 23.6 La scaletta di controllo
 
 Quando un client «non va», non si tira a indovinare. Si segue una scaletta, sempre la stessa, **dai parametri al ping**.
 
-<a id="ES-L23-01"></a>
+<a id="es-l23-01"></a>
 **Esempio svolto · ES-L23-01** · la scaletta
 
 1. **Leggi i parametri** (T-L23-02) e scrivili.
@@ -297,7 +297,7 @@ Quando un client «non va», non si tira a indovinare. Si segue una scaletta, se
 
 **Il ragionamento in breve:** prima si legge, poi si ragiona sui numeri, poi si prova. Spesso l'errore si vede al passo 2, 3 o 4, prima ancora di lanciare un ping.
 
-<a id="CG-L23-01"></a>
+<a id="cg-l23-01"></a>
 **Caso guidato · CG-L23-01** · il Mac della titolare
 
 Il Mac della titolare ha i parametri di 23.5: `192.168.1.60`, maschera 255.255.255.128, router `192.168.1.1`. La multifunzione è `192.168.1.230`. Segui la scaletta e completa.
@@ -321,7 +321,7 @@ Perché proprio oggi? La multifunzione è stata spostata venerdì da `.90` a `.2
 
 </details>
 
-<a id="CT-L23-01"></a>
+<a id="ct-l23-01"></a>
 **Caso tuo · CT-L23-01** · la segretaria e il tirocinante
 
 Usa la scaletta per gli altri due client dello Studio Ferri. Per ciascuno: quale passo trova l'errore, qual è l'errore, quale correzione proponi.
@@ -359,7 +359,7 @@ Una buona risposta indica il **passo** della scaletta, non solo la soluzione: il
 
 ---
 
-<a id="L23_7"></a>
+<a id="l23_7"></a>
 ## 23.7 IPv6 sul client: che cosa controllare
 
 Per IPv6 la scaletta è la stessa, con tre attenzioni.
@@ -372,10 +372,10 @@ Configurare IPv6 a mano su un client è raro: quasi sempre basta SLAAC. Su Windo
 
 ---
 
-<a id="L23_8"></a>
+<a id="l23_8"></a>
 ## 23.8 Il tuo computer, dall'inizio alla fine
 
-<a id="A-L23-01"></a>
+<a id="a-l23-01"></a>
 **Attività · A-L23-01** · la scheda del tuo client
 
 Compila sul quaderno questa scheda per il tuo computer, usando i comandi di T-L23-02. Se puoi, ripetila su un secondo sistema (un altro computer, un telefono nelle impostazioni del Wi-Fi).
@@ -399,7 +399,7 @@ In una rete domestica tipica: indirizzo privato (L14) dinamico, `/24`, gateway `
 
 </details>
 
-<a id="A-L23-02"></a>
+<a id="a-l23-02"></a>
 **Attività · A-L23-02** · i tre errori in Packet Tracer
 
 1. Apri `L02_primo_lab.pkt`. Aggiungi un **router** (per esempio un 2911) collegato allo switch; sulla sua interfaccia collegata, dalla scheda *Config*, imposta `192.168.1.1/24` e attivala (*Port Status: On*). Per ora ti basta che risponda al ping: la configurazione dei router arriva nella Parte V.
@@ -421,10 +421,10 @@ In una rete domestica tipica: indirizzo privato (L14) dinamico, `/24`, gateway `
 
 ---
 
-<a id="L23_9"></a>
+<a id="l23_9"></a>
 ## 23.9 Spiegalo con parole tue
 
-<a id="E-L23-01"></a>
+<a id="e-l23-01"></a>
 **Spiegalo con parole tue · E-L23-01** · *risposta aperta*
 
 Spiega alla titolare dello Studio Ferri, in 5–7 righe, perché il suo Mac andava su Internet ma non stampava sulla multifunzione, e perché l'errore si è visto solo dopo lo spostamento della multifunzione. Usa le parole maschera, vicino e gateway.
@@ -444,7 +444,7 @@ Spiega alla titolare dello Studio Ferri, in 5–7 righe, perché il suo Mac anda
 
 ---
 
-<a id="L23_R2"></a>
+<a id="l23_r2"></a>
 ## Riepilogo
 
 - Parametri di un client: **indirizzo e maschera**, **gateway**, **DNS**, **indirizzi IPv6** e **gateway IPv6** (di solito un link-local), **MAC**. Di solito arrivano da **DHCP** e **SLAAC**; lo **statico** è per server, stampanti, apparati, meglio se fuori dall'intervallo del DHCP o con una prenotazione.
@@ -456,12 +456,12 @@ Spiega alla titolare dello Studio Ferri, in 5–7 righe, perché il suo Mac anda
 
 ---
 
-<a id="L23_V"></a>
+<a id="l23_v"></a>
 ## 23.10 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L19, L20 e L22. Annota la sicurezza, poi controlla nel paragrafo 23.11.
 
-<a id="V-L23-01"></a>
+<a id="v-l23-01"></a>
 ### V-L23-01 · scelta singola
 
 In `ip route` su Linux leggi `default via 10.0.0.254 dev eth0 proto dhcp`. Che cosa ti dice?
@@ -471,17 +471,17 @@ In `ip route` su Linux leggi `default via 10.0.0.254 dev eth0 proto dhcp`. Che c
 - **C.** Che il server DNS è 10.0.0.254.
 - **D.** Che la rete locale è 10.0.0.254/32.
 
-<a id="V-L23-02"></a>
+<a id="v-l23-02"></a>
 ### V-L23-02 · calcolo
 
 `ifconfig` su un Mac mostra `inet 172.16.40.9 netmask 0xfffff000`. Scrivi la maschera in decimale, il prefisso e la rete.
 
-<a id="V-L23-03"></a>
+<a id="v-l23-03"></a>
 ### V-L23-03 · scenario
 
 Un PC Windows ha `169.254.88.14`, maschera 255.255.0.0, nessun gateway. Che cosa è successo, e quali sono i primi due controlli da fare?
 
-<a id="V-L23-04"></a>
+<a id="v-l23-04"></a>
 ### V-L23-04 · riordino
 
 Metti in ordine i passi della scaletta di controllo.
@@ -492,12 +492,12 @@ Metti in ordine i passi della scaletta di controllo.
 - **D.** Controllare il server DNS.
 - **E.** Controllare indirizzo e maschera.
 
-<a id="V-L23-05"></a>
+<a id="v-l23-05"></a>
 ### V-L23-05 · vero o falso, con motivazione
 
 «Un server DNS configurato su un client deve sempre trovarsi nella stessa rete del client.»
 
-<a id="V-L23-06"></a>
+<a id="v-l23-06"></a>
 ### V-L23-06 · abbinamento
 
 Abbina il sintomo al parametro più probabilmente sbagliato.
@@ -509,12 +509,12 @@ Abbina il sintomo al parametro più probabilmente sbagliato.
 | 3. Avviso di conflitto, connessione instabile | c. Gateway |
 | 4. Alcuni dispositivi della stessa rete rispondono, altri no | d. Maschera |
 
-<a id="V-L23-07"></a>
+<a id="v-l23-07"></a>
 ### V-L23-07 · risposta aperta
 
 Perché, per una stampante con indirizzo fisso, conviene scegliere un indirizzo fuori dall'intervallo del DHCP o usare una prenotazione?
 
-<a id="V-L23-08"></a>
+<a id="v-l23-08"></a>
 ### V-L23-08 · ripasso L22 · scelta singola
 
 `netstat -an` mostra una riga TCP `192.168.1.143:52011  203.0.113.80:443  ESTABLISHED`. Che cosa rappresenta?
@@ -524,12 +524,12 @@ Perché, per una stampante con indirizzo fisso, conviene scegliere un indirizzo 
 - **C.** Un datagramma UDP verso la porta 443.
 - **D.** Una connessione chiusa.
 
-<a id="V-L23-09"></a>
+<a id="v-l23-09"></a>
 ### V-L23-09 · ripasso L20 · scenario
 
 Dopo aver corretto la maschera del Mac della titolare, la prima stampa sulla multifunzione è preceduta da un messaggio ARP. Per quale IP chiede, e perché prima non lo chiedeva?
 
-<a id="V-L23-10"></a>
+<a id="v-l23-10"></a>
 ### V-L23-10 · ripasso L19 · scelta singola
 
 Un client ha solo l'indirizzo IPv6 `fe80::5a1:22ff:fe33:4455` e nessun gateway IPv6. Che cosa è più probabile?
@@ -541,10 +541,10 @@ Un client ha solo l'indirizzo IPv6 `fe80::5a1:22ff:fe33:4455` e nessun gateway I
 
 ---
 
-<a id="L23_S"></a>
+<a id="l23_s"></a>
 ## 23.11 Soluzioni ragionate
 
-<a id="S-V-L23-01"></a>
+<a id="s-v-l23-01"></a>
 ### Soluzione V-L23-01
 
 **Risposta corretta: B.**
@@ -554,37 +554,37 @@ Un client ha solo l'indirizzo IPv6 `fe80::5a1:22ff:fe33:4455` e nessun gateway I
 - **C.** Il DNS si legge con `resolvectl`.
 - **D.** `default` vuol dire «tutto ciò che non è in un'altra riga».
 
-<a id="S-V-L23-02"></a>
+<a id="s-v-l23-02"></a>
 ### Soluzione V-L23-02
 
-`ff.ff.f0.00` → 255.255.**240**.0 (`f0` = 15 × 16 = 240), prefisso **/20**. Rete: 40 AND 240 = **32** → **`172.16.32.0/20`** (il blocco è di 16 nel terzo ottetto: 32, 48…). Rileggi [16.5 in L16](L16_subnetting_2.md#L16_5).
+`ff.ff.f0.00` → 255.255.**240**.0 (`f0` = 15 × 16 = 240), prefisso **/20**. Rete: 40 AND 240 = **32** → **`172.16.32.0/20`** (il blocco è di 16 nel terzo ottetto: 32, 48…). Rileggi [16.5 in L16](L16_subnetting_2.md#l16_5).
 
-<a id="S-V-L23-03"></a>
+<a id="s-v-l23-03"></a>
 ### Soluzione V-L23-03
 
 Il PC **non ha ricevuto risposta dal DHCP** e si è dato un indirizzo link-local IPv4. Primi controlli: **il collegamento** (cavo inserito, spie della porta accese, o Wi-Fi connesso alla rete giusta) e **il server DHCP** (gli altri client hanno un indirizzo? Il modem-router è acceso?). Poi `ipconfig /renew`.
 
-<a id="S-V-L23-04"></a>
+<a id="s-v-l23-04"></a>
 ### Soluzione V-L23-04
 
 **Ordine corretto: C, E, A, D, B.**
 
-<a id="S-V-L23-05"></a>
+<a id="s-v-l23-05"></a>
 ### Soluzione V-L23-05
 
 **Falso.** Il DNS può stare ovunque: nella rete locale (il modem-router), presso il provider o su Internet (`1.1.1.1`, `8.8.8.8`). Deve solo essere **raggiungibile**. A stare nella rete del client dev'essere il **gateway**.
 
-<a id="S-V-L23-06"></a>
+<a id="s-v-l23-06"></a>
 ### Soluzione V-L23-06
 
 **1–c, 2–a, 3–b, 4–d.**
 
-<a id="S-V-L23-07"></a>
+<a id="s-v-l23-07"></a>
 ### Soluzione V-L23-07
 
 Perché il server DHCP non sa degli indirizzi scritti a mano: se l'indirizzo della stampante sta nel suo intervallo, prima o poi lo assegnerà anche a un altro dispositivo, e nascerà un **conflitto** (il caso della segretaria). Fuori dall'intervallo il problema non si pone; con una **prenotazione** il server stesso tiene quell'indirizzo per quel MAC, e la configurazione resta in un solo posto.
 
-<a id="S-V-L23-08"></a>
+<a id="s-v-l23-08"></a>
 ### Soluzione V-L23-08
 
 **Risposta corretta: B.**
@@ -594,14 +594,14 @@ Perché il server DHCP non sa degli indirizzi scritti a mano: se l'indirizzo del
 - **C.** È una riga TCP, con uno stato: UDP non ha stato.
 - **D.** `ESTABLISHED` vuol dire aperta.
 
-Rileggi [22.2 in L22](L22_tcp_udp.md#L22_2).
+Rileggi [22.2 in L22](L22_tcp_udp.md#l22_2).
 
-<a id="S-V-L23-09"></a>
+<a id="s-v-l23-09"></a>
 ### Soluzione V-L23-09
 
-Chiede il MAC della **multifunzione, `192.168.1.230`**. Prima, con la maschera `/25`, il Mac considerava la multifunzione **remota** e faceva ARP solo per il **gateway** (che aveva già in tabella). Ora la multifunzione è **locale**, e il Mac deve scoprirne il MAC. Rileggi [20.4 in L20](L20_arp.md#L20_4).
+Chiede il MAC della **multifunzione, `192.168.1.230`**. Prima, con la maschera `/25`, il Mac considerava la multifunzione **remota** e faceva ARP solo per il **gateway** (che aveva già in tabella). Ora la multifunzione è **locale**, e il Mac deve scoprirne il MAC. Rileggi [20.4 in L20](L20_arp.md#l20_4).
 
-<a id="S-V-L23-10"></a>
+<a id="s-v-l23-10"></a>
 ### Soluzione V-L23-10
 
 **Risposta corretta: A.**
@@ -611,11 +611,11 @@ Chiede il MAC della **multifunzione, `192.168.1.230`**. Prima, con la maschera `
 - **C.** Un MAC duplicato non toglie gli annunci del router.
 - **D.** Il link-local da solo basta solo per parlare con i vicini.
 
-Rileggi [19.4 in L19](L19_ipv6_prefissi.md#L19_4).
+Rileggi [19.4 in L19](L19_ipv6_prefissi.md#l19_4).
 
 ---
 
-<a id="L23_K"></a>
+<a id="l23_k"></a>
 ## 23.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -633,7 +633,7 @@ Rileggi [19.4 in L19](L19_ipv6_prefissi.md#L19_4).
 
 ---
 
-<a id="L23_F"></a>
+<a id="l23_f"></a>
 ## Fonti della lezione
 
 - Microsoft, documentazione di `ipconfig`, `route` e `Get-NetIPConfiguration`; *Essential Network Settings and Tasks in Windows* (Windows 10 e 11, in inglese).

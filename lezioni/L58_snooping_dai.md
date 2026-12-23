@@ -1,4 +1,4 @@
-<a id="L58"></a>
+<a id="l58"></a>
 # Lezione 58 · DHCP snooping, DAI e RA guard
 
 *Parte VIII · Difendere la rete*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore, laboratorio compreso. La pausa naturale è dopo il paragrafo 58.5. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio 58.8. |
-| **Prima di questa lezione** | [L43 DHCPv4](L43_dhcpv4.md#L43_3) (i quattro messaggi, il lease), [L20 ARP](L20_arp.md) (richieste, risposte, ARP spoofing) e [L19 IPv6: prefissi e assegnazione](L19_ipv6_prefissi.md) (SLAAC e annunci del router). |
+| **Prima di questa lezione** | [L43 DHCPv4](L43_dhcpv4.md#l43_3) (i quattro messaggi, il lease), [L20 ARP](L20_arp.md) (richieste, risposte, ARP spoofing) e [L19 IPv6: prefissi e assegnazione](L19_ipv6_prefissi.md) (SLAAC e annunci del router). |
 | **Esame CCNA v2.0** | 4.7.a, b, d: le difese di livello 2 contro server DHCP abusivi (DHCP snooping), ARP falsi (Dynamic ARP Inspection) e annunci IPv6 falsi (RA guard). |
 
 **Alla fine di questa lezione saprai:**
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L58_1"></a>
+<a id="l58_1"></a>
 ## 58.1 Il problema di oggi: il server DHCP abusivo
 
 Un caso inventato. L'**Agenzia assicurativa Bassi** ha venti postazioni sulla VLAN 10, rete `10.10.10.0/24`, gateway `10.10.10.1`. Gli indirizzi li distribuisce un server DHCP, `10.10.10.5`.
@@ -40,10 +40,10 @@ Venerdì mattina metà dell'agenzia non lavora: il programma delle polizze non s
 
 Nessuno ha mai configurato una rete `192.168.0.0/24` in agenzia.
 
-<a id="L58_P"></a>
+<a id="l58_p"></a>
 ### Prova a indovinare
 
-<a id="P-L58-01"></a>
+<a id="p-l58-01"></a>
 **Prova a indovinare · P-L58-01** · *previsione*
 
 Perché solo **metà** dei PC ha ricevuto l'indirizzo sbagliato?
@@ -53,7 +53,7 @@ Perché solo **metà** dei PC ha ricevuto l'indirizzo sbagliato?
 - **C.** Perché il router di casa serve solo i client Wi-Fi.
 - **D.** Perché lo switch divide le richieste a metà fra i due server.
 
-<a id="P-L58-02"></a>
+<a id="p-l58-02"></a>
 **Prova a indovinare · P-L58-02** · *previsione*
 
 Il DHCP snooping divide le porte in fidate e non fidate, e sulle non fidate scarta le risposte dei server DHCP. Quando lo attivi, tutte le porte partono **non fidate**. Che cosa succede se ti dimentichi di indicare la porta del server vero?
@@ -65,10 +65,10 @@ Il DHCP snooping divide le porte in fidate e non fidate, e sulle non fidate scar
 
 Le risposte arriveranno nei paragrafi 58.2 e 58.3.
 
-<a id="L58_R"></a>
+<a id="l58_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L58-01"></a>
+<a id="r-l58-01"></a>
 **Controllo lampo · R-L58-01**
 
 Elenca i quattro messaggi DHCP di un client nuovo. Quali manda il **client** e quali il **server**?
@@ -76,11 +76,11 @@ Elenca i quattro messaggi DHCP di un client nuovo. Quali manda il **client** e q
 <details>
 <summary>Riscontro</summary>
 
-**Discover** (client), **Offer** (server), **Request** (client), **Ack** (server). Rileggi [43.3 in L43](L43_dhcpv4.md#L43_3).
+**Discover** (client), **Offer** (server), **Request** (client), **Ack** (server). Rileggi [43.3 in L43](L43_dhcpv4.md#l43_3).
 
 </details>
 
-<a id="R-L58-02"></a>
+<a id="r-l58-02"></a>
 **Controllo lampo · R-L58-02**
 
 Come fa l'ARP spoofing a ingannare un PC?
@@ -88,11 +88,11 @@ Come fa l'ARP spoofing a ingannare un PC?
 <details>
 <summary>Riscontro</summary>
 
-Un dispositivo manda messaggi ARP falsi: «l'IP del gateway è al **mio** MAC». Il PC aggiorna la tabella ARP e consegna a lui i frame destinati al gateway. Rileggi [20.6 in L20](L20_arp.md#L20_6).
+Un dispositivo manda messaggi ARP falsi: «l'IP del gateway è al **mio** MAC». Il PC aggiorna la tabella ARP e consegna a lui i frame destinati al gateway. Rileggi [20.6 in L20](L20_arp.md#l20_6).
 
 </details>
 
-<a id="R-L58-03"></a>
+<a id="r-l58-03"></a>
 **Controllo lampo · R-L58-03**
 
 In una rete IPv6 con SLAAC, da chi un PC impara il prefisso e il gateway?
@@ -100,13 +100,13 @@ In una rete IPv6 con SLAAC, da chi un PC impara il prefisso e il gateway?
 <details>
 <summary>Riscontro</summary>
 
-Dagli **annunci del router** (*Router Advertisement*, RA), mandati in multicast a `ff02::1`. Il gateway è il link-local di chi ha mandato l'annuncio. Rileggi [19.4 in L19](L19_ipv6_prefissi.md#L19_4).
+Dagli **annunci del router** (*Router Advertisement*, RA), mandati in multicast a `ff02::1`. Il gateway è il link-local di chi ha mandato l'annuncio. Rileggi [19.4 in L19](L19_ipv6_prefissi.md#l19_4).
 
 </details>
 
 ---
 
-<a id="L58_2"></a>
+<a id="l58_2"></a>
 ## 58.2 Un protocollo che si fida di tutti
 
 Il DHCP è nato in un'epoca di fiducia. Il client grida «qualcuno mi dà un indirizzo?» in broadcast, e **chiunque** può rispondere. Non c'è nessuna prova d'identità: un'Offer è un'Offer.
@@ -115,11 +115,11 @@ Un router Wi-Fi di casa ha acceso, di fabbrica, un server DHCP sulle sue porte L
 
 Ecco la risposta a **P-L58-01**: è la **B**. I due server rispondono entrambi, e il client di solito sceglie l'offerta che arriva **per prima**. Chi ha dovuto chiedere un indirizzo nuovo, per esempio perché ha acceso il PC con il lease ormai scaduto, e ha ricevuto per prima l'offerta sbagliata è finito nella rete del router di casa. Chi aveva ancora un lease valido ha rinnovato in unicast con il server vero, e non si è accorto di niente. Il server vero non aveva finito gli indirizzi (**A**): quelli finiti non spiegano un `192.168.0.104`. Il router di casa serve chiunque sia collegato al suo lato LAN, via cavo o via radio (**C**). E lo switch non sa che cosa sia una «richiesta DHCP» (**D**): inonda il broadcast su tutte le porte della VLAN (L12). Per ora.
 
-Qui il danno è un disservizio: le vittime hanno il gateway sbagliato e non raggiungono i servizi dell'agenzia. Un server DHCP abusivo **malintenzionato** (*rogue DHCP server*) farebbe di peggio: darebbe indirizzi della rete giusta, ma con **sé stesso** come gateway o come DNS. Tutto sembrerebbe funzionare, e il traffico passerebbe da lui: è un uomo nel mezzo ([53.5 in L53](L53_sicurezza_concetti.md#L53_5)).
+Qui il danno è un disservizio: le vittime hanno il gateway sbagliato e non raggiungono i servizi dell'agenzia. Un server DHCP abusivo **malintenzionato** (*rogue DHCP server*) farebbe di peggio: darebbe indirizzi della rete giusta, ma con **sé stesso** come gateway o come DNS. Tutto sembrerebbe funzionare, e il traffico passerebbe da lui: è un uomo nel mezzo ([53.5 in L53](L53_sicurezza_concetti.md#l53_5)).
 
 C'è anche l'attacco opposto, l'**esaurimento degli indirizzi** (*DHCP starvation*): un programma chiede centinaia di indirizzi con MAC inventati, finché il server vero non ne ha più. Spesso è il primo passo per lasciare campo libero al server abusivo.
 
-<a id="Q-L58-01"></a>
+<a id="q-l58-01"></a>
 **Ferma e prova · Q-L58-01** · *scelta singola*
 
 Stai sul PC con l'indirizzo `192.168.0.104`. Quale riga di `ipconfig /all` ti porta più direttamente al colpevole?
@@ -143,7 +143,7 @@ Stai sul PC con l'indirizzo `192.168.0.104`. Quale riga di `ipconfig /all` ti po
 
 ---
 
-<a id="L58_3"></a>
+<a id="l58_3"></a>
 ## 58.3 DHCP snooping: porte fidate e non fidate
 
 Lo switch è nella posizione ideale per rimediare: ogni messaggio passa da lui, e lui sa **da quale porta** è entrato. Un server DHCP sta in un posto preciso; da tutte le altre porte le risposte di un server non dovrebbero arrivare **mai**.
@@ -153,7 +153,7 @@ Lo switch è nella posizione ideale per rimediare: ogni messaggio passa da lui, 
 - **fidate** (*trusted*): da qui possono arrivare i messaggi di un server. Sono le porte verso il server DHCP e verso gli **altri apparati di rete** che portano a lui;
 - **non fidate** (*untrusted*): tutte le altre. Da qui si accettano solo i messaggi dei **client**.
 
-<a id="T-L58-01"></a>
+<a id="t-l58-01"></a>
 **Tabella 58.1 · T-L58-01** · che cosa controlla lo switch in ingresso
 
 | Messaggio | Da porta fidata | Da porta non fidata |
@@ -164,14 +164,14 @@ Lo switch è nella posizione ideale per rimediare: ogni messaggio passa da lui, 
 
 Una conseguenza comoda: con lo snooping attivo, il router di casa su una porta non fidata non **riceve** nemmeno i Discover degli altri client.
 
-<a id="F-L58-01"></a>
+<a id="f-l58-01"></a>
 **Figura 58.1**
 
 ![Uno switch con DHCP snooping. Le risposte del server DHCP vero entrano da una porta fidata e raggiungono il PC; le risposte di un router domestico collegato a una porta non fidata vengono scartate. Dopo l'Ack lo switch registra MAC, indirizzo IP, VLAN e porta del PC.](../figure/L58/F-L58-01.svg)
 
 DHCP snooping: l'Offer del server vero entra da una porta fidata e passa; quella del router di casa entra da una porta non fidata e viene scartata.
 
-<a id="ES-L58-01"></a>
+<a id="es-l58-01"></a>
 **Esempio svolto · ES-L58-01** · lo switch dell'agenzia
 
 Su `SW-BASSI`, un Catalyst con IOS XE, il server DHCP è sulla `Gi1/0/23`.
@@ -228,7 +228,7 @@ E quando il router di casa ci riprova, nel log dello switch:
 
 > **Errore tipico · Acceso, ma su nessuna VLAN.** `show ip dhcp snooping` dice *enabled*, ma l'elenco delle VLAN è vuoto: manca `ip dhcp snooping vlan …`. Lo switch non controlla niente.
 
-<a id="Q-L58-02"></a>
+<a id="q-l58-02"></a>
 **Ferma e prova · Q-L58-02** · *scelta singola*
 
 Due switch, `SW-A` e `SW-B`, sono uniti da un trunk. Il server DHCP è collegato a `SW-A`. Su tutti e due è attivo lo snooping. Quale porta deve essere fidata **su `SW-B`** perché i suoi PC ricevano un indirizzo?
@@ -252,7 +252,7 @@ Due switch, `SW-A` e `SW-B`, sono uniti da un trunk. Il server DHCP è collegato
 
 ---
 
-<a id="L58_4"></a>
+<a id="l58_4"></a>
 ## 58.4 Il registro dei binding
 
 Mentre controlla, lo switch prende appunti. A ogni Ack che consegna a un client su una porta non fidata scrive una riga nel **database dei binding** (*DHCP snooping binding database*; *binding* = «legame»):
@@ -279,7 +279,7 @@ Attento a tre cose:
 
 > **All'esame.** Non confondere i due elenchi. `show ip dhcp binding` si usa sul **server** DHCP (L43) e dice che cosa è stato prestato. `show ip dhcp snooping binding` si usa sullo **switch** e aggiunge **VLAN e porta**.
 
-<a id="Q-L58-03"></a>
+<a id="q-l58-03"></a>
 **Ferma e prova · Q-L58-03** · *vero o falso, con motivazione*
 
 «La stampante dell'agenzia, con indirizzo fisso `10.10.10.31`, deve comparire in `show ip dhcp snooping binding`; se manca, lo snooping è configurato male.»
@@ -293,14 +293,14 @@ Attento a tre cose:
 
 ---
 
-<a id="L58_5"></a>
+<a id="l58_5"></a>
 ## 58.5 All'officina: l'opzione 82 e la mattina senza indirizzi
 
 È il terzo passo del piano di Marta (L53): le difese contro i falsi server. All'officina il server DHCP è `R1-OFFICINA` (L43), collegato a `SW1-UFFICIO` sulla Fa0/24. Su SW1 rendi fidate:
 
 - **Fa0/24**, verso R1;
 - **Port-channel1** e **Fa0/23**, verso gli altri due switch: anche loro faranno snooping, quindi i messaggi che arrivano di lì sono già stati controllati. Il comando si scrive sul **Port-channel1**, non sulle due porte che lo compongono (L32);
-- **Fa0/21**, verso il controller Wi-Fi ([50.6](L50_architetture_wireless.md#L50_6)): alcuni controller fanno da relay fra i client radio e il server DHCP (i vecchi AireOS lo fanno di fabbrica, i Catalyst 9800 solo se li configuri così). Lo switch scarta i messaggi con un relay già scritto dentro, se arrivano da una porta non fidata: con la porta fidata funzionano tutti e due i casi.
+- **Fa0/21**, verso il controller Wi-Fi ([50.6](L50_architetture_wireless.md#l50_6)): alcuni controller fanno da relay fra i client radio e il server DHCP (i vecchi AireOS lo fanno di fabbrica, i Catalyst 9800 solo se li configuri così). Lo switch scarta i messaggi con un relay già scritto dentro, se arrivano da una porta non fidata: con la porta fidata funzionano tutti e due i casi.
 
 ```
 SW1-UFFICIO(config)# ip dhcp snooping
@@ -324,7 +324,7 @@ DHCPD: inconsistent relay information.
 DHCPD: relay information option exists, but giaddr is zero.
 ```
 
-<a id="T-L58-02"></a>
+<a id="t-l58-02"></a>
 **Tabella 58.2 · T-L58-02** · due rimedi per l'opzione 82
 
 | Dove | Comando | Quando sceglierlo |
@@ -340,7 +340,7 @@ SW1-UFFICIO(config)# no ip dhcp snooping information option
 
 Un `ipconfig /renew`, e il portatile riceve il suo indirizzo. Altri server DHCP ignorano l'etichetta e rispondono lo stesso: per questo all'agenzia Bassi, con un altro tipo di server, il problema non si è visto.
 
-<a id="CG-L58-01"></a>
+<a id="cg-l58-01"></a>
 **Caso guidato · CG-L58-01** · tre segnalazioni, tre cause
 
 Completa. In tutti i casi lo snooping è stato appena attivato.
@@ -362,17 +362,17 @@ Completa. In tutti i casi lo snooping è stato appena attivato.
 
 ---
 
-<a id="L58_6"></a>
+<a id="l58_6"></a>
 ## 58.6 DAI: il registro smaschera gli ARP falsi
 
-In [20.6](L20_arp.md#L20_6) ti avevamo fatto una promessa. Ricordi l'**ARP spoofing**? Un dispositivo nella VLAN manda a tutti risposte ARP false: «`192.168.10.161`, il gateway, è al mio MAC». Anche ARP si fida di tutti: i PC aggiornano la tabella e mandano **a lui** il traffico per Internet. Lui lo legge, lo inoltra al gateway vero, e nessuno si accorge di niente.
+In [20.6](L20_arp.md#l20_6) ti avevamo fatto una promessa. Ricordi l'**ARP spoofing**? Un dispositivo nella VLAN manda a tutti risposte ARP false: «`192.168.10.161`, il gateway, è al mio MAC». Anche ARP si fida di tutti: i PC aggiornano la tabella e mandano **a lui** il traffico per Internet. Lui lo legge, lo inoltra al gateway vero, e nessuno si accorge di niente.
 
 Adesso, però, lo switch ha un registro che dice chi ha quale indirizzo. La **Dynamic ARP Inspection** (**DAI**) lo usa così: ferma ogni messaggio ARP che entra da una porta non fidata e confronta la coppia «IP del mittente, MAC del mittente» (T-L20-01) con il registro dei binding.
 
 - La coppia c'è, sulla porta giusta: l'ARP passa.
 - La coppia non c'è: l'ARP è **scartato**, e nel log compare una riga.
 
-<a id="F-L58-02"></a>
+<a id="f-l58-02"></a>
 **Figura 58.2**
 
 ![Lo switch confronta i messaggi ARP con il registro dei binding. L'ARP del PC di Marta corrisponde a una riga e passa; l'ARP di un PC che dichiara di avere l'indirizzo del gateway non corrisponde a nessuna riga e viene scartato. Gli ARP del router arrivano da una porta fidata e non vengono controllati.](../figure/L58/F-L58-02.svg)
@@ -400,7 +400,7 @@ Sulle porte non fidate la DAI applica da sola un limite di **15 messaggi ARP al 
 
 **I dispositivi con indirizzo fisso.** Attiva la DAI così com'è, e dopo pochi minuti i PC non trovano più il **server del gestionale** `.170` né la **stampante** `.171`. Hanno indirizzi fissi: nel registro non ci sono, e i loro ARP, **veri**, vengono scartati. La soluzione è un'**ACL ARP**: un elenco scritto a mano delle coppie IP–MAC ammesse. (In Packet Tracer `arp access-list` e `ip arp inspection filter` non ci sono: qui lavori sul testo, e in A-L58-03 su carta.)
 
-<a id="ES-L58-02"></a>
+<a id="es-l58-02"></a>
 **Esempio svolto · ES-L58-02** · i due indirizzi fissi dell'ufficio
 
 ```
@@ -458,7 +458,7 @@ SW1-UFFICIO# show ip arp inspection statistics vlan 10
 
 > **Sotto il cofano · Controlli in più.** `ip arp inspection validate src-mac dst-mac ip` aggiunge tre verifiche: il MAC di origine del frame deve coincidere con il MAC del mittente scritto nell'ARP; nelle risposte, quello di destinazione con il MAC del destinatario; e gli IP devono essere sensati (non `0.0.0.0`, broadcast o multicast). Sono spente per impostazione predefinita, e vanno scritte tutte nello **stesso** comando: un secondo comando sostituisce il primo.
 
-<a id="Q-L58-04"></a>
+<a id="q-l58-04"></a>
 **Ferma e prova · Q-L58-04** · *scelta singola*
 
 Con la DAI attiva sulla VLAN 10, un nuovo scanner con indirizzo fisso `192.168.10.172` non è raggiungibile. Nel log: `DHCP_SNOOPING_DENY … 192.168.10.172 …`. Qual è il rimedio più corretto?
@@ -482,7 +482,7 @@ Con la DAI attiva sulla VLAN 10, un nuovo scanner con indirizzo fisso `192.168.1
 
 ---
 
-<a id="L58_7"></a>
+<a id="l58_7"></a>
 ## 58.7 RA guard: lo stesso inganno, in IPv6
 
 In IPv6 il gateway non lo dà il DHCP: lo annuncia il router con i **Router Advertisement** (L19). E, come hai ormai capito, anche qui **chiunque** può annunciarsi. Un dispositivo che manda RA falsi (*rogue RA*) diventa il gateway IPv6 di tutta la VLAN; e poiché i sistemi moderni preferiscono spesso IPv6, può attirare traffico anche in reti dove nessuno ha mai configurato IPv6. Anche qui la causa più comune non è un attacco: è un router di casa, o un PC che condivide la connessione.
@@ -510,7 +510,7 @@ Usiamo i nomi di porta di Packet Tracer come nel resto del libro, ma attenzione:
 
 > **Nel mondo reale · Le altre difese IPv6.** La RA guard fa parte di una famiglia, la *First Hop Security* («sicurezza del primo salto»). La *DHCPv6 guard* fa per DHCPv6 ciò che lo snooping fa per DHCPv4; l'ispezione del Neighbor Discovery fa per NS e NA (L21) ciò che la DAI fa per ARP. La RA guard di base non è perfetta: un attaccante esperto può provare a nasconderle gli annunci spezzandoli in frammenti (RFC 7113).
 
-<a id="T-L58-03"></a>
+<a id="t-l58-03"></a>
 **Tabella 58.3 · T-L58-03** · tre difese, una sola idea
 
 | | DHCP snooping | DAI | RA guard |
@@ -521,7 +521,7 @@ Usiamo i nomi di porta di Packet Tracer come nel resto del libro, ma attenzione:
 | Di partenza le porte sono | non fidate | non fidate | `host`, se attacchi una policy senza indicare il ruolo |
 | Dipende da | — | DHCP snooping (o ACL ARP) | — |
 
-<a id="Q-L58-05"></a>
+<a id="q-l58-05"></a>
 **Ferma e prova · Q-L58-05** · *abbinamento*
 
 Abbina il sintomo alla difesa che l'avrebbe impedito.
@@ -541,10 +541,10 @@ Abbina il sintomo alla difesa che l'avrebbe impedito.
 
 ---
 
-<a id="L58_8"></a>
+<a id="l58_8"></a>
 ## 58.8 Laboratorio: il server abusivo in trappola
 
-<a id="A-L58-01"></a>
+<a id="a-l58-01"></a>
 **Attività · A-L58-01** · DHCP snooping in Packet Tracer
 
 Usa il file `L58_snooping.pkt`. Se non ce l'hai, costruisci: un router **ISR4331** (`R1-OFFICINA`), `G0/0/1` con `192.168.10.161/27`; uno switch **2960-24TT** (`SW1-UFFICIO`), router sulla Fa0/24; due PC in DHCP sulle Fa0/1 e Fa0/2; un **Server-PT** «Abusivo» sulla Fa0/10. Tutte le porte sono di accesso nella VLAN 10. Per semplicità non ci sono trunk, HSRP né altri switch.
@@ -578,7 +578,7 @@ R1-OFFICINA(dhcp-config)# default-router 192.168.10.161
 
 </details>
 
-<a id="A-L58-02"></a>
+<a id="a-l58-02"></a>
 **Attività · A-L58-02** · variante senza istruzioni: il secondo switch
 
 Aggiungi `SW2-MAGAZZINO` (2960-24TT), collegato a SW1 fra le porte Gi0/1 (di accesso nella VLAN 10 ai due capi), con un PC in DHCP sulla Fa0/2, nella VLAN 10. Sposta l'Abusivo su SW2, Fa0/10. Fai in modo che il PC di SW2 riceva sempre l'indirizzo da R1 e che l'Abusivo non inganni nessuno, né su SW1 né su SW2.
@@ -596,7 +596,7 @@ Non stupirti se un PC con l'indirizzo scritto a mano comunica lo stesso: Packet 
 
 </details>
 
-<a id="A-L58-03"></a>
+<a id="a-l58-03"></a>
 **Attività · A-L58-03** · su carta: fai tu la DAI
 
 Lo switch sei tu. Su `SW1-UFFICIO` la DAI è attiva nella VLAN 10; sono fidate solo la Gi0/1 e la Fa0/24, dove c'è R1. Hai due elenchi.
@@ -634,7 +634,7 @@ Arrivano sei messaggi ARP. Per ciascuno decidi: **passa** o **scartato**? E qual
 
 </details>
 
-<a id="CT-L58-01"></a>
+<a id="ct-l58-01"></a>
 **Caso tuo · CT-L58-01** · le porte di SW2-MAGAZZINO
 
 Lo switch vero del magazzino, `SW2-MAGAZZINO`, usa queste porte: Fa0/1 etichettatrice (VLAN 20, indirizzo fisso `192.168.10.201`, MAC d'esempio `0080.92c4.2201`); Fa0/2 PC del magazzino (VLAN 20, DHCP); Fa0/4 disco di rete delle copie serali (VLAN 10, indirizzo fisso `192.168.10.173`, MAC d'esempio `0011.32d0.0173`); Fa0/21 AP2 (VLAN 99); Fa0/23 trunk verso SW3; Fa0/24 trunk verso `R2-OFFICINA`, che ha indirizzi fissi in ogni VLAN e **non** è server DHCP; Port-channel1 verso SW1. Vuoi snooping e DAI sulle VLAN 10 e 20. Per ciascuna porta decidi: fidata per lo snooping? Fidata per la DAI? Poi scrivi l'ACL ARP.
@@ -666,10 +666,10 @@ Il punto da non sbagliare è la Fa0/24: le due fiducie rispondono a domande dive
 
 ---
 
-<a id="L58_9"></a>
+<a id="l58_9"></a>
 ## 58.9 Spiegalo con parole tue
 
-<a id="E-L58-01"></a>
+<a id="e-l58-01"></a>
 **Spiegalo con parole tue · E-L58-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, perché un router Wi-Fi portato da casa può fermare mezzo ufficio, e come fa lo switch a impedirlo. Usa le parole risposta, porta fidata e registro.
@@ -689,7 +689,7 @@ Spiega a Marta, in 5–7 righe, perché un router Wi-Fi portato da casa può fer
 
 ---
 
-<a id="L58_R2"></a>
+<a id="l58_r2"></a>
 ## Riepilogo
 
 - **Server DHCP abusivo:** i client accettano di solito la prima Offer. Il risultato è un gateway sbagliato o, nel caso peggiore, un uomo nel mezzo.
@@ -702,12 +702,12 @@ Spiega a Marta, in 5–7 righe, perché un router Wi-Fi portato da casa può fer
 
 ---
 
-<a id="L58_V"></a>
+<a id="l58_v"></a>
 ## 58.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L43, L20, L21 e L57. Annota la sicurezza, poi controlla nel paragrafo 58.11.
 
-<a id="V-L58-01"></a>
+<a id="v-l58-01"></a>
 ### V-L58-01 · scelta singola
 
 Quale messaggio DHCP viene scartato se arriva da una porta non fidata?
@@ -717,7 +717,7 @@ Quale messaggio DHCP viene scartato se arriva da una porta non fidata?
 - **C.** Offer
 - **D.** Inform
 
-<a id="V-L58-02"></a>
+<a id="v-l58-02"></a>
 ### V-L58-02 · trova l'errore
 
 ```
@@ -730,7 +730,7 @@ interface GigabitEthernet1/0/24
 
 Un server abusivo sulla `Gi1/0/8`, VLAN 20, continua a distribuire indirizzi. Che cosa manca?
 
-<a id="V-L58-03"></a>
+<a id="v-l58-03"></a>
 ### V-L58-03 · scelta multipla
 
 Quali informazioni contiene una riga di `show ip dhcp snooping binding`? Seleziona tutte le risposte corrette.
@@ -741,7 +741,7 @@ Quali informazioni contiene una riga di `show ip dhcp snooping binding`? Selezio
 - **D.** La VLAN.
 - **E.** Il nome del computer.
 
-<a id="V-L58-04"></a>
+<a id="v-l58-04"></a>
 ### V-L58-04 · scelta singola
 
 Dopo aver attivato lo snooping, con le porte fidate corrette, nessun client riceve più indirizzi dal server DHCP, che è un router IOS nella **stessa VLAN** dei client. Quale comando sugli switch risolve?
@@ -751,7 +751,7 @@ Dopo aver attivato lo snooping, con le porte fidate corrette, nessun client rice
 - **C.** `ip arp inspection trust`
 - **D.** `ip helper-address 255.255.255.255`
 
-<a id="V-L58-05"></a>
+<a id="v-l58-05"></a>
 ### V-L58-05 · riordino
 
 Metti in ordine i passi per attivare la DAI in una rete in funzione, senza fermare nessuno.
@@ -762,7 +762,7 @@ Metti in ordine i passi per attivare la DAI in una rete in funzione, senza ferma
 - **D.** Aspetti che i client rinnovino il lease.
 - **E.** Scrivi l'ACL ARP per gli indirizzi fissi e rendi fidate per la DAI le porte verso gli apparati di rete.
 
-<a id="V-L58-06"></a>
+<a id="v-l58-06"></a>
 ### V-L58-06 · lettura di un output
 
 ```
@@ -771,12 +771,12 @@ Metti in ordine i passi per attivare la DAI in una rete in funzione, senza ferma
 
 `0080.92c4.2201` è davvero il MAC dell'etichettatrice, che ha l'indirizzo fisso `192.168.10.201`. È un attacco? Che cosa fai?
 
-<a id="V-L58-07"></a>
+<a id="v-l58-07"></a>
 ### V-L58-07 · vero o falso, con motivazione
 
 «Se una porta è fidata per il DHCP snooping, la DAI la considera fidata automaticamente.»
 
-<a id="V-L58-08"></a>
+<a id="v-l58-08"></a>
 ### V-L58-08 · scelta singola
 
 Una policy RA guard con `device-role host` è attaccata alla porta di un PC. Che cosa fa lo switch?
@@ -786,7 +786,7 @@ Una policy RA guard con `device-role host` è attaccata alla porta di un PC. Che
 - **C.** Scarta i Router Solicitation del PC.
 - **D.** Impedisce al PC di usare IPv6.
 
-<a id="V-L58-09"></a>
+<a id="v-l58-09"></a>
 ### V-L58-09 · ripasso L43 · scelta singola
 
 Un server DHCP sta in un'altra rete rispetto ai client. Che cosa mette il relay nel campo giaddr?
@@ -796,7 +796,7 @@ Un server DHCP sta in un'altra rete rispetto ai client. Che cosa mette il relay 
 - **C.** `0.0.0.0`.
 - **D.** Il MAC del client.
 
-<a id="V-L58-10"></a>
+<a id="v-l58-10"></a>
 ### V-L58-10 · ripasso L20 · scelta singola
 
 Quale campo di una risposta ARP falsifica chi vuole fingersi il gateway?
@@ -806,7 +806,7 @@ Quale campo di una risposta ARP falsifica chi vuole fingersi il gateway?
 - **C.** L'IP del destinatario: scrive quello del gateway.
 - **D.** Il tipo del frame: usa `0x0800`.
 
-<a id="V-L58-11"></a>
+<a id="v-l58-11"></a>
 ### V-L58-11 · ripasso L21 · scelta singola
 
 In IPv6, quale messaggio svolge il compito della **risposta ARP**?
@@ -816,17 +816,17 @@ In IPv6, quale messaggio svolge il compito della **risposta ARP**?
 - **C.** Neighbor Advertisement
 - **D.** Router Solicitation
 
-<a id="V-L58-12"></a>
+<a id="v-l58-12"></a>
 ### V-L58-12 · ripasso L57 · scenario
 
 Un router Wi-Fi di casa viene collegato a una presa con la port security: massimo 1 MAC, sticky, il MAC del PC fisso già imparato, violazione `restrict`. Il router di casa può ingannare i PC dell'ufficio con il suo DHCP? In che cosa le due difese sono diverse?
 
 ---
 
-<a id="L58_S"></a>
+<a id="l58_s"></a>
 ## 58.11 Soluzioni ragionate
 
-<a id="S-V-L58-01"></a>
+<a id="s-v-l58-01"></a>
 ### Soluzione V-L58-01
 
 **Risposta corretta: C.**
@@ -836,14 +836,14 @@ Un router Wi-Fi di casa viene collegato a una presa con la port security: massim
 - **C.** Corretta: l'Offer la manda un **server**, che non deve stare dietro una porta non fidata. Vale anche per Ack e NAK.
 - **D.** L'Inform è di un client che chiede solo parametri aggiuntivi.
 
-Rileggi [58.3](#L58_3).
+Rileggi [58.3](#l58_3).
 
-<a id="S-V-L58-02"></a>
+<a id="s-v-l58-02"></a>
 ### Soluzione V-L58-02
 
 Manca **`ip dhcp snooping vlan 20`**. Il comando globale accende la funzione, ma senza un elenco di VLAN lo switch non controlla niente. La porta fidata è giusta.
 
-<a id="S-V-L58-03"></a>
+<a id="s-v-l58-03"></a>
 ### Soluzione V-L58-03
 
 **Risposte corrette: A, C, D.**
@@ -854,9 +854,9 @@ Manca **`ip dhcp snooping vlan 20`**. Il comando globale accende la funzione, ma
 - **D.** Corretta.
 - **E.** Il nome non c'è. Le altre colonne sono IP, durata residua del lease e tipo.
 
-Rileggi [58.4](#L58_4).
+Rileggi [58.4](#l58_4).
 
-<a id="S-V-L58-04"></a>
+<a id="s-v-l58-04"></a>
 ### Soluzione V-L58-04
 
 **Risposta corretta: B.**
@@ -866,24 +866,24 @@ Rileggi [58.4](#L58_4).
 - **C.** Riguarda gli ARP, non il DHCP.
 - **D.** Non è un comando sensato qui: il server è nella stessa rete, il relay non serve.
 
-Rileggi [58.5](#L58_5).
+Rileggi [58.5](#l58_5).
 
-<a id="S-V-L58-05"></a>
+<a id="s-v-l58-05"></a>
 ### Soluzione V-L58-05
 
 **Ordine corretto: C, D, B, E, A.** La DAI si accende per ultima, quando registro, ACL ARP e fiducia sono pronti. Accesa prima, scarterebbe gli ARP veri di chi non è ancora nel registro.
 
-<a id="S-V-L58-06"></a>
+<a id="s-v-l58-06"></a>
 ### Soluzione V-L58-06
 
-**Non è un attacco**: IP e MAC sono proprio quelli dell'etichettatrice, che sta chiedendo il MAC del gateway (`.193`). È un falso allarme con due spiegazioni possibili: manca la riga nell'ACL ARP, oppure la riga c'è ma l'ACL non è collegata alla VLAN 20. Nota la porta: **Fa0/11**, mentre nel piano l'etichettatrice sta sulla Fa0/1 di SW2: qualcuno l'ha spostata, oppure sei su un altro switch, che non ha quell'ACL. Verifichi dov'è, poi aggiungi `permit ip host 192.168.10.201 mac host 0080.92c4.2201` e `ip arp inspection filter … vlan 20` sullo switch a cui è collegata. Rileggi [58.6](#L58_6).
+**Non è un attacco**: IP e MAC sono proprio quelli dell'etichettatrice, che sta chiedendo il MAC del gateway (`.193`). È un falso allarme con due spiegazioni possibili: manca la riga nell'ACL ARP, oppure la riga c'è ma l'ACL non è collegata alla VLAN 20. Nota la porta: **Fa0/11**, mentre nel piano l'etichettatrice sta sulla Fa0/1 di SW2: qualcuno l'ha spostata, oppure sei su un altro switch, che non ha quell'ACL. Verifichi dov'è, poi aggiungi `permit ip host 192.168.10.201 mac host 0080.92c4.2201` e `ip arp inspection filter … vlan 20` sullo switch a cui è collegata. Rileggi [58.6](#l58_6).
 
-<a id="S-V-L58-07"></a>
+<a id="s-v-l58-07"></a>
 ### Soluzione V-L58-07
 
 **Falso.** Sono due impostazioni indipendenti: `ip dhcp snooping trust` e `ip arp inspection trust`. Una porta può essere fidata per una e non per l'altra, come la Fa0/24 di CT-L58-01.
 
-<a id="S-V-L58-08"></a>
+<a id="s-v-l58-08"></a>
 ### Soluzione V-L58-08
 
 **Risposta corretta: A.**
@@ -893,9 +893,9 @@ Rileggi [58.5](#L58_5).
 - **C.** Il Router Solicitation è la domanda legittima di un host.
 - **D.** Il PC usa IPv6 normalmente; non può solo fingersi un router.
 
-Rileggi [58.7](#L58_7).
+Rileggi [58.7](#l58_7).
 
-<a id="S-V-L58-09"></a>
+<a id="s-v-l58-09"></a>
 ### Soluzione V-L58-09
 
 **Risposta corretta: B.**
@@ -905,9 +905,9 @@ Rileggi [58.7](#L58_7).
 - **C.** È il valore **senza** relay. Per questo l'opzione 82 con giaddr zero insospettisce il server IOS.
 - **D.** Il MAC del client sta in un altro campo.
 
-Rileggi [43.7 in L43](L43_dhcpv4.md#L43_7).
+Rileggi [43.7 in L43](L43_dhcpv4.md#l43_7).
 
-<a id="S-V-L58-10"></a>
+<a id="s-v-l58-10"></a>
 ### Soluzione V-L58-10
 
 **Risposta corretta: A.**
@@ -917,9 +917,9 @@ Rileggi [43.7 in L43](L43_dhcpv4.md#L43_7).
 - **C.** Il destinatario è la vittima.
 - **D.** `0x0800` è IPv4: il frame non sarebbe più letto come ARP.
 
-Rileggi [20.3](L20_arp.md#L20_3) e [20.6 in L20](L20_arp.md#L20_6).
+Rileggi [20.3](L20_arp.md#l20_3) e [20.6 in L20](L20_arp.md#l20_6).
 
-<a id="S-V-L58-11"></a>
+<a id="s-v-l58-11"></a>
 ### Soluzione V-L58-11
 
 **Risposta corretta: C.**
@@ -929,16 +929,16 @@ Rileggi [20.3](L20_arp.md#L20_3) e [20.6 in L20](L20_arp.md#L20_6).
 - **C.** Corretta: «sono io, ecco il mio MAC».
 - **D.** L'RS chiede se ci sono router.
 
-Rileggi [21.6 in L21](L21_icmp_ping_traceroute.md#L21_6).
+Rileggi [21.6 in L21](L21_icmp_ping_traceroute.md#l21_6).
 
-<a id="S-V-L58-12"></a>
+<a id="s-v-l58-12"></a>
 ### Soluzione V-L58-12
 
-**No**, in questo caso: il MAC del router di casa non è quello autorizzato, quindi tutti i suoi frame vengono scartati, Offer comprese, e il contatore delle violazioni sale. Ma è una protezione indiretta: se quel dispositivo avesse il MAC ammesso (o ci fosse ancora un posto libero), la port security lo lascerebbe fare, perché guarda **chi** parla, non **che cosa** dice. Lo snooping guarda il **contenuto**: nessuna Offer da una porta non fidata, qualunque sia il MAC. Per questo si usano insieme. Rileggi [57.4 in L57](L57_port_security.md#L57_4).
+**No**, in questo caso: il MAC del router di casa non è quello autorizzato, quindi tutti i suoi frame vengono scartati, Offer comprese, e il contatore delle violazioni sale. Ma è una protezione indiretta: se quel dispositivo avesse il MAC ammesso (o ci fosse ancora un posto libero), la port security lo lascerebbe fare, perché guarda **chi** parla, non **che cosa** dice. Lo snooping guarda il **contenuto**: nessuna Offer da una porta non fidata, qualunque sia il MAC. Per questo si usano insieme. Rileggi [57.4 in L57](L57_port_security.md#l57_4).
 
 ---
 
-<a id="L58_K"></a>
+<a id="l58_k"></a>
 ## 58.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -956,7 +956,7 @@ Rileggi [21.6 in L21](L21_icmp_ping_traceroute.md#L21_6).
 
 ---
 
-<a id="L58_F"></a>
+<a id="l58_f"></a>
 ## Fonti della lezione
 
 - Cisco, *IP Addressing Services Configuration Guide*, Catalyst 9300, IOS XE 17.12, capitolo *Configuring DHCP* (snooping, opzione 82, database); *Security Configuration Guide*, stessa versione, capitoli *Configuring Dynamic ARP Inspection*, *Configuring IPv6 First Hop Security* (sintassi di `ipv6 nd raguard policy`, `device-role`, predefinito `host`).

@@ -1,4 +1,4 @@
-<a id="L59"></a>
+<a id="l59"></a>
 # Lezione 59 · VPN e IPsec
 
 *Parte VIII · Difendere la rete*
@@ -21,12 +21,12 @@
 
 ---
 
-<a id="L59_1"></a>
+<a id="l59_1"></a>
 ## 59.1 Il problema di oggi: due richieste di Marta
 
 La VPN chiude il piano di sicurezza di Marta. Le richieste sul tavolo sono due.
 
-**La prima** viene da Luca. Ricordi il lunedì in cui la linea con la carrozzeria è diventata rossa sul pannello ([47.1](L47_snmp.md#L47_1))? Finché il provider non ha riparato il collegamento punto-punto, in carrozzeria niente gestionale e niente Internet. Luca: «Basta un guasto a quel cavo e io chiudo».
+**La prima** viene da Luca. Ricordi il lunedì in cui la linea con la carrozzeria è diventata rossa sul pannello ([47.1](L47_snmp.md#l47_1))? Finché il provider non ha riparato il collegamento punto-punto, in carrozzeria niente gestionale e niente Internet. Luca: «Basta un guasto a quel cavo e io chiudo».
 
 **La seconda** è di Marta. «Il venerdì pomeriggio vorrei lavorare da casa. Mi serve il gestionale, come se fossi alla mia scrivania.»
 
@@ -34,10 +34,10 @@ Per Luca il tecnico ha un'idea: una seconda linea per la carrozzeria, una normal
 
 È la domanda giusta.
 
-<a id="L59_P"></a>
+<a id="l59_p"></a>
 ### Prova a indovinare
 
-<a id="P-L59-01"></a>
+<a id="p-l59-01"></a>
 **Prova a indovinare · P-L59-01** · *previsione*
 
 Un pacchetto va dal PC di Luca (`192.168.10.130`) al server del gestionale (`192.168.10.170`) attraverso una VPN fra i due router delle sedi. Un curioso lo intercetta su Internet, a metà strada. Quali indirizzi IP legge?
@@ -47,7 +47,7 @@ Un pacchetto va dal PC di Luca (`192.168.10.130`) al server del gestionale (`192
 - **C.** Nessuno: anche gli indirizzi esterni sono cifrati.
 - **D.** Quello di Luca e quello pubblico dell'officina.
 
-<a id="P-L59-02"></a>
+<a id="p-l59-02"></a>
 **Prova a indovinare · P-L59-02** · *previsione*
 
 I due router devono cifrare con la stessa chiave segreta. Non si sono mai parlati prima, e l'unica strada fra loro è Internet, dove qualcuno ascolta. Come fanno ad avere la stessa chiave?
@@ -59,10 +59,10 @@ I due router devono cifrare con la stessa chiave segreta. Non si sono mai parlat
 
 Le risposte arriveranno nei paragrafi 59.4 e 59.5.
 
-<a id="L59_R"></a>
+<a id="l59_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L59-01"></a>
+<a id="r-l59-01"></a>
 **Controllo lampo · R-L59-01**
 
 Che differenza c'è fra riservatezza e integrità?
@@ -70,11 +70,11 @@ Che differenza c'è fra riservatezza e integrità?
 <details>
 <summary>Riscontro</summary>
 
-**Riservatezza:** chi non ha diritto non può **leggere**. **Integrità:** nessuno può **modificare** senza che ce ne si accorga. Rileggi [53.3 in L53](L53_sicurezza_concetti.md#L53_3).
+**Riservatezza:** chi non ha diritto non può **leggere**. **Integrità:** nessuno può **modificare** senza che ce ne si accorga. Rileggi [53.3 in L53](L53_sicurezza_concetti.md#l53_3).
 
 </details>
 
-<a id="R-L59-02"></a>
+<a id="r-l59-02"></a>
 **Controllo lampo · R-L59-02**
 
 Perché un pacchetto con destinazione `192.168.10.170` non può viaggiare così com'è su Internet?
@@ -82,11 +82,11 @@ Perché un pacchetto con destinazione `192.168.10.170` non può viaggiare così 
 <details>
 <summary>Riscontro</summary>
 
-È un indirizzo **privato** (RFC 1918): i router di Internet non hanno una strada per raggiungerlo. Rileggi [14.3 in L14](L14_indirizzi_speciali.md#L14_3).
+È un indirizzo **privato** (RFC 1918): i router di Internet non hanno una strada per raggiungerlo. Rileggi [14.3 in L14](L14_indirizzi_speciali.md#l14_3).
 
 </details>
 
-<a id="R-L59-03"></a>
+<a id="r-l59-03"></a>
 **Controllo lampo · R-L59-03**
 
 Quando entra nella tabella di routing una route **floating**?
@@ -94,13 +94,13 @@ Quando entra nella tabella di routing una route **floating**?
 <details>
 <summary>Riscontro</summary>
 
-Quando la route principale, che ha una distanza amministrativa più bassa, **esce** dalla tabella. Rileggi [37.7 in L37](L37_statiche_ipv4.md#L37_7).
+Quando la route principale, che ha una distanza amministrativa più bassa, **esce** dalla tabella. Rileggi [37.7 in L37](L37_statiche_ipv4.md#l37_7).
 
 </details>
 
 ---
 
-<a id="L59_2"></a>
+<a id="l59_2"></a>
 ## 59.2 Che cos'è una VPN
 
 Immagina di dover mandare una lettera riservata con un corriere che non conosci. La chiudi in una cassetta di metallo, la chiudi a chiave, e sulla cassetta scrivi solo l'indirizzo della sede di arrivo. Il corriere trasporta la cassetta: non vede la lettera, non sa a chi dentro la sede è destinata, e se la forza si vede. La chiave l'hanno solo le due sedi.
@@ -113,7 +113,7 @@ L'analogia ha un limite: la cassetta è una sola, mentre in una VPN **ogni** pac
 
 Ci sono due forme, e sono le due richieste di Marta.
 
-<a id="T-L59-01"></a>
+<a id="t-l59-01"></a>
 **Tabella 59.1 · T-L59-01** · site-to-site e accesso remoto
 
 | | **Site-to-site** (fra sedi) | **Accesso remoto** (*remote access*) |
@@ -126,14 +126,14 @@ Ci sono due forme, e sono le due richieste di Marta.
 | Protocolli tipici | IPsec | IPsec con IKEv2, oppure SSL/TLS |
 | All'officina | officina ↔ carrozzeria | Marta da casa |
 
-<a id="F-L59-01"></a>
+<a id="f-l59-01"></a>
 **Figura 59.1**
 
 ![Schema con Internet al centro. Un tunnel VPN unisce il router dell'officina e quello della carrozzeria; un secondo tunnel unisce il portatile di Marta, a casa, al router dell'officina. Fra le due sedi c'è anche il collegamento punto-punto, che resta la strada principale.](../figure/L59/F-L59-01.svg)
 
 Le due VPN dell'officina: un tunnel fra i router delle due sedi, sempre attivo, e un tunnel dal portatile di Marta al router dell'officina, quando serve.
 
-<a id="Q-L59-01"></a>
+<a id="q-l59-01"></a>
 **Ferma e prova · Q-L59-01** · *scelta singola*
 
 Un rappresentante lavora ogni giorno da un albergo diverso e deve aprire i listini sul server aziendale. Quale soluzione è adatta?
@@ -157,14 +157,14 @@ Un rappresentante lavora ogni giorno da un albergo diverso e deve aprire i listi
 
 ---
 
-<a id="L59_3"></a>
+<a id="l59_3"></a>
 ## 59.3 IPsec: quattro garanzie
 
 **IPsec** (*IP Security*) è l'insieme di protocolli standard che protegge i pacchetti IP a **livello 3**. Poiché lavora sotto TCP e UDP, protegge qualunque applicazione senza che questa lo sappia: il gestionale, la stampa, un ping.
 
 IPsec non è un algoritmo, è una **cornice** (*framework*): dice quali garanzie servono e lascia scegliere con che cosa realizzarle. Quando un algoritmo invecchia, si cambia quello e la cornice resta.
 
-<a id="T-L59-02"></a>
+<a id="t-l59-02"></a>
 **Tabella 59.2 · T-L59-02** · le garanzie di IPsec e i loro mattoni
 
 | Garanzia | Domanda a cui risponde | Realizzata con |
@@ -182,7 +182,7 @@ Due parole da chiarire.
 
 **Cifratura simmetrica e asimmetrica.** AES è **simmetrica**: la stessa chiave chiude e apre. È velocissima, quindi si usa per i dati. Gli algoritmi **asimmetrici**, come RSA, usano una coppia di chiavi, una pubblica e una privata: sono lenti, e qui servono per l'**autenticazione** con i certificati.
 
-<a id="Q-L59-02"></a>
+<a id="q-l59-02"></a>
 **Ferma e prova · Q-L59-02** · *abbinamento*
 
 Abbina il mattone alla garanzia.
@@ -203,12 +203,12 @@ Abbina il mattone alla garanzia.
 
 ---
 
-<a id="L59_4"></a>
+<a id="l59_4"></a>
 ## 59.4 ESP e AH, tunnel e trasporto
 
 **Che cosa si protegge.** IPsec ha due protocolli per proteggere i dati.
 
-<a id="T-L59-03"></a>
+<a id="t-l59-03"></a>
 **Tabella 59.3 · T-L59-03** · ESP e AH
 
 | | **ESP** (*Encapsulating Security Payload*) | **AH** (*Authentication Header*) |
@@ -226,7 +226,7 @@ Nota: 50 e 51 sono numeri di **protocollo IP**, come 6 per TCP e 17 per UDP. Non
 - **tunnel**: si protegge l'**intero** pacchetto originale, intestazione IP compresa, e davanti si mette un'intestazione IP **nuova**. È la modalità tipica delle VPN site-to-site: la nuova intestazione ha gli indirizzi pubblici dei due router;
 - **trasporto** (*transport*): si protegge solo il **contenuto** del pacchetto (da TCP o UDP in poi); l'intestazione IP originale resta davanti, leggibile. Serve quando i due capi della protezione sono anche i due capi della comunicazione, per esempio fra due server, o sopra un tunnel che esiste già (59.6).
 
-<a id="F-L59-02"></a>
+<a id="f-l59-02"></a>
 **Figura 59.2**
 
 ![In modalità tunnel il pacchetto originale da 192.168.10.130 a 192.168.10.170 è interamente cifrato dentro un nuovo pacchetto fra gli indirizzi pubblici dei due router. In modalità trasporto è cifrato solo il contenuto e gli indirizzi IP originali restano leggibili.](../figure/L59/F-L59-02.svg)
@@ -237,7 +237,7 @@ Ecco la risposta a **P-L59-01**: è la **B**. In modalità tunnel il curioso ved
 
 Risolve anche il problema di R-L59-02: gli indirizzi privati attraversano Internet, perché nessuno li deve leggere per strada.
 
-<a id="ES-L59-01"></a>
+<a id="es-l59-01"></a>
 **Esempio svolto · ES-L59-01** · il viaggio di un pacchetto di Luca
 
 | Passo | Dove | Che cosa succede |
@@ -253,7 +253,7 @@ Risolve anche il problema di R-L59-02: gli indirizzi privati attraversano Intern
 
 > **Nel mondo reale · Il pacchetto che ingrassa.** Le intestazioni in più occupano decine di byte, e il pacchetto deve stare nei soliti 1500 (L11). Se è già pieno, va spezzato, oppure non passa. Il sintomo è curioso: il ping funziona, le pagine piccole anche, i file grandi si bloccano. Per questo sui tunnel si abbassa la dimensione massima, come vedrai in 59.6.
 
-<a id="Q-L59-03"></a>
+<a id="q-l59-03"></a>
 **Ferma e prova · Q-L59-03** · *scelta singola*
 
 Serve una protezione che **cifri** i dati fra due sedi e **nasconda** gli indirizzi interni. Quale combinazione scegli?
@@ -277,7 +277,7 @@ Serve una protezione che **cifri** i dati fra due sedi e **nasconda** gli indiri
 
 ---
 
-<a id="L59_5"></a>
+<a id="l59_5"></a>
 ## 59.5 IKE: mettersi d'accordo prima di parlare
 
 Prima di cifrare il primo pacchetto, i due router devono riconoscersi, scegliere gli algoritmi e ottenere le chiavi. Se ne occupa **IKE** (*Internet Key Exchange*), che usa **UDP 500**.
@@ -290,7 +290,7 @@ I parametri si ricordano, in inglese, con la sigla **HAGLE**: *Hash*, *Authentic
 
 **Fase 2: i tunnel per i dati.** Dentro il canale della fase 1, già protetto, i router negoziano come proteggere i **dati**: ESP o AH, quali algoritmi, quale traffico. Il risultato sono le **SA IPsec**. Ognuna vale in **un solo senso**: per parlarsi ne servono **almeno due**, una per direzione.
 
-<a id="T-L59-04"></a>
+<a id="t-l59-04"></a>
 **Tabella 59.4 · T-L59-04** · le due fasi
 
 | | Fase 1 | Fase 2 |
@@ -302,7 +302,7 @@ I parametri si ricordano, in inglese, con la sigla **HAGLE**: *Hash*, *Authentic
 
 **Due versioni.** In **IKEv1** la fase 1 usa il modo *main* (6 messaggi) o *aggressive* (3, meno protetto), e la fase 2 il modo *quick* (3). **IKEv2** fa lo stesso lavoro con meno messaggi: quattro in tutto per avere la SA IKE **e** la prima coppia di SA IPsec, che chiama *child SA*. È più robusta, ed è la scelta per le configurazioni nuove. All'esame e nei manuali si continua a dire «fase 1» e «fase 2».
 
-<a id="F-L59-03"></a>
+<a id="f-l59-03"></a>
 **Figura 59.3**
 
 ![Nella fase 1 i due router negoziano gli algoritmi, scambiano valori Diffie-Hellman e si autenticano, creando una SA IKE bidirezionale. Dentro questo canale la fase 2 crea due SA IPsec, una per direzione, nelle quali viaggiano i dati protetti con ESP.](../figure/L59/F-L59-03.svg)
@@ -317,7 +317,7 @@ Diffie-Hellman da solo non dice **con chi** hai calcolato la chiave: un uomo nel
 
 **E il NAT?** ESP non ha porte, e il PAT ha bisogno di porte per distinguere le conversazioni (L45). IKE si accorge se per strada c'è un NAT e passa a **NAT-T** (*NAT Traversal*): ESP viaggia dentro **UDP 4500**. È il caso tipico di chi si collega da casa o da un albergo.
 
-<a id="CG-L59-01"></a>
+<a id="cg-l59-01"></a>
 **Caso guidato · CG-L59-01** · la VPN che non sale
 
 Due router di un'azienda (inventata) non formano il tunnel. Le impostazioni:
@@ -346,7 +346,7 @@ Due router di un'azienda (inventata) non formano il tunnel. Le impostazioni:
 
 ---
 
-<a id="L59_6"></a>
+<a id="l59_6"></a>
 ## 59.6 La riserva della carrozzeria
 
 Marta approva la seconda linea. In carrozzeria il provider attiva una connessione Internet con un indirizzo pubblico fisso, collegata alla porta libera `G0/0/2` di `R-CARROZZERIA`: `192.0.2.130/30`, gateway `192.0.2.129`. Il tecnico ti mostra la configurazione che ha scritto. All'esame non ti verrà chiesto di scriverla, ma ogni riga è un concetto che hai appena studiato.
@@ -392,7 +392,7 @@ ip route 192.168.10.128 255.255.255.224 Tunnel1 250
 
 (La chiave è un esempio: in una rete vera se ne usa una lunga e casuale, diversa per ogni sede.)
 
-<a id="T-L59-05"></a>
+<a id="t-l59-05"></a>
 **Tabella 59.5 · T-L59-05** · dal concetto alla riga
 
 | Blocco | Concetto | Che cosa dice |
@@ -405,9 +405,9 @@ ip route 192.168.10.128 255.255.255.224 Tunnel1 250
 | `ip mtu`, `ip tcp adjust-mss` | spazio per le intestazioni | pacchetti più piccoli, per farli stare nei 1500 byte |
 | `ip route … Tunnel1 250` | riserva | route **floating** |
 
-Il tunnel usa la piccola rete `192.168.10.244/30`, rimasta libera quando la scatoletta è passata in modalità bridge ([45.5](L45_nat.md#L45_5)).
+Il tunnel usa la piccola rete `192.168.10.244/30`, rimasta libera quando la scatoletta è passata in modalità bridge ([45.5](L45_nat.md#l45_5)).
 
-**La strada.** Fra le due sedi gira OSPF (L39), e le sue route hanno distanza **110**. La statica verso `Tunnel1` ha distanza **250**: resta in panchina finché OSPF funziona. Su `Tunnel1` OSPF non forma vicini: R1 tiene passive tutte le interfacce tranne quella del punto-punto ([39.10](L39_ospf.md#L39_10)). Quando il punto-punto cade, il vicino OSPF sparisce, la sua route esce dalla tabella e la statica entra. Funziona anche se il guasto è **nel mezzo** della rete del provider e le porte restano accese: i messaggi Hello non arrivano più, e allo scadere dei 40 secondi OSPF dichiara morto il vicino. Una statica al posto di OSPF non se ne accorgerebbe (L37).
+**La strada.** Fra le due sedi gira OSPF (L39), e le sue route hanno distanza **110**. La statica verso `Tunnel1` ha distanza **250**: resta in panchina finché OSPF funziona. Su `Tunnel1` OSPF non forma vicini: R1 tiene passive tutte le interfacce tranne quella del punto-punto ([39.10](L39_ospf.md#l39_10)). Quando il punto-punto cade, il vicino OSPF sparisce, la sua route esce dalla tabella e la statica entra. Funziona anche se il guasto è **nel mezzo** della rete del provider e le porte restano accese: i messaggi Hello non arrivano più, e allo scadere dei 40 secondi OSPF dichiara morto il vicino. Una statica al posto di OSPF non se ne accorgerebbe (L37).
 
 **Su R-CARROZZERIA** proposta, policy e transform-set sono **identici**. Cambia chi c'è dall'altra parte, e si aggiunge la nuova interfaccia:
 
@@ -448,7 +448,7 @@ Le route sono due. La prima è una route **host**: dice che il **router dell'off
 
 Anche Internet della carrozzeria, durante il guasto, passa quindi da R1, con le stesse regole dell'officina. Per questo su `Tunnel1` di R1 c'è `ip nat inside`.
 
-**Chi usa ancora la linea guasta?** È la domanda di L45, e qui scopre un problema: il DNS della carrozzeria è `192.168.10.241` ([44.7](L44_dns.md#L44_7)), l'indirizzo di R1 **sul punto-punto**. Quando il punto-punto cade, cade anche quello: Luca raggiungerebbe il gestionale per indirizzo, ma nessun nome. Il rimedio è un indirizzo di R1 che non dipende da quella linea, il `.189` della VLAN 10, raggiungibile da tutte e due le strade:
+**Chi usa ancora la linea guasta?** È la domanda di L45, e qui scopre un problema: il DNS della carrozzeria è `192.168.10.241` ([44.7](L44_dns.md#l44_7)), l'indirizzo di R1 **sul punto-punto**. Quando il punto-punto cade, cade anche quello: Luca raggiungerebbe il gestionale per indirizzo, ma nessun nome. Il rimedio è un indirizzo di R1 che non dipende da quella linea, il `.189` della VLAN 10, raggiungibile da tutte e due le strade:
 
 ```
 R-CARROZZERIA(config)# ip dhcp pool CARROZZERIA
@@ -459,7 +459,7 @@ Sul PC di Luca, che ha l'indirizzo fisso, il DNS si cambia a mano.
 
 Restano due limiti da conoscere. Questa riserva trasporta solo **IPv4** (`tunnel mode ipsec ipv4`): durante il guasto la carrozzeria resta senza IPv6. E la nuova interfaccia è affacciata su Internet: va protetta con un'ACL in ingresso che lasci entrare solo IKE ed ESP dall'officina. Righe come quelle le scriverai, per il lato dell'officina, in V-L59-11.
 
-**E il filtro che c'è già su R1?** Da [56.7](L56_acl_estese.md#L56_7) l'interfaccia `G0/0/0` ha in ingresso l'ACL `INTERNET-IN`: nega le domande SNMP (UDP 161) e permette tutto il resto. IKE (UDP 500 e 4500) ed ESP ricadono nel «resto», quindi la VPN passa e non c'è niente da aggiungere. Il giorno in cui qualcuno la renderà più severa, dovrà permettere esplicitamente questi tre, altrimenti la VPN cadrà.
+**E il filtro che c'è già su R1?** Da [56.7](L56_acl_estese.md#l56_7) l'interfaccia `G0/0/0` ha in ingresso l'ACL `INTERNET-IN`: nega le domande SNMP (UDP 161) e permette tutto il resto. IKE (UDP 500 e 4500) ed ESP ricadono nel «resto», quindi la VPN passa e non c'è niente da aggiungere. Il giorno in cui qualcuno la renderà più severa, dovrà permettere esplicitamente questi tre, altrimenti la VPN cadrà.
 
 **Il tunnel è su?**
 
@@ -497,7 +497,7 @@ interface: Tunnel1
 
 > **Sotto il cofano · GRE over IPsec.** **GRE** (*Generic Routing Encapsulation*, protocollo IP 47) è un tunnel semplice: avvolge quasi qualunque cosa, anche il **multicast** e quindi i messaggi dei protocolli di routing, ma **non cifra**. L'IPsec classico, configurato con le *crypto map*, al contrario cifra ma trasporta solo traffico IP **unicast**. Insieme si completano: prima GRE avvolge, poi IPsec protegge. È **GRE over IPsec**; poiché GRE ha già creato l'intestazione esterna, IPsec si può usare in modalità **trasporto**, risparmiando byte. L'interfaccia `Tunnel1` qui sopra, di tipo *VTI* (*Virtual Tunnel Interface*), è un'alternativa più moderna: trasporta anche il multicast senza bisogno di GRE.
 
-<a id="Q-L59-04"></a>
+<a id="q-l59-04"></a>
 **Ferma e prova · Q-L59-04** · *scelta singola*
 
 Un'azienda vuole far girare OSPF fra due sedi attraverso un tunnel protetto, con apparati che usano IPsec con *crypto map*. Perché aggiunge GRE?
@@ -521,7 +521,7 @@ Un'azienda vuole far girare OSPF fra due sedi attraverso un tunnel protetto, con
 
 ---
 
-<a id="L59_7"></a>
+<a id="l59_7"></a>
 ## 59.7 Marta da casa
 
 Per Marta serve una VPN ad **accesso remoto**. Sul suo portatile di casa (`192.168.1.23`, L04) il tecnico installa un **client VPN**, un programma come *Cisco Secure Client* (che fino a qualche anno fa si chiamava AnyConnect). Dall'altra parte, l'apparato che accoglie i client: il router nelle sedi piccole, più spesso un firewall.
@@ -535,7 +535,7 @@ Che cosa succede quando preme «Connetti»:
 
 **Due tecnologie.**
 
-<a id="T-L59-06"></a>
+<a id="t-l59-06"></a>
 **Tabella 59.6 · T-L59-06** · IPsec e SSL/TLS per l'accesso remoto
 
 | | IPsec (IKEv2) | SSL/TLS |
@@ -551,7 +551,7 @@ Che cosa succede quando preme «Connetti»:
 
 > **Nel mondo reale · La VPN non è una bacchetta magica.** Protegge il **tragitto**, non gli estremi. Un portatile infetto, collegato in VPN, porta il malware dentro l'officina attraverso un tunnel perfettamente cifrato. Servono lo stesso aggiornamenti, MFA e regole su che cosa può raggiungere chi si collega: Marta ha bisogno del gestionale, non degli switch. E un apparato VPN esposto su Internet va aggiornato per primo, perché è fra i bersagli preferiti.
 
-<a id="Q-L59-05"></a>
+<a id="q-l59-05"></a>
 **Ferma e prova · Q-L59-05** · *vero o falso, con motivazione*
 
 «Con lo split tunneling, quando Marta guarda un video su Internet da casa, il traffico del video è protetto dalla VPN dell'officina.»
@@ -563,7 +563,7 @@ Che cosa succede quando preme «Connetti»:
 
 </details>
 
-<a id="CT-L59-01"></a>
+<a id="ct-l59-01"></a>
 **Caso tuo · CT-L59-01** · quattro bisogni, quattro scelte
 
 Uno studio di ingegneria (inventato) ha due uffici e dieci dipendenti. Per ogni bisogno scegli la soluzione e motiva in una riga.
@@ -585,12 +585,12 @@ Uno studio di ingegneria (inventato) ha due uffici e dieci dipendenti. Per ogni 
 
 ---
 
-<a id="L59_8"></a>
+<a id="l59_8"></a>
 ## 59.8 Laboratorio: un tunnel fra due sedi
 
 Packet Tracer non ha le interfacce VTI né IKEv2: la configurazione di 59.6 va provata su apparati veri o in CML. Ha però la forma **classica**, IKEv1 con una ***crypto map***: un'ACL sceglie il traffico da proteggere e la mappa si applica all'interfaccia verso Internet. I concetti sono gli stessi.
 
-<a id="A-L59-01"></a>
+<a id="a-l59-01"></a>
 **Attività · A-L59-01** · IPsec site-to-site in Packet Tracer
 
 Usa il file `L59_vpn.pkt`. Se non ce l'hai, costruisci con tre router **1941** (hanno la licenza di sicurezza attivabile in Packet Tracer):
@@ -647,7 +647,7 @@ R-UFFICIO(config-if)# crypto map MAPPA-VPN
 
 </details>
 
-<a id="A-L59-02"></a>
+<a id="a-l59-02"></a>
 **Attività · A-L59-02** · variante senza istruzioni: rompi e ripara
 
 Con il tunnel funzionante, introduci **un** errore per volta su `R-CARROZZERIA`, prevedi quale fase si ferma, poi verifica: (a) una chiave condivisa diversa; (b) `esp-aes 128` al posto di `esp-aes 256`; (c) l'ACL 110 con la rete dell'ufficio sbagliata. Dopo ogni modifica riavvia la negoziazione salvando e ricaricando il router. Su un router vero bastano `clear crypto isakmp` e `clear crypto sa`, che però non compaiono nell'elenco dei comandi di Packet Tracer.
@@ -665,10 +665,10 @@ Il metodo vale anche nella realtà: prima chiediti **quale fase** si è fermata,
 
 ---
 
-<a id="L59_9"></a>
+<a id="l59_9"></a>
 ## 59.9 Spiegalo con parole tue
 
-<a id="E-L59-01"></a>
+<a id="e-l59-01"></a>
 **Spiegalo con parole tue · E-L59-01** · *risposta aperta*
 
 Rispondi alla domanda di Marta in 5–7 righe: se le fatture passano da Internet, chi le può leggere? Usa le parole tunnel, cifratura e chiave.
@@ -688,7 +688,7 @@ Rispondi alla domanda di Marta in 5–7 righe: se le fatture passano da Internet
 
 ---
 
-<a id="L59_R2"></a>
+<a id="l59_r2"></a>
 ## Riepilogo
 
 - Una **VPN** porta traffico privato attraverso una rete non fidata, in un **tunnel** protetto. Incapsulare non basta: serve la **cifratura**.
@@ -702,12 +702,12 @@ Rispondi alla domanda di Marta in 5–7 righe: se le fatture passano da Internet
 
 ---
 
-<a id="L59_V"></a>
+<a id="l59_v"></a>
 ## 59.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L53, L45, L56 e L37. Annota la sicurezza, poi controlla nel paragrafo 59.11.
 
-<a id="V-L59-01"></a>
+<a id="v-l59-01"></a>
 ### V-L59-01 · scelta singola
 
 Quale affermazione descrive una VPN site-to-site?
@@ -717,7 +717,7 @@ Quale affermazione descrive una VPN site-to-site?
 - **C.** Funziona solo dal browser.
 - **D.** I router delle sedi costruiscono il tunnel; i PC non ne sanno niente.
 
-<a id="V-L59-02"></a>
+<a id="v-l59-02"></a>
 ### V-L59-02 · scelta multipla
 
 Quali affermazioni su **ESP** sono vere? Seleziona tutte le risposte corrette.
@@ -728,7 +728,7 @@ Quali affermazioni su **ESP** sono vere? Seleziona tutte le risposte corrette.
 - **D.** Funziona sia in modalità tunnel sia in modalità trasporto.
 - **E.** Usa la porta TCP 50.
 
-<a id="V-L59-03"></a>
+<a id="v-l59-03"></a>
 ### V-L59-03 · scelta singola
 
 In quale modalità IPsec l'intestazione IP originale viene cifrata?
@@ -738,7 +738,7 @@ In quale modalità IPsec l'intestazione IP originale viene cifrata?
 - **C.** Aggressive
 - **D.** Main
 
-<a id="V-L59-04"></a>
+<a id="v-l59-04"></a>
 ### V-L59-04 · riordino
 
 Metti in ordine ciò che accade dal primo traffico fino ai dati protetti.
@@ -748,7 +748,7 @@ Metti in ordine ciò che accade dal primo traffico fino ai dati protetti.
 - **C.** I pacchetti degli utenti viaggiano in ESP.
 - **D.** I router negoziano gli algoritmi della fase 1 e scambiano i valori Diffie-Hellman.
 
-<a id="V-L59-05"></a>
+<a id="v-l59-05"></a>
 ### V-L59-05 · lettura di un output
 
 Su un router, dopo aver lanciato alcuni ping verso l'altra sede:
@@ -760,7 +760,7 @@ Su un router, dopo aver lanciato alcuni ping verso l'altra sede:
 
 Che cosa funziona e che cosa no? Dove cercheresti?
 
-<a id="V-L59-06"></a>
+<a id="v-l59-06"></a>
 ### V-L59-06 · scelta singola
 
 A che cosa serve Diffie-Hellman in IKE?
@@ -770,17 +770,17 @@ A che cosa serve Diffie-Hellman in IKE?
 - **C.** A calcolare un segreto comune senza trasmetterlo.
 - **D.** A comprimere i pacchetti.
 
-<a id="V-L59-07"></a>
+<a id="v-l59-07"></a>
 ### V-L59-07 · vero o falso, con motivazione
 
 «Un tunnel GRE fra due sedi basta a impedire che qualcuno su Internet legga le fatture.»
 
-<a id="V-L59-08"></a>
+<a id="v-l59-08"></a>
 ### V-L59-08 · scenario
 
 Un dipendente in trasferta riesce a navigare con il portatile, ma il suo client VPN, che usa IPsec con IKEv2, non si connette dalla rete di un albergo. Se collega lo stesso portatile all'hotspot del telefono, e quindi alla rete mobile, la VPN si connette. Qual è la spiegazione più probabile, e quale tipo di VPN eviterebbe il problema?
 
-<a id="V-L59-09"></a>
+<a id="v-l59-09"></a>
 ### V-L59-09 · ripasso L53 · scelta singola
 
 Un attaccante cambia l'IBAN in una fattura mentre viaggia. Quale proprietà ha violato?
@@ -790,7 +790,7 @@ Un attaccante cambia l'IBAN in una fattura mentre viaggia. Quale proprietà ha v
 - **C.** Autenticazione a più fattori
 - **D.** Integrità
 
-<a id="V-L59-10"></a>
+<a id="v-l59-10"></a>
 ### V-L59-10 · ripasso L45 · scelta singola
 
 Perché il PAT ha difficoltà con ESP «nudo», senza NAT-T?
@@ -800,7 +800,7 @@ Perché il PAT ha difficoltà con ESP «nudo», senza NAT-T?
 - **C.** Perché ESP usa indirizzi IPv6.
 - **D.** Perché il PAT funziona solo in uscita dalla LAN.
 
-<a id="V-L59-11"></a>
+<a id="v-l59-11"></a>
 ### V-L59-11 · ripasso L56 · trova l'errore
 
 Un collega vuole rendere più severo il filtro di R1 verso Internet: su `G0/0/0`, in ingresso, al posto di `INTERNET-IN` (59.6) applica questa ACL. La VPN cade. Perché? Scrivi le righe che mancano (l'altro capo è `192.0.2.130`).
@@ -811,7 +811,7 @@ ip access-list extended DA-INTERNET
  20 permit icmp any any echo-reply
 ```
 
-<a id="V-L59-12"></a>
+<a id="v-l59-12"></a>
 ### V-L59-12 · ripasso L37 · scelta singola
 
 Su R1 la route OSPF verso la carrozzeria ha distanza 110. Con quale riga la VPN resta di **riserva**?
@@ -823,10 +823,10 @@ Su R1 la route OSPF verso la carrozzeria ha distanza 110. Con quale riga la VPN 
 
 ---
 
-<a id="L59_S"></a>
+<a id="l59_s"></a>
 ## 59.11 Soluzioni ragionate
 
-<a id="S-V-L59-01"></a>
+<a id="s-v-l59-01"></a>
 ### Soluzione V-L59-01
 
 **Risposta corretta: D.**
@@ -836,9 +836,9 @@ Su R1 la route OSPF verso la carrozzeria ha distanza 110. Con quale riga la VPN 
 - **C.** È la variante *clientless* delle VPN SSL/TLS.
 - **D.** Corretta: il tunnel è fra i router, trasparente per i PC.
 
-Rileggi [59.2](#L59_2).
+Rileggi [59.2](#l59_2).
 
-<a id="S-V-L59-02"></a>
+<a id="s-v-l59-02"></a>
 ### Soluzione V-L59-02
 
 **Risposte corrette: A, C, D.**
@@ -849,9 +849,9 @@ Rileggi [59.2](#L59_2).
 - **D.** Corretta.
 - **E.** 50 è un numero di **protocollo IP**, non una porta TCP.
 
-Rileggi [59.4](#L59_4).
+Rileggi [59.4](#l59_4).
 
-<a id="S-V-L59-03"></a>
+<a id="s-v-l59-03"></a>
 ### Soluzione V-L59-03
 
 **Risposta corretta: A.**
@@ -861,17 +861,17 @@ Rileggi [59.4](#L59_4).
 - **C.** È un modo della fase 1 di IKEv1.
 - **D.** Anche questo è un modo della fase 1 di IKEv1.
 
-<a id="S-V-L59-04"></a>
+<a id="s-v-l59-04"></a>
 ### Soluzione V-L59-04
 
-**Ordine corretto: D, B, A, C.** Fase 1 (algoritmi e Diffie-Hellman, poi autenticazione), fase 2 (SA IPsec), infine i dati. Rileggi [59.5](#L59_5).
+**Ordine corretto: D, B, A, C.** Fase 1 (algoritmi e Diffie-Hellman, poi autenticazione), fase 2 (SA IPsec), infine i dati. Rileggi [59.5](#l59_5).
 
-<a id="S-V-L59-05"></a>
+<a id="s-v-l59-05"></a>
 ### Soluzione V-L59-05
 
-Le SA esistono e questo router **cifra e spedisce** (*encaps* 240), ma non riceve niente di protetto (*decaps* 0). Le cause stanno dall'altra parte o sul ritorno: il router remoto non manda le risposte nel tunnel (route di ritorno mancante o ACL non speculare), l'host di destinazione non risponde o ha il gateway sbagliato, oppure qualcosa per strada blocca ESP in quella direzione. Il passo successivo è lo stesso comando **sull'altro router**: se lì *decaps* sale, i pacchetti arrivano e il problema è nel ritorno. Rileggi [59.6](#L59_6).
+Le SA esistono e questo router **cifra e spedisce** (*encaps* 240), ma non riceve niente di protetto (*decaps* 0). Le cause stanno dall'altra parte o sul ritorno: il router remoto non manda le risposte nel tunnel (route di ritorno mancante o ACL non speculare), l'host di destinazione non risponde o ha il gateway sbagliato, oppure qualcosa per strada blocca ESP in quella direzione. Il passo successivo è lo stesso comando **sull'altro router**: se lì *decaps* sale, i pacchetti arrivano e il problema è nel ritorno. Rileggi [59.6](#l59_6).
 
-<a id="S-V-L59-06"></a>
+<a id="s-v-l59-06"></a>
 ### Soluzione V-L59-06
 
 **Risposta corretta: C.**
@@ -881,19 +881,19 @@ Le SA esistono e questo router **cifra e spedisce** (*encaps* 240), ma non ricev
 - **C.** Corretta.
 - **D.** Non comprime niente.
 
-Rileggi [59.5](#L59_5).
+Rileggi [59.5](#l59_5).
 
-<a id="S-V-L59-07"></a>
+<a id="s-v-l59-07"></a>
 ### Soluzione V-L59-07
 
-**Falso.** GRE **incapsula** ma non cifra: chi intercetta il pacchetto legge il contenuto. Serve IPsec, da solo o sopra GRE. Rileggi [59.6](#L59_6).
+**Falso.** GRE **incapsula** ma non cifra: chi intercetta il pacchetto legge il contenuto. Serve IPsec, da solo o sopra GRE. Rileggi [59.6](#l59_6).
 
-<a id="S-V-L59-08"></a>
+<a id="s-v-l59-08"></a>
 ### Soluzione V-L59-08
 
-La rete dell'albergo, probabilmente, lascia passare solo il traffico web (TCP 80 e 443) e blocca **UDP 500 e 4500**, che IKE e NAT-T usano. La prova con la rete mobile esclude il portatile, le credenziali e l'apparato aziendale. Una VPN **SSL/TLS** su TCP 443 passerebbe quasi sempre. Rileggi [59.7](#L59_7).
+La rete dell'albergo, probabilmente, lascia passare solo il traffico web (TCP 80 e 443) e blocca **UDP 500 e 4500**, che IKE e NAT-T usano. La prova con la rete mobile esclude il portatile, le credenziali e l'apparato aziendale. Una VPN **SSL/TLS** su TCP 443 passerebbe quasi sempre. Rileggi [59.7](#l59_7).
 
-<a id="S-V-L59-09"></a>
+<a id="s-v-l59-09"></a>
 ### Soluzione V-L59-09
 
 **Risposta corretta: D.**
@@ -903,9 +903,9 @@ La rete dell'albergo, probabilmente, lascia passare solo il traffico web (TCP 80
 - **C.** È un metodo di difesa, non una proprietà dei dati.
 - **D.** Corretta: il contenuto è stato modificato. L'HMAC di IPsec lo scoprirebbe.
 
-Rileggi [53.3 in L53](L53_sicurezza_concetti.md#L53_3).
+Rileggi [53.3 in L53](L53_sicurezza_concetti.md#l53_3).
 
-<a id="S-V-L59-10"></a>
+<a id="s-v-l59-10"></a>
 ### Soluzione V-L59-10
 
 **Risposta corretta: B.**
@@ -915,9 +915,9 @@ Rileggi [53.3 in L53](L53_sicurezza_concetti.md#L53_3).
 - **C.** ESP funziona con IPv4 e con IPv6.
 - **D.** Le risposte rientrano grazie alla tabella delle traduzioni.
 
-Rileggi [45.4 in L45](L45_nat.md#L45_4).
+Rileggi [45.4 in L45](L45_nat.md#l45_4).
 
-<a id="S-V-L59-11"></a>
+<a id="s-v-l59-11"></a>
 ### Soluzione V-L59-11
 
 Il `deny` implicito scarta IKE ed ESP, che non sono né TCP né ICMP; e in ingresso l'ACL controlla anche il traffico **diretto al router**. Mancano:
@@ -928,9 +928,9 @@ Il `deny` implicito scarta IKE ed ESP, che non sono né TCP né ICMP; e in ingre
  50 permit esp host 192.0.2.130 any
 ```
 
-IOS può mostrare le porte con i nomi `isakmp` e `non500-isakmp`. La riga 40 serve solo se per strada c'è un NAT. Come destinazione, invece di `any`, è ancora meglio l'indirizzo pubblico del router. Rileggi [56.7 in L56](L56_acl_estese.md#L56_7).
+IOS può mostrare le porte con i nomi `isakmp` e `non500-isakmp`. La riga 40 serve solo se per strada c'è un NAT. Come destinazione, invece di `any`, è ancora meglio l'indirizzo pubblico del router. Rileggi [56.7 in L56](L56_acl_estese.md#l56_7).
 
-<a id="S-V-L59-12"></a>
+<a id="s-v-l59-12"></a>
 ### Soluzione V-L59-12
 
 **Risposta corretta: C.**
@@ -940,11 +940,11 @@ IOS può mostrare le porte con i nomi `isakmp` e `non500-isakmp`. La riga 40 ser
 - **C.** Corretta: 250 è più di 110. Entra in tabella solo se la route OSPF sparisce.
 - **D.** È una route di default, con distanza 1: non è una riserva per la sola carrozzeria. Entrerebbe subito in tabella accanto alla default verso il provider, e una parte del traffico per Internet finirebbe nel tunnel, compresi forse i pacchetti ESP diretti a `192.0.2.130`.
 
-Rileggi [37.7 in L37](L37_statiche_ipv4.md#L37_7).
+Rileggi [37.7 in L37](L37_statiche_ipv4.md#l37_7).
 
 ---
 
-<a id="L59_K"></a>
+<a id="l59_k"></a>
 ## 59.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -962,7 +962,7 @@ Rileggi [37.7 in L37](L37_statiche_ipv4.md#L37_7).
 
 ---
 
-<a id="L59_F"></a>
+<a id="l59_f"></a>
 ## Fonti della lezione
 
 - S. Kent, K. Seo, *Security Architecture for the Internet Protocol*, RFC 4301, 2005; RFC 4302 (AH); RFC 4303 (ESP).

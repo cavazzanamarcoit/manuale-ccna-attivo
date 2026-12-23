@@ -1,4 +1,4 @@
-<a id="L61"></a>
+<a id="l61"></a>
 # Lezione 61 · Modi di gestire una rete
 
 *Parte IX · La rete moderna*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e mezza. La pausa naturale è dopo il paragrafo 61.4. |
 | **Ti serve** | Quaderno e calcolatrice. Packet Tracer per A-L61-01; la VM Linux di A-L60-02 per A-L61-02. |
-| **Prima di questa lezione** | [L60 Hypervisor, VM e container](L60_virtualizzazione.md) e, per i protocolli di gestione, [L25](L25_configurazione_base_ssh.md#L25_6) (SSH), [L46](L46_syslog_ntp.md#L46_4) (syslog), [L47](L47_snmp.md#L47_2) (SNMP) e [L48](L48_configurazioni_software.md#L48_4) (backup delle configurazioni). |
+| **Prima di questa lezione** | [L60 Hypervisor, VM e container](L60_virtualizzazione.md) e, per i protocolli di gestione, [L25](L25_configurazione_base_ssh.md#l25_6) (SSH), [L46](L46_syslog_ntp.md#l46_4) (syslog), [L47](L47_snmp.md#l47_2) (SNMP) e [L48](L48_configurazioni_software.md#l48_4) (backup delle configurazioni). |
 | **Esame CCNA v2.0** | 5.3: descrivere gli approcci alla gestione della rete (per dispositivo, dal cloud, con controller, con l'automazione, come codice). |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L61_1"></a>
+<a id="l61_1"></a>
 ## 61.1 Il problema di oggi: tre switch o trecento
 
 Finito il trasloco del gestionale nella VM, il tecnico si siede con te e con Marta.
@@ -31,10 +31,10 @@ Marta, pratica come sempre: «E a noi che cosa cambia?». Domanda giusta. Oggi c
 
 I Supermercati Valli sono un **caso inventato**: torneranno in questa lezione e nella prossima.
 
-<a id="L61_P"></a>
+<a id="l61_p"></a>
 ### Prova a indovinare
 
-<a id="P-L61-01"></a>
+<a id="p-l61-01"></a>
 **Prova a indovinare · P-L61-01** · *previsione*
 
 Una modifica a mano richiede, fra collegamento, comandi, controllo e salvataggio, circa 5 minuti per switch. Quanto tempo serve per farla su tutti i 300 switch dei Supermercati Valli, senza pause?
@@ -44,7 +44,7 @@ Una modifica a mano richiede, fra collegamento, comandi, controllo e salvataggio
 - **C.** Circa 250 ore.
 - **D.** Circa 5 ore, perché i negozi sono tutti uguali.
 
-<a id="P-L61-02"></a>
+<a id="p-l61-02"></a>
 **Prova a indovinare · P-L61-02** · *previsione*
 
 In una rete gestita da un **controller**, chi inoltra materialmente i frame e i pacchetti degli utenti?
@@ -56,10 +56,10 @@ In una rete gestita da un **controller**, chi inoltra materialmente i frame e i 
 
 Le risposte arriveranno nei paragrafi 61.2 e 61.3.
 
-<a id="L61_R"></a>
+<a id="l61_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L61-01"></a>
+<a id="r-l61-01"></a>
 **Controllo lampo · R-L61-01**
 
 Con quale protocollo, e su quale porta, ti colleghi in modo sicuro alla CLI di uno switch dell'officina? Perché non Telnet?
@@ -67,11 +67,11 @@ Con quale protocollo, e su quale porta, ti colleghi in modo sicuro alla CLI di u
 <details>
 <summary>Riscontro</summary>
 
-Con **SSH**, porta **TCP 22**. Telnet (porta 23) manda tutto **in chiaro**, password comprese. Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5) e [25.6 in L25](L25_configurazione_base_ssh.md#L25_6).
+Con **SSH**, porta **TCP 22**. Telnet (porta 23) manda tutto **in chiaro**, password comprese. Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5) e [25.6 in L25](L25_configurazione_base_ssh.md#l25_6).
 
 </details>
 
-<a id="R-L61-02"></a>
+<a id="r-l61-02"></a>
 **Controllo lampo · R-L61-02**
 
 In SNMP, chi è il *manager* e chi è l'*agent*?
@@ -79,13 +79,13 @@ In SNMP, chi è il *manager* e chi è l'*agent*?
 <details>
 <summary>Riscontro</summary>
 
-Il **manager** è il programma di monitoraggio (nell'officina gira su `SRV-GESTIONE`) che interroga e riceve le notifiche; l'**agent** è la parte di software dentro ogni apparato che risponde e manda le notifiche. Rileggi [47.2 in L47](L47_snmp.md#L47_2).
+Il **manager** è il programma di monitoraggio (nell'officina gira su `SRV-GESTIONE`) che interroga e riceve le notifiche; l'**agent** è la parte di software dentro ogni apparato che risponde e manda le notifiche. Rileggi [47.2 in L47](L47_snmp.md#l47_2).
 
 </details>
 
 ---
 
-<a id="L61_2"></a>
+<a id="l61_2"></a>
 ## 61.2 Un dispositivo alla volta
 
 Il primo approccio è quello che usi dalla Parte IV: la **gestione per singolo dispositivo** (*device-based*). Ogni apparato ha la sua configurazione, e tu la cambi collegandoti a lui, uno per uno: in **console** quando è nuovo, poi con **SSH** sulla **CLI**; a volte con una piccola interfaccia web, se l'apparato ne ha una. Gli strumenti di contorno sono quelli della Parte VI: syslog per i messaggi, SNMP per lo stato, i backup delle configurazioni copiati su `SRV-GESTIONE`.
@@ -98,7 +98,7 @@ Funziona, ed è il modo in cui ogni tecnico impara. Ha però tre limiti che cres
 
 Ecco la risposta a **P-L61-01**: è la **B**. 300 × 5 minuti = 1.500 minuti = **25 ore** di lavoro, cioè più di tre giornate piene. **A** è il conto per 30 switch, **C** per 3.000. **D** confonde due cose: che i negozi siano uguali rende la modifica **ripetibile**, ma a mano la devi comunque ripetere 300 volte. È proprio l'uguaglianza a renderla adatta all'automazione.
 
-<a id="ES-L61-01"></a>
+<a id="es-l61-01"></a>
 **Esempio svolto · ES-L61-01** · il conto degli errori
 
 Supponi che chi lavora con attenzione sbagli una modifica a mano **una volta su cento** (un errore di battitura, un'interfaccia sbagliata, un salvataggio dimenticato).
@@ -115,12 +115,12 @@ Supponi che chi lavora con attenzione sbagli una modifica a mano **una volta su 
 
 ---
 
-<a id="L61_3"></a>
+<a id="l61_3"></a>
 ## 61.3 Tre piani: dati, controllo, gestione
 
 Per capire che cosa cambia con un controller, devi prima guardare dentro un apparato e separare tre «mestieri», che si chiamano **piani** (*planes*).
 
-<a id="T-L61-01"></a>
+<a id="t-l61-01"></a>
 **Tabella 61.1 · T-L61-01** · i tre piani di un apparato
 
 | Piano | Che cosa fa | Esempi | Ritmo |
@@ -133,14 +133,14 @@ Un'analogia: in un'azienda di trasporti, i **camion** sono il piano dei dati (po
 
 Non tutte le tabelle, però, nascono nel piano di controllo. OSPF riempie la **tabella di routing**; STP non scrive indirizzi, decide quali porte possono inoltrare. La **tabella MAC** invece si riempie da sola nel piano dei dati: lo switch impara i MAC dai frame che riceve (L12), senza chiedere niente ai vicini.
 
-<a id="F-L61-01"></a>
+<a id="f-l61-01"></a>
 **Figura 61.1**
 
 ![Uno switch diviso in tre strati. Il piano di gestione riceve la configurazione via SSH e le richieste SNMP; il piano di controllo parla con gli apparati vicini con protocolli come OSPF e STP e riempie la tabella di routing; il piano dei dati usa le tabelle per inoltrare il traffico degli utenti, a grande velocità, e impara i MAC dai frame che riceve.](../figure/L61/F-L61-01.svg)
 
 I tre piani dentro un apparato: la gestione configura, il controllo costruisce la tabella di routing, i dati inoltrano (e imparano i MAC dai frame).
 
-<a id="Q-L61-01"></a>
+<a id="q-l61-01"></a>
 **Ferma e prova · Q-L61-01** · *abbinamento*
 
 Abbina l'attività al piano.
@@ -160,7 +160,7 @@ Abbina l'attività al piano.
 
 ---
 
-<a id="L61_4"></a>
+<a id="l61_4"></a>
 ## 61.4 Il controller e le reti definite dal software
 
 L'idea delle **reti definite dal software** (*software-defined networking*, **SDN**) è semplice da dire: invece di far decidere ogni scatola per conto suo, si mette un **controller**, un software centrale (di solito su un server o su una VM), che ha la visione d'insieme della rete e **decide e configura per tutti**.
@@ -175,7 +175,7 @@ Un'architettura con controller ha tre strati e due interfacce di programmazione,
 - **API northbound** (verso nord, cioè verso l'alto nel disegno): fra le applicazioni e il controller. Di solito è un'**API REST**: le applicazioni mandano richieste HTTPS e ricevono risposte in **JSON**, un formato che leggerai in L62. Esempio: «dammi l'elenco degli apparati con la versione del software».
 - **API southbound** (verso sud, verso il basso): fra il controller e gli apparati. Qui si usano protocolli come **SSH** con la CLI, **SNMP**, **NETCONF** e **RESTCONF** (nati perché un programma possa leggere e cambiare la configurazione in forma di dati: li rivedrai in L74), e nelle architetture SDN «pure» **OpenFlow**.
 
-<a id="F-L61-02"></a>
+<a id="f-l61-02"></a>
 **Figura 61.2**
 
 ![Architettura a tre livelli. In alto le applicazioni, che parlano con il controller tramite l'API northbound, di solito REST con dati JSON. Al centro il controller, che configura e controlla gli apparati sotto di lui tramite l'API southbound, con protocolli come SSH, SNMP, NETCONF e RESTCONF. In basso gli apparati, che continuano a inoltrare il traffico degli utenti anche se il controller non è raggiungibile.](../figure/L61/F-L61-02.svg)
@@ -190,11 +190,11 @@ L'architettura con controller: le applicazioni parlano al controller con l'API n
 - **monitoraggio** (*assurance*): lo stato di salute di apparati, client e applicazioni, con suggerimenti per i problemi;
 - **politiche**: si dice al controller **che cosa** si vuole («gli ospiti non vedono i server»), e lui traduce in configurazioni. È l'idea delle **reti basate sull'intento** (*intent-based networking*).
 
-Hai già incontrato un controller, più piccolo e specializzato: `WLC-OFFICINA`, il **controller wireless** che gestisce gli access point dell'officina ([50.3 in L50](L50_architetture_wireless.md#L50_3)). L'idea della gestione centralizzata è la stessa, applicata solo al Wi-Fi. C'è però una differenza: con gli AP in modalità *local*, come in officina, anche i **dati** dei client Wi-Fi passano dal controller, dentro il tunnel CAPWAP. Se il controller si ferma e non ce n'è uno di riserva, si ferma anche il Wi-Fi. Con FlexConnect, invece, i dati possono uscire direttamente dall'AP ([50.4 in L50](L50_architetture_wireless.md#L50_4)).
+Hai già incontrato un controller, più piccolo e specializzato: `WLC-OFFICINA`, il **controller wireless** che gestisce gli access point dell'officina ([50.3 in L50](L50_architetture_wireless.md#l50_3)). L'idea della gestione centralizzata è la stessa, applicata solo al Wi-Fi. C'è però una differenza: con gli AP in modalità *local*, come in officina, anche i **dati** dei client Wi-Fi passano dal controller, dentro il tunnel CAPWAP. Se il controller si ferma e non ce n'è uno di riserva, si ferma anche il Wi-Fi. Con FlexConnect, invece, i dati possono uscire direttamente dall'AP ([50.4 in L50](L50_architetture_wireless.md#l50_4)).
 
 > **Sotto il cofano · SDN «pura» e SDN di Cisco.** Nella proposta originale (con OpenFlow) il controller prende **tutto** il piano di controllo: gli switch non calcolano più niente, eseguono soltanto le regole di inoltro che il controller scrive nelle loro tabelle. Molte soluzioni commerciali, comprese quelle di Cisco, centralizzano soprattutto **gestione e politiche**, e lasciano agli apparati i loro protocolli di controllo (OSPF, STP…), magari con un'architettura a strati sopra (*overlay*, lo vedrai con SD-WAN in L72). All'esame conta il principio: il controller ha la visione d'insieme e parla in due direzioni.
 
-<a id="Q-L61-02"></a>
+<a id="q-l61-02"></a>
 **Ferma e prova · Q-L61-02** · *scelta singola*
 
 Uno script chiede a Catalyst Center, con una richiesta HTTPS, l'elenco degli switch con la loro versione di software, e riceve la risposta in JSON. Quale interfaccia sta usando?
@@ -220,7 +220,7 @@ Uno script chiede a Catalyst Center, con una richiesta HTTPS, l'elenco degli swi
 
 ---
 
-<a id="L61_5"></a>
+<a id="l61_5"></a>
 ## 61.5 La gestione dal cloud
 
 Un controller va installato, aggiornato, protetto e tenuto acceso, e richiede qualcuno che lo sappia fare. La **gestione dal cloud** (*cloud-based*) toglie questa parte: il «controller» è un servizio del fornitore, su Internet, e tu lo usi da un **pannello web** (*dashboard*), da qualsiasi posto.
@@ -234,7 +234,7 @@ Il funzionamento tipico:
 
 L'esempio più noto in casa Cisco è **Meraki**: switch, access point, firewall e telecamere gestiti da un unico pannello web. Cisco sta lavorando per avvicinare la gestione dal cloud e quella con Catalyst Center: nomi e funzioni dei prodotti stanno cambiando, quindi verifica sempre lo stato attuale.
 
-<a id="T-L61-02"></a>
+<a id="t-l61-02"></a>
 **Tabella 61.2 · T-L61-02** · pregi e limiti della gestione dal cloud
 
 | Pregi | Limiti |
@@ -246,7 +246,7 @@ L'esempio più noto in casa Cisco è **Meraki**: switch, access point, firewall 
 
 Un punto da non sbagliare: se la linea Internet cade, gli apparati **continuano a inoltrare** il traffico locale con la configurazione che hanno. Perdi la **gestione**, non la rete: di nuovo, il piano dei dati resta negli apparati.
 
-<a id="Q-L61-03"></a>
+<a id="q-l61-03"></a>
 **Ferma e prova · Q-L61-03** · *vero o falso*
 
 «Con la gestione dal cloud, se il negozio perde la connessione a Internet, gli switch smettono di far comunicare fra loro i PC e le casse del negozio.»
@@ -260,7 +260,7 @@ Un punto da non sbagliare: se la linea Internet cade, gli apparati **continuano 
 
 ---
 
-<a id="L61_6"></a>
+<a id="l61_6"></a>
 ## 61.6 Automazione
 
 L'**automazione** (*automation-based*) fa fare a un programma il lavoro ripetitivo che faresti a mano: collegarsi agli apparati, mandare comandi, leggere le risposte, confrontare. Gli strumenti vanno dallo **script** (per esempio in Python, che vedrai oltre l'esame in L74) agli strumenti di **gestione delle configurazioni** come **Ansible**, che userai in L62: lì il lavoro si scrive in un file di testo chiamato **playbook**.
@@ -283,7 +283,7 @@ Lo stile dichiarativo porta con sé una proprietà preziosa, l'**idempotenza**: 
 
 ---
 
-<a id="L61_7"></a>
+<a id="l61_7"></a>
 ## 61.7 Infrastruttura come codice
 
 L'ultimo passo è un cambio di abitudine più che di strumento. Con l'**infrastruttura come codice** (*Infrastructure as Code*, **IaC**) la configurazione voluta della rete **vive in file di testo**, trattati come il codice dei programmatori:
@@ -306,7 +306,7 @@ vlan:
 
 Differenza da ricordare: l'**automazione** è usare programmi per eseguire il lavoro, anche una volta sola («lancia questi comandi su tutti»). L'**infrastruttura come codice** è un modo di lavorare in cui la **descrizione versionata** è la verità e l'automazione è il mezzo per applicarla. Strumenti tipici: Ansible, Terraform, e i controller stessi, che spesso si comandano con le loro API.
 
-<a id="Q-L61-04"></a>
+<a id="q-l61-04"></a>
 **Ferma e prova · Q-L61-04** · *scelta singola*
 
 Quale situazione descrive l'**infrastruttura come codice**, e non solo l'automazione?
@@ -330,12 +330,12 @@ Quale situazione descrive l'**infrastruttura come codice**, e non solo l'automaz
 
 ---
 
-<a id="L61_8"></a>
+<a id="l61_8"></a>
 ## 61.8 Cinque approcci, una scelta
 
 Ecco i cinque approcci messi in fila, dal più manuale al più «scritto».
 
-<a id="T-L61-03"></a>
+<a id="t-l61-03"></a>
 **Tabella 61.3 · T-L61-03** · gli approcci alla gestione a confronto
 
 | Approccio | Dove si decide la configurazione | Strumento tipico | Adatto a | Limite principale |
@@ -348,14 +348,14 @@ Ecco i cinque approcci messi in fila, dal più manuale al più «scritto».
 
 Non si escludono a vicenda. Un'azienda può avere switch gestiti da un controller, che a sua volta viene comandato da script tramite l'API northbound, con le configurazioni descritte in file sotto Git. E la CLI resta sempre lì: quando qualcosa si rompe davvero, ci si collega allo switch.
 
-<a id="F-L61-03"></a>
+<a id="f-l61-03"></a>
 **Figura 61.3**
 
 ![Una freccia con cinque approcci alla gestione: per singolo dispositivo, dal cloud, con controller, con automazione, come codice. L'Officina Rossi, con 3 switch, sta verso sinistra; i Supermercati Valli, con 300 switch, verso destra.](../figure/L61/F-L61-03.svg)
 
 Lo spettro degli approcci alla gestione, dal tecnico alla tastiera alla configurazione scritta come codice.
 
-<a id="CG-L61-01"></a>
+<a id="cg-l61-01"></a>
 **Caso guidato · CG-L61-01** · 3 switch e 300 switch
 
 Completa i ragionamenti del tecnico.
@@ -373,7 +373,7 @@ Completa i ragionamenti del tecnico.
 
 </details>
 
-<a id="CT-L61-01"></a>
+<a id="ct-l61-01"></a>
 **Caso tuo · CT-L61-01** · lo studio con due sedi
 
 Uno studio di architetti (caso inventato) ha due sedi in due città, 2 switch e 4 access point per sede, nessun informatico interno; il fornitore di fiducia sta a 200 km. Vogliono aggiungere una terza sede l'anno prossimo. Proponi un approccio alla gestione e motiva in 4–5 righe, indicando almeno un pregio e un limite.
@@ -387,10 +387,10 @@ Una proposta ragionevole è la **gestione dal cloud**: pochi apparati per sede, 
 
 ---
 
-<a id="L61_9"></a>
+<a id="l61_9"></a>
 ## 61.9 Laboratorio
 
-<a id="A-L61-01"></a>
+<a id="a-l61-01"></a>
 **Attività · A-L61-01** · un controller in Packet Tracer
 
 Packet Tracer contiene un **Network Controller** semplificato, ispirato ai controller Cisco: scopre gli apparati, mostra la topologia e offre una piccola API northbound. Non è Catalyst Center, ma fa vedere bene l'idea. Le voci dei menu possono cambiare fra versioni di Packet Tracer.
@@ -412,7 +412,7 @@ Se la scoperta fallisce, le cause tipiche sono tre: il controller non raggiunge 
 
 </details>
 
-<a id="A-L61-02"></a>
+<a id="a-l61-02"></a>
 **Attività · A-L61-02** · la configurazione sotto controllo di versione
 
 Sulla tua VM Linux (A-L60-02) provi il cuore dell'infrastruttura come codice: tenere un file di configurazione sotto Git e vedere ogni cambiamento.
@@ -439,10 +439,10 @@ utente@labvm:~/rete-officina$ git config user.email "tu@example.com"
 
 ---
 
-<a id="L61_10"></a>
+<a id="l61_10"></a>
 ## 61.10 Spiegalo con parole tue
 
-<a id="E-L61-01"></a>
+<a id="e-l61-01"></a>
 **Spiegalo con parole tue · E-L61-01** · *risposta aperta*
 
 Rispondi alla domanda di Marta in 61.1 («E a noi che cosa cambia?») in 5–7 righe, senza sigle non spiegate. Confronta l'officina con i Supermercati Valli.
@@ -462,7 +462,7 @@ Rispondi alla domanda di Marta in 61.1 («E a noi che cosa cambia?») in 5–7 r
 
 ---
 
-<a id="L61_R2"></a>
+<a id="l61_r2"></a>
 ## Riepilogo
 
 - **Per dispositivo**: CLI via console e SSH, un apparato alla volta. Semplice, ma tempo, errori e **deriva** crescono con il numero di apparati (300 × 5 min = 25 h; con 1 errore su 100, almeno un errore quasi certo).
@@ -474,12 +474,12 @@ Rispondi alla domanda di Marta in 61.1 («E a noi che cosa cambia?») in 5–7 r
 
 ---
 
-<a id="L61_V"></a>
+<a id="l61_v"></a>
 ## 61.11 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L60, L22, L46 e L47. Annota la sicurezza, poi controlla nel paragrafo 61.12.
 
-<a id="V-L61-01"></a>
+<a id="v-l61-01"></a>
 ### V-L61-01 · scelta singola
 
 Quale protocollo appartiene al piano di controllo?
@@ -489,7 +489,7 @@ Quale protocollo appartiene al piano di controllo?
 - **C.** Syslog
 - **D.** OSPF
 
-<a id="V-L61-02"></a>
+<a id="v-l61-02"></a>
 ### V-L61-02 · abbinamento
 
 Abbina l'interfaccia ai due estremi che collega.
@@ -500,12 +500,12 @@ Abbina l'interfaccia ai due estremi che collega.
 | 2. API southbound | b. tecnico e singolo apparato |
 | 3. CLI via SSH, senza controller | c. applicazioni e controller |
 
-<a id="V-L61-03"></a>
+<a id="v-l61-03"></a>
 ### V-L61-03 · vero o falso, con motivazione
 
 «In una rete con controller, se il controller si guasta, i PC degli utenti non possono più comunicare fra loro.»
 
-<a id="V-L61-04"></a>
+<a id="v-l61-04"></a>
 ### V-L61-04 · scelta multipla (più risposte giuste)
 
 Quali sono caratteristiche tipiche della gestione dal cloud? Seleziona tutte le risposte corrette.
@@ -516,12 +516,12 @@ Quali sono caratteristiche tipiche della gestione dal cloud? Seleziona tutte le 
 - **D.** Si gestisce da un pannello web raggiungibile da ovunque.
 - **E.** Senza Internet gli switch smettono di inoltrare il traffico locale.
 
-<a id="V-L61-05"></a>
+<a id="v-l61-05"></a>
 ### V-L61-05 · calcolo
 
 Una catena ha 120 switch. Una modifica a mano richiede 4 minuti per switch. Quante ore servono? Con un errore ogni 200 modifiche, quanti errori ti aspetti?
 
-<a id="V-L61-06"></a>
+<a id="v-l61-06"></a>
 ### V-L61-06 · scelta singola
 
 Quale frase descrive lo stile **dichiarativo**?
@@ -531,7 +531,7 @@ Quale frase descrive lo stile **dichiarativo**?
 - **C.** «Collegati in console e copia la configurazione da un file.»
 - **D.** «Ripeti i comandi finché lo switch non dà errore.»
 
-<a id="V-L61-07"></a>
+<a id="v-l61-07"></a>
 ### V-L61-07 · riordino
 
 Metti in ordine i passi di una modifica fatta come infrastruttura come codice.
@@ -542,12 +542,12 @@ Metti in ordine i passi di una modifica fatta come infrastruttura come codice.
 - **D.** Si registra la modifica in Git e la si propone ai colleghi.
 - **E.** Si verifica che gli apparati corrispondano alla descrizione.
 
-<a id="V-L61-08"></a>
+<a id="v-l61-08"></a>
 ### V-L61-08 · scenario
 
 In un'azienda con 40 switch, il tecnico scopre che 6 switch hanno ancora un vecchio server syslog configurato, anche se tutti dovrebbero essere uguali. Come si chiama il fenomeno, e quali due approcci di questa lezione lo prevengono o lo fanno emergere?
 
-<a id="V-L61-09"></a>
+<a id="v-l61-09"></a>
 ### V-L61-09 · ripasso L60 · scelta singola
 
 Il controller di un'azienda gira come VM su un host di tipo 1. Che cosa c'è fra la VM del controller e l'hardware?
@@ -557,7 +557,7 @@ Il controller di un'azienda gira come VM su un host di tipo 1. Che cosa c'è fra
 - **C.** Il runtime dei container.
 - **D.** Niente: la VM usa l'hardware direttamente.
 
-<a id="V-L61-10"></a>
+<a id="v-l61-10"></a>
 ### V-L61-10 · ripasso L22 · scelta singola
 
 Un'API northbound REST viene usata con richieste HTTPS. Su quale trasporto e porta predefinita viaggia?
@@ -567,7 +567,7 @@ Un'API northbound REST viene usata con richieste HTTPS. Su quale trasporto e por
 - **C.** TCP 22
 - **D.** UDP 161
 
-<a id="V-L61-11"></a>
+<a id="v-l61-11"></a>
 ### V-L61-11 · ripasso L46 · scelta singola
 
 In quale piano collochi l'invio dei messaggi syslog da `SW3-OFFICINA` a `SRV-GESTIONE`?
@@ -577,17 +577,17 @@ In quale piano collochi l'invio dei messaggi syslog da `SW3-OFFICINA` a `SRV-GES
 - **C.** Gestione
 - **D.** In nessuno: syslog non riguarda gli apparati
 
-<a id="V-L61-12"></a>
+<a id="v-l61-12"></a>
 ### V-L61-12 · ripasso L47 · scenario
 
 Catalyst Center deve sapere ogni pochi minuti il carico delle interfacce di 300 switch. Quale protocollo, fra quelli che hai studiato nella Parte VI, può usare sull'API southbound, e chi fa da *agent*?
 
 ---
 
-<a id="L61_S"></a>
+<a id="l61_s"></a>
 ## 61.12 Soluzioni ragionate
 
-<a id="S-V-L61-01"></a>
+<a id="s-v-l61-01"></a>
 ### Soluzione V-L61-01
 
 **Risposta corretta: D.**
@@ -597,19 +597,19 @@ Catalyst Center deve sapere ogni pochi minuti il carico delle interfacce di 300 
 - **C.** Syslog porta messaggi a chi gestisce: piano di gestione.
 - **D.** Corretta: OSPF scambia informazioni con i vicini per costruire la tabella di routing.
 
-Rileggi [61.3](#L61_3).
+Rileggi [61.3](#l61_3).
 
-<a id="S-V-L61-02"></a>
+<a id="s-v-l61-02"></a>
 ### Soluzione V-L61-02
 
-**1–c, 2–a, 3–b.** Rileggi [61.4](#L61_4).
+**1–c, 2–a, 3–b.** Rileggi [61.4](#l61_4).
 
-<a id="S-V-L61-03"></a>
+<a id="s-v-l61-03"></a>
 ### Soluzione V-L61-03
 
-**Falso.** Il piano dei dati resta negli apparati: switch e router continuano a inoltrare con le tabelle e le configurazioni che hanno. Si perdono la gestione centralizzata e la possibilità di fare modifiche dal controller finché non torna. L'eccezione è il Wi-Fi con gli AP in modalità *local*: lì i dati dei client passano dal controller. Rileggi [61.4](#L61_4).
+**Falso.** Il piano dei dati resta negli apparati: switch e router continuano a inoltrare con le tabelle e le configurazioni che hanno. Si perdono la gestione centralizzata e la possibilità di fare modifiche dal controller finché non torna. L'eccezione è il Wi-Fi con gli AP in modalità *local*: lì i dati dei client passano dal controller. Rileggi [61.4](#l61_4).
 
-<a id="S-V-L61-04"></a>
+<a id="s-v-l61-04"></a>
 ### Soluzione V-L61-04
 
 **Risposte corrette: A, C, D.**
@@ -620,14 +620,14 @@ Rileggi [61.3](#L61_3).
 - **D.** Corretta.
 - **E.** Senza Internet si perde la gestione, non l'inoltro locale.
 
-Rileggi [61.5](#L61_5).
+Rileggi [61.5](#l61_5).
 
-<a id="S-V-L61-05"></a>
+<a id="s-v-l61-05"></a>
 ### Soluzione V-L61-05
 
-120 × 4 = 480 minuti = **8 ore**. Errori attesi: 120 ÷ 200 = **0,6**, cioè in media poco più di un errore ogni due campagne di modifiche come questa: la probabilità di farne almeno uno è 1 − (199/200)¹²⁰ ≈ 45%. Rileggi [ES-L61-01](#ES-L61-01).
+120 × 4 = 480 minuti = **8 ore**. Errori attesi: 120 ÷ 200 = **0,6**, cioè in media poco più di un errore ogni due campagne di modifiche come questa: la probabilità di farne almeno uno è 1 − (199/200)¹²⁰ ≈ 45%. Rileggi [ES-L61-01](#es-l61-01).
 
-<a id="S-V-L61-06"></a>
+<a id="s-v-l61-06"></a>
 ### Soluzione V-L61-06
 
 **Risposta corretta: B.**
@@ -637,19 +637,19 @@ Rileggi [61.5](#L61_5).
 - **C.** Anche questo è un passo da eseguire, a mano.
 - **D.** È una cattiva idea in qualunque stile.
 
-Rileggi [61.6](#L61_6).
+Rileggi [61.6](#l61_6).
 
-<a id="S-V-L61-07"></a>
+<a id="s-v-l61-07"></a>
 ### Soluzione V-L61-07
 
-**Ordine corretto: B, D, C, A, E.** Si modifica il file, lo si registra e lo si propone, un collega lo rivede, lo strumento applica, si verifica. Il punto chiave è che la revisione venga **prima** dell'applicazione: nessuna modifica arriva agli apparati senza essere passata da Git e da un secondo paio d'occhi. Rileggi [61.7](#L61_7).
+**Ordine corretto: B, D, C, A, E.** Si modifica il file, lo si registra e lo si propone, un collega lo rivede, lo strumento applica, si verifica. Il punto chiave è che la revisione venga **prima** dell'applicazione: nessuna modifica arriva agli apparati senza essere passata da Git e da un secondo paio d'occhi. Rileggi [61.7](#l61_7).
 
-<a id="S-V-L61-08"></a>
+<a id="s-v-l61-08"></a>
 ### Soluzione V-L61-08
 
-È la **deriva della configurazione** (*configuration drift*). La prevengono l'**infrastruttura come codice** (una fonte di verità e il confronto periodico fra file e apparati) e l'**automazione** (la stessa modifica applicata a tutti, invece che a mano su alcuni). Anche un **controller** o il **cloud**, con configurazioni da modello, la riducono. Rileggi [61.2](#L61_2) e [61.7](#L61_7).
+È la **deriva della configurazione** (*configuration drift*). La prevengono l'**infrastruttura come codice** (una fonte di verità e il confronto periodico fra file e apparati) e l'**automazione** (la stessa modifica applicata a tutti, invece che a mano su alcuni). Anche un **controller** o il **cloud**, con configurazioni da modello, la riducono. Rileggi [61.2](#l61_2) e [61.7](#l61_7).
 
-<a id="S-V-L61-09"></a>
+<a id="s-v-l61-09"></a>
 ### Soluzione V-L61-09
 
 **Risposta corretta: A.**
@@ -659,9 +659,9 @@ Rileggi [61.6](#L61_6).
 - **C.** Il runtime riguarda i container, non le VM.
 - **D.** Senza hypervisor non ci sarebbe la VM.
 
-Rileggi [60.3 in L60](L60_virtualizzazione.md#L60_3).
+Rileggi [60.3 in L60](L60_virtualizzazione.md#l60_3).
 
-<a id="S-V-L61-10"></a>
+<a id="s-v-l61-10"></a>
 ### Soluzione V-L61-10
 
 **Risposta corretta: B.**
@@ -671,9 +671,9 @@ Rileggi [60.3 in L60](L60_virtualizzazione.md#L60_3).
 - **C.** È SSH.
 - **D.** È SNMP.
 
-Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
-<a id="S-V-L61-11"></a>
+<a id="s-v-l61-11"></a>
 ### Soluzione V-L61-11
 
 **Risposta corretta: C.**
@@ -683,16 +683,16 @@ Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
 - **C.** Corretta: serve a chi gestisce la rete.
 - **D.** Syslog è proprio il modo in cui gli apparati raccontano che cosa succede.
 
-Rileggi [46.4 in L46](L46_syslog_ntp.md#L46_4) e [61.3](#L61_3).
+Rileggi [46.4 in L46](L46_syslog_ntp.md#l46_4) e [61.3](#l61_3).
 
-<a id="S-V-L61-12"></a>
+<a id="s-v-l61-12"></a>
 ### Soluzione V-L61-12
 
-**SNMP**: il controller fa da *manager* e interroga periodicamente (*polling*) gli **agent** SNMP che girano dentro ogni switch. In alternativa si usano protocolli più moderni (NETCONF, telemetria), ma all'esame basta SNMP. Rileggi [47.2 in L47](L47_snmp.md#L47_2).
+**SNMP**: il controller fa da *manager* e interroga periodicamente (*polling*) gli **agent** SNMP che girano dentro ogni switch. In alternativa si usano protocolli più moderni (NETCONF, telemetria), ma all'esame basta SNMP. Rileggi [47.2 in L47](L47_snmp.md#l47_2).
 
 ---
 
-<a id="L61_K"></a>
+<a id="l61_k"></a>
 ## 61.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -710,7 +710,7 @@ Rileggi [46.4 in L46](L46_syslog_ntp.md#L46_4) e [61.3](#L61_3).
 
 ---
 
-<a id="L61_F"></a>
+<a id="l61_f"></a>
 ## Fonti della lezione
 
 - Cisco, programma ufficiale dell'esame 200-301 v2.0: obiettivo 5.3.

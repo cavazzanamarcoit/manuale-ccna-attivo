@@ -1,4 +1,4 @@
-<a id="L36"></a>
+<a id="l36"></a>
 # Lezione 36 · Routing fra VLAN
 
 *Parte V · Trovare la strada*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore, laboratorio compreso. La pausa naturale è dopo il paragrafo 36.4. |
 | **Ti serve** | Packet Tracer, il file `L35_primo_router.pkt` salvato nella lezione precedente, il quaderno. |
-| **Prima di questa lezione** | [L27 VLAN](L27_vlan.md#L27_2) (porte di accesso, una VLAN = una rete), [L28 Trunk 802.1Q](L28_trunk.md#L28_3) (tag, VLAN nativa, VLAN ammesse), [L34 Come decide un router](L34_router_decide.md) e [L35 Primo router](L35_primo_router.md) (interfacce L3, route connesse). |
+| **Prima di questa lezione** | [L27 VLAN](L27_vlan.md#l27_2) (porte di accesso, una VLAN = una rete), [L28 Trunk 802.1Q](L28_trunk.md#l28_3) (tag, VLAN nativa, VLAN ammesse), [L34 Come decide un router](L34_router_decide.md) e [L35 Primo router](L35_primo_router.md) (interfacce L3, route connesse). |
 | **Esame CCNA v2.0** | 2.1.a (interfacce L3, comprese le sottointerfacce) e 2.1.d (SVI): configurare e verificare il routing fra VLAN con *router-on-a-stick* e con uno switch di livello 3, e riconoscere gli errori tipici. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L36_1"></a>
+<a id="l36_1"></a>
 ## 36.1 Il problema di oggi: ufficio e magazzino devono parlarsi
 
 Sul banco di prova le VLAN funzionano da settimane: ufficio, magazzino e officina sono separati, come voleva Marta (L27). Poi arriva Giorgio, con una domanda pratica.
@@ -33,10 +33,10 @@ Il tecnico annuisce.
 
 Sul banco c'è ancora il computer di prova di L35, che fa la parte del server del gestionale (`192.168.10.170`, VLAN 10). Il tecnico ha riaperto la Fa0/11 di `SW1-UFFICIO`, una delle porte di prova di L27, e ci ha collegato un PC con l'indirizzo che avrà l'etichettatrice dopo la migrazione: `192.168.10.201/28`, VLAN 20, gateway `192.168.10.193`. Dal server, `ping 192.168.10.201` fallisce.
 
-<a id="L36_P"></a>
+<a id="l36_p"></a>
 ### Prova a indovinare
 
-<a id="P-L36-01"></a>
+<a id="p-l36-01"></a>
 **Prova a indovinare · P-L36-01** · *previsione*
 
 Fra `R1-OFFICINA` e `SW1-UFFICIO` c'è un solo cavo. Come può il router fare da gateway per tutte e sette le VLAN?
@@ -46,7 +46,7 @@ Fra `R1-OFFICINA` e `SW1-UFFICIO` c'è un solo cavo. Come può il router fare da
 - **C.** Si mettono tutte le VLAN come native, così arrivano al router senza tag.
 - **D.** Il cavo diventa un trunk e il router crea, sulla stessa porta, un'interfaccia logica per ogni VLAN.
 
-<a id="P-L36-02"></a>
+<a id="p-l36-02"></a>
 **Prova a indovinare · P-L36-02** · *previsione*
 
 Con la soluzione giusta, un pacchetto va dal server (VLAN 10) al PC del magazzino (VLAN 20). Entrambi sono collegati a `SW1-UFFICIO`. Quante volte il pacchetto attraversa il cavo fra lo switch e il router?
@@ -58,10 +58,10 @@ Con la soluzione giusta, un pacchetto va dal server (VLAN 10) al PC del magazzin
 
 Le risposte arriveranno nei paragrafi 36.3 e 36.4.
 
-<a id="L36_R"></a>
+<a id="l36_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L36-01"></a>
+<a id="r-l36-01"></a>
 **Controllo lampo · R-L36-01**
 
 Su un trunk 802.1Q, come fa lo switch dall'altra parte a sapere a quale VLAN appartiene un frame? E quale VLAN viaggia senza questa informazione?
@@ -69,11 +69,11 @@ Su un trunk 802.1Q, come fa lo switch dall'altra parte a sapere a quale VLAN app
 <details>
 <summary>Riscontro</summary>
 
-Dal **tag** 802.1Q inserito nel frame, che contiene il numero della VLAN. La **VLAN nativa** viaggia **senza tag**: nel piano dell'officina è la 999, che non ha host. Rileggi [28.3](L28_trunk.md#L28_3) e [28.4 in L28](L28_trunk.md#L28_4).
+Dal **tag** 802.1Q inserito nel frame, che contiene il numero della VLAN. La **VLAN nativa** viaggia **senza tag**: nel piano dell'officina è la 999, che non ha host. Rileggi [28.3](L28_trunk.md#l28_3) e [28.4 in L28](L28_trunk.md#l28_4).
 
 </details>
 
-<a id="R-L36-02"></a>
+<a id="r-l36-02"></a>
 **Controllo lampo · R-L36-02**
 
 Perché il server in VLAN 10 e il PC in VLAN 20 non si parlano, anche se sono sullo stesso switch?
@@ -81,11 +81,11 @@ Perché il server in VLAN 10 e il PC in VLAN 20 non si parlano, anche se sono su
 <details>
 <summary>Riscontro</summary>
 
-Perché ogni VLAN è un **dominio di broadcast** separato e, nel piano dell'officina, una **rete IP diversa** (`.160/27` e `.192/28`). Lo switch non inoltra frame da una VLAN all'altra; e per IP la destinazione è remota, quindi va al gateway. Rileggi [27.2 in L27](L27_vlan.md#L27_2) e [13.5 in L13](L13_ipv4.md#L13_5).
+Perché ogni VLAN è un **dominio di broadcast** separato e, nel piano dell'officina, una **rete IP diversa** (`.160/27` e `.192/28`). Lo switch non inoltra frame da una VLAN all'altra; e per IP la destinazione è remota, quindi va al gateway. Rileggi [27.2 in L27](L27_vlan.md#l27_2) e [13.5 in L13](L13_ipv4.md#l13_5).
 
 </details>
 
-<a id="R-L36-03"></a>
+<a id="r-l36-03"></a>
 **Controllo lampo · R-L36-03**
 
 Un'interfaccia del router con `192.168.10.193/28` è `up/up`. Quali righe produce nella tabella di routing?
@@ -93,13 +93,13 @@ Un'interfaccia del router con `192.168.10.193/28` è `up/up`. Quali righe produc
 <details>
 <summary>Riscontro</summary>
 
-`C 192.168.10.192/28` e `L 192.168.10.193/32`. Rileggi [35.5 in L35](L35_primo_router.md#L35_5).
+`C 192.168.10.192/28` e `L 192.168.10.193/32`. Rileggi [35.5 in L35](L35_primo_router.md#l35_5).
 
 </details>
 
 ---
 
-<a id="L36_2"></a>
+<a id="l36_2"></a>
 ## 36.2 Le VLAN sono reti: serve un router
 
 Riepiloghiamo che cosa succede quando il server prova a raggiungere `192.168.10.201`:
@@ -110,7 +110,7 @@ Riepiloghiamo che cosa succede quando il server prova a raggiungere `192.168.10.
 
 Serve quindi un apparato di livello 3 che abbia **un piede in ogni VLAN**: un indirizzo nella rete di ciascuna. Questo è il **routing fra VLAN** (*inter-VLAN routing*). Ci sono tre modi di farlo.
 
-<a id="F-L36-01"></a>
+<a id="f-l36-01"></a>
 **Figura 36.1**
 
 ![Tre modi per il routing fra VLAN: un router con un cavo separato per ogni VLAN; un router con un solo cavo trunk e una sottointerfaccia logica per ogni VLAN; uno switch di livello 3 con un'interfaccia virtuale per ogni VLAN al suo interno.](../figure/L36/F-L36-01.svg)
@@ -121,7 +121,7 @@ Il primo modo, **una porta del router per ogni VLAN**, funziona ma consuma porte
 
 ---
 
-<a id="L36_3"></a>
+<a id="l36_3"></a>
 ## 36.3 Router-on-a-stick
 
 L'idea è nel nome: il router sta «su un bastone», collegato allo switch con **un solo cavo**, che però è un **trunk**. Sul trunk viaggiano i frame di tutte le VLAN, ciascuno con il suo tag (L28). Il router, dalla sua parte, divide l'interfaccia fisica in tante **sottointerfacce** (*subinterfaces*): interfacce **logiche**, una per VLAN, ciascuna con il suo indirizzo.
@@ -136,7 +136,7 @@ encapsulation dot1Q <numero VLAN>
 
 Dice al router: «i frame che arrivano con questo tag sono miei; quelli che mando, li etichetto con questo tag». Il **numero dopo il punto** è solo un nome: per chiarezza si usa lo stesso numero della VLAN, ma ciò che lega la sottointerfaccia alla VLAN è **soltanto** `encapsulation dot1Q`.
 
-<a id="ES-L36-01"></a>
+<a id="es-l36-01"></a>
 **Esempio svolto · ES-L36-01** · le sottointerfacce di `R1-OFFICINA`
 
 Partiamo dalla configurazione di L35: G0/0/1 ha l'indirizzo dell'ufficio direttamente sulla porta fisica. Prima lo togli, poi crei le sottointerfacce. Qui le prime due; le altre sono uguali, con i valori della tabella che segue.
@@ -171,7 +171,7 @@ R1-OFFICINA(config-subif)#end
 
 Nota il prompt nuovo, `(config-subif)#`. La porta fisica resta accesa (`no shutdown` di L35) e **senza indirizzo**: ora fa solo da «tubo» per le sottointerfacce. Le sottointerfacce non hanno bisogno di `no shutdown`: seguono lo stato della porta fisica.
 
-<a id="T-L36-01"></a>
+<a id="t-l36-01"></a>
 **Tabella 36.1 · T-L36-01** · le sottointerfacce di `R1-OFFICINA` G0/0/1
 
 | Sottointerfaccia | VLAN | IPv4 (gateway della VLAN) | IPv6 |
@@ -208,7 +208,7 @@ Il router non negozia i trunk con DTP: per questo sullo switch si scrive `switch
 
 > **Errore tipico · L'indirizzo rimasto sulla porta fisica.** Se dimentichi `no ip address` su G0/0/1, quando dai a `.10` l'indirizzo `192.168.10.161/27` IOS risponde `% 192.168.10.160 overlaps with GigabitEthernet0/0/1`: è l'errore delle reti sovrapposte di L35. Prima togli, poi sposta.
 
-<a id="Q-L36-01"></a>
+<a id="q-l36-01"></a>
 **Ferma e prova · Q-L36-01** · *scelta singola*
 
 Un collega configura `interface GigabitEthernet0/0/1.30` con `encapsulation dot1Q 20`. A quale VLAN appartiene la sottointerfaccia?
@@ -232,7 +232,7 @@ Un collega configura `interface GigabitEthernet0/0/1.30` con `encapsulation dot1
 
 ---
 
-<a id="L36_4"></a>
+<a id="l36_4"></a>
 ## 36.4 Verificare e seguire il pacchetto
 
 **Il router.** Le sottointerfacce compaiono in `show ip interface brief` come interfacce a sé:
@@ -304,7 +304,7 @@ Fa0/24      10,20,30,40,50,60,99,999
 
 **Il pacchetto.** Dal server, `tracert 192.168.10.201` ora mostra due righe: `192.168.10.161` (il router) e `192.168.10.201`. Un solo router in mezzo, quindi un solo salto in più. Ma che strada fa, fisicamente?
 
-<a id="T-L36-02"></a>
+<a id="t-l36-02"></a>
 **Tabella 36.2 · T-L36-02** · dal server (VLAN 10) al PC del magazzino (VLAN 20)
 
 | Tratto | Tag | MAC origine | MAC destinazione | IP origine → destinazione |
@@ -318,7 +318,7 @@ Ecco la risposta a **P-L36-02**: è la **C**. Il pacchetto **sale** al router su
 
 Nota il MAC: di norma tutte le sottointerfacce usano il **MAC della porta fisica**. Lo switch lo impara sulla Fa0/24 sia nella VLAN 10 sia nella VLAN 20: nessun conflitto, perché la tabella MAC è divisa per VLAN.
 
-<a id="F-L36-02"></a>
+<a id="f-l36-02"></a>
 **Figura 36.2**
 
 ![Un pacchetto dal server nella VLAN 10 arriva allo switch, sale al router lungo il trunk con il tag 10, viene instradato dalla sottointerfaccia della VLAN 10 a quella della VLAN 20, ridiscende lungo lo stesso cavo con il tag 20 e lo switch lo consegna al PC del magazzino senza tag.](../figure/L36/F-L36-02.svg)
@@ -327,7 +327,7 @@ Router-on-a-stick: il pacchetto sale al router sul trunk con il tag della VLAN d
 
 Da qui il limite del router-on-a-stick: tutto il traffico **fra** VLAN passa due volte sullo stesso cavo e dal router. In laboratorio il cavo va a 100 Mbit/s (la Fa0/24 del 2960); nella storia a 1 Gbit/s. Per un'officina basta e avanza; per una scuola con trecento PC che scambiano file fra VLAN, no.
 
-<a id="CG-L36-01"></a>
+<a id="cg-l36-01"></a>
 **Caso guidato · CG-L36-01** · la stazione di diagnosi
 
 Sul banco aggiungi un PC che fa la parte della stazione di diagnosi, con l'indirizzo che avrà dopo la migrazione (`192.168.10.210/28`, VLAN 30). Completa la catena di controlli.
@@ -353,7 +353,7 @@ Sul banco aggiungi un PC che fa la parte della stazione di diagnosi, con l'indir
 
 ---
 
-<a id="L36_5"></a>
+<a id="l36_5"></a>
 ## 36.5 Lo switch di livello 3
 
 Il secondo modo toglie il router dal bastone e mette il routing **dentro lo switch**. Uno **switch di livello 3** (*multilayer switch*) è uno switch che sa anche instradare: oltre a confrontare MAC, legge gli IP e ha una tabella di routing.
@@ -370,7 +370,7 @@ Gli ingredienti sono tre.
 
 **3. Una porta routed verso il router.** Il collegamento verso il router Internet non è in nessuna VLAN: è un collegamento fra due apparati L3, come quelli di L35. Su uno switch L3 una porta fisica diventa un'interfaccia di router con `no switchport`: è una **porta routed** (*routed port*). Non appartiene a nessuna VLAN e non partecipa a STP.
 
-<a id="ES-L36-02"></a>
+<a id="es-l36-02"></a>
 **Esempio svolto · ES-L36-02** · `SW-LANZI`
 
 ```
@@ -425,7 +425,7 @@ L        10.20.255.1/32 is directly connected, GigabitEthernet0/1
 
 Al posto delle sottointerfacce ci sono le `Vlan10`, `Vlan20`, `Vlan30`; il resto è una tabella di routing come quella di un router. E il traffico fra grafica e stampa non esce mai dallo switch: passa da una VLAN all'altra **dentro** l'apparato, in hardware, alla velocità delle porte.
 
-<a id="F-L36-03"></a>
+<a id="f-l36-03"></a>
 **Figura 36.3**
 
 ![Uno switch di livello 3 contiene un router virtuale con un'interfaccia per ogni VLAN, le SVI, collegate ai gruppi di porte della rispettiva VLAN. Una porta fisica configurata come routed collega il router virtuale a un router esterno senza appartenere a nessuna VLAN.](../figure/L36/F-L36-03.svg)
@@ -440,7 +440,7 @@ Le SVI sono le porte di un router virtuale dentro lo switch: ogni VLAN ha la sua
 
 Se manca una delle tre, la SVI resta giù, la sua rete sparisce dalla tabella (L35) e gli host di quella VLAN perdono il gateway. È l'errore 3 di 36.7.
 
-<a id="Q-L36-02"></a>
+<a id="q-l36-02"></a>
 **Ferma e prova · Q-L36-02** · *scelta singola*
 
 Su `SW-LANZI` togli `ip routing` e lasci tutto il resto. Che cosa succede?
@@ -464,10 +464,10 @@ Su `SW-LANZI` togli `ip routing` e lasci tutto il resto. Che cosa succede?
 
 ---
 
-<a id="L36_6"></a>
+<a id="l36_6"></a>
 ## 36.6 Quale scegliere
 
-<a id="T-L36-03"></a>
+<a id="t-l36-03"></a>
 **Tabella 36.3 · T-L36-03** · le tre soluzioni a confronto
 
 | | Una porta del router per VLAN | Router-on-a-stick | Switch di livello 3 |
@@ -488,7 +488,7 @@ Su `SW-LANZI` togli `ip routing` e lasci tutto il resto. Che cosa succede?
 
 ---
 
-<a id="L36_7"></a>
+<a id="l36_7"></a>
 ## 36.7 Tre errori tipici e come trovarli
 
 Il metodo è sempre lo stesso: parti da **chi** non funziona (una VLAN sola? tutte?), poi controlli il percorso: host (indirizzo e gateway) → porta di accesso (VLAN giusta) → trunk (VLAN ammessa) → router (sottointerfaccia o SVI `up/up`, VLAN giusta, indirizzo giusto).
@@ -538,7 +538,7 @@ Vlan30                 10.20.30.1      YES manual up                    down
 
 > **Sotto il cofano · Perché proprio `up/down`.** Per una SVI la colonna Status dice prima di tutto se l'interfaccia è accesa, la colonna Protocol se dietro c'è una VLAN che lavora, con almeno una porta attiva. Così la SVI non «finge» di funzionare: se la VLAN è vuota, la sua rete sparisce dalla tabella di routing e lo switch non attira traffico che non saprebbe consegnare.
 
-<a id="Q-L36-03"></a>
+<a id="q-l36-03"></a>
 **Ferma e prova · Q-L36-03** · *trova l'errore*
 
 Su `SW1-UFFICIO` la porta verso il router è configurata così. Tutte le VLAN funzionano tranne la 99: gli switch non sono raggiungibili per la gestione da nessun'altra VLAN. Quale riga è sbagliata?
@@ -569,10 +569,10 @@ interface FastEthernet0/24
 
 ---
 
-<a id="L36_8"></a>
+<a id="l36_8"></a>
 ## 36.8 Laboratorio: le VLAN si parlano
 
-<a id="A-L36-01"></a>
+<a id="a-l36-01"></a>
 **Attività · A-L36-01** · router-on-a-stick sul banco di prova
 
 Apri `L35_primo_router.pkt` e salvalo subito come `L36_inter_vlan.pkt`. Per il laboratorio bastano cinque VLAN: 10, 20, 30, 99 e la nativa 999.
@@ -594,7 +594,7 @@ Se un ping non va, segui il metodo di 36.7: VLAN della porta di accesso (`show v
 
 </details>
 
-<a id="A-L36-02"></a>
+<a id="a-l36-02"></a>
 **Attività · A-L36-02** · variante senza istruzioni: lo switch L3 della Tipografia Lanzi
 
 In un file nuovo costruisci la rete di 36.5 con uno switch **3560-24PS**, tre PC (uno per VLAN, con gateway `.1` della loro rete) e un router ISR4331 collegato alla porta routed Gi0/1 (sul router bastano l'indirizzo `10.20.255.2/30` su un'interfaccia accesa e una route per tornare verso le VLAN: `ip route 10.20.0.0 255.255.0.0 10.20.255.1`, che capirai in L37). Fai funzionare il ping fra i tre PC e dal PC degli UFFICI al router. Poi rompi la rete in due modi, uno alla volta, e annota che cosa vedi con `show ip interface brief` e `show ip route`: (1) stacca il cavo del PC della GRAFICA; (2) togli `ip routing`. Rimetti tutto a posto e salva come `L36_switch_l3.pkt`.
@@ -611,7 +611,7 @@ Se i PC si raggiungono fra loro ma il ping a `10.20.255.2` fallisce, controlla l
 
 </details>
 
-<a id="CT-L36-01"></a>
+<a id="ct-l36-01"></a>
 **Caso tuo · CT-L36-01** · il lunedì dopo la sistemazione
 
 Qualche settimana dopo la migrazione, un collega «sistema» il trunk verso il router perché gli sembrava troppo lungo l'elenco delle VLAN. Il lunedì mattina: nessun PC, telefono o tablet va su Internet né raggiunge il gestionale da un'altra VLAN; però dal router riesci ancora a fare SSH agli switch. Lo switch mostra:
@@ -642,10 +642,10 @@ Morale per il quaderno del banco: prima di toccare un trunk, `show interfaces tr
 
 ---
 
-<a id="L36_9"></a>
+<a id="l36_9"></a>
 ## 36.9 Spiegalo con parole tue
 
-<a id="E-L36-01"></a>
+<a id="e-l36-01"></a>
 **Spiegalo con parole tue · E-L36-01** · *risposta aperta*
 
 Rispondi a Giorgio, in 5–7 righe: l'etichettatrice continuerà a ricevere i dati dal gestionale dopo la migrazione? Spiega come, senza gergo, e perché la separazione delle VLAN non viene «annullata» dal router.
@@ -666,7 +666,7 @@ Rispondi a Giorgio, in 5–7 righe: l'etichettatrice continuerà a ricevere i da
 
 ---
 
-<a id="L36_R2"></a>
+<a id="l36_r2"></a>
 ## Riepilogo
 
 - Ogni VLAN è una rete IP: fra VLAN serve un apparato di livello 3 con un indirizzo in ciascuna. Tre modi: una porta del router per VLAN, **router-on-a-stick**, **switch L3**.
@@ -680,12 +680,12 @@ Rispondi a Giorgio, in 5–7 righe: l'etichettatrice continuerà a ricevere i da
 
 ---
 
-<a id="L36_V"></a>
+<a id="l36_v"></a>
 ## 36.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L28, L34, L35 e L27. Annota la sicurezza, poi controlla nel paragrafo 36.11.
 
-<a id="V-L36-01"></a>
+<a id="v-l36-01"></a>
 ### V-L36-01 · scelta singola
 
 Quale comando, dentro `interface GigabitEthernet0/0/1.20`, lega la sottointerfaccia alla VLAN 20?
@@ -695,7 +695,7 @@ Quale comando, dentro `interface GigabitEthernet0/0/1.20`, lega la sottointerfac
 - **C.** `encapsulation dot1Q 20`
 - **D.** `switchport trunk allowed vlan 20`
 
-<a id="V-L36-02"></a>
+<a id="v-l36-02"></a>
 ### V-L36-02 · trova l'errore
 
 Un collega scrive, in quest'ordine, e riceve un messaggio di errore al secondo comando. Perché, e come si corregge?
@@ -706,17 +706,17 @@ R1-OFFICINA(config-subif)#ip address 192.168.10.209 255.255.255.240
 R1-OFFICINA(config-subif)#encapsulation dot1Q 30
 ```
 
-<a id="V-L36-03"></a>
+<a id="v-l36-03"></a>
 ### V-L36-03 · scenario
 
 Un pacchetto va dal PC dell'officina (`192.168.10.210`, VLAN 30) al server del gestionale (`192.168.10.170`, VLAN 10), con il router-on-a-stick. Di quanto diminuisce il TTL? Con quale tag sale al router e con quale ridiscende?
 
-<a id="V-L36-04"></a>
+<a id="v-l36-04"></a>
 ### V-L36-04 · vero o falso, con motivazione
 
 «Perché la sottointerfaccia `GigabitEthernet0/0/1.50` serva la VLAN 50, il suo numero deve essere 50.»
 
-<a id="V-L36-05"></a>
+<a id="v-l36-05"></a>
 ### V-L36-05 · scelta multipla (più risposte giuste)
 
 Quali condizioni servono perché `interface Vlan20` di uno switch L3 sia `up/up`? Seleziona tutte le risposte corrette.
@@ -727,7 +727,7 @@ Quali condizioni servono perché `interface Vlan20` di uno switch L3 sia `up/up`
 - **D.** Il comando `ip routing` è attivo.
 - **E.** Lo switch ha una porta routed.
 
-<a id="V-L36-06"></a>
+<a id="v-l36-06"></a>
 ### V-L36-06 · lettura di un output
 
 Su uno switch L3 vedi questa riga. Che cosa significa e quali sono due cause possibili?
@@ -736,7 +736,7 @@ Su uno switch L3 vedi questa riga. Che cosa significa e quali sono due cause pos
 Vlan40                 10.20.40.1      YES manual up                    down
 ```
 
-<a id="V-L36-07"></a>
+<a id="v-l36-07"></a>
 ### V-L36-07 · abbinamento
 
 Abbina il comando al suo ruolo nel routing fra VLAN.
@@ -748,7 +748,7 @@ Abbina il comando al suo ruolo nel routing fra VLAN.
 | 3. `ip routing` | c. associa una sottointerfaccia alla VLAN nativa |
 | 4. `interface Vlan10` | d. crea il gateway della VLAN 10 su uno switch L3 |
 
-<a id="V-L36-08"></a>
+<a id="v-l36-08"></a>
 ### V-L36-08 · scelta singola
 
 Su uno switch L3 ogni PC fa ping al proprio gateway, ma nessun PC raggiunge quelli delle altre VLAN. Le SVI sono tutte `up/up`. Qual è la causa più probabile?
@@ -758,7 +758,7 @@ Su uno switch L3 ogni PC fa ping al proprio gateway, ma nessun PC raggiunge quel
 - **C.** Le VLAN non sono ammesse nei trunk.
 - **D.** Manca `encapsulation dot1Q` sulle SVI.
 
-<a id="V-L36-09"></a>
+<a id="v-l36-09"></a>
 ### V-L36-09 · ripasso L28 · scelta singola
 
 Sul trunk fra `SW1-UFFICIO` e `R1-OFFICINA` la nativa è la 999. Come viaggiano i frame della VLAN 999?
@@ -768,12 +768,12 @@ Sul trunk fra `SW1-UFFICIO` e `R1-OFFICINA` la nativa è la 999. Come viaggiano 
 - **C.** Con il tag 1, la VLAN predefinita.
 - **D.** Non viaggiano: la nativa non passa mai sui trunk.
 
-<a id="V-L36-10"></a>
+<a id="v-l36-10"></a>
 ### V-L36-10 · ripasso L34 · lettura di un output
 
 Nella tabella di `R1-OFFICINA` di 36.4, quale riga usa un pacchetto per la telecamera `192.168.11.70`, e da quale interfaccia esce?
 
-<a id="V-L36-11"></a>
+<a id="v-l36-11"></a>
 ### V-L36-11 · ripasso L35 · scelta singola
 
 Sul router-on-a-stick qualcuno scrive `shutdown` sulla porta **fisica** G0/0/1. Che cosa succede?
@@ -783,7 +783,7 @@ Sul router-on-a-stick qualcuno scrive `shutdown` sulla porta **fisica** G0/0/1. 
 - **C.** Si spegne solo la sottointerfaccia della VLAN nativa.
 - **D.** Si spengono tutte le sottointerfacce e le loro route connesse spariscono dalla tabella.
 
-<a id="V-L36-12"></a>
+<a id="v-l36-12"></a>
 ### V-L36-12 · ripasso L27 · scelta singola
 
 Il server del gestionale (VLAN 10) manda una richiesta ARP in broadcast. Chi la riceve?
@@ -795,10 +795,10 @@ Il server del gestionale (VLAN 10) manda una richiesta ARP in broadcast. Chi la 
 
 ---
 
-<a id="L36_S"></a>
+<a id="l36_s"></a>
 ## 36.11 Soluzioni ragionate
 
-<a id="S-V-L36-01"></a>
+<a id="s-v-l36-01"></a>
 ### Soluzione V-L36-01
 
 **Risposta corretta: C.**
@@ -808,24 +808,24 @@ Il server del gestionale (VLAN 10) manda una richiesta ARP in broadcast. Chi la 
 - **C.** Corretta.
 - **D.** È un comando del trunk sullo switch.
 
-Rileggi [36.3](#L36_3).
+Rileggi [36.3](#l36_3).
 
-<a id="S-V-L36-02"></a>
+<a id="s-v-l36-02"></a>
 ### Soluzione V-L36-02
 
-Su una sottointerfaccia IOS non accetta un indirizzo IP finché non sa a quale VLAN appartiene: il secondo comando viene rifiutato. Si corregge invertendo l'ordine: prima `encapsulation dot1Q 30`, poi `ip address 192.168.10.209 255.255.255.240`. Dopo l'errore, l'indirizzo **non** è stato applicato: va riscritto. Rileggi [36.3](#L36_3).
+Su una sottointerfaccia IOS non accetta un indirizzo IP finché non sa a quale VLAN appartiene: il secondo comando viene rifiutato. Si corregge invertendo l'ordine: prima `encapsulation dot1Q 30`, poi `ip address 192.168.10.209 255.255.255.240`. Dopo l'errore, l'indirizzo **non** è stato applicato: va riscritto. Rileggi [36.3](#l36_3).
 
-<a id="S-V-L36-03"></a>
+<a id="s-v-l36-03"></a>
 ### Soluzione V-L36-03
 
-Il TTL diminuisce di **1**: c'è un solo router. Il pacchetto sale con il tag **30** (entra nella `.30`) e ridiscende con il tag **10** (esce dalla `.10`). Attraversa il trunk due volte, ma il router è uno. Rileggi [36.4](#L36_4).
+Il TTL diminuisce di **1**: c'è un solo router. Il pacchetto sale con il tag **30** (entra nella `.30`) e ridiscende con il tag **10** (esce dalla `.10`). Attraversa il trunk due volte, ma il router è uno. Rileggi [36.4](#l36_4).
 
-<a id="S-V-L36-04"></a>
+<a id="s-v-l36-04"></a>
 ### Soluzione V-L36-04
 
-**Falso.** Il numero dopo il punto è solo un nome. A legare la sottointerfaccia alla VLAN 50 è `encapsulation dot1Q 50`. Usare lo stesso numero è un'ottima abitudine, perché evita confusione. Rileggi [36.3](#L36_3).
+**Falso.** Il numero dopo il punto è solo un nome. A legare la sottointerfaccia alla VLAN 50 è `encapsulation dot1Q 50`. Usare lo stesso numero è un'ottima abitudine, perché evita confusione. Rileggi [36.3](#l36_3).
 
-<a id="S-V-L36-05"></a>
+<a id="s-v-l36-05"></a>
 ### Soluzione V-L36-05
 
 **Risposte corrette: A, B, C.**
@@ -836,19 +836,19 @@ Il TTL diminuisce di **1**: c'è un solo router. Il pacchetto sale con il tag **
 - **D.** `ip routing` decide se lo switch instrada fra le SVI, non se sono `up`.
 - **E.** La porta routed è un'altra interfaccia L3: non c'entra con lo stato della SVI.
 
-Rileggi [36.5](#L36_5).
+Rileggi [36.5](#l36_5).
 
-<a id="S-V-L36-06"></a>
+<a id="s-v-l36-06"></a>
 ### Soluzione V-L36-06
 
-La SVI della VLAN 40 è accesa (non `administratively down`) ma il protocollo è giù: dietro non c'è una VLAN con almeno una **porta attiva** in inoltro. Cause possibili: nessuna porta di accesso è nella VLAN 40; le sue porte sono tutte giù (dispositivi spenti, cavi staccati); la VLAN arriva solo da un trunk, e il trunk è giù o non la ammette. Anche una VLAN 40 mai creata o cancellata dallo switch tiene giù la SVI: lo scopri con `show vlan brief`. Finché resta così, la rete `10.20.40.0/24` non compare nella tabella. Rileggi [36.7](#L36_7).
+La SVI della VLAN 40 è accesa (non `administratively down`) ma il protocollo è giù: dietro non c'è una VLAN con almeno una **porta attiva** in inoltro. Cause possibili: nessuna porta di accesso è nella VLAN 40; le sue porte sono tutte giù (dispositivi spenti, cavi staccati); la VLAN arriva solo da un trunk, e il trunk è giù o non la ammette. Anche una VLAN 40 mai creata o cancellata dallo switch tiene giù la SVI: lo scopri con `show vlan brief`. Finché resta così, la rete `10.20.40.0/24` non compare nella tabella. Rileggi [36.7](#l36_7).
 
-<a id="S-V-L36-07"></a>
+<a id="s-v-l36-07"></a>
 ### Soluzione V-L36-07
 
-**1–c, 2–b, 3–a, 4–d.** Rileggi [36.3](#L36_3) e [36.5](#L36_5).
+**1–c, 2–b, 3–a, 4–d.** Rileggi [36.3](#l36_3) e [36.5](#l36_5).
 
-<a id="S-V-L36-08"></a>
+<a id="s-v-l36-08"></a>
 ### Soluzione V-L36-08
 
 **Risposta corretta: A.**
@@ -858,9 +858,9 @@ La SVI della VLAN 40 è accesa (non `administratively down`) ma il protocollo è
 - **C.** Se le VLAN non arrivassero, le SVI sarebbero giù o i PC non raggiungerebbero il gateway.
 - **D.** `encapsulation dot1Q` è un comando delle sottointerfacce di router, non delle SVI.
 
-Rileggi [36.5](#L36_5).
+Rileggi [36.5](#l36_5).
 
-<a id="S-V-L36-09"></a>
+<a id="s-v-l36-09"></a>
 ### Soluzione V-L36-09
 
 **Risposta corretta: A.**
@@ -870,14 +870,14 @@ Rileggi [36.5](#L36_5).
 - **C.** La VLAN 1 è la nativa **predefinita**, ma qui è stata cambiata in 999. E la nativa non porta comunque tag.
 - **D.** La nativa passa, senza tag.
 
-Rileggi [28.4 in L28](L28_trunk.md#L28_4).
+Rileggi [28.4 in L28](L28_trunk.md#l28_4).
 
-<a id="S-V-L36-10"></a>
+<a id="s-v-l36-10"></a>
 ### Soluzione V-L36-10
 
-`192.168.11.70` sta in `192.168.11.64/27` (da .64 a .95). Vince `C 192.168.11.64/27 is directly connected, GigabitEthernet0/0/1.60`: consegna diretta dalla sottointerfaccia `.60`, cioè con il tag 60 sul trunk. Rileggi [34.4 in L34](L34_router_decide.md#L34_4).
+`192.168.11.70` sta in `192.168.11.64/27` (da .64 a .95). Vince `C 192.168.11.64/27 is directly connected, GigabitEthernet0/0/1.60`: consegna diretta dalla sottointerfaccia `.60`, cioè con il tag 60 sul trunk. Rileggi [34.4 in L34](L34_router_decide.md#l34_4).
 
-<a id="S-V-L36-11"></a>
+<a id="s-v-l36-11"></a>
 ### Soluzione V-L36-11
 
 **Risposta corretta: D.**
@@ -887,9 +887,9 @@ Rileggi [28.4 in L28](L28_trunk.md#L28_4).
 - **C.** Si spengono tutte, non solo la nativa.
 - **D.** Corretta: tutte giù, e con loro spariscono le route connesse di tutte le VLAN (L35). Tutti gli host perdono il gateway.
 
-Rileggi [35.5 in L35](L35_primo_router.md#L35_5).
+Rileggi [35.5 in L35](L35_primo_router.md#l35_5).
 
-<a id="S-V-L36-12"></a>
+<a id="s-v-l36-12"></a>
 ### Soluzione V-L36-12
 
 **Risposta corretta: C.**
@@ -899,11 +899,11 @@ Rileggi [35.5 in L35](L35_primo_router.md#L35_5).
 - **C.** Corretta: tutti i dispositivi della VLAN 10, compreso il router attraverso il trunk (con il tag 10, sulla `.10`).
 - **D.** Il broadcast va a tutta la VLAN, non solo al router.
 
-Rileggi [27.2 in L27](L27_vlan.md#L27_2).
+Rileggi [27.2 in L27](L27_vlan.md#l27_2).
 
 ---
 
-<a id="L36_K"></a>
+<a id="l36_k"></a>
 ## 36.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -921,7 +921,7 @@ Rileggi [27.2 in L27](L27_vlan.md#L27_2).
 
 ---
 
-<a id="L36_F"></a>
+<a id="l36_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.1Q-2022, *Bridges and Bridged Networks* (tag e VLAN nativa).

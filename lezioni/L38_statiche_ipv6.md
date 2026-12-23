@@ -1,4 +1,4 @@
-<a id="L38"></a>
+<a id="l38"></a>
 # Lezione 38 · Route statiche IPv6
 
 *Parte V · Trovare la strada*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti. La pausa naturale è dopo il paragrafo 38.4. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio 38.7. |
-| **Prima di questa lezione** | [L37 Route statiche IPv4](L37_statiche_ipv4.md#L37) (sintassi, default, floating, ritorno) e [L19 IPv6: prefissi e assegnazione](L19_ipv6_prefissi.md#L19) (il piano IPv6 dell'officina). Ti servono anche gli indirizzi link-local di [18.5](L18_ipv6.md#L18_5) e Neighbor Discovery di [21.6](L21_icmp_ping_traceroute.md#L21_6). |
+| **Prima di questa lezione** | [L37 Route statiche IPv4](L37_statiche_ipv4.md#l37) (sintassi, default, floating, ritorno) e [L19 IPv6: prefissi e assegnazione](L19_ipv6_prefissi.md#l19) (il piano IPv6 dell'officina). Ti servono anche gli indirizzi link-local di [18.5](L18_ipv6.md#l18_5) e Neighbor Discovery di [21.6](L21_icmp_ping_traceroute.md#l21_6). |
 | **Esame CCNA v2.0** | 3.2: configurare e verificare le route statiche IPv4 e IPv6. Qui la parte IPv6: default, di rete, host e floating, con next hop globale o link-local. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L38_1"></a>
+<a id="l38_1"></a>
 ## 38.1 Il problema di oggi: IPv6 fra le sedi
 
 La carrozzeria funziona in IPv4 da una settimana. Il tecnico, però, ha un conto in sospeso. «Prima della migrazione», ti ricorda, «il PC di Marta usava IPv6 con la scatoletta (L18). Gli indirizzi IPv6 sulle interfacce di R1 li hai scritti tu, sul banco (L35, L36). Il sabato della migrazione sono entrati in funzione, e lì ci siamo fermati: un passo alla volta.»
@@ -39,10 +39,10 @@ Risposta da 2001:db8:4f2a:1010::1: Rete di destinazione non raggiungibile.
 
 Oggi completi il lavoro: la strada di default IPv6 verso la scatoletta, le strade fra le due sedi. Con una novità: per parlare con la scatoletta, R1 **non ha un indirizzo globale** sul collegamento. Solo link-local.
 
-<a id="L38_P"></a>
+<a id="l38_p"></a>
 ### Prova a indovinare
 
-<a id="P-L38-01"></a>
+<a id="p-l38-01"></a>
 **Prova a indovinare · P-L38-01** · *previsione*
 
 Sul collegamento di transito, la scatoletta ha solo l'indirizzo link-local `fe80::1`. Su R1 scrivi `ipv6 route ::/0 fe80::1`. Che cosa succede?
@@ -52,7 +52,7 @@ Sul collegamento di transito, la scatoletta ha solo l'indirizzo link-local `fe80
 - **C.** La route entra, ma vale solo per le destinazioni link-local.
 - **D.** IOS sostituisce da solo `fe80::1` con l'indirizzo globale della scatoletta.
 
-<a id="P-L38-02"></a>
+<a id="p-l38-02"></a>
 **Prova a indovinare · P-L38-02** · *previsione*
 
 Un collegamento fra due router può funzionare **senza** indirizzi IPv6 globali, solo con i link-local?
@@ -64,10 +64,10 @@ Un collegamento fra due router può funzionare **senza** indirizzi IPv6 globali,
 
 Le risposte arriveranno nel paragrafo 38.4.
 
-<a id="L38_R"></a>
+<a id="l38_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L38-01"></a>
+<a id="r-l38-01"></a>
 **Controllo lampo · R-L38-01**
 
 Con che cosa comincia un indirizzo link-local IPv6? Fin dove arriva un pacchetto che ha un link-local come destinazione?
@@ -75,11 +75,11 @@ Con che cosa comincia un indirizzo link-local IPv6? Fin dove arriva un pacchetto
 <details>
 <summary>Riscontro</summary>
 
-Comincia con **`fe80`** (fa parte di `fe80::/10`). Vale **solo sul collegamento** (*link*): nessun router lo inoltra. Ogni interfaccia IPv6 ne ha uno. Rileggi [18.5 in L18](L18_ipv6.md#L18_5).
+Comincia con **`fe80`** (fa parte di `fe80::/10`). Vale **solo sul collegamento** (*link*): nessun router lo inoltra. Ogni interfaccia IPv6 ne ha uno. Rileggi [18.5 in L18](L18_ipv6.md#l18_5).
 
 </details>
 
-<a id="R-L38-02"></a>
+<a id="r-l38-02"></a>
 **Controllo lampo · R-L38-02**
 
 Scrivi in IPv4 la route di default di `R-CARROZZERIA` e spiega perché per la carrozzeria basta quella.
@@ -87,11 +87,11 @@ Scrivi in IPv4 la route di default di `R-CARROZZERIA` e spiega perché per la ca
 <details>
 <summary>Riscontro</summary>
 
-`ip route 0.0.0.0 0.0.0.0 192.168.10.241`. La carrozzeria è una **rete terminale**: tutto ciò che non è la sua LAN sta oltre il collegamento con l'officina. Rileggi [37.5 in L37](L37_statiche_ipv4.md#L37_5).
+`ip route 0.0.0.0 0.0.0.0 192.168.10.241`. La carrozzeria è una **rete terminale**: tutto ciò che non è la sua LAN sta oltre il collegamento con l'officina. Rileggi [37.5 in L37](L37_statiche_ipv4.md#l37_5).
 
 </details>
 
-<a id="R-L38-03"></a>
+<a id="r-l38-03"></a>
 **Controllo lampo · R-L38-03**
 
 In IPv6 non c'è ARP. Come scopre un router il MAC del router vicino?
@@ -99,13 +99,13 @@ In IPv6 non c'è ARP. Come scopre un router il MAC del router vicino?
 <details>
 <summary>Riscontro</summary>
 
-Con **Neighbor Discovery**: manda una **Neighbor Solicitation** (in multicast) e riceve una **Neighbor Advertisement** con il MAC. Il risultato resta nella tabella dei vicini (*neighbor cache*). Rileggi [21.6 in L21](L21_icmp_ping_traceroute.md#L21_6).
+Con **Neighbor Discovery**: manda una **Neighbor Solicitation** (in multicast) e riceve una **Neighbor Advertisement** con il MAC. Il risultato resta nella tabella dei vicini (*neighbor cache*). Rileggi [21.6 in L21](L21_icmp_ping_traceroute.md#l21_6).
 
 </details>
 
 ---
 
-<a id="L38_2"></a>
+<a id="l38_2"></a>
 ## 38.2 Il comando `ipv6 route`
 
 La logica è quella di L37: un cartello stradale scritto a mano. Cambia la grammatica.
@@ -123,7 +123,7 @@ ipv6 route <prefisso>/<lunghezza> <…> <distanza>
 
 Una condizione in più: il router inoltra IPv6 **solo** se è acceso l'instradamento IPv6, con il comando globale `ipv6 unicast-routing`. Senza, il router ha i suoi indirizzi IPv6 e risponde ai ping, ma non fa da router per IPv6: non inoltra i pacchetti degli altri e non manda gli annunci RA. Su R1 è già acceso: se non lo fosse, i PC dell'ufficio non avrebbero ricevuto il loro indirizzo con SLAAC.
 
-<a id="T-L38-01"></a>
+<a id="t-l38-01"></a>
 **Tabella 38.1 · T-L38-01** · route statiche IPv4 e IPv6 a confronto
 
 | | IPv4 | IPv6 |
@@ -139,7 +139,7 @@ Una condizione in più: il router inoltra IPv6 **solo** se è acceso l'instradam
 | Nella tabella | riga unica; `Gateway of last resort` in alto | due righe per route (destinazione, poi `via`); nessuna riga «gateway of last resort» |
 | Verifica | `show ip route static` | `show ipv6 route static` |
 
-<a id="Q-L38-01"></a>
+<a id="q-l38-01"></a>
 **Ferma e prova · Q-L38-01** · *scelta singola*
 
 Quale comando crea una route verso la LAN della carrozzeria, `2001:db8:4f2a:1060::/64`, attraverso `2001:db8:4f2a:10f0::2`?
@@ -163,7 +163,7 @@ Quale comando crea una route verso la LAN della carrozzeria, `2001:db8:4f2a:1060
 
 ---
 
-<a id="L38_3"></a>
+<a id="l38_3"></a>
 ## 38.3 Next hop globale: la strada per la carrozzeria
 
 Il collegamento fra le sedi usa il prefisso del piano, `2001:db8:4f2a:10f0::/64`. Gli indirizzi delle interfacce li sai mettere da L35: su R1 il tecnico li ha già messi quando ha montato il collegamento, e ti lascia quelli di R-CARROZZERIA.
@@ -240,7 +240,7 @@ Traccia completata.
 
 Questa volta anche il **ritorno** era a posto fin dall'inizio: la default IPv6 di R-CARROZZERIA l'hai scritta subito. La lezione di L37 è servita.
 
-<a id="Q-L38-02"></a>
+<a id="q-l38-02"></a>
 **Ferma e prova · Q-L38-02** · *lettura di un output*
 
 Su un router leggi:
@@ -271,7 +271,7 @@ Quale affermazione è corretta?
 
 ---
 
-<a id="L38_4"></a>
+<a id="l38_4"></a>
 ## 38.4 Next hop link-local: la strada verso la scatoletta
 
 Il collegamento di transito con la scatoletta, in IPv4, è `192.168.10.244/30`. In IPv6 il tecnico e il provider hanno deciso di **non** dargli un prefisso globale: la scatoletta tiene il suo link-local `fe80::1` (L19), R1 prende `fe80::2`. È una scelta comune sui collegamenti fra router: nessun indirizzo da sprecare né da documentare, e niente di raggiungibile da lontano su quel tratto.
@@ -289,7 +289,7 @@ Configurare un link-local basta ad accendere IPv6 sull'interfaccia. Poi il primo
 
 Ecco la risposta a **P-L38-01**: è la **B**. Ogni collegamento ha i suoi link-local, e lo **stesso** indirizzo può esistere su collegamenti diversi. Guarda R1: è `fe80::1` sul trunk verso l'ufficio (il gateway dei PC) e sul collegamento con la carrozzeria, e la scatoletta è `fe80::1` sul transito. Se scrivi solo `fe80::1`, R1 non può sapere **su quale** collegamento cercarlo: per questo IOS vuole l'interfaccia. Non entra nella tabella una route ambigua (**A**); la destinazione `::/0` vale per tutti gli indirizzi, non solo per i link-local (**C**); e IOS non traduce mai un link-local in un globale (**D**).
 
-<a id="F-L38-01"></a>
+<a id="f-l38-01"></a>
 **Figura 38.1**
 
 ![Il router dell'officina ha tre collegamenti. L'indirizzo fe80::1 compare su tutti e tre: sul transito è la scatoletta, sull'ufficio e verso la carrozzeria è il router stesso. Senza l'interfaccia, il next hop fe80::1 non dice di quale collegamento si parla.](../figure/L38/F-L38-01.svg)
@@ -336,7 +336,7 @@ R-CARROZZERIA(config)#ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1
 
 Il tecnico lascia la versione globale verso la carrozzeria e la link-local verso la scatoletta, dove non c'è scelta. All'esame vanno sapute tutte e due. Alla fine salvi la configurazione sui due router, come sempre.
 
-<a id="Q-L38-03"></a>
+<a id="q-l38-03"></a>
 **Ferma e prova · Q-L38-03** · *scelta singola*
 
 Su R-CARROZZERIA vuoi la default IPv6 verso R1 con il next hop link-local. Quale comando?
@@ -364,7 +364,7 @@ Su R-CARROZZERIA vuoi la default IPv6 verso R1 con il next hop link-local. Quale
 
 ---
 
-<a id="L38_5"></a>
+<a id="l38_5"></a>
 ## 38.5 Default, host e floating in IPv6: il caso della cantina
 
 La **Cantina Moretti** (un caso inventato) ha gli uffici in paese e la cantina di vinificazione in collina, a due chilometri. Le due sedi sono collegate da una **fibra** e, come riserva, da un **ponte radio**, più lento. Il prefisso della cantina è `2001:db8:c5::/48`.
@@ -385,7 +385,7 @@ R-SEDE(config)#ipv6 route 2001:db8:c5:20::/64 GigabitEthernet0/0/0 2001:db8:c5:f
 R-SEDE(config)#ipv6 route 2001:db8:c5:20::/64 GigabitEthernet0/0/1 2001:db8:c5:f2::2 5
 ```
 
-L'interfaccia, con un next hop globale, non è obbligatoria: perché scriverla? Per la trappola di [37.6](L37_statiche_ipv4.md#L37_6). A fibra caduta, se un'altra route più larga contiene `…f1::2`, per esempio una per tutta la `2001:db8:c5::/48` verso un altro router, la principale può restare nella tabella. La default `::/0`, invece, di norma non crea questo problema: per impostazione predefinita IOS non la usa per cercare il next hop di una statica IPv6. Con l'interfaccia non devi pensarci: se G0/0/0 si spegne, la route esce di sicuro.
+L'interfaccia, con un next hop globale, non è obbligatoria: perché scriverla? Per la trappola di [37.6](L37_statiche_ipv4.md#l37_6). A fibra caduta, se un'altra route più larga contiene `…f1::2`, per esempio una per tutta la `2001:db8:c5::/48` verso un altro router, la principale può restare nella tabella. La default `::/0`, invece, di norma non crea questo problema: per impostazione predefinita IOS non la usa per cercare il next hop di una statica IPv6. Con l'interfaccia non devi pensarci: se G0/0/0 si spegne, la route esce di sicuro.
 
 **Default con floating, sulla cantina.** La cantina è una rete terminale: tutto passa dalla sede. Qui il tecnico della cantina usa i link-local, e guarda bene il risultato:
 
@@ -426,7 +426,7 @@ La `/128` è il prefisso più lungo possibile e batte la default verso la fibra.
 
 > **All'esame · Come si riconosce una floating IPv6.** Nella configurazione: due `ipv6 route` con la **stessa destinazione** e un numero in fondo a una delle due. Nella tabella ne vedi una sola, con la sua distanza fra parentesi quadre. Se le due route hanno la **stessa** distanza, invece, entrano tutte e due e il router divide il traffico: non c'è più una riserva.
 
-<a id="Q-L38-04"></a>
+<a id="q-l38-04"></a>
 **Ferma e prova · Q-L38-04** · *scelta singola*
 
 Su R-CANTINA, dopo la caduta della fibra, a quale distanza amministrativa compare la default, e da quale interfaccia esce?
@@ -448,7 +448,7 @@ Su R-CANTINA, dopo la caduta della fibra, a quale distanza amministrativa compar
 
 </details>
 
-<a id="CG-L38-01"></a>
+<a id="cg-l38-01"></a>
 **Caso guidato · CG-L38-01** · le route della sede
 
 Completa la configurazione di **R-SEDE** della Cantina Moretti. La sede ha anche un router verso Internet, sulla LAN degli uffici, con indirizzo `2001:db8:c5:10::fe`.
@@ -472,7 +472,7 @@ E il ritorno? Il router verso Internet dovrà sapere che la cantina sta dietro R
 
 ---
 
-<a id="L38_6"></a>
+<a id="l38_6"></a>
 ## 38.6 Verificare e diagnosticare
 
 Gli strumenti sono quelli di L37, con il loro nome IPv6:
@@ -485,7 +485,7 @@ Gli strumenti sono quelli di L37, con il loro nome IPv6:
 | Prova | `ping 2001:db8:…` (anche con `source`) | `ping -6 …` |
 | Percorso | `traceroute 2001:db8:…` | `tracert -6 …` |
 
-<a id="T-L38-02"></a>
+<a id="t-l38-02"></a>
 **Tabella 38.2 · T-L38-02** · i guasti tipici delle route statiche IPv6
 
 | Sintomo | Causa probabile | Che cosa guardi |
@@ -496,7 +496,7 @@ Gli strumenti sono quelli di L37, con il loro nome IPv6:
 | Il ping dal router funziona, dai PC no | manca la route di ritorno su un altro router | `ping … source …`, la tabella dell'altro router |
 | Funziona IPv4 ma non IPv6 (o il contrario) | le route sono **separate**: una route IPv4 non vale per IPv6 | `show ip route` e `show ipv6 route` |
 
-<a id="ES-L38-01"></a>
+<a id="es-l38-01"></a>
 **Esempio svolto · ES-L38-01** · lo zero che scappa
 
 Il giorno dopo, Luca chiama: dopo una modifica fatta da un collega del tecnico, dalla carrozzeria IPv6 non va più, IPv4 sì.
@@ -546,10 +546,10 @@ R-CARROZZERIA(config)#ipv6 route ::/0 2001:db8:4f2a:10f0::1
 
 ---
 
-<a id="L38_7"></a>
+<a id="l38_7"></a>
 ## 38.7 Laboratorio: IPv6 fra le sedi
 
-<a id="A-L38-01"></a>
+<a id="a-l38-01"></a>
 **Attività · A-L38-01** · le route IPv6 dell'officina in Packet Tracer
 
 Apri il laboratorio di L37 completato (tutte le route IPv4 funzionano) e salvalo come `L38_statiche_ipv6.pkt`. Aggiungi `ipv6 unicast-routing` sui tre router e gli indirizzi IPv6 qui elencati, ma **nessuna route IPv6**:
@@ -599,10 +599,10 @@ Se la tua versione di Packet Tracer non accetta `show ipv6 route static`, usa `s
 
 </details>
 
-<a id="A-L38-02"></a>
+<a id="a-l38-02"></a>
 **Attività · A-L38-02** · variante senza istruzioni: la cantina
 
-Costruisci in Packet Tracer la Cantina Moretti di 38.5: due ISR4331 collegati da due cavi (la «fibra» e il «ponte radio»), un PC in ogni LAN. Le due LAN stanno sulle G0/0/2, che sono alloggiamenti SFP: monta in ciascun router un modulo GLC-T a router spento, come in [A-L35-02](L35_primo_router.md#A-L35-02). Configura indirizzi e route con next hop **globali**, senza interfaccia, e le floating da tutte e due le parti. Su `R-SEDE` non mettere nessuna default: qui Internet non c'è.
+Costruisci in Packet Tracer la Cantina Moretti di 38.5: due ISR4331 collegati da due cavi (la «fibra» e il «ponte radio»), un PC in ogni LAN. Le due LAN stanno sulle G0/0/2, che sono alloggiamenti SFP: monta in ciascun router un modulo GLC-T a router spento, come in [A-L35-02](L35_primo_router.md#a-l35-02). Configura indirizzi e route con next hop **globali**, senza interfaccia, e le floating da tutte e due le parti. Su `R-SEDE` non mettere nessuna default: qui Internet non c'è.
 
 **Obiettivo:** i due PC si parlano in IPv6; se stacchi il cavo della fibra si parlano ancora, attraverso il ponte radio; quando lo riattacchi, il traffico torna sulla fibra. Ogni stato si verifica con `show ipv6 route static` e `tracert` verso l'indirizzo IPv6 dell'altro PC. Come gateway dei PC usa l'indirizzo globale del loro router, `…:10::1` o `…:20::1`.
 
@@ -621,7 +621,7 @@ Costruisci in Packet Tracer la Cantina Moretti di 38.5: due ISR4331 collegati da
 
 </details>
 
-<a id="CT-L38-01"></a>
+<a id="ct-l38-01"></a>
 **Caso tuo · CT-L38-01** · l'agenzia in IPv6
 
 L'agenzia immobiliare Neri di CT-L37-01 attiva IPv6. Il prefisso dell'agenzia è `2001:db8:a9::/48`.
@@ -653,10 +653,10 @@ Scrivi:
 
 ---
 
-<a id="L38_8"></a>
+<a id="l38_8"></a>
 ## 38.8 Spiegalo con parole tue
 
-<a id="E-L38-01"></a>
+<a id="e-l38-01"></a>
 **Spiegalo con parole tue · E-L38-01** · *risposta aperta*
 
 Il cugino di Marta, che ha letto qualcosa su IPv6, sostiene: «Quegli indirizzi `fe80` sono indirizzi finti, servono solo dentro una stanza. Un router serio deve usare indirizzi veri». Rispondigli in 5–7 righe: a che cosa serve un link-local come next hop, e perché nel comando serve anche l'interfaccia.
@@ -676,7 +676,7 @@ Il cugino di Marta, che ha letto qualcosa su IPv6, sostiene: «Quegli indirizzi 
 
 ---
 
-<a id="L38_R2"></a>
+<a id="l38_r2"></a>
 ## Riepilogo
 
 - `ipv6 route <prefisso>/<lunghezza> {next hop | interfaccia | interfaccia next hop} [distanza]`. Distanza predefinita **1**. Senza `ipv6 unicast-routing` il router non inoltra IPv6 e non manda gli RA.
@@ -690,12 +690,12 @@ Il cugino di Marta, che ha letto qualcosa su IPv6, sostiene: «Quegli indirizzi 
 
 ---
 
-<a id="L38_V"></a>
+<a id="l38_v"></a>
 ## 38.9 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L37, L19, L18 e L21. Annota la sicurezza, poi controlla nel paragrafo 38.10.
 
-<a id="V-L38-01"></a>
+<a id="v-l38-01"></a>
 ### V-L38-01 · scelta singola
 
 Quale comando crea su R1 la default IPv6 verso la scatoletta, che sul transito ha solo il link-local `fe80::1`?
@@ -705,7 +705,7 @@ Quale comando crea su R1 la default IPv6 verso la scatoletta, che sul transito h
 - **C.** `ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1`
 - **D.** `ipv6 route ::/128 GigabitEthernet0/0/0 fe80::1`
 
-<a id="V-L38-02"></a>
+<a id="v-l38-02"></a>
 ### V-L38-02 · lettura di un output
 
 ```
@@ -720,22 +720,22 @@ Quale affermazione è corretta?
 - **C.** È una route connessa verso un vicino link-local.
 - **D.** È una route host verso `FE80::1`.
 
-<a id="V-L38-03"></a>
+<a id="v-l38-03"></a>
 ### V-L38-03 · vero o falso, con motivazione
 
 «Per usare come next hop il link-local di un router vicino, quel router deve avere anche un indirizzo globale sul collegamento.»
 
-<a id="V-L38-04"></a>
+<a id="v-l38-04"></a>
 ### V-L38-04 · scenario
 
 Su un router nuovo, il tecnico configura gli indirizzi IPv6 su tutte le interfacce e le route statiche, ma dimentica `ipv6 unicast-routing`. Che cosa noti sui PC delle LAN, e che cosa succede ai loro pacchetti IPv6 verso le altre reti?
 
-<a id="V-L38-05"></a>
+<a id="v-l38-05"></a>
 ### V-L38-05 · calcolo
 
 Scrivi su R1 una route host verso il PC di Luca, `2001:db8:4f2a:1060::20`, con next hop il link-local di R-CARROZZERIA sul collegamento. Serve davvero?
 
-<a id="V-L38-06"></a>
+<a id="v-l38-06"></a>
 ### V-L38-06 · trova l'errore
 
 Su R-CANTINA c'è:
@@ -747,7 +747,7 @@ ipv6 route ::/0 GigabitEthernet0/0/1 fe80::1
 
 Il ponte radio doveva essere solo la riserva, ma dal monitoraggio si vede che una parte del traffico ci passa sempre, anche con la fibra attiva. Trova l'errore e correggilo.
 
-<a id="V-L38-07"></a>
+<a id="v-l38-07"></a>
 ### V-L38-07 · riordino
 
 R1 riceve un pacchetto per `2001:db8:4f2a:1060::20` e usa la route `ipv6 route 2001:db8:4f2a:1060::/64 GigabitEthernet0/0/2 fe80::2`. Nella sua tabella dei vicini non c'è ancora `fe80::2`. Metti in ordine.
@@ -757,17 +757,17 @@ R1 riceve un pacchetto per `2001:db8:4f2a:1060::20` e usa la route `ipv6 route 2
 - **C.** R1 cerca la destinazione nella tabella e trova la route verso `fe80::2` su G0/0/2.
 - **D.** R1 manda su G0/0/2 una Neighbor Solicitation per `fe80::2`.
 
-<a id="V-L38-08"></a>
+<a id="v-l38-08"></a>
 ### V-L38-08 · ripasso L37 · scenario
 
 Dal PC di Marta il PC di Luca risponde in IPv6 ma non in IPv4. Su R1 ci sono sia `ip route 192.168.10.128 255.255.255.224 192.168.10.242` sia la route IPv6 verso `…1060::/64`. Che cosa controlli per prima, e dove?
 
-<a id="V-L38-09"></a>
+<a id="v-l38-09"></a>
 ### V-L38-09 · ripasso L19 · calcolo
 
 Il provider ha delegato all'officina `2001:db8:4f2a:1000::/56`. Quante reti `/64` contiene? Fra `2001:db8:4f2a:10f0::/64` e `2001:db8:4f2a:1100::/64`, quale è coperta dalla route `/56` della scatoletta?
 
-<a id="V-L38-10"></a>
+<a id="v-l38-10"></a>
 ### V-L38-10 · ripasso L18 · scelta singola
 
 Qual è la forma estesa di `2001:db8:4f2a:10f::1`?
@@ -777,7 +777,7 @@ Qual è la forma estesa di `2001:db8:4f2a:10f::1`?
 - **C.** `2001:db80:4f2a:010f:0000:0000:0000:0001`
 - **D.** `2001:0db8:4f2a:010f:0001:0000:0000:0000`
 
-<a id="V-L38-11"></a>
+<a id="v-l38-11"></a>
 ### V-L38-11 · ripasso L21 · scelta singola
 
 Quale messaggio di Neighbor Discovery usa un router per chiedere il MAC di un vicino IPv6?
@@ -787,17 +787,17 @@ Quale messaggio di Neighbor Discovery usa un router per chiedere il MAC di un vi
 - **C.** ARP Request.
 - **D.** Neighbor Solicitation.
 
-<a id="V-L38-12"></a>
+<a id="v-l38-12"></a>
 ### V-L38-12 · risposta aperta
 
 Per la default di R-CARROZZERIA, il tecnico ha scelto il next hop globale. Dai un vantaggio di questa scelta e un vantaggio della scelta link-local. Perché, invece, verso la scatoletta la scelta non c'era?
 
 ---
 
-<a id="L38_S"></a>
+<a id="l38_s"></a>
 ## 38.10 Soluzioni ragionate
 
-<a id="S-V-L38-01"></a>
+<a id="s-v-l38-01"></a>
 ### Soluzione V-L38-01
 
 **Risposta corretta: C.**
@@ -807,9 +807,9 @@ Per la default di R-CARROZZERIA, il tecnico ha scelto il next hop globale. Dai u
 - **C.** Corretta: interfaccia di uscita e link-local del vicino.
 - **D.** `::/128` è una route host verso l'indirizzo non specificato, non la default `::/0`.
 
-Rileggi [38.4](#L38_4).
+Rileggi [38.4](#l38_4).
 
-<a id="S-V-L38-02"></a>
+<a id="s-v-l38-02"></a>
 ### Soluzione V-L38-02
 
 **Risposta corretta: A.**
@@ -819,24 +819,24 @@ Rileggi [38.4](#L38_4).
 - **C.** La lettera è `S`: statica.
 - **D.** La destinazione è `::/0`, tutte; `FE80::1` è il next hop.
 
-Rileggi [38.4](#L38_4).
+Rileggi [38.4](#l38_4).
 
-<a id="S-V-L38-03"></a>
+<a id="s-v-l38-03"></a>
 ### Soluzione V-L38-03
 
-**Falso.** Al router serve solo trovare il MAC del vicino sul collegamento, e Neighbor Discovery funziona con il link-local. Il transito fra R1 e la scatoletta ha **solo** link-local. Rileggi [38.4](#L38_4).
+**Falso.** Al router serve solo trovare il MAC del vicino sul collegamento, e Neighbor Discovery funziona con il link-local. Il transito fra R1 e la scatoletta ha **solo** link-local. Rileggi [38.4](#l38_4).
 
-<a id="S-V-L38-04"></a>
+<a id="s-v-l38-04"></a>
 ### Soluzione V-L38-04
 
-Senza `ipv6 unicast-routing` il router **non manda gli annunci RA**: i PC che usano SLAAC non ricevono il prefisso né il gateway, e restano con il solo link-local (o con il solo IPv4). Anche un PC con indirizzo e gateway IPv6 scritti a mano non va lontano: il router **non inoltra** i pacchetti IPv6 degli altri, anche se le route sono configurate. Il router stesso, però, risponde ai ping verso i suoi indirizzi: ecco perché il guasto può sfuggire. Rileggi [38.2](#L38_2).
+Senza `ipv6 unicast-routing` il router **non manda gli annunci RA**: i PC che usano SLAAC non ricevono il prefisso né il gateway, e restano con il solo link-local (o con il solo IPv4). Anche un PC con indirizzo e gateway IPv6 scritti a mano non va lontano: il router **non inoltra** i pacchetti IPv6 degli altri, anche se le route sono configurate. Il router stesso, però, risponde ai ping verso i suoi indirizzi: ecco perché il guasto può sfuggire. Rileggi [38.2](#l38_2).
 
-<a id="S-V-L38-05"></a>
+<a id="s-v-l38-05"></a>
 ### Soluzione V-L38-05
 
-`ipv6 route 2001:db8:4f2a:1060::20/128 GigabitEthernet0/0/2 fe80::2`. **Non serve:** la route di rete verso `…1060::/64` porta già lì il PC di Luca, per la stessa strada. Una `/128` ha senso quando un singolo indirizzo deve seguire una strada **diversa**, come il videoregistratore della cantina. Rileggi [38.5](#L38_5).
+`ipv6 route 2001:db8:4f2a:1060::20/128 GigabitEthernet0/0/2 fe80::2`. **Non serve:** la route di rete verso `…1060::/64` porta già lì il PC di Luca, per la stessa strada. Una `/128` ha senso quando un singolo indirizzo deve seguire una strada **diversa**, come il videoregistratore della cantina. Rileggi [38.5](#l38_5).
 
-<a id="S-V-L38-06"></a>
+<a id="s-v-l38-06"></a>
 ### Soluzione V-L38-06
 
 Manca la **distanza** sulla seconda route. Con la stessa distanza (1) le due route entrano tutte e due nella tabella e il router divide il traffico fra fibra e ponte radio. Correzione:
@@ -846,24 +846,24 @@ no ipv6 route ::/0 GigabitEthernet0/0/1 fe80::1
 ipv6 route ::/0 GigabitEthernet0/0/1 fe80::1 5
 ```
 
-Rileggi [38.5](#L38_5).
+Rileggi [38.5](#l38_5).
 
-<a id="S-V-L38-07"></a>
+<a id="s-v-l38-07"></a>
 ### Soluzione V-L38-07
 
-**Ordine corretto: C, D, B, A.** Prima la route, poi Neighbor Discovery per il MAC del next hop (domanda e risposta), infine il frame. Il pacchetto dentro il frame conserva la destinazione `…1060::20`. Rileggi [38.4](#L38_4).
+**Ordine corretto: C, D, B, A.** Prima la route, poi Neighbor Discovery per il MAC del next hop (domanda e risposta), infine il frame. Il pacchetto dentro il frame conserva la destinazione `…1060::20`. Rileggi [38.4](#l38_4).
 
-<a id="S-V-L38-08"></a>
+<a id="s-v-l38-08"></a>
 ### Soluzione V-L38-08
 
-Le route IPv4 e IPv6 sono indipendenti: che IPv6 funzioni non dice niente di IPv4. Su R1 l'andata IPv4 c'è; il primo sospetto è il **ritorno IPv4**: su **R-CARROZZERIA** controlla `show ip route` e cerca la default `0.0.0.0/0` via `192.168.10.241`. Una prova rapida da R1: `ping 192.168.10.130 source GigabitEthernet0/0/1.10`. Rileggi [37.4 in L37](L37_statiche_ipv4.md#L37_4) e ES-L37-01.
+Le route IPv4 e IPv6 sono indipendenti: che IPv6 funzioni non dice niente di IPv4. Su R1 l'andata IPv4 c'è; il primo sospetto è il **ritorno IPv4**: su **R-CARROZZERIA** controlla `show ip route` e cerca la default `0.0.0.0/0` via `192.168.10.241`. Una prova rapida da R1: `ping 192.168.10.130 source GigabitEthernet0/0/1.10`. Rileggi [37.4 in L37](L37_statiche_ipv4.md#l37_4) e ES-L37-01.
 
-<a id="S-V-L38-09"></a>
+<a id="s-v-l38-09"></a>
 ### Soluzione V-L38-09
 
-Da `/56` a `/64` ci sono 8 bit: **2⁸ = 256** reti `/64`, da `…1000::/64` a `…10ff::/64`. `…10f0::/64` è coperta; `…1100::/64` **no**, perché il gruppo `1100` è fuori dall'intervallo `1000`–`10ff`. Rileggi [19.2 in L19](L19_ipv6_prefissi.md#L19_2).
+Da `/56` a `/64` ci sono 8 bit: **2⁸ = 256** reti `/64`, da `…1000::/64` a `…10ff::/64`. `…10f0::/64` è coperta; `…1100::/64` **no**, perché il gruppo `1100` è fuori dall'intervallo `1000`–`10ff`. Rileggi [19.2 in L19](L19_ipv6_prefissi.md#l19_2).
 
-<a id="S-V-L38-10"></a>
+<a id="s-v-l38-10"></a>
 ### Soluzione V-L38-10
 
 **Risposta corretta: B.**
@@ -873,9 +873,9 @@ Da `/56` a `/64` ci sono 8 bit: **2⁸ = 256** reti `/64`, da `…1000::/64` a `
 - **C.** Il secondo gruppo `db8` diventa `0db8`, non `db80`: stesso errore di A.
 - **D.** I `::` sostituiscono i gruppi di zeri **dove si trovano**, cioè prima dell'ultimo gruppo `1`.
 
-Rileggi [18.3 in L18](L18_ipv6.md#L18_3) ed ES-L38-01.
+Rileggi [18.3 in L18](L18_ipv6.md#l18_3) ed ES-L38-01.
 
-<a id="S-V-L38-11"></a>
+<a id="s-v-l38-11"></a>
 ### Soluzione V-L38-11
 
 **Risposta corretta: D.**
@@ -885,16 +885,16 @@ Rileggi [18.3 in L18](L18_ipv6.md#L18_3) ed ES-L38-01.
 - **C.** In IPv6 ARP non esiste.
 - **D.** Corretta: la Neighbor Solicitation chiede il MAC; risponde una Neighbor Advertisement.
 
-Rileggi [21.6 in L21](L21_icmp_ping_traceroute.md#L21_6).
+Rileggi [21.6 in L21](L21_icmp_ping_traceroute.md#l21_6).
 
-<a id="S-V-L38-12"></a>
+<a id="s-v-l38-12"></a>
 ### Soluzione V-L38-12
 
-**Globale:** comando più corto e leggibile, e il next hop si può raggiungere con un ping anche da lontano. **Link-local:** resta valido anche se il prefisso del collegamento cambia, e non richiede indirizzi globali sul collegamento. Verso la scatoletta la scelta non c'era perché sul transito c'è **solo** il link-local: l'unica forma possibile è interfaccia più `fe80::1`. Rileggi [38.4](#L38_4).
+**Globale:** comando più corto e leggibile, e il next hop si può raggiungere con un ping anche da lontano. **Link-local:** resta valido anche se il prefisso del collegamento cambia, e non richiede indirizzi globali sul collegamento. Verso la scatoletta la scelta non c'era perché sul transito c'è **solo** il link-local: l'unica forma possibile è interfaccia più `fe80::1`. Rileggi [38.4](#l38_4).
 
 ---
 
-<a id="L38_K"></a>
+<a id="l38_k"></a>
 ## 38.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -911,7 +911,7 @@ Rileggi [21.6 in L21](L21_icmp_ping_traceroute.md#L21_6).
 
 ---
 
-<a id="L38_F"></a>
+<a id="l38_f"></a>
 ## Fonti della lezione
 
 - Cisco, *IP Routing Configuration Guide, Cisco IOS XE 17.x*, capitolo *IPv6 Routing: Static Routing* (route ricorsive, direttamente collegate, completamente specificate, floating) e *Cisco IOS IPv6 Command Reference* (`ipv6 route`, `show ipv6 route`, `ipv6 unicast-routing`).

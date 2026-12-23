@@ -1,4 +1,4 @@
-<a id="L48"></a>
+<a id="l48"></a>
 # Lezione 48 · Gestire configurazioni e software
 
 *Parte VI · Servizi che fanno funzionare tutto*
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L48_1"></a>
+<a id="l48_1"></a>
 ## 48.1 Il caso di oggi: l'aggiornamento del sabato
 
 È un giovedì di metà luglio. Il tecnico ti dice che sabato pomeriggio si aggiorna il software dei router, `R1-OFFICINA` e `R2-OFFICINA`: la versione che usano ha delle vulnerabilità note, corrette in quella nuova. Prima di farti toccare un tasto, però, ti racconta un sabato andato male a un suo collega.
@@ -43,10 +43,10 @@ Alle cinque di lunedì arrivano i camion del latte, e l'ufficio non può stampar
 
 > «Non ha sbagliato un comando», dice il tecnico. «Ha sbagliato l'ordine delle cose, e ha saltato due controlli da un minuto. Trovali prima di sabato.»
 
-<a id="L48_P"></a>
+<a id="l48_p"></a>
 ### Prova a indovinare
 
-<a id="P-L48-01"></a>
+<a id="p-l48-01"></a>
 **Prova a indovinare · P-L48-01** · *previsione*
 
 Quale controllo, fatto **prima** del riavvio, avrebbe rivelato che il file copiato era rovinato?
@@ -56,7 +56,7 @@ Quale controllo, fatto **prima** del riavvio, avrebbe rivelato che il file copia
 - **C.** Calcolare l'impronta (hash) del file sul router e confrontarla con quella pubblicata da Cisco.
 - **D.** Nessuno: la copia aveva risposto `[OK]`.
 
-<a id="P-L48-02"></a>
+<a id="p-l48-02"></a>
 **Prova a indovinare · P-L48-02** · *previsione*
 
 Un router ha nella running-config una riga sbagliata, aggiunta oggi. Copi **sopra la running-config** il file salvato ieri, che quella riga non ce l'ha. Che cosa succede alla riga sbagliata?
@@ -68,10 +68,10 @@ Un router ha nella running-config una riga sbagliata, aggiunta oggi. Copi **sopr
 
 La seconda risposta arriva nel paragrafo 48.2, la prima nel 48.6.
 
-<a id="L48_R"></a>
+<a id="l48_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L48-01"></a>
+<a id="r-l48-01"></a>
 **Controllo lampo · R-L48-01**
 
 Dove stanno la running-config, la startup-config e l'immagine di IOS? Quali sopravvivono a un'interruzione di corrente?
@@ -79,11 +79,11 @@ Dove stanno la running-config, la startup-config e l'immagine di IOS? Quali sopr
 <details>
 <summary>Riscontro</summary>
 
-La **running-config** sta nella **RAM** e si perde senza corrente. La **startup-config** sta nella **NVRAM** e l'**immagine** nella **flash**: restano tutte e due. Rileggi [24.6 in L24](L24_ios.md#L24_6) e [24.2 in L24](L24_ios.md#L24_2).
+La **running-config** sta nella **RAM** e si perde senza corrente. La **startup-config** sta nella **NVRAM** e l'**immagine** nella **flash**: restano tutte e due. Rileggi [24.6 in L24](L24_ios.md#l24_6) e [24.2 in L24](L24_ios.md#l24_2).
 
 </details>
 
-<a id="R-L48-02"></a>
+<a id="r-l48-02"></a>
 **Controllo lampo · R-L48-02**
 
 Quale porta usa SSH, e con quale protocollo di trasporto? E TFTP?
@@ -91,11 +91,11 @@ Quale porta usa SSH, e con quale protocollo di trasporto? E TFTP?
 <details>
 <summary>Riscontro</summary>
 
-**SSH:** TCP **22**. **TFTP:** UDP **69**. Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+**SSH:** TCP **22**. **TFTP:** UDP **69**. Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
 </details>
 
-<a id="R-L48-03"></a>
+<a id="r-l48-03"></a>
 **Controllo lampo · R-L48-03**
 
 Che cosa protegge SSH che Telnet lascia scoperto?
@@ -103,13 +103,13 @@ Che cosa protegge SSH che Telnet lascia scoperto?
 <details>
 <summary>Riscontro</summary>
 
-SSH **cifra** tutta la sessione, password compresa; Telnet manda tutto in chiaro. Rileggi [25.6 in L25](L25_configurazione_base_ssh.md#L25_6).
+SSH **cifra** tutta la sessione, password compresa; Telnet manda tutto in chiaro. Rileggi [25.6 in L25](L25_configurazione_base_ssh.md#l25_6).
 
 </details>
 
 ---
 
-<a id="L48_2"></a>
+<a id="l48_2"></a>
 ## 48.2 Che cosa conservare, e come si comporta `copy`
 
 Un router è fatto di tre cose: l'**hardware**, che si ricompra; l'**immagine** del software, che si riscarica; la **configurazione**, che esiste solo lì dentro. La terza è la più piccola (pochi kilobyte) e l'unica insostituibile.
@@ -126,7 +126,7 @@ Sorgente e destinazione possono essere una configurazione (`running-config`, `st
 
 La destinazione decide anche **come** si scrive, e qui sta il tranello.
 
-<a id="T-L48-01"></a>
+<a id="t-l48-01"></a>
 **Tabella 48.1 · T-L48-01** · sostituire o unire
 
 | Comando | Che cosa fa alla destinazione |
@@ -148,14 +148,14 @@ Ecco la risposta a **P-L48-02**: è la **B**. La riga sbagliata resta, perché i
 
 > **Errore tipico · «Ho ripristinato, ma le interfacce sono spente».** Le interfacce di un router nuovo sono in `shutdown`. La configurazione salvata dal router vecchio non contiene `no shutdown`, perché IOS scrive lo stato spento e non quello acceso. Se la copi sulla **running-config** del router nuovo, gli indirizzi arrivano ma le interfacce restano spente. Rimedio: dopo il ripristino controlla `show ip interface brief` e dai `no shutdown` dove serve.
 
-<a id="F-L48-01"></a>
+<a id="f-l48-01"></a>
 **Figura 48.1**
 
 ![Copiando un file sulla running-config le righe si aggiungono o aggiornano quelle esistenti, ma una riga in più sul router resta. Con configure replace la running-config diventa uguale al file e la riga in più sparisce.](../figure/L48/F-L48-01.svg)
 
 Verso la running-config `copy` unisce; `configure replace` sostituisce.
 
-<a id="Q-L48-01"></a>
+<a id="q-l48-01"></a>
 **Ferma e prova · Q-L48-01** · *scelta singola*
 
 La running-config ha `ntp server 203.0.113.123`. Con `copy` ci copi sopra un file che contiene `hostname R1-OFFICINA` e `ntp server 192.0.2.123`. Quali server NTP restano configurati?
@@ -179,12 +179,12 @@ La running-config ha `ntp server 203.0.113.123`. Con `copy` ci copi sopra un fil
 
 ---
 
-<a id="L48_3"></a>
+<a id="l48_3"></a>
 ## 48.3 Quattro modi di trasferire un file
 
 Una configurazione è un documento delicato. Contiene indirizzi, utenti, hash delle password, community e chiavi: chi la legge ha la mappa della rete. Conta quindi **come** viaggia.
 
-<a id="T-L48-02"></a>
+<a id="t-l48-02"></a>
 **Tabella 48.2 · T-L48-02** · TFTP, FTP, SFTP e SCP
 
 | Protocollo | Trasporto e porta | Chiede chi sei? | Cifra? | Da ricordare |
@@ -202,7 +202,7 @@ TFTP merita una parola in più, perché lo troverai ancora spesso nei laboratori
 
 > **All'esame.** L'obiettivo 4.2 nomina SFTP e SCP. Ti servono tre riflessi: SFTP e SCP = SSH = **TCP 22**, cifrati e autenticati; TFTP = **UDP 69**, niente utenti e niente cifratura; FTP = **TCP 20 e 21**, con la password in chiaro.
 
-<a id="Q-L48-02"></a>
+<a id="q-l48-02"></a>
 **Ferma e prova · Q-L48-02** · *scelta singola*
 
 Fra il router e il server c'è un firewall. Vuoi salvare le configurazioni con SCP e, in altri giorni, con SFTP. Quali porte deve lasciar passare verso il server?
@@ -226,7 +226,7 @@ Fra il router e il server c'è un firewall. Vuoi salvare le configurazioni con S
 
 ---
 
-<a id="L48_4"></a>
+<a id="l48_4"></a>
 ## 48.4 Il backup su un server, e il ritorno
 
 Il tecnico ha preparato su `SRV-GESTIONE` un servizio SSH e un utente, `backup`, che può leggere e scrivere solo nella sua cartella. Venerdì pomeriggio ti siedi alla tastiera di `R1-OFFICINA`.
@@ -267,7 +267,7 @@ R1-OFFICINA# copy running-config scp://backup@192.168.10.234/r1-officina-2027-07
 
 **Un backup non guardato non è un backup.** Sul server apri il file: deve contenere `hostname R1-OFFICINA`, le tue interfacce, e finire con `end`.
 
-<a id="F-L48-02"></a>
+<a id="f-l48-02"></a>
 **Figura 48.2**
 
 ![La configurazione passa dalla RAM alla NVRAM con copy running-config startup-config, e dal router al server con SCP dentro una sessione SSH cifrata. Se il router si guasta, la copia sul server resta e si può riportare su un router nuovo.](../figure/L48/F-L48-02.svg)
@@ -302,7 +302,7 @@ In tutti e due i casi, alla fine controlli le interfacce. E ci sono due cose che
 >
 > I comandi `aaa` cambiano il modo in cui **tutti** entrano nel router: li studierai in L54, e fino ad allora non darli su un apparato vero. Dal computer si scrive poi `scp file.bin copia@10.0.0.1:flash:file.bin`. Le versioni recenti di OpenSSH usano però il protocollo SFTP anche quando scrivi `scp`: se il router rifiuta, aggiungi l'opzione `-O`, che torna al vecchio SCP. In officina non serve: è il router che va a prendere i file.
 
-<a id="Q-L48-03"></a>
+<a id="q-l48-03"></a>
 **Ferma e prova · Q-L48-03** · *scelta singola*
 
 Per quale operazione serve `ip scp server enable` sul router?
@@ -326,7 +326,7 @@ Per quale operazione serve `ip scp server enable` sul router?
 
 ---
 
-<a id="L48_5"></a>
+<a id="l48_5"></a>
 ## 48.5 `archive`: la storia delle configurazioni
 
 Un solo backup ti dice com'era il router l'ultima volta. Spesso serve di più: *che cosa è cambiato da martedì?* La funzione **archive** tiene una serie di copie numerate.
@@ -368,7 +368,7 @@ The next archive file will be named flash:archivio/R1-OFFICINA-<timestamp>-2
 
 **Il ritorno.** `configure replace` rende la running-config **uguale** al file: aggiunge ciò che manca e toglie ciò che è di troppo, senza riavvio.
 
-<a id="ES-L48-01"></a>
+<a id="es-l48-01"></a>
 **Esempio svolto · ES-L48-01** · la prova che non se ne va
 
 Venerdì, alle 15:50, fai una prova con HSRP su `R2-OFFICINA`: nella VLAN 30, quella dell'officina, gli dai priorità 120 e il preempt. Poco dopo Marta ti chiama: «La stazione di diagnosi non scarica più gli aggiornamenti. Il gestionale invece va». Hai capito: `R2-OFFICINA` è diventato il gateway attivo della VLAN 30, e R2 non ha un'uscita verso Internet (L42). Vuoi tornare alla configurazione di prima, che è quella salvata.
@@ -407,7 +407,7 @@ Rollback Done
 
 > **Errore tipico · L'archivio in flash come unico backup.** Le copie di `archive` stanno nella flash dello stesso router: se muore lui, muoiono anche loro. Servono a tornare indietro in fretta. Il backup su `SRV-GESTIONE` serve quando il router non c'è più. Tienili tutti e due.
 
-<a id="Q-L48-04"></a>
+<a id="q-l48-04"></a>
 **Ferma e prova · Q-L48-04** · *lettura di un output*
 
 ```
@@ -425,7 +425,7 @@ Che cosa è cambiato rispetto all'archivio? Chi se ne accorgerà per primo?
 <details>
 <summary>Riscontro</summary>
 
-Su `G0/0/2` la descrizione è diventata «Prova» ed è sparito `ip nat inside`: le righe con `-` c'erano nell'archivio e non ci sono più. Se ne accorgerà **Luca**: senza `ip nat inside` i pacchetti della carrozzeria non vengono tradotti, e Internet da lì non funziona, mentre il gestionale continua ad andare. È il guasto che hai visto in [45.8 in L45](L45_nat.md#L45_8).
+Su `G0/0/2` la descrizione è diventata «Prova» ed è sparito `ip nat inside`: le righe con `-` c'erano nell'archivio e non ci sono più. Se ne accorgerà **Luca**: senza `ip nat inside` i pacchetti della carrozzeria non vengono tradotti, e Internet da lì non funziona, mentre il gestionale continua ad andare. È il guasto che hai visto in [45.8 in L45](L45_nat.md#l45_8).
 
 </details>
 
@@ -433,7 +433,7 @@ Su `G0/0/2` la descrizione è diventata «Prova» ed è sparito `ip nat inside`:
 
 ---
 
-<a id="L48_6"></a>
+<a id="l48_6"></a>
 ## 48.6 Aggiornare l'immagine
 
 Ora la parte del caseificio. L'**immagine** è un solo file, con estensione `.bin`, che sta nella flash. Il suo nome dice quasi tutto: in `c1100-universalk9.17.09.04a.SPA.bin`, `c1100` è la famiglia di router, `universalk9` il tipo (completo di cifratura), `17.09.04a` la versione.
@@ -526,7 +526,7 @@ Proceed with reload? [confirm]
 
 **7. I controlli.** `show version` (versione e file), `show ip interface brief`, `show ip route`, `show standby brief`, `show ip nat statistics`, `show logging`, e poi una prova da un PC vero. Solo quando tutto va bene per qualche giorno si può pensare di cancellare l'immagine vecchia con `delete flash:nome`, e se c'è spazio conviene tenerla.
 
-<a id="F-L48-03"></a>
+<a id="f-l48-03"></a>
 **Figura 48.3**
 
 ![Sette passi in ordine: controllare la versione, controllare lo spazio, copiare l'immagine, verificarne l'impronta MD5, impostare boot system e salvare, riavviare, controllare il servizio. Solo il riavvio interrompe la rete. Se l'impronta non coincide si ricopia il file; se i controlli falliscono si torna all'immagine vecchia.](../figure/L48/F-L48-03.svg)
@@ -545,7 +545,7 @@ I sette passi di un aggiornamento. Fino al quinto si può tornare indietro senza
 >
 > Se il commit non arriva entro un tempo limite (di solito 120 minuti), l'apparato torna da solo alla versione di prima; `install abort` lo fa subito. È un piano di ritorno già pronto. La forma in un colpo solo, `install add file flash:nome.bin activate commit`, salta questa rete. Dopo il commit si torna indietro con `install rollback`, finché i pacchetti vecchi ci sono: `install remove inactive` li cancella, quindi dallo solo a cose sistemate. Cisco consiglia il modo install anche sui router, e ha annunciato che nelle versioni future il modo bundle sparirà.
 
-<a id="Q-L48-05"></a>
+<a id="q-l48-05"></a>
 **Ferma e prova · Q-L48-05** · *scelta singola*
 
 Hai copiato la nuova immagine e `verify /md5` mostra due impronte **diverse**. Che cosa fai?
@@ -569,12 +569,12 @@ Hai copiato la nuova immagine e `verify /md5` mostra due impronte **diverse**. C
 
 ---
 
-<a id="L48_7"></a>
+<a id="l48_7"></a>
 ## 48.7 La finestra di manutenzione
 
 Un riavvio ferma la rete per qualche minuto. Farlo bene è più organizzazione che comandi. Una **finestra di manutenzione** (*maintenance window*) è un intervallo concordato in cui il servizio può fermarsi.
 
-<a id="T-L48-03"></a>
+<a id="t-l48-03"></a>
 **Tabella 48.3 · T-L48-03** · il foglio della finestra
 
 | Domanda | Sabato 17 luglio, in officina |
@@ -591,7 +591,7 @@ L'orario a cui **ci si ferma** è la riga che si dimentica più spesso. Senza, s
 
 > **Nel mondo reale · Una modifica alla volta.** Aggiornare il software e, già che ci sei, cambiare il NAT e riordinare le route è una cattiva idea: se qualcosa si rompe, non sai quale delle tre cose è stata. Nelle aziende più grandi ogni intervento passa da una richiesta scritta e approvata (*change management*), che contiene proprio le righe della tabella.
 
-<a id="CG-L48-01"></a>
+<a id="cg-l48-01"></a>
 **Caso guidato · CG-L48-01** · quale router per primo?
 
 I due router sono uguali e `R2-OFFICINA` è di riserva in tutti i gruppi HSRP. Completa il piano.
@@ -615,7 +615,7 @@ I due router sono uguali e `R2-OFFICINA` è di riserva in tutti i gruppi HSRP. C
 
 E al caseificio? I controlli da un minuto erano due: il **backup della configurazione** su un'altra macchina e la **verifica dell'impronta**. L'ordine sbagliato era cancellare l'immagine buona **prima** di sapere se la nuova funzionava.
 
-<a id="CT-L48-01"></a>
+<a id="ct-l48-01"></a>
 **Caso tuo · CT-L48-01** · la clinica veterinaria (caso inventato)
 
 La clinica Sala ha un solo router. Vuoi portarlo alla 17.12.04: l'immagine è di 745.218.304 byte e sta, già verificata, sul server SFTP `10.30.0.5` (utente `backup`), raggiungibile dall'interfaccia `GigabitEthernet0/0/1` del router. Ecco la flash:
@@ -667,10 +667,10 @@ R-SALA# show bootvar
 
 ---
 
-<a id="L48_8"></a>
+<a id="l48_8"></a>
 ## 48.8 Laboratorio: salvare, perdere, ritrovare
 
-<a id="A-L48-01"></a>
+<a id="a-l48-01"></a>
 **Attività · A-L48-01** · backup e ripristino in Packet Tracer
 
 Packet Tracer simula i server **TFTP** e **FTP**, mentre `archive` e `verify` non sono disponibili. Le copie con `scp:` e `sftp:` ci sono nella versione 9.2, ma non in tutte le precedenti: qui non servono. Il gesto è lo stesso: cambia il protocollo, e qui siamo in laboratorio.
@@ -695,7 +695,7 @@ Costruisci questa rete e salvala come `L48_backup.pkt`: un router ISR4331 `R1-OF
 
 </details>
 
-<a id="A-L48-02"></a>
+<a id="a-l48-02"></a>
 **Attività · A-L48-02** · variante senza istruzioni: cambiare immagine allo switch
 
 Su `SRV-GESTIONE`, *Services* → *TFTP*, ci sono già diverse immagini di IOS. Sono vecchie: quello che conta è la procedura. Senza passi guidati:
@@ -719,10 +719,10 @@ I nomi e le versioni delle immagini cambiano con la versione di Packet Tracer.
 
 ---
 
-<a id="L48_9"></a>
+<a id="l48_9"></a>
 ## 48.9 Spiegalo con parole tue
 
-<a id="E-L48-01"></a>
+<a id="e-l48-01"></a>
 **Spiegalo con parole tue · E-L48-01** · *risposta aperta*
 
 Marta chiede: «Ma se il router funziona, perché aggiornarlo? E se sabato qualcosa va storto, lunedì possiamo lavorare?». Rispondi in 6–8 righe, usando le parole vulnerabilità, copia, verifica e tornare indietro.
@@ -744,7 +744,7 @@ Marta chiede: «Ma se il router funziona, perché aggiornarlo? E se sabato qualc
 
 ---
 
-<a id="L48_R2"></a>
+<a id="l48_r2"></a>
 ## Riepilogo
 
 - La configurazione è l'unica parte insostituibile di un apparato. `copy running-config startup-config` protegge da un riavvio; un **backup su un'altra macchina** protegge dalla perdita dell'apparato.
@@ -757,12 +757,12 @@ Marta chiede: «Ma se il router funziona, perché aggiornarlo? E se sabato qualc
 
 ---
 
-<a id="L48_V"></a>
+<a id="l48_v"></a>
 ## 48.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L24, L25, L46 e L42. Annota la sicurezza, poi controlla nel paragrafo 48.11.
 
-<a id="V-L48-01"></a>
+<a id="v-l48-01"></a>
 ### V-L48-01 · scelta singola
 
 Quale protocollo trasferisce file con autenticazione e cifratura, usando la porta TCP 22?
@@ -772,12 +772,12 @@ Quale protocollo trasferisce file con autenticazione e cifratura, usando la port
 - **C.** SFTP
 - **D.** SNMPv2c
 
-<a id="V-L48-02"></a>
+<a id="v-l48-02"></a>
 ### V-L48-02 · vero o falso, con motivazione
 
 «Dopo `copy startup-config running-config` la running-config è sempre identica alla startup-config.»
 
-<a id="V-L48-03"></a>
+<a id="v-l48-03"></a>
 ### V-L48-03 · scelta multipla (più risposte giuste)
 
 Quali affermazioni su TFTP sono corrette? Seleziona tutte le risposte corrette.
@@ -788,7 +788,7 @@ Quali affermazioni su TFTP sono corrette? Seleziona tutte le risposte corrette.
 - **D.** Viaggia dentro SSH.
 - **E.** Non permette di elencare i file del server.
 
-<a id="V-L48-04"></a>
+<a id="v-l48-04"></a>
 ### V-L48-04 · lettura di un output
 
 ```
@@ -801,7 +801,7 @@ Submitted signature = 94a93e0a15dcb95e0929b9d489ec7dbe
 
 Che cosa significa? La copia, poco prima, era finita senza errori: com'è possibile?
 
-<a id="V-L48-05"></a>
+<a id="v-l48-05"></a>
 ### V-L48-05 · riordino
 
 Metti nell'ordine giusto i passi di un aggiornamento.
@@ -812,7 +812,7 @@ Metti nell'ordine giusto i passi di un aggiornamento.
 - **D.** `boot system` e salvataggio della configurazione
 - **E.** `copy scp: flash:`
 
-<a id="V-L48-06"></a>
+<a id="v-l48-06"></a>
 ### V-L48-06 · scelta singola
 
 La startup-config contiene queste righe. La nuova immagine è la 17.12.04. Con quale versione si avvia il router, se i due file sono integri?
@@ -827,12 +827,12 @@ boot system flash:c1100-universalk9.17.12.04.SPA.bin
 - **C.** Con la 17.12.04, perché l'ultima riga cancella la prima.
 - **D.** Con nessuna: resta in ROMMON, perché le righe sono due.
 
-<a id="V-L48-07"></a>
+<a id="v-l48-07"></a>
 ### V-L48-07 · scenario
 
 Un collega vuole cambiare da casa, via SSH, l'indirizzo dell'interfaccia da cui è collegato al router di un cliente lontano. Sul posto non c'è nessuno. Quale comando gli consigli di dare **prima**, che cosa succede se resta chiuso fuori, e che cosa deve ricordare se invece va tutto bene?
 
-<a id="V-L48-08"></a>
+<a id="v-l48-08"></a>
 ### V-L48-08 · abbinamento
 
 Abbina ogni obiettivo al comando.
@@ -844,7 +844,7 @@ Abbina ogni obiettivo al comando.
 | 3. vedere quale file ha avviato il router | c. `configure replace` |
 | 4. vedere che cosa è cambiato rispetto a una copia | d. `show version` |
 
-<a id="V-L48-09"></a>
+<a id="v-l48-09"></a>
 ### V-L48-09 · ripasso L24 · scelta singola
 
 Cambi l'hostname di uno switch e poi dai `reload`, rispondendo `no` alla domanda sul salvataggio. Quale nome ha lo switch dopo il riavvio?
@@ -854,7 +854,7 @@ Cambi l'hostname di uno switch e poi dai `reload`, rispondendo `no` alla domanda
 - **C.** Sempre `Switch`.
 - **D.** Lo chiede all'avvio.
 
-<a id="V-L48-10"></a>
+<a id="v-l48-10"></a>
 ### V-L48-10 · ripasso L25 · scelta multipla (più risposte giuste)
 
 Che cosa serve perché un router accetti accessi SSH con utenti locali? Seleziona tutte le risposte corrette.
@@ -865,7 +865,7 @@ Che cosa serve perché un router accetti accessi SSH con utenti locali? Selezion
 - **D.** `login local` sulle linee vty.
 - **E.** Un banner.
 
-<a id="V-L48-11"></a>
+<a id="v-l48-11"></a>
 ### V-L48-11 · ripasso L46 · lettura di un output
 
 Su `SRV-GESTIONE` trovi questo messaggio di `R1-OFFICINA`. Qual è la gravità? Che cosa è successo, e che cosa controlli per sapere **che cosa** è cambiato?
@@ -874,7 +874,7 @@ Su `SRV-GESTIONE` trovi questo messaggio di `R1-OFFICINA`. Qual è la gravità? 
 Jul 16 16:02:44.871 CEST: %SYS-5-CONFIG_I: Configured from console by allievo on vty0 (192.168.10.234)
 ```
 
-<a id="V-L48-12"></a>
+<a id="v-l48-12"></a>
 ### V-L48-12 · ripasso L42 · scelta singola
 
 Dopo il riavvio, `R1-OFFICINA` (priorità 110) deve tornare da solo l'attivo del gruppo 10 al posto di `R2-OFFICINA` (priorità 100). Quale comando HSRP serve su R1?
@@ -886,10 +886,10 @@ Dopo il riavvio, `R1-OFFICINA` (priorità 110) deve tornare da solo l'attivo del
 
 ---
 
-<a id="L48_S"></a>
+<a id="l48_s"></a>
 ## 48.11 Soluzioni ragionate
 
-<a id="S-V-L48-01"></a>
+<a id="s-v-l48-01"></a>
 ### Soluzione V-L48-01
 
 **Risposta corretta: C.**
@@ -899,14 +899,14 @@ Dopo il riavvio, `R1-OFFICINA` (priorità 110) deve tornare da solo l'attivo del
 - **C.** Corretta: SFTP lavora dentro SSH.
 - **D.** SNMPv2c legge variabili degli apparati, su UDP 161, e non cifra.
 
-Rileggi [48.3](#L48_3).
+Rileggi [48.3](#l48_3).
 
-<a id="S-V-L48-02"></a>
+<a id="s-v-l48-02"></a>
 ### Soluzione V-L48-02
 
-**Falso.** La copia verso la running-config **unisce**: le righe presenti solo nella running-config restano. Per renderle uguali si usa `configure replace`, oppure si riavvia senza salvare. Rileggi [48.2](#L48_2).
+**Falso.** La copia verso la running-config **unisce**: le righe presenti solo nella running-config restano. Per renderle uguali si usa `configure replace`, oppure si riavvia senza salvare. Rileggi [48.2](#l48_2).
 
-<a id="S-V-L48-03"></a>
+<a id="s-v-l48-03"></a>
 ### Soluzione V-L48-03
 
 **Risposte corrette: A, C, E.**
@@ -917,21 +917,21 @@ Rileggi [48.3](#L48_3).
 - **D.** Dentro SSH viaggiano SFTP e SCP.
 - **E.** Corretta: sa solo leggere e scrivere un file di cui conosci il nome.
 
-Rileggi [48.3](#L48_3).
+Rileggi [48.3](#l48_3).
 
-<a id="S-V-L48-04"></a>
+<a id="s-v-l48-04"></a>
 ### Soluzione V-L48-04
 
-Le due impronte sono diverse: il file nella flash **non** è quello pubblicato dal costruttore. Non si riavvia. La fine della copia dice solo che il trasferimento è terminato, non che il contenuto è giusto: il file poteva essere già rovinato sul server. Si cancella, si controlla l'impronta del file sul server, si riscarica se serve e si ricopia. Controlla anche di aver dato l'impronta della versione giusta. Rileggi [48.6](#L48_6).
+Le due impronte sono diverse: il file nella flash **non** è quello pubblicato dal costruttore. Non si riavvia. La fine della copia dice solo che il trasferimento è terminato, non che il contenuto è giusto: il file poteva essere già rovinato sul server. Si cancella, si controlla l'impronta del file sul server, si riscarica se serve e si ricopia. Controlla anche di aver dato l'impronta della versione giusta. Rileggi [48.6](#l48_6).
 
-<a id="S-V-L48-05"></a>
+<a id="s-v-l48-05"></a>
 ### Soluzione V-L48-05
 
 **Ordine corretto: C, E, B, D, A.**
 
-Prima ciò che ti salva se va male, poi la copia e la sua verifica, poi l'istruzione di avvio salvata, e per ultimo il riavvio. Rileggi [48.6](#L48_6).
+Prima ciò che ti salva se va male, poi la copia e la sua verifica, poi l'istruzione di avvio salvata, e per ultimo il riavvio. Rileggi [48.6](#l48_6).
 
-<a id="S-V-L48-06"></a>
+<a id="s-v-l48-06"></a>
 ### Soluzione V-L48-06
 
 **Risposta corretta: B.**
@@ -941,21 +941,21 @@ Prima ciò che ti salva se va male, poi la copia e la sua verifica, poi l'istruz
 - **C.** Le righe `boot system` si sommano, non si sostituiscono.
 - **D.** Avere più righe è normale: le altre sono la riserva.
 
-Rileggi [48.6](#L48_6).
+Rileggi [48.6](#l48_6).
 
-<a id="S-V-L48-07"></a>
+<a id="s-v-l48-07"></a>
 ### Soluzione V-L48-07
 
-Prima di cominciare: **`reload in 15`** (o un altro numero di minuti), dopo aver controllato che la startup-config sia quella buona. Se il collega resta chiuso fuori, allo scadere il router si riavvia e carica la startup-config, con l'indirizzo di prima: lui può rientrare. Se va tutto bene, deve dare **`reload cancel`**, e solo allora salvare; altrimenti il router si riavvia lo stesso. Non deve salvare prima della prova, perché il riavvio ricaricherebbe anche l'errore. Va bene anche `configure terminal revert timer`, se `archive` è configurato. Rileggi [48.5](#L48_5).
+Prima di cominciare: **`reload in 15`** (o un altro numero di minuti), dopo aver controllato che la startup-config sia quella buona. Se il collega resta chiuso fuori, allo scadere il router si riavvia e carica la startup-config, con l'indirizzo di prima: lui può rientrare. Se va tutto bene, deve dare **`reload cancel`**, e solo allora salvare; altrimenti il router si riavvia lo stesso. Non deve salvare prima della prova, perché il riavvio ricaricherebbe anche l'errore. Va bene anche `configure terminal revert timer`, se `archive` è configurato. Rileggi [48.5](#l48_5).
 
-<a id="S-V-L48-08"></a>
+<a id="s-v-l48-08"></a>
 ### Soluzione V-L48-08
 
 **1–b, 2–c, 3–d, 4–a.**
 
-Rileggi [48.5](#L48_5) e [48.6](#L48_6).
+Rileggi [48.5](#l48_5) e [48.6](#l48_6).
 
-<a id="S-V-L48-09"></a>
+<a id="s-v-l48-09"></a>
 ### Soluzione V-L48-09
 
 **Risposta corretta: A.**
@@ -965,9 +965,9 @@ Rileggi [48.5](#L48_5) e [48.6](#L48_6).
 - **C.** Succede solo se non hai mai salvato un altro nome.
 - **D.** All'avvio lo switch non chiede i comandi persi.
 
-Rileggi [24.6 in L24](L24_ios.md#L24_6).
+Rileggi [24.6 in L24](L24_ios.md#l24_6).
 
-<a id="S-V-L48-10"></a>
+<a id="s-v-l48-10"></a>
 ### Soluzione V-L48-10
 
 **Risposte corrette: A, C, D.**
@@ -978,14 +978,14 @@ Rileggi [24.6 in L24](L24_ios.md#L24_6).
 - **D.** Corretta: dice alle linee di usare gli utenti locali.
 - **E.** Il banner è un avviso, utile ma non necessario.
 
-Rileggi [25.6 in L25](L25_configurazione_base_ssh.md#L25_6).
+Rileggi [25.6 in L25](L25_configurazione_base_ssh.md#l25_6).
 
-<a id="S-V-L48-11"></a>
+<a id="s-v-l48-11"></a>
 ### Soluzione V-L48-11
 
-Gravità **5**, *notifications*. Alle 16:02:44 l'utente `allievo`, collegato da `192.168.10.234`, ha cambiato la configurazione. Il messaggio dice chi, quando e da dove, ma non **che cosa**: per quello serve `show archive config differences` con l'ultima copia dell'archivio, o il confronto con il backup sul server. Rileggi [46.2 in L46](L46_syslog_ntp.md#L46_2).
+Gravità **5**, *notifications*. Alle 16:02:44 l'utente `allievo`, collegato da `192.168.10.234`, ha cambiato la configurazione. Il messaggio dice chi, quando e da dove, ma non **che cosa**: per quello serve `show archive config differences` con l'ultima copia dell'archivio, o il confronto con il backup sul server. Rileggi [46.2 in L46](L46_syslog_ntp.md#l46_2).
 
-<a id="S-V-L48-12"></a>
+<a id="s-v-l48-12"></a>
 ### Soluzione V-L48-12
 
 **Risposta corretta: D.**
@@ -995,11 +995,11 @@ Gravità **5**, *notifications*. Alle 16:02:44 l'utente `allievo`, collegato da 
 - **C.** La versione non decide chi si riprende il ruolo.
 - **D.** Corretta: senza preempt R1, pur con priorità più alta, resterebbe di riserva finché R2 è vivo.
 
-Rileggi [42.4 in L42](L42_hsrp_vrrp.md#L42_4).
+Rileggi [42.4 in L42](L42_hsrp_vrrp.md#l42_4).
 
 ---
 
-<a id="L48_K"></a>
+<a id="l48_k"></a>
 ## 48.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1017,7 +1017,7 @@ Rileggi [42.4 in L42](L42_hsrp_vrrp.md#L42_4).
 
 ---
 
-<a id="L48_F"></a>
+<a id="l48_f"></a>
 ## Fonti della lezione
 
 - K. Sollins, *The TFTP Protocol (Revision 2)*, RFC 1350, 1992 (UDP 69, conferma dei blocchi).

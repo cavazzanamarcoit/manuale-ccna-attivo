@@ -1,4 +1,4 @@
-<a id="L22"></a>
+<a id="l22"></a>
 # Lezione 22 · TCP e UDP
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L22_1"></a>
+<a id="l22_1"></a>
 ## 22.1 Il problema di oggi: la videochiamata che scatta
 
 Ogni mattina alle 9:30 Marta fa la videochiamata con il fornitore dei ricambi. Il backup che intasava l'upload è stato spostato alla sera da tempo (L06), e per settimane tutto è filato liscio. Da qualche giorno, però, quando il gestionale scarica il catalogo aggiornato, la videochiamata **scatta** di nuovo, in un modo diverso: è Marta a vedere e sentire male il fornitore, non il contrario. L'immagine si blocca per un attimo, la voce salta una parola, poi tutto riprende. Il catalogo, invece, arriva sempre intero.
@@ -29,10 +29,10 @@ Ogni mattina alle 9:30 Marta fa la videochiamata con il fornitore dei ricambi. I
 
 La risposta sta in un livello che finora abbiamo solo nominato: il **trasporto** (L07). Due protocolli, **TCP** e **UDP**, con due filosofie opposte.
 
-<a id="L22_P"></a>
+<a id="l22_p"></a>
 ### Prova a indovinare
 
-<a id="P-L22-01"></a>
+<a id="p-l22-01"></a>
 **Prova a indovinare · P-L22-01** · *previsione*
 
 Un pacchetto della videochiamata va perso. Che cosa conviene fare all'applicazione?
@@ -42,7 +42,7 @@ Un pacchetto della videochiamata va perso. Che cosa conviene fare all'applicazio
 - **C.** Chiudere la chiamata e ricominciare.
 - **D.** Rimandare tutto il secondo di audio e video.
 
-<a id="P-L22-02"></a>
+<a id="p-l22-02"></a>
 **Prova a indovinare · P-L22-02** · *previsione*
 
 Sul PC di Marta sono aperti il browser con tre siti, il gestionale e la videochiamata. Arriva un pacchetto con l'IP del PC. Come fa il PC a sapere a quale programma consegnarlo?
@@ -54,10 +54,10 @@ Sul PC di Marta sono aperti il browser con tre siti, il gestionale e la videochi
 
 Le risposte arriveranno nei paragrafi 22.2 e 22.3.
 
-<a id="L22_R"></a>
+<a id="l22_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L22-01"></a>
+<a id="r-l22-01"></a>
 **Controllo lampo · R-L22-01**
 
 Nel modello TCP/IP, quali sono i cinque livelli, dall'alto in basso? Come si chiama l'unità del livello di trasporto?
@@ -65,11 +65,11 @@ Nel modello TCP/IP, quali sono i cinque livelli, dall'alto in basso? Come si chi
 <details>
 <summary>Riscontro</summary>
 
-Applicazione, **trasporto**, rete, collegamento dati, fisico. L'unità del trasporto è il **segmento** (per UDP si dice spesso **datagramma**). Rileggi [7.4 in L07](L07_protocolli_e_livelli.md#L07_4) e [7.6](L07_protocolli_e_livelli.md#L07_6).
+Applicazione, **trasporto**, rete, collegamento dati, fisico. L'unità del trasporto è il **segmento** (per UDP si dice spesso **datagramma**). Rileggi [7.4 in L07](L07_protocolli_e_livelli.md#l07_4) e [7.6](L07_protocolli_e_livelli.md#l07_6).
 
 </details>
 
-<a id="R-L22-02"></a>
+<a id="r-l22-02"></a>
 **Controllo lampo · R-L22-02**
 
 L'indirizzo IP identifica… che cosa, esattamente?
@@ -77,13 +77,13 @@ L'indirizzo IP identifica… che cosa, esattamente?
 <details>
 <summary>Riscontro</summary>
 
-Un'**interfaccia** di un dispositivo in una rete: dice **a quale computer** arriva il pacchetto, non a quale programma. Rileggi [13.2 in L13](L13_ipv4.md#L13_2).
+Un'**interfaccia** di un dispositivo in una rete: dice **a quale computer** arriva il pacchetto, non a quale programma. Rileggi [13.2 in L13](L13_ipv4.md#l13_2).
 
 </details>
 
 ---
 
-<a id="L22_2"></a>
+<a id="l22_2"></a>
 ## 22.2 Le porte: dal computer al programma
 
 L'indirizzo IP porta il pacchetto al **computer** giusto. Ma su quel computer girano decine di programmi che usano la rete. Serve un secondo indirizzo, più piccolo, che dica **a quale programma** consegnare: la **porta**.
@@ -93,7 +93,7 @@ Una porta è un numero da **0 a 65535** (16 bit), scritto nell'intestazione del 
 - I **servizi** (un server web, un server di posta) ascoltano su porte **note e fisse**: chi vuole un sito web sa che deve bussare alla porta **443** (HTTPS) o **80** (HTTP).
 - I **client** (il browser di Marta) usano come origine una porta **temporanea** (*effimera*), scelta dal sistema operativo per ogni connessione e liberata alla fine.
 
-<a id="T-L22-01"></a>
+<a id="t-l22-01"></a>
 **Tabella 22.1 · T-L22-01** · gli intervalli delle porte
 
 | Intervallo | Nome | Uso |
@@ -106,7 +106,7 @@ La combinazione **indirizzo IP + protocollo + porta** si chiama *socket*. Una **
 
 Ecco la risposta a **P-L22-02**: è la **B**. Il PC legge la **porta di destinazione** e consegna il segmento al programma che la usa. Il MAC (**A**) porta il frame alla scheda, non al programma. Consegnare a tutti (**C**) sarebbe uno spreco e un rischio. L'ordine di arrivo (**D**) non dice niente su chi aspetta che cosa.
 
-<a id="ES-L22-01"></a>
+<a id="es-l22-01"></a>
 **Esempio svolto · ES-L22-01** · tre schede del browser, un server
 
 Marta apre tre schede sullo stesso sito del fornitore, `203.0.113.80`. Per semplicità supponiamo che il browser apra una connessione per scheda. (Nella realtà più schede possono condividerne una sola, e una scheda può aprirne più di una.) Ecco le tre connessioni:
@@ -123,14 +123,14 @@ Quattro valori su cinque sono uguali; cambia solo la **porta di origine**. È qu
 
 ---
 
-<a id="L22_3"></a>
+<a id="l22_3"></a>
 ## 22.3 Due filosofie: TCP e UDP
 
 **TCP** (*Transmission Control Protocol*) è il corriere con la ricevuta di ritorno. Prima di spedire si mette d'accordo con il destinatario (apre una **connessione**), numera ogni pezzo, aspetta le conferme, **rispedisce** ciò che va perso, rimette i pezzi **in ordine**, e rallenta se il destinatario o la rete non ce la fanno. Il prezzo: un po' di attesa e un'intestazione più grande.
 
 **UDP** (*User Datagram Protocol*) è la cartolina. Nessun accordo, nessuna numerazione, nessuna conferma: scrive porta di origine, porta di destinazione, lunghezza, un controllo degli errori, e spedisce. Se qualcosa si perde, UDP non lo sa. Se all'applicazione serve affidabilità, deve occuparsene da sola.
 
-<a id="T-L22-02"></a>
+<a id="t-l22-02"></a>
 **Tabella 22.2 · T-L22-02** · TCP e UDP a confronto
 
 | Caratteristica | TCP | UDP |
@@ -148,14 +148,14 @@ Ecco la risposta a **P-L22-01**: è la **B**. Per la voce e il video conta il **
 
 E il catalogo? Viaggia su **TCP**: ogni byte conta, un file con un buco è inutile. Se un segmento va perso, TCP lo rispedisce: il catalogo arriva in un secondo in più, ma **intero**.
 
-<a id="F-L22-01"></a>
+<a id="f-l22-01"></a>
 **Figura 22.1**
 
 ![L'intestazione UDP ha quattro campi in 8 byte: porte di origine e destinazione, lunghezza e checksum. L'intestazione TCP ha almeno 20 byte: porte, numero di sequenza, numero di conferma, bandierine, finestra, checksum e puntatore urgente.](../figure/L22/F-L22-01.svg)
 
 Le intestazioni di TCP (20 byte) e di UDP (8 byte) a confronto: TCP ha i campi per numerare, confermare e regolare il flusso.
 
-<a id="Q-L22-01"></a>
+<a id="q-l22-01"></a>
 **Ferma e prova · Q-L22-01** · *scelta multipla (più risposte giuste)*
 
 Quali caratteristiche appartengono a TCP e **non** a UDP? Seleziona tutte le risposte corrette.
@@ -181,7 +181,7 @@ Quali caratteristiche appartengono a TCP e **non** a UDP? Seleziona tutte le ris
 
 ---
 
-<a id="L22_4"></a>
+<a id="l22_4"></a>
 ## 22.4 TCP da vicino: apertura, sequenze, finestra, chiusura
 
 **L'apertura in tre passi** (*three-way handshake*). Prima di spedire dati, il client e il server si accordano:
@@ -192,7 +192,7 @@ Quali caratteristiche appartengono a TCP e **non** a UDP? Seleziona tutte le ris
 
 Da qui in poi la connessione è aperta e i dati viaggiano nei due sensi.
 
-<a id="F-L22-02"></a>
+<a id="f-l22-02"></a>
 **Figura 22.2**
 
 ![Il client invia un segmento SYN con il suo numero di sequenza iniziale; il server risponde con SYN e ACK, confermando e indicando il proprio numero iniziale; il client conferma con ACK. Ora la connessione è aperta.](../figure/L22/F-L22-02.svg)
@@ -205,7 +205,7 @@ L'apertura di una connessione TCP in tre passi: SYN, SYN-ACK, ACK.
 
 **La chiusura.** Ciascun lato, quando ha finito, manda un **FIN** e riceve un **ACK**: di solito quattro segmenti (FIN, ACK, FIN, ACK), a volte tre se due si uniscono. La bandierina **RST** (*reset*) serve invece in due casi: per **interrompere di colpo** una connessione già aperta, senza lo scambio dei FIN, e per **rifiutare** un'apertura, per esempio quando si contatta una porta su cui non ascolta nessuno.
 
-<a id="CG-L22-01"></a>
+<a id="cg-l22-01"></a>
 **Caso guidato · CG-L22-01** · i numeri dell'apertura
 
 Il client manda SYN con seq = **300**. Il server risponde con SYN + ACK e seq = **8000**. Completa.
@@ -227,12 +227,12 @@ Il client manda SYN con seq = **300**. Il server risponde con SYN + ACK e seq = 
 
 ---
 
-<a id="L22_5"></a>
+<a id="l22_5"></a>
 ## 22.5 Le porte da conoscere
 
 Queste porte tornano in tutto il manuale e all'esame: nelle ACL (Parte VIII), nel NAT (L45), nei servizi di rete (Parte VI, da L43 a L48). Non impararle a memoria in una volta: le ritroverai, e le carte di ripasso faranno il resto.
 
-<a id="T-L22-03"></a>
+<a id="t-l22-03"></a>
 **Tabella 22.3 · T-L22-03** · porte note dei servizi principali
 
 | Servizio | Porta | Trasporto | Lezione in cui torna |
@@ -255,7 +255,7 @@ Queste porte tornano in tutto il manuale e all'esame: nelle ACL (Parte VIII), ne
 
 > **Nel mondo reale · QUIC e HTTP/3.** Molti siti moderni usano **HTTP/3**, che viaggia su **QUIC**, un protocollo costruito **sopra UDP**, porta 443. Fa da sé ciò che faceva TCP (conferme, ritrasmissioni, ordine) e in più cifra tutto, ma evita alcuni ritardi di TCP. È un buon esempio dell'idea di UDP: «se ti serve affidabilità, costruiscitela da solo, come ti serve».
 
-<a id="Q-L22-02"></a>
+<a id="q-l22-02"></a>
 **Ferma e prova · Q-L22-02** · *abbinamento*
 
 Abbina il servizio alla porta.
@@ -276,10 +276,10 @@ Abbina il servizio alla porta.
 
 ---
 
-<a id="L22_6"></a>
+<a id="l22_6"></a>
 ## 22.6 Torniamo alla videochiamata
 
-<a id="ES-L22-02"></a>
+<a id="es-l22-02"></a>
 **Esempio svolto · ES-L22-02** · perché scatta
 
 1. **La videochiamata** usa UDP: ogni pacchetto perso è un pezzo di immagine o di voce che manca. Nessuna ritrasmissione.
@@ -291,10 +291,10 @@ Abbina il servizio alla porta.
 
 ---
 
-<a id="L22_7"></a>
+<a id="l22_7"></a>
 ## 22.7 Porte e connessioni dal vivo
 
-<a id="A-L22-01"></a>
+<a id="a-l22-01"></a>
 **Attività · A-L22-01** · le connessioni aperte sul tuo computer
 
 Sono comandi che **osservano** soltanto.
@@ -321,7 +321,7 @@ Lo stato `ESTABLISHED` indica una connessione TCP aperta; `TIME_WAIT` una connes
 
 </details>
 
-<a id="A-L22-02"></a>
+<a id="a-l22-02"></a>
 **Attività · A-L22-02** · l'apertura in Packet Tracer
 
 1. Nel file `L02_primo_lab.pkt`, sostituisci PC2 con un **Server** (*End Devices → Server-PT*), collegato allo switch, con indirizzo `192.168.1.12/24`. Nella scheda *Services* verifica che **HTTP** sia attivo.
@@ -336,7 +336,7 @@ Prima l'eventuale ARP, poi tre buste TCP: PC0 → server (SYN), server → PC0 (
 
 </details>
 
-<a id="CT-L22-01"></a>
+<a id="ct-l22-01"></a>
 **Caso tuo · CT-L22-01** · TCP o UDP?
 
 Per ciascuna applicazione scegli il trasporto più adatto e motiva in una riga.
@@ -360,10 +360,10 @@ Una buona risposta motiva sempre con la domanda chiave: **conta di più arrivare
 
 ---
 
-<a id="L22_8"></a>
+<a id="l22_8"></a>
 ## 22.8 Spiegalo con parole tue
 
-<a id="E-L22-01"></a>
+<a id="e-l22-01"></a>
 **Spiegalo con parole tue · E-L22-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, perché il catalogo arriva intero e la videochiamata scatta. Usa le parole conferma, ritardo e perdita.
@@ -383,7 +383,7 @@ Spiega a Marta, in 5–7 righe, perché il catalogo arriva intero e la videochia
 
 ---
 
-<a id="L22_R2"></a>
+<a id="l22_r2"></a>
 ## Riepilogo
 
 - La **porta** (0–65535) dice **a quale programma** consegnare. Servizi su porte **note** (0–1023), client su porte **temporanee** (49152–65535 secondo l'IANA). Una connessione = IP e porta di origine, IP e porta di destinazione, protocollo.
@@ -395,12 +395,12 @@ Spiega a Marta, in 5–7 righe, perché il catalogo arriva intero e la videochia
 
 ---
 
-<a id="L22_V"></a>
+<a id="l22_v"></a>
 ## 22.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L07, L13 e L21. Annota la sicurezza, poi controlla nel paragrafo 22.10.
 
-<a id="V-L22-01"></a>
+<a id="v-l22-01"></a>
 ### V-L22-01 · scelta singola
 
 Quanti byte misura, come minimo, l'intestazione TCP? E quella UDP?
@@ -410,7 +410,7 @@ Quanti byte misura, come minimo, l'intestazione TCP? E quella UDP?
 - **C.** 20 e 20
 - **D.** 40 e 8
 
-<a id="V-L22-02"></a>
+<a id="v-l22-02"></a>
 ### V-L22-02 · riordino
 
 Metti in ordine i segmenti di una connessione TCP, dall'apertura ai primi dati.
@@ -420,17 +420,17 @@ Metti in ordine i segmenti di una connessione TCP, dall'apertura ai primi dati.
 - **C.** Il client manda la richiesta della pagina.
 - **D.** Il client manda SYN.
 
-<a id="V-L22-03"></a>
+<a id="v-l22-03"></a>
 ### V-L22-03 · scenario
 
 Una risposta del server web arriva al PC di Marta con porta di origine 443 e porta di destinazione 51735. Quale programma la riceve, e da che cosa lo capisce il PC?
 
-<a id="V-L22-04"></a>
+<a id="v-l22-04"></a>
 ### V-L22-04 · vero o falso, con motivazione
 
 «UDP non è affidabile, quindi le applicazioni che lo usano perdono sempre dei dati.»
 
-<a id="V-L22-05"></a>
+<a id="v-l22-05"></a>
 ### V-L22-05 · abbinamento
 
 Abbina il servizio al suo trasporto più tipico.
@@ -442,17 +442,17 @@ Abbina il servizio al suo trasporto più tipico.
 | 3. Syslog | |
 | 4. HTTP | |
 
-<a id="V-L22-06"></a>
+<a id="v-l22-06"></a>
 ### V-L22-06 · calcolo
 
 Un client ha mandato dati a partire dal byte 1001; il server conferma con ack = 2461. Quanti byte ha ricevuto il server in ordine, e quale byte aspetta adesso?
 
-<a id="V-L22-07"></a>
+<a id="v-l22-07"></a>
 ### V-L22-07 · risposta aperta
 
 A che cosa serve la finestra di TCP? Che cosa succede se il ricevente la riduce?
 
-<a id="V-L22-08"></a>
+<a id="v-l22-08"></a>
 ### V-L22-08 · ripasso L21 · scelta singola
 
 Traceroute su Linux, per impostazione, manda datagrammi UDP verso porte alte, sulle quali di solito nessuno ascolta. Che cosa risponde il destinatario quando finalmente li riceve?
@@ -462,12 +462,12 @@ Traceroute su Linux, per impostazione, manda datagrammi UDP verso porte alte, su
 - **C.** Un Time Exceeded.
 - **D.** Niente: UDP non ha risposte.
 
-<a id="V-L22-09"></a>
+<a id="v-l22-09"></a>
 ### V-L22-09 · ripasso L13 · scenario
 
 Il PC di Marta (`192.168.10.23/24`) apre una connessione TCP verso `192.168.10.10`, porta 5432 (il database del gestionale). Il pacchetto va al gateway o direttamente al server? Perché?
 
-<a id="V-L22-10"></a>
+<a id="v-l22-10"></a>
 ### V-L22-10 · ripasso L07 · scelta singola
 
 Nell'incapsulamento, in che ordine si trovano le intestazioni di un frame che porta una pagina web, dall'esterno verso l'interno?
@@ -479,10 +479,10 @@ Nell'incapsulamento, in che ordine si trovano le intestazioni di un frame che po
 
 ---
 
-<a id="L22_S"></a>
+<a id="l22_s"></a>
 ## 22.10 Soluzioni ragionate
 
-<a id="S-V-L22-01"></a>
+<a id="s-v-l22-01"></a>
 ### Soluzione V-L22-01
 
 **Risposta corretta: B.**
@@ -492,37 +492,37 @@ Nell'incapsulamento, in che ordine si trovano le intestazioni di un frame che po
 - **C.** UDP è molto più piccolo.
 - **D.** 40 byte sono un'intestazione IPv6, o IPv4 + TCP insieme.
 
-<a id="S-V-L22-02"></a>
+<a id="s-v-l22-02"></a>
 ### Soluzione V-L22-02
 
 **Ordine corretto: D, B, A, C.**
 
-<a id="S-V-L22-03"></a>
+<a id="s-v-l22-03"></a>
 ### Soluzione V-L22-03
 
 La riceve il **browser**, più precisamente la scheda che ha aperto la connessione con porta di origine 51735 (la connessione 2 di ES-L22-01). Il PC lo capisce dalla **porta di destinazione 51735**, che il sistema aveva assegnato a quella connessione.
 
-<a id="S-V-L22-04"></a>
+<a id="s-v-l22-04"></a>
 ### Soluzione V-L22-04
 
 **Falso.** UDP **non garantisce** la consegna, ma in una rete sana quasi tutti i pacchetti arrivano. E se l'affidabilità serve, l'applicazione può costruirla da sé: il DNS ripete la domanda se non arriva risposta, QUIC fa conferme e ritrasmissioni sopra UDP.
 
-<a id="S-V-L22-05"></a>
+<a id="s-v-l22-05"></a>
 ### Soluzione V-L22-05
 
 **1–b, 2–a, 3–a, 4–b.** SSH e HTTP su TCP; TFTP e syslog su UDP.
 
-<a id="S-V-L22-06"></a>
+<a id="s-v-l22-06"></a>
 ### Soluzione V-L22-06
 
 Ha ricevuto in ordine i byte da **1001 a 2460**: 2460 − 1001 + 1 = **1460** byte (un segmento pieno su Ethernet). Ora aspetta il byte **2461**.
 
-<a id="S-V-L22-07"></a>
+<a id="s-v-l22-07"></a>
 ### Soluzione V-L22-07
 
 La **finestra** dice al mittente quanti byte può spedire senza aspettare conferme: evita sia l'attesa di una conferma per ogni segmento, sia di sommergere un ricevente lento. Se il ricevente la **riduce** (fino a zero), il mittente rallenta (fino a fermarsi) finché la finestra non si riapre. È il **controllo del flusso**.
 
-<a id="S-V-L22-08"></a>
+<a id="s-v-l22-08"></a>
 ### Soluzione V-L22-08
 
 **Risposta corretta: B.**
@@ -532,14 +532,14 @@ La **finestra** dice al mittente quanti byte può spedire senza aspettare confer
 - **C.** Time Exceeded lo mandano i router intermedi.
 - **D.** UDP non ha risposte proprie, ma ICMP sì.
 
-Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#L21_4).
+Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#l21_4).
 
-<a id="S-V-L22-09"></a>
+<a id="s-v-l22-09"></a>
 ### Soluzione V-L22-09
 
-**Direttamente al server.** `192.168.10.10` è nella stessa rete `192.168.10.0/24`: destinazione **locale**. La porta (5432) non c'entra con la decisione: il PC decide dall'**IP**, la porta serve solo al server per consegnare al database. Rileggi [13.5 in L13](L13_ipv4.md#L13_5).
+**Direttamente al server.** `192.168.10.10` è nella stessa rete `192.168.10.0/24`: destinazione **locale**. La porta (5432) non c'entra con la decisione: il PC decide dall'**IP**, la porta serve solo al server per consegnare al database. Rileggi [13.5 in L13](L13_ipv4.md#l13_5).
 
-<a id="S-V-L22-10"></a>
+<a id="s-v-l22-10"></a>
 ### Soluzione V-L22-10
 
 **Risposta corretta: B.**
@@ -549,11 +549,11 @@ Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#L21_4).
 - **C.** IP sta dentro Ethernet, non fuori.
 - **D.** È l'ordine dall'interno verso l'esterno.
 
-Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#L07_6).
+Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#l07_6).
 
 ---
 
-<a id="L22_K"></a>
+<a id="l22_k"></a>
 ## 22.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -571,7 +571,7 @@ Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#L07_6).
 
 ---
 
-<a id="L22_F"></a>
+<a id="l22_f"></a>
 ## Fonti della lezione
 
 - W. Eddy (a cura di), *Transmission Control Protocol (TCP)*, RFC 9293, 2022.

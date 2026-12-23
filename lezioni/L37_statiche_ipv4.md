@@ -1,4 +1,4 @@
-<a id="L37"></a>
+<a id="l37"></a>
 # Lezione 37 · Route statiche IPv4
 
 *Parte V · Trovare la strada*
@@ -7,8 +7,8 @@
 | --- | --- |
 | **Durata** | Circa tre ore. È una lezione lunga: falla in **tre sedute**, come indicato qui sotto. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio 37.8. |
-| **Prima di questa lezione** | [L34 Come decide un router](L34_router_decide.md#L34) (prefisso più lungo, distanza amministrativa, route di default) e [L35 Primo router e collegamenti L3](L35_primo_router.md#L35) (interfacce, route connesse e locali). Ti aiuta avere fresco [L36 Routing fra VLAN](L36_inter_vlan.md#L36). |
-| **Esame CCNA v2.0** | 3.2: configurare e verificare le route statiche IPv4 e IPv6. Qui la parte IPv4: route di default (a), di rete (b), host (c) e floating (d). IPv6 in [L38](L38_statiche_ipv6.md#L38). |
+| **Prima di questa lezione** | [L34 Come decide un router](L34_router_decide.md#l34) (prefisso più lungo, distanza amministrativa, route di default) e [L35 Primo router e collegamenti L3](L35_primo_router.md#l35) (interfacce, route connesse e locali). Ti aiuta avere fresco [L36 Routing fra VLAN](L36_inter_vlan.md#l36). |
+| **Esame CCNA v2.0** | 3.2: configurare e verificare le route statiche IPv4 e IPv6. Qui la parte IPv4: route di default (a), di rete (b), host (c) e floating (d). IPv6 in [L38](L38_statiche_ipv6.md#l38). |
 
 **Alla fine di questa lezione saprai:**
 
@@ -22,16 +22,16 @@
 
 ---
 
-<a id="L37_1"></a>
+<a id="l37_1"></a>
 ## 37.1 Il problema di oggi: il sabato della migrazione
 
 È sabato e l'officina è chiusa. Da settimane, sul banco di prova accanto all'armadio di rete, la rete nuova aspetta il suo turno: tre switch con le VLAN (Parte IV) e il router `R1-OFFICINA`, che fa parlare le VLAN fra loro (L36). Oggi la rete nuova va **in produzione**: prende il posto della vecchia rete piatta `192.168.10.0/24` e realizza il piano VLSM che il tecnico e tu avete scritto in L17.
 
-Prima di toccare i cavi, un router che va in produzione va chiuso a chiave come gli switch. Su `R1-OFFICINA` ripeti la configurazione di base di [25.7 in L25](L25_configurazione_base_ssh.md#L25_7): `enable secret`, gli utenti `tecnico` e `allievo`, il banner e SSH. Salti le righe della VLAN 99, della `Fa0/22` e di `ip default-gateway`, che riguardano lo switch: il router ha già un indirizzo in ogni rete.
+Prima di toccare i cavi, un router che va in produzione va chiuso a chiave come gli switch. Su `R1-OFFICINA` ripeti la configurazione di base di [25.7 in L25](L25_configurazione_base_ssh.md#l25_7): `enable secret`, gli utenti `tecnico` e `allievo`, il banner e SSH. Salti le righe della VLAN 99, della `Fa0/22` e di `ip default-gateway`, che riguardano lo switch: il router ha già un indirizzo in ogni rete.
 
 Poi il tecnico tira fuori la lista dei cambi. Tu leggi, lui sposta i cavi.
 
-<a id="T-L37-01"></a>
+<a id="t-l37-01"></a>
 **Tabella 37.1 · T-L37-01** · che cosa cambia il sabato della migrazione
 
 | Dispositivo | Prima | Dopo | Rete nuova |
@@ -52,7 +52,7 @@ Qualche dettaglio che la tabella non dice:
 - il server del gestionale cambia indirizzo, e il programma su ogni PC va aggiornato a mano con `192.168.10.170`. Il tecnico sbuffa: «Quando avremo un nome (L44), questo lavoro non lo faremo più»;
 - i PC e i tablet continuano a prendere l'indirizzo in automatico (DHCP). La scatoletta, però, dal suo collegamento di transito non raggiunge più le loro reti: per ora gli indirizzi li distribuisce un vecchio mini-PC che il tecnico ha messo accanto agli switch. Come funziona lo vedrai in L43. Il PC di Marta riceve `192.168.10.175`;
 - il Wi-Fi della scatoletta si spegne: il suo lato LAN ora è un collegamento di due soli indirizzi. Fino alla Parte VII i telefoni useranno la rete mobile; per i tablet il tecnico lascia in ufficio un piccolo access point provvisorio. Lo switch non gestito a 8 porte di L12 va nel cassetto;
-- `SW2-MAGAZZINO` lascia il banco e va davvero in magazzino, a 120 m: troppi per il rame (L09). Il tecnico ha fatto posare un cavo in **fibra multimodale**, e nelle due porte Gi0/1 e Gi0/2 di ogni switch entra un modulo SFP 1000BASE-SX ([L10](L10_fibra_e_moduli.md#L10)). La configurazione del Port-channel1 (L32) non cambia di una riga. Sul banco, e in Packet Tracer, i due cavi di rame bastavano;
+- `SW2-MAGAZZINO` lascia il banco e va davvero in magazzino, a 120 m: troppi per il rame (L09). Il tecnico ha fatto posare un cavo in **fibra multimodale**, e nelle due porte Gi0/1 e Gi0/2 di ogni switch entra un modulo SFP 1000BASE-SX ([L10](L10_fibra_e_moduli.md#l10)). La configurazione del Port-channel1 (L32) non cambia di una riga. Sul banco, e in Packet Tracer, i due cavi di rame bastavano;
 - il disco di rete per le copie serali (L32) si collega alla Fa0/4 di `SW2-MAGAZZINO`, nella VLAN 10, con l'indirizzo fisso `192.168.10.173`.
 
 Alle undici tutto ciò che è **dentro** funziona: il PC di Marta stampa, il gestionale risponde, Giorgio vede le etichette. Poi Marta apre il sito del fornitore, `203.0.113.80`, e il browser gira a vuoto. **Nessuno va su Internet.**
@@ -61,10 +61,10 @@ Alle undici tutto ciò che è **dentro** funziona: il PC di Marta stampa, il ges
 
 Manca una cosa che un router non può indovinare: la **strada**. Oggi impari a scriverla a mano.
 
-<a id="L37_P"></a>
+<a id="l37_p"></a>
 ### Prova a indovinare
 
-<a id="P-L37-01"></a>
+<a id="p-l37-01"></a>
 **Prova a indovinare · P-L37-01** · *previsione*
 
 Nella tabella di routing di `R1-OFFICINA` ci sono solo le reti collegate alle sue interfacce. Arriva dal PC di Marta un pacchetto per `203.0.113.80`. Che cosa fa R1?
@@ -74,7 +74,7 @@ Nella tabella di routing di `R1-OFFICINA` ci sono solo le reti collegate alle su
 - **C.** Lo inoltra su tutte le interfacce, come uno switch con una destinazione sconosciuta.
 - **D.** Chiede con ARP il MAC di `203.0.113.80`.
 
-<a id="P-L37-02"></a>
+<a id="p-l37-02"></a>
 **Prova a indovinare · P-L37-02** · *previsione*
 
 Il tecnico aggiunge su R1 la strada «tutto il resto va alla scatoletta». Ora il ping da R1 verso `203.0.113.80` riesce, ma quello dal PC di Marta no. Che cosa manca, secondo te?
@@ -86,10 +86,10 @@ Il tecnico aggiunge su R1 la strada «tutto il resto va alla scatoletta». Ora i
 
 Le risposte arriveranno nei paragrafi 37.3 e 37.4.
 
-<a id="L37_R"></a>
+<a id="l37_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L37-01"></a>
+<a id="r-l37-01"></a>
 **Controllo lampo · R-L37-01**
 
 Un router ha nella tabella `192.168.10.0/24` e `192.168.10.128/27`. Quale riga usa per un pacchetto diretto a `192.168.10.130`? E se avesse per la stessa rete una route imparata da OSPF e una statica, quale metterebbe nella tabella?
@@ -97,11 +97,11 @@ Un router ha nella tabella `192.168.10.0/24` e `192.168.10.128/27`. Quale riga u
 <details>
 <summary>Riscontro</summary>
 
-La `/27`: fra le righe che contengono la destinazione vince il **prefisso più lungo**. Per la stessa rete imparata in due modi vince la **distanza amministrativa** più bassa: statica **1**, OSPF **110**, quindi la statica. Rileggi [34.4](L34_router_decide.md#L34_4) e [34.5 in L34](L34_router_decide.md#L34_5).
+La `/27`: fra le righe che contengono la destinazione vince il **prefisso più lungo**. Per la stessa rete imparata in due modi vince la **distanza amministrativa** più bassa: statica **1**, OSPF **110**, quindi la statica. Rileggi [34.4](L34_router_decide.md#l34_4) e [34.5 in L34](L34_router_decide.md#l34_5).
 
 </details>
 
-<a id="R-L37-02"></a>
+<a id="r-l37-02"></a>
 **Controllo lampo · R-L37-02**
 
 Nella rete `192.168.10.244/30`, quali indirizzi si possono dare alle interfacce? Quale è la rete e quale il broadcast?
@@ -109,11 +109,11 @@ Nella rete `192.168.10.244/30`, quali indirizzi si possono dare alle interfacce?
 <details>
 <summary>Riscontro</summary>
 
-Utilizzabili **`.245`** e **`.246`**; `.244` è la rete, `.247` il broadcast. Una `/30` ha esattamente due host: perfetta per un collegamento fra due router. Rileggi [17.4 in L17](L17_subnetting_3.md#L17_4).
+Utilizzabili **`.245`** e **`.246`**; `.244` è la rete, `.247` il broadcast. Una `/30` ha esattamente due host: perfetta per un collegamento fra due router. Rileggi [17.4 in L17](L17_subnetting_3.md#l17_4).
 
 </details>
 
-<a id="R-L37-03"></a>
+<a id="r-l37-03"></a>
 **Controllo lampo · R-L37-03**
 
 Che cosa fa un router quando il TTL di un pacchetto arriva a zero? Quale strumento sfrutta questo comportamento?
@@ -121,13 +121,13 @@ Che cosa fa un router quando il TTL di un pacchetto arriva a zero? Quale strumen
 <details>
 <summary>Riscontro</summary>
 
-Scarta il pacchetto e manda al mittente un ICMP **Time Exceeded**. Lo sfrutta **traceroute**, che manda pacchetti con TTL 1, 2, 3… Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#L21_4).
+Scarta il pacchetto e manda al mittente un ICMP **Time Exceeded**. Lo sfrutta **traceroute**, che manda pacchetti con TTL 1, 2, 3… Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#l21_4).
 
 </details>
 
 ---
 
-<a id="L37_2"></a>
+<a id="l37_2"></a>
 ## 37.2 Come un router conosce le strade
 
 Le lettere della tabella (L34) ti dicono da dove un router conosce le reti: **connesse** (`C` e `L`), che compaiono da sole con le interfacce accese; **statiche** (`S`), che scrivi **tu**, una per una; **dinamiche** (`O` e altre), che gli raccontano gli altri router con un protocollo come OSPF (L39). Oggi tocca alle statiche.
@@ -149,7 +149,7 @@ ip route <rete> <maschera> <interfaccia di uscita> <next hop> [<distanza>]
 
 Le route statiche hanno quattro usi tipici, tutti all'esame.
 
-<a id="T-L37-02"></a>
+<a id="t-l37-02"></a>
 **Tabella 37.2 · T-L37-02** · i quattro tipi di route statica
 
 | Tipo | Destinazione | Esempio | A che cosa serve |
@@ -159,14 +159,14 @@ Le route statiche hanno quattro usi tipici, tutti all'esame.
 | **Host** (*host route*) | un solo indirizzo, `/32` | `ip route 203.0.113.45 255.255.255.255 10.0.2.1` | mandare un singolo host per una strada diversa dalle altre |
 | **Floating** (*floating static*) | qualunque | `ip route 0.0.0.0 0.0.0.0 10.0.2.1 10` | strada di **riserva**: distanza più alta, entra in tabella solo se sparisce la principale |
 
-<a id="F-L37-01"></a>
+<a id="f-l37-01"></a>
 **Figura 37.1**
 
 ![Il router dell'officina al centro: a sinistra le VLAN dell'officina, in alto il collegamento di transito 192.168.10.244/30 verso la scatoletta e Internet, a destra il collegamento 192.168.10.240/30 verso il router della carrozzeria, che ha dietro la rete 192.168.10.128/27.](../figure/L37/F-L37-01.svg)
 
 Le tre strade di questa lezione: dall'officina alla scatoletta (Internet), dall'officina alla carrozzeria, e le reti dietro ciascun router.
 
-<a id="Q-L37-01"></a>
+<a id="q-l37-01"></a>
 **Ferma e prova · Q-L37-01** · *scelta singola*
 
 Quale comando crea correttamente una route verso la rete `192.168.10.128/27`, attraverso `192.168.10.242`?
@@ -190,7 +190,7 @@ Quale comando crea correttamente una route verso la rete `192.168.10.128/27`, at
 
 ---
 
-<a id="L37_3"></a>
+<a id="l37_3"></a>
 ## 37.3 La route di default
 
 Torniamo a sabato. Il tecnico ti passa la tastiera: «Guarda la tabella di R1».
@@ -217,7 +217,7 @@ L        192.168.10.245/32 is directly connected, GigabitEthernet0/0/0
 …
 ```
 
-È la tabella che hai visto in [36.4](L36_inter_vlan.md#L36_4), qui abbreviata: solo righe `C` e `L`. E soprattutto **`Gateway of last resort is not set`**: nessuna route di default. Per R1 il mondo finisce alle sue interfacce. Sul PC di Marta:
+È la tabella che hai visto in [36.4](L36_inter_vlan.md#l36_4), qui abbreviata: solo righe `C` e `L`. E soprattutto **`Gateway of last resort is not set`**: nessuna route di default. Per R1 il mondo finisce alle sue interfacce. Sul PC di Marta:
 
 ```
 C:\> ping 203.0.113.80
@@ -263,9 +263,9 @@ Success rate is 80 percent (4/5), round-trip min/avg/max = 17/18/21 ms
 
 Il primo punto non è un guasto: è il tempo che R1 impiega a chiedere con ARP il MAC di `.246`, che non aveva ancora (L20). Gli altri quattro tornano.
 
-> **Errore tipico · `ip default-gateway` su un router.** Su uno switch ([25.5 in L25](L25_configurazione_base_ssh.md#L25_5)) il gateway si imposta con `ip default-gateway`. Su un router che instrada, quel comando **non ha effetto**: vale solo quando l'instradamento è spento (`no ip routing`). Su un router la strada di default si scrive con `ip route 0.0.0.0 0.0.0.0 …`.
+> **Errore tipico · `ip default-gateway` su un router.** Su uno switch ([25.5 in L25](L25_configurazione_base_ssh.md#l25_5)) il gateway si imposta con `ip default-gateway`. Su un router che instrada, quel comando **non ha effetto**: vale solo quando l'instradamento è spento (`no ip routing`). Su un router la strada di default si scrive con `ip route 0.0.0.0 0.0.0.0 …`.
 
-<a id="Q-L37-02"></a>
+<a id="q-l37-02"></a>
 **Ferma e prova · Q-L37-02** · *scelta singola*
 
 R1 ha le reti connesse della tabella qui sopra e la route di default verso `.246`. Arriva un pacchetto per `192.168.10.150`, un indirizzo che oggi non appartiene a nessuna rete configurata. Che cosa fa R1?
@@ -289,7 +289,7 @@ R1 ha le reti connesse della tabella qui sopra e la route di default verso `.246
 
 ---
 
-<a id="L37_4"></a>
+<a id="l37_4"></a>
 ## 37.4 La strada del ritorno
 
 Con la route di default R1 raggiunge il fornitore. Il PC di Marta no:
@@ -323,7 +323,7 @@ Ecco la risposta a **P-L37-02**: è la **D**. Un ping è un viaggio di **andata 
 
 Le altre opzioni: il PC ha già la sua strada di default, il gateway `.161` (**A**); una seconda route uguale (**B**) non cambia niente, perché il guasto non è su R1; le route di IOS sono attive appena scritte, senza riavvii (**C**).
 
-<a id="F-L37-02"></a>
+<a id="f-l37-02"></a>
 **Figura 37.2**
 
 ![Il pacchetto del PC arriva al server passando da R1 e dalla scatoletta. La risposta torna alla scatoletta, che non ha una strada per la rete dell'ufficio e la rimanda verso Internet, dove si perde. Dopo che si aggiunge sulla scatoletta la route per 192.168.10.0/24 verso R1, la risposta torna al PC.](../figure/L37/F-L37-02.svg)
@@ -345,7 +345,7 @@ Dieci minuti dopo, il PC di Marta apre il sito del fornitore. Tu salvi la config
 
 > **All'esame.** Le domande sulle route statiche mostrano spesso due o tre router e la configurazione di uno solo. Prima di cercare l'errore nella riga scritta, controlla se **manca** una riga sull'altro router.
 
-<a id="Q-L37-03"></a>
+<a id="q-l37-03"></a>
 **Ferma e prova · Q-L37-03** · *scelta multipla (più risposte giuste)*
 
 Perché il PC di Marta (`192.168.10.175`) apra il sito `203.0.113.80`, che cosa serve? Seleziona tutte le risposte corrette.
@@ -371,11 +371,11 @@ Perché il PC di Marta (`192.168.10.175`) apra il sito `203.0.113.80`, che cosa 
 
 > **Sotto il cofano · Il pacchetto che rimbalza.** Ripensa al pacchetto per `.150` di Q-L37-02. R1 lo manda alla scatoletta, che ora ha una strada per tutta la `192.168.10.0/24` verso R1 e glielo rimanda; R1 lo rimanda alla scatoletta… finché il TTL arriva a zero. È un piccolo **anello di routing** (*routing loop*) che riguarda solo gli indirizzi non usati. Nelle reti grandi si evita con una route verso l'interfaccia `Null0`, un «cestino» che scarta tutto ciò che riceve: è oltre il programma d'esame.
 
-> **Pausa · fine della prima seduta.** Fermati qui: la migrazione è finita e la rete dell'officina va su Internet. Prima di chiudere, spiega a voce perché il ping da R1 funzionava e quello dal PC di Marta no, e che cosa cambiava l'opzione `source`. Se vuoi mettere subito le mani sulla tastiera, i **passi 1–5** di A-L37-01, in [37.8](#L37_8), usano solo ciò che hai letto finora.
+> **Pausa · fine della prima seduta.** Fermati qui: la migrazione è finita e la rete dell'officina va su Internet. Prima di chiudere, spiega a voce perché il ping da R1 funzionava e quello dal PC di Marta no, e che cosa cambiava l'opzione `source`. Se vuoi mettere subito le mani sulla tastiera, i **passi 1–5** di A-L37-01, in [37.8](#l37_8), usano solo ciò che hai letto finora.
 
 ---
 
-<a id="L37_5"></a>
+<a id="l37_5"></a>
 ## 37.5 Arriva la carrozzeria: le route di rete
 
 > **Si riparte da qui.** `R1-OFFICINA` conosce le sue sette VLAN e ha una route di default verso la scatoletta, `192.168.10.246`. La scatoletta ha le route di ritorno per `192.168.10.0/24` e `192.168.11.0/24` verso R1, `192.168.10.245`. La regola da non dimenticare: ogni pacchetto ha bisogno dell'andata **e** del ritorno.
@@ -437,7 +437,7 @@ L        192.168.10.242/32 is directly connected, GigabitEthernet0/0/0
 
 E la scatoletta, quando Luca naviga? Non serve richiamare il provider: la sua `192.168.10.0/24` verso R1 copre già `.128/27`, e R1 passa le risposte a R-CARROZZERIA con la route di rete.
 
-<a id="Q-L37-04"></a>
+<a id="q-l37-04"></a>
 **Ferma e prova · Q-L37-04** · *scelta singola*
 
 Luca apre un sito su Internet. Per quali router passa la **risposta** del sito, e con quale riga ciascuno la inoltra?
@@ -461,12 +461,12 @@ Luca apre un sito su Internet. Per quali router passa la **risposta** del sito, 
 
 ---
 
-<a id="L37_6"></a>
+<a id="l37_6"></a>
 ## 37.6 Next hop, interfaccia di uscita o tutti e due
 
 Hai scritto le route con il **next hop**. Ci sono altri due modi, e all'esame li trovi tutti e tre.
 
-<a id="T-L37-03"></a>
+<a id="t-l37-03"></a>
 **Tabella 37.3 · T-L37-03** · tre modi di indicare la strada verso `192.168.10.128/27`
 
 | Forma | Comando | Come appare nella tabella | Come trova la strada il router |
@@ -475,11 +475,11 @@ Hai scritto le route con il **next hop**. Ci sono altri due modi, e all'esame li
 | Interfaccia di uscita | `ip route 192.168.10.128 255.255.255.224 GigabitEthernet0/0/2` | `S 192.168.10.128/27 is directly connected, GigabitEthernet0/0/2` | tratta la destinazione come se fosse sul cavo: chiede con ARP il MAC di **ogni** destinazione (`.130`, `.131`…) |
 | Tutti e due | `ip route 192.168.10.128 255.255.255.224 GigabitEthernet0/0/2 192.168.10.242` | `S 192.168.10.128/27 [1/0] via 192.168.10.242, GigabitEthernet0/0/2` | esce da G0/0/2 verso `.242`, senza ricerca ricorsiva |
 
-**La ricerca ricorsiva** (*recursive lookup*). L'hai incontrata in [34.3](L34_router_decide.md#L34_3): con il solo next hop, R1 fa **due** ricerche. Cerca `192.168.10.130` e trova «via `192.168.10.242`»; poi cerca `.242` e trova la riga connessa `192.168.10.240/30` su G0/0/2. Ora sa da dove uscire: chiede con ARP il MAC di `.242` (una volta sola: resta nella tabella ARP, L20) e lo mette nel frame.
+**La ricerca ricorsiva** (*recursive lookup*). L'hai incontrata in [34.3](L34_router_decide.md#l34_3): con il solo next hop, R1 fa **due** ricerche. Cerca `192.168.10.130` e trova «via `192.168.10.242`»; poi cerca `.242` e trova la riga connessa `192.168.10.240/30` su G0/0/2. Ora sa da dove uscire: chiede con ARP il MAC di `.242` (una volta sola: resta nella tabella ARP, L20) e lo mette nel frame.
 
 **In Packet Tracer** la terza forma, con interfaccia e next hop insieme, in IPv4 **non è accettata**: è un limite del simulatore, non di IOS. Nei laboratori usi quindi il solo next hop; la forma completa la impari qui, perché negli apparati veri serve.
 
-<a id="F-L37-03"></a>
+<a id="f-l37-03"></a>
 **Figura 37.3**
 
 ![R1 cerca la destinazione 192.168.10.130 e trova la route statica via 192.168.10.242; poi cerca 192.168.10.242 e trova la rete connessa su GigabitEthernet0/0/2. Il pacchetto esce da quell'interfaccia, nel frame il MAC del router della carrozzeria.](../figure/L37/F-L37-03.svg)
@@ -493,7 +493,7 @@ La ricerca ricorsiva: la prima riga dice «a chi» consegnare, la seconda «da d
 
 Di un guasto **oltre** il next hop, invece, il router non si accorge: la route resta lì e i pacchetti si perdono più avanti.
 
-> **Errore tipico · La route che non vuole sparire.** Se il collegamento cade, ma un'**altra** route più larga contiene il next hop, la ricerca ricorsiva trova comunque una risposta e la statica **resta** nella tabella, puntando dalla parte sbagliata. Per esempio: la route usa il next hop `10.10.10.2`, il suo collegamento è spento, ma c'è anche una route per tutta la `10.0.0.0/8` verso un altro router. Con la sola route di default il comportamento può cambiare da una versione di IOS all'altra. Il rimedio è la forma con **tutti e due**, interfaccia e next hop: spenta l'interfaccia, la route esce di sicuro. Conta soprattutto per le route di riserva del prossimo paragrafo. In Packet Tracer, dove questa forma manca, si toglie la causa: sul router con la route di riserva non si mette una default che possa «prendersi» il next hop. Lo provi in [F.4](../appendici/F_laboratori_integrati.md#F_4).
+> **Errore tipico · La route che non vuole sparire.** Se il collegamento cade, ma un'**altra** route più larga contiene il next hop, la ricerca ricorsiva trova comunque una risposta e la statica **resta** nella tabella, puntando dalla parte sbagliata. Per esempio: la route usa il next hop `10.10.10.2`, il suo collegamento è spento, ma c'è anche una route per tutta la `10.0.0.0/8` verso un altro router. Con la sola route di default il comportamento può cambiare da una versione di IOS all'altra. Il rimedio è la forma con **tutti e due**, interfaccia e next hop: spenta l'interfaccia, la route esce di sicuro. Conta soprattutto per le route di riserva del prossimo paragrafo. In Packet Tracer, dove questa forma manca, si toglie la causa: sul router con la route di riserva non si mette una default che possa «prendersi» il next hop. Lo provi in [F.4](../appendici/F_laboratori_integrati.md#f_4).
 
 **Quale forma scegliere.** Su un collegamento Ethernet usa il **next hop**, o tutti e due. La sola interfaccia va bene sui vecchi collegamenti seriali punto-punto, dove dall'altra parte c'è un solo apparato. Su Ethernet funziona soltanto se il router vicino risponde agli ARP «al posto» degli host che stanno dietro di lui (*proxy ARP*, attivo per impostazione predefinita su IOS): la tabella ARP si riempie con una riga per ogni destinazione e, se qualcuno spegne il proxy ARP, tutto si ferma.
 
@@ -501,7 +501,7 @@ Di un guasto **oltre** il next hop, invece, il router non si accorge: la route r
 
 > **Sotto il cofano · Ricorsione su più livelli.** Il next hop può anche stare lontano, se un'altra riga della tabella lo contiene: il router fa una ricerca in più. Funziona, ma ogni livello è un punto in più in cui sbagliare: nelle reti piccole, next hop sempre sul collegamento diretto.
 
-<a id="Q-L37-05"></a>
+<a id="q-l37-05"></a>
 **Ferma e prova · Q-L37-05** · *lettura di un output*
 
 Su un router leggi questa riga:
@@ -531,7 +531,7 @@ Quale comando l'ha creata?
 
 ---
 
-<a id="L37_7"></a>
+<a id="l37_7"></a>
 ## 37.7 Route host e route floating: il caso del 4G
 
 Lasciamo per un momento l'officina. La **Pasticceria Bianchi** (un caso inventato) vende anche online, e senza Internet non riceve gli ordini. Ha due collegamenti: la **fibra**, veloce, e un router **4G** di riserva. Il router della pasticceria, `R-PASTICCERIA`, è collegato a entrambi.
@@ -590,7 +590,7 @@ S        203.0.113.45 [1/0] via 10.0.2.1
 
 La rete `10.0.1.0/30` non è più connessa, il next hop `10.0.1.1` non è più raggiungibile, la route principale esce dalla tabella e la floating **entra**: `[10/0]`, la sua distanza. Gli ordini online riprendono attraverso il 4G. Quando la fibra torna, la route principale rientra e la floating torna nell'ombra, da sola.
 
-<a id="F-L37-04"></a>
+<a id="f-l37-04"></a>
 **Figura 37.4**
 
 ![Il router ha due route di default nella configurazione, con distanza 1 verso la fibra e 10 verso il 4G. Nella tabella c'è solo quella della fibra. Quando la fibra si interrompe e l'interfaccia si spegne, la route principale sparisce e quella del 4G entra nella tabella; quando la fibra torna, la situazione si ripristina.](../figure/L37/F-L37-04.svg)
@@ -601,7 +601,7 @@ La floating che subentra: due route nella configurazione, una sola nella tabella
 
 > **All'esame · Floating e protocolli dinamici.** Una floating deve avere una distanza **più alta** della route che protegge. Contro una statica (1) basta 2 o più. Contro una route OSPF (110, L39) serve più di 110, per esempio **111** o 130: una statica con distanza 10 **vincerebbe** su OSPF e prenderebbe il suo posto, invece di aspettare.
 
-<a id="Q-L37-06"></a>
+<a id="q-l37-06"></a>
 **Ferma e prova · Q-L37-06** · *scenario*
 
 Fibra tagliata, la pasticceria lavora sul 4G. Il server del registratore di cassa, `203.0.113.45`, è ancora raggiungibile? E quando la fibra torna, per quale strada ci arriva la cassa?
@@ -609,11 +609,11 @@ Fibra tagliata, la pasticceria lavora sul 4G. Il server del registratore di cass
 <details>
 <summary>Riscontro</summary>
 
-Sì, e **sempre dal 4G**, in tutti e due i momenti: la route host `/32` via `10.0.2.1` resta nella tabella finché G0/0/1 è accesa, e vince sulla default (qualunque essa sia) perché ha il prefisso più lungo. Se invece si spegnesse la porta verso il **4G**, anche la cassa passerebbe dalla fibra, l'unica strada rimasta. Rileggi il paragrafo [37.7](#L37_7).
+Sì, e **sempre dal 4G**, in tutti e due i momenti: la route host `/32` via `10.0.2.1` resta nella tabella finché G0/0/1 è accesa, e vince sulla default (qualunque essa sia) perché ha il prefisso più lungo. Se invece si spegnesse la porta verso il **4G**, anche la cassa passerebbe dalla fibra, l'unica strada rimasta. Rileggi il paragrafo [37.7](#l37_7).
 
 </details>
 
-<a id="CG-L37-01"></a>
+<a id="cg-l37-01"></a>
 **Caso guidato · CG-L37-01** · il negozio di biciclette
 
 Il router `R-BICI` (caso inventato) ha la LAN `192.168.60.0/24`, il collegamento principale verso il router del provider `172.16.0.1` (rete `172.16.0.0/30`, interfaccia G0/0/0) e uno di riserva verso un secondo router `172.16.0.5` (rete `172.16.0.4/30`, G0/0/1). In più, la telecamera del negozio deve inviare le immagini al server dell'assicurazione, `198.51.100.77`, sempre dal collegamento di riserva. Completa.
@@ -633,18 +633,18 @@ Il router `R-BICI` (caso inventato) ha la LAN `192.168.60.0/24`, il collegamento
 
 </details>
 
-> **Pausa · fine della seconda seduta.** Fermati qui. Quando riprendi, prima del laboratorio, rispondi senza guardare: quali due route hai scritto per collegare la carrozzeria, e su quali router? Perché una floating con distanza 10 non si vede in `show ip route`? Le risposte sono nei paragrafi [37.5](#L37_5) e [37.7](#L37_7).
+> **Pausa · fine della seconda seduta.** Fermati qui. Quando riprendi, prima del laboratorio, rispondi senza guardare: quali due route hai scritto per collegare la carrozzeria, e su quali router? Perché una floating con distanza 10 non si vede in `show ip route`? Le risposte sono nei paragrafi [37.5](#l37_5) e [37.7](#l37_7).
 
 ---
 
-<a id="L37_8"></a>
+<a id="l37_8"></a>
 ## 37.8 Laboratorio: la migrazione e la carrozzeria
 
-Nel laboratorio i router sono **ISR4331** di Packet Tracer: le porte hanno gli stessi nomi usati nella storia (G0/0/0, G0/0/1, G0/0/2). Attento alla **G0/0/2**: è un alloggiamento SFP vuoto, e prima di collegarci un cavo in rame serve un modulo **GLC-T**. Nel file già pronto c'è; se costruisci la rete da zero, montalo a router spento come in [A-L35-02](L35_primo_router.md#A-L35-02).
+Nel laboratorio i router sono **ISR4331** di Packet Tracer: le porte hanno gli stessi nomi usati nella storia (G0/0/0, G0/0/1, G0/0/2). Attento alla **G0/0/2**: è un alloggiamento SFP vuoto, e prima di collegarci un cavo in rame serve un modulo **GLC-T**. Nel file già pronto c'è; se costruisci la rete da zero, montalo a router spento come in [A-L35-02](L35_primo_router.md#a-l35-02).
 
 Prima un esempio svolto, poi tocca a te.
 
-<a id="ES-L37-01"></a>
+<a id="es-l37-01"></a>
 **Esempio svolto · ES-L37-01** · la route di ritorno dimenticata, in carrozzeria
 
 In 37.5 hai visto le due route già scritte. In realtà, quel giorno, scrivi prima quella di R1 verso `.128/27` e provi subito dal PC di Marta verso il PC di Luca: fallisce. Ecco come si ragiona.
@@ -712,7 +712,7 @@ Il secondo salto è R-CARROZZERIA, con l'indirizzo dell'interfaccia da cui ha ri
 
 **Il ragionamento in breve:** traceroute ti dice dove smettono le risposte; il ping da R1 con due origini ti dice se manca l'andata o il ritorno; la tabella dell'**altro** router ti dice quale riga manca.
 
-<a id="A-L37-01"></a>
+<a id="a-l37-01"></a>
 **Attività · A-L37-01** · le route statiche dell'officina in Packet Tracer
 
 Costruisci questa rete e salvala come `L37_statiche.pkt`. Configura gli indirizzi, ma **nessuna route statica**:
@@ -749,7 +749,7 @@ In Packet Tracer il ping con `source` su una riga sola può essere rifiutato. In
 
 </details>
 
-<a id="A-L37-02"></a>
+<a id="a-l37-02"></a>
 **Attività · A-L37-02** · variante senza istruzioni: la floating della pasticceria
 
 Costruisci da zero in Packet Tracer la rete della Pasticceria Bianchi di 37.7, con tre ISR4331 (`R-PASTICCERIA`, `FIBRA`, `MODEM-4G`), un PC nella LAN (`192.168.50.10/24`, gateway `.1`) e un server `203.0.113.80/24` collegato con uno switch sia a `FIBRA` (G0/0/1 `203.0.113.1`) sia a `MODEM-4G` (G0/0/1 `203.0.113.2`); gateway del server `203.0.113.1`. La LAN della pasticceria sta sulla G0/0/2 di `R-PASTICCERIA`: ricorda il modulo GLC-T.
@@ -771,7 +771,7 @@ Nella realtà i due router del provider farebbero il NAT, e il problema del rito
 
 </details>
 
-<a id="CT-L37-01"></a>
+<a id="ct-l37-01"></a>
 **Caso tuo · CT-L37-01** · l'agenzia con la filiale
 
 L'agenzia immobiliare Neri (caso inventato) ha una sede e una filiale.
@@ -804,10 +804,10 @@ L'agenzia immobiliare Neri (caso inventato) ha una sede e una filiale.
 
 ---
 
-<a id="L37_9"></a>
+<a id="l37_9"></a>
 ## 37.9 Spiegalo con parole tue
 
-<a id="E-L37-01"></a>
+<a id="e-l37-01"></a>
 **Spiegalo con parole tue · E-L37-01** · *risposta aperta*
 
 Luca ti chiede: «Il router dell'officina sapeva la strada per la carrozzeria. Perché, finché non hai toccato il mio router, il PC di Marta non mi raggiungeva?». Rispondigli in 5–7 righe, senza sigle, usando le parole andata, ritorno e cartello.
@@ -827,7 +827,7 @@ Luca ti chiede: «Il router dell'officina sapeva la strada per la carrozzeria. P
 
 ---
 
-<a id="L37_R2"></a>
+<a id="l37_r2"></a>
 ## Riepilogo
 
 - Senza una riga adatta nella tabella, un router **scarta** il pacchetto e di norma manda un ICMP Destination Unreachable. Le reti non connesse gliele dici tu, con le route **statiche** (`S`), o un protocollo.
@@ -841,12 +841,12 @@ Luca ti chiede: «Il router dell'officina sapeva la strada per la carrozzeria. P
 
 ---
 
-<a id="L37_V"></a>
+<a id="l37_v"></a>
 ## 37.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L34, L17, L21 e L20. Annota la sicurezza, poi controlla nel paragrafo 37.11.
 
-<a id="V-L37-01"></a>
+<a id="v-l37-01"></a>
 ### V-L37-01 · scelta singola
 
 Quale comando crea su un router una route di default verso `10.0.1.1`?
@@ -856,7 +856,7 @@ Quale comando crea su un router una route di default verso `10.0.1.1`?
 - **C.** `ip route 0.0.0.0/0 10.0.1.1`
 - **D.** `ip route 0.0.0.0 0.0.0.0 10.0.1.1`
 
-<a id="V-L37-02"></a>
+<a id="v-l37-02"></a>
 ### V-L37-02 · lettura di un output
 
 Nella riga `S        192.168.10.128/27 [1/0] via 192.168.10.242`, che cosa indicano i numeri fra parentesi quadre?
@@ -866,22 +866,22 @@ Nella riga `S        192.168.10.128/27 [1/0] via 192.168.10.242`, che cosa indic
 - **C.** La metrica e la distanza amministrativa.
 - **D.** La priorità e il numero dell'interfaccia.
 
-<a id="V-L37-03"></a>
+<a id="v-l37-03"></a>
 ### V-L37-03 · vero o falso, con motivazione
 
 «Una route floating compare nella tabella di routing con la sua distanza alta, pronta a subentrare: per questo `show ip route` mostra due route di default.»
 
-<a id="V-L37-04"></a>
+<a id="v-l37-04"></a>
 ### V-L37-04 · scenario
 
 Per «fare ordine», sulla scatoletta il provider sostituisce la route `192.168.10.0/24` → `.245` con quattro route precise: `192.168.10.0/25`, `192.168.10.160/27`, `192.168.10.192/28` e `192.168.10.208/28`, tutte verso `.245`. Il lunedì, chi resta senza Internet? Perché?
 
-<a id="V-L37-05"></a>
+<a id="v-l37-05"></a>
 ### V-L37-05 · calcolo
 
 Scrivi su `R-CARROZZERIA` una route host verso il server del gestionale, attraverso R1. Serve davvero, nella configurazione di oggi?
 
-<a id="V-L37-06"></a>
+<a id="v-l37-06"></a>
 ### V-L37-06 · trova l'errore
 
 Su R1 c'è:
@@ -893,7 +893,7 @@ ip route 192.168.10.128 255.255.255.240 192.168.10.242
 
 R-CARROZZERIA ha la sua default verso `.241`. Dal PC di Marta il PC di Luca (`.130`) risponde, ma la nuova stampante della carrozzeria, `192.168.10.150`, no. Trova l'errore e scrivi la riga corretta.
 
-<a id="V-L37-07"></a>
+<a id="v-l37-07"></a>
 ### V-L37-07 · riordino
 
 Metti in ordine ciò che fa R1 per inoltrare un pacchetto diretto a `192.168.10.130`, con la route `ip route 192.168.10.128 255.255.255.224 192.168.10.242`.
@@ -903,7 +903,7 @@ Metti in ordine ciò che fa R1 per inoltrare un pacchetto diretto a `192.168.10.
 - **C.** Cerca `192.168.10.130` nella tabella e trova la riga `192.168.10.128/27` via `.242`.
 - **D.** Trova il MAC di `.242` nella tabella ARP, o lo chiede con ARP.
 
-<a id="V-L37-08"></a>
+<a id="v-l37-08"></a>
 ### V-L37-08 · ripasso L34 · scelta singola
 
 Un router impara `172.16.3.0/24` da OSPF e ha anche `ip route 172.16.3.0 255.255.255.0 10.0.13.1 130`. Quale route mette nella tabella?
@@ -913,12 +913,12 @@ Un router impara `172.16.3.0/24` da OSPF e ha anche `ip route 172.16.3.0 255.255
 - **C.** Quella OSPF, perché 110 è minore di 130.
 - **D.** La statica, perché 130 è maggiore di 110.
 
-<a id="V-L37-09"></a>
+<a id="v-l37-09"></a>
 ### V-L37-09 · ripasso L17 · calcolo
 
 Dopo la migrazione, nel blocco libero `.244`–`.255` del piano di L17 il transito usa `192.168.10.244/30`. Quali indirizzi restano liberi, e quale rete, con quale prefisso, li contiene tutti?
 
-<a id="V-L37-10"></a>
+<a id="v-l37-10"></a>
 ### V-L37-10 · ripasso L21 · scelta singola
 
 Un `tracert` mostra il primo salto con i tempi e poi solo asterischi fino alla fine. Che cosa puoi concludere con certezza?
@@ -928,7 +928,7 @@ Un `tracert` mostra il primo salto con i tempi e poi solo asterischi fino alla f
 - **C.** Il primo router non ha la route verso la destinazione.
 - **D.** Dopo il primo salto le risposte non arrivano: la causa può essere un guasto o un filtro, all'andata o al ritorno.
 
-<a id="V-L37-11"></a>
+<a id="v-l37-11"></a>
 ### V-L37-11 · ripasso L20 · scelta singola
 
 Un pacchetto dal PC di Marta (`192.168.10.175`) al PC di Luca (`192.168.10.130`) esce da R1 su G0/0/2. Che indirizzi ha il frame?
@@ -938,17 +938,17 @@ Un pacchetto dal PC di Marta (`192.168.10.175`) al PC di Luca (`192.168.10.130`)
 - **C.** MAC di destinazione di R-CARROZZERIA G0/0/0; IP di destinazione `192.168.10.130`.
 - **D.** MAC di destinazione broadcast; IP di destinazione `192.168.10.130`.
 
-<a id="V-L37-12"></a>
+<a id="v-l37-12"></a>
 ### V-L37-12 · risposta aperta
 
 Perché su `R-CARROZZERIA` hai messo una sola route di default invece di una route per ogni rete dell'officina? In quale situazione futura questa scelta non basterebbe più?
 
 ---
 
-<a id="L37_S"></a>
+<a id="l37_s"></a>
 ## 37.11 Soluzioni ragionate
 
-<a id="S-V-L37-01"></a>
+<a id="s-v-l37-01"></a>
 ### Soluzione V-L37-01
 
 **Risposta corretta: D.**
@@ -958,9 +958,9 @@ Perché su `R-CARROZZERIA` hai messo una sola route di default invece di una rou
 - **C.** Il comando IPv4 non accetta la notazione con la barra.
 - **D.** Corretta: rete `0.0.0.0`, maschera `0.0.0.0`.
 
-Rileggi [37.3](#L37_3).
+Rileggi [37.3](#l37_3).
 
-<a id="S-V-L37-02"></a>
+<a id="s-v-l37-02"></a>
 ### Soluzione V-L37-02
 
 **Risposta corretta: B.**
@@ -970,24 +970,24 @@ Rileggi [37.3](#L37_3).
 - **C.** È l'ordine inverso.
 - **D.** Non esistono questi campi nella riga.
 
-Rileggi [37.3](#L37_3).
+Rileggi [37.3](#l37_3).
 
-<a id="S-V-L37-03"></a>
+<a id="s-v-l37-03"></a>
 ### Soluzione V-L37-03
 
-**Falso.** Per la stessa destinazione nella tabella entra solo la route con la distanza più bassa. La floating resta **solo nella configurazione** (la vedi con `show running-config`) ed entra nella tabella quando la principale esce. Rileggi [37.7](#L37_7).
+**Falso.** Per la stessa destinazione nella tabella entra solo la route con la distanza più bassa. La floating resta **solo nella configurazione** (la vedi con `show running-config`) ed entra nella tabella quando la principale esce. Rileggi [37.7](#l37_7).
 
-<a id="S-V-L37-04"></a>
+<a id="s-v-l37-04"></a>
 ### Soluzione V-L37-04
 
-Restano senza Internet la **carrozzeria** (`192.168.10.128/27`) e la rete di **gestione** (`192.168.10.224/28`): nessuna delle quattro route nuove le contiene. Le reti voce e telecamere invece funzionano ancora, perché la route `192.168.11.0/24` è rimasta. Le richieste della carrozzeria e della gestione escono (R1 e R-CARROZZERIA hanno le default), ma le risposte arrivano alla scatoletta, che non ha più una riga che contenga quegli indirizzi e le rimanda verso Internet. È la route di ritorno dimenticata. Una sola `/24` era più semplice **e** più completa. Rileggi [37.4](#L37_4).
+Restano senza Internet la **carrozzeria** (`192.168.10.128/27`) e la rete di **gestione** (`192.168.10.224/28`): nessuna delle quattro route nuove le contiene. Le reti voce e telecamere invece funzionano ancora, perché la route `192.168.11.0/24` è rimasta. Le richieste della carrozzeria e della gestione escono (R1 e R-CARROZZERIA hanno le default), ma le risposte arrivano alla scatoletta, che non ha più una riga che contenga quegli indirizzi e le rimanda verso Internet. È la route di ritorno dimenticata. Una sola `/24` era più semplice **e** più completa. Rileggi [37.4](#l37_4).
 
-<a id="S-V-L37-05"></a>
+<a id="s-v-l37-05"></a>
 ### Soluzione V-L37-05
 
-`ip route 192.168.10.170 255.255.255.255 192.168.10.241`. **Non serve:** la default di R-CARROZZERIA porta già a R1 tutto ciò che non è in carrozzeria, server compreso. Una route host ha senso quando quel singolo indirizzo deve seguire una strada **diversa** dalle altre, come la cassa della pasticceria. Rileggi [37.7](#L37_7).
+`ip route 192.168.10.170 255.255.255.255 192.168.10.241`. **Non serve:** la default di R-CARROZZERIA porta già a R1 tutto ciò che non è in carrozzeria, server compreso. Una route host ha senso quando quel singolo indirizzo deve seguire una strada **diversa** dalle altre, come la cassa della pasticceria. Rileggi [37.7](#l37_7).
 
-<a id="S-V-L37-06"></a>
+<a id="s-v-l37-06"></a>
 ### Soluzione V-L37-06
 
 La maschera è sbagliata: `255.255.255.240` è una `/28`, che va da `.128` a `.143`. Il PC di Luca, `.130`, ci sta; la stampante `.150` no, e per lei R1 usa la default verso la scatoletta. Riga corretta, dopo aver tolto quella sbagliata con `no ip route 192.168.10.128 255.255.255.240 192.168.10.242`:
@@ -996,14 +996,14 @@ La maschera è sbagliata: `255.255.255.240` è una `/28`, che va da `.128` a `.1
 ip route 192.168.10.128 255.255.255.224 192.168.10.242
 ```
 
-Rileggi Q-L37-01 in [37.2](#L37_2).
+Rileggi Q-L37-01 in [37.2](#l37_2).
 
-<a id="S-V-L37-07"></a>
+<a id="s-v-l37-07"></a>
 ### Soluzione V-L37-07
 
-**Ordine corretto: C, A, D, B.** Prima la destinazione (prefisso più lungo), poi la ricerca ricorsiva del next hop, poi il MAC del next hop, infine il frame. Rileggi [37.6](#L37_6).
+**Ordine corretto: C, A, D, B.** Prima la destinazione (prefisso più lungo), poi la ricerca ricorsiva del next hop, poi il MAC del next hop, infine il frame. Rileggi [37.6](#l37_6).
 
-<a id="S-V-L37-08"></a>
+<a id="s-v-l37-08"></a>
 ### Soluzione V-L37-08
 
 **Risposta corretta: C.**
@@ -1013,14 +1013,14 @@ Rileggi Q-L37-01 in [37.2](#L37_2).
 - **C.** Corretta: vince la distanza più bassa, OSPF 110. La statica è una floating che aspetta che OSPF perda la rete.
 - **D.** È la regola rovesciata: conta la distanza più **bassa**.
 
-Rileggi [34.5 in L34](L34_router_decide.md#L34_5).
+Rileggi [34.5 in L34](L34_router_decide.md#l34_5).
 
-<a id="S-V-L37-09"></a>
+<a id="s-v-l37-09"></a>
 ### Soluzione V-L37-09
 
-Restano liberi da **`.248` a `.255`**: 8 indirizzi, cioè la rete **`192.168.10.248/29`**. Il `/30` di transito ha preso `.244`–`.247`, 4 dei 12 indirizzi liberi di L17; gli altri 8 formano la `/29`. Rileggi [17.4 in L17](L17_subnetting_3.md#L17_4).
+Restano liberi da **`.248` a `.255`**: 8 indirizzi, cioè la rete **`192.168.10.248/29`**. Il `/30` di transito ha preso `.244`–`.247`, 4 dei 12 indirizzi liberi di L17; gli altri 8 formano la `/29`. Rileggi [17.4 in L17](L17_subnetting_3.md#l17_4).
 
-<a id="S-V-L37-10"></a>
+<a id="s-v-l37-10"></a>
 ### Soluzione V-L37-10
 
 **Risposta corretta: D.**
@@ -1030,9 +1030,9 @@ Restano liberi da **`.248` a `.255`**: 8 indirizzi, cioè la rete **`192.168.10.
 - **C.** Senza una riga adatta, il primo router di norma manderebbe un Destination Unreachable, e `tracert` lo mostrerebbe al posto degli asterischi.
 - **D.** Corretta: traceroute vede solo le risposte; non distingue l'andata dal ritorno.
 
-Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#L21_4) e ES-L37-01.
+Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#l21_4) e ES-L37-01.
 
-<a id="S-V-L37-11"></a>
+<a id="s-v-l37-11"></a>
 ### Soluzione V-L37-11
 
 **Risposta corretta: C.**
@@ -1042,16 +1042,16 @@ Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#L21_4) e ES-L37-01.
 - **C.** Corretta: il MAC cambia a ogni salto (ora è quello del next hop), l'IP resta quello finale.
 - **D.** Il broadcast si usa per la richiesta ARP, non per i dati.
 
-Rileggi [20.5 in L20](L20_arp.md#L20_5).
+Rileggi [20.5 in L20](L20_arp.md#l20_5).
 
-<a id="S-V-L37-12"></a>
+<a id="s-v-l37-12"></a>
 ### Soluzione V-L37-12
 
-La carrozzeria è una **rete terminale**: qualunque destinazione che non sia la sua LAN sta oltre il collegamento con l'officina. Una default dice proprio questo, in una riga, e non va cambiata quando l'officina aggiunge reti. Non basterebbe più se la carrozzeria avesse **una seconda uscita**: per esempio un collegamento di riserva o una propria linea Internet. Allora servirebbe decidere quali reti vanno da quale parte (route di rete, floating) o passare a un protocollo dinamico come OSPF (L39). Rileggi [37.5](#L37_5).
+La carrozzeria è una **rete terminale**: qualunque destinazione che non sia la sua LAN sta oltre il collegamento con l'officina. Una default dice proprio questo, in una riga, e non va cambiata quando l'officina aggiunge reti. Non basterebbe più se la carrozzeria avesse **una seconda uscita**: per esempio un collegamento di riserva o una propria linea Internet. Allora servirebbe decidere quali reti vanno da quale parte (route di rete, floating) o passare a un protocollo dinamico come OSPF (L39). Rileggi [37.5](#l37_5).
 
 ---
 
-<a id="L37_K"></a>
+<a id="l37_k"></a>
 ## 37.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1069,7 +1069,7 @@ La carrozzeria è una **rete terminale**: qualunque destinazione che non sia la 
 
 ---
 
-<a id="L37_F"></a>
+<a id="l37_f"></a>
 ## Fonti della lezione
 
 - Cisco, *IP Routing Configuration Guide, Cisco IOS XE 17.x* (capitolo sulle route statiche IPv4: next hop, interfaccia di uscita, floating) e *Cisco IOS IP Routing: Protocol-Independent Command Reference* (`ip route`, `show ip route`).

@@ -1,4 +1,4 @@
-<a id="L47"></a>
+<a id="l47"></a>
 # Lezione 47 · SNMP
 
 *Parte VI · Servizi che fanno funzionare tutto*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L47_1"></a>
+<a id="l47_1"></a>
 ## 47.1 Il problema di oggi: il pannello che diventa rosso
 
 Sul server di gestione, `SRV-GESTIONE`, il tecnico ha installato un programma di monitoraggio. Sullo schermo grande dell'ufficio mostra lo schema della rete: un riquadro per ogni apparato e una linea per ogni collegamento, tutti verdi. Sotto, un grafico del traffico della linea Internet, aggiornato ogni cinque minuti. Il tecnico l'ha configurato così: ogni **cinque minuti** il programma chiede a ogni apparato come sta. Non legge i messaggi syslog di L46: quelli restano in un archivio a parte.
@@ -29,10 +29,10 @@ Lunedì mattina, alle 10:12:07, la linea fra `R1-OFFICINA` e la carrozzeria dive
 
 > «Se il programma chiede notizie ogni cinque minuti, come ha fatto a saperlo subito? E il grafico del traffico: come fa a sapere quanti dati passano sulla linea?»
 
-<a id="L47_P"></a>
+<a id="l47_p"></a>
 ### Prova a indovinare
 
-<a id="P-L47-01"></a>
+<a id="p-l47-01"></a>
 **Prova a indovinare · P-L47-01** · *previsione*
 
 Come ha fatto il pannello a colorare di rosso il collegamento nello stesso secondo del guasto?
@@ -42,7 +42,7 @@ Come ha fatto il pannello a colorare di rosso il collegamento nello stesso secon
 - **C.** Ha letto il messaggio syslog dell'interfaccia caduta.
 - **D.** Fa un ping alla carrozzeria ogni secondo.
 
-<a id="P-L47-02"></a>
+<a id="p-l47-02"></a>
 **Prova a indovinare · P-L47-02** · *previsione*
 
 Per disegnare il grafico del traffico della linea Internet, che cosa fa con più probabilità il pannello?
@@ -54,10 +54,10 @@ Per disegnare il grafico del traffico della linea Internet, che cosa fa con più
 
 Le risposte arriveranno nel paragrafo 47.3.
 
-<a id="L47_R"></a>
+<a id="l47_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L47-01"></a>
+<a id="r-l47-01"></a>
 **Controllo lampo · R-L47-01**
 
 Un messaggio syslog parte da sé quando succede qualcosa, o qualcuno deve chiederlo? Con quale trasporto e porta viaggia verso il server?
@@ -65,11 +65,11 @@ Un messaggio syslog parte da sé quando succede qualcosa, o qualcuno deve chiede
 <details>
 <summary>Riscontro</summary>
 
-Parte **da sé**, quando succede l'evento. Viaggia su **UDP**, porta **514**. Rileggi [46.4 in L46](L46_syslog_ntp.md#L46_4).
+Parte **da sé**, quando succede l'evento. Viaggia su **UDP**, porta **514**. Rileggi [46.4 in L46](L46_syslog_ntp.md#l46_4).
 
 </details>
 
-<a id="R-L47-02"></a>
+<a id="r-l47-02"></a>
 **Controllo lampo · R-L47-02**
 
 Che cosa sceglie la riga `access-list 10 permit 192.168.10.234 0.0.0.0`?
@@ -77,11 +77,11 @@ Che cosa sceglie la riga `access-list 10 permit 192.168.10.234 0.0.0.0`?
 <details>
 <summary>Riscontro</summary>
 
-Il solo indirizzo `192.168.10.234`: con la wildcard tutta a zero ogni bit deve coincidere. Si può scrivere anche `access-list 10 permit host 192.168.10.234`, dove la parola `host` sostituisce la wildcard `0.0.0.0`. In `show running-config` IOS mostra di solito la riga con il solo indirizzo, senza `host`. Rileggi [45.5 in L45](L45_nat.md#L45_5).
+Il solo indirizzo `192.168.10.234`: con la wildcard tutta a zero ogni bit deve coincidere. Si può scrivere anche `access-list 10 permit host 192.168.10.234`, dove la parola `host` sostituisce la wildcard `0.0.0.0`. In `show running-config` IOS mostra di solito la riga con il solo indirizzo, senza `host`. Rileggi [45.5 in L45](L45_nat.md#l45_5).
 
 </details>
 
-<a id="R-L47-03"></a>
+<a id="r-l47-03"></a>
 **Controllo lampo · R-L47-03**
 
 Un contatore conta i byte entrati da un'interfaccia. Alle 10:00 vale 1.000.000, alle 10:01 vale 7.000.000. Quanti bit al secondo sono entrati, in media?
@@ -89,13 +89,13 @@ Un contatore conta i byte entrati da un'interfaccia. Alle 10:00 vale 1.000.000, 
 <details>
 <summary>Riscontro</summary>
 
-6.000.000 byte in 60 secondi = 100.000 byte/s = **800.000 bit/s**, cioè 800 kbit/s. Ricorda il fattore 8 fra byte e bit. Rileggi [6.2 in L06](L06_velocita_e_misure.md#L06_2).
+6.000.000 byte in 60 secondi = 100.000 byte/s = **800.000 bit/s**, cioè 800 kbit/s. Ricorda il fattore 8 fra byte e bit. Rileggi [6.2 in L06](L06_velocita_e_misure.md#l06_2).
 
 </details>
 
 ---
 
-<a id="L47_2"></a>
+<a id="l47_2"></a>
 ## 47.2 Manager, agent e MIB
 
 **SNMP** (*Simple Network Management Protocol*, protocollo semplice di gestione della rete) permette a un programma centrale di **leggere** lo stato degli apparati, di **ricevere** avvisi da loro e, se lo si permette, di **cambiare** alcune impostazioni. Ci sono due ruoli.
@@ -107,7 +107,7 @@ Un contatore conta i byte entrati da un'interfaccia. Alle 10:00 vale 1.000.000, 
 
 **L'OID.** Ogni variabile ha un indirizzo nell'albero, l'**OID** (*Object Identifier*): una sequenza di numeri separati da punti, che si legge come un percorso dalla radice. Per esempio `1.3.6.1.2.1.1.5.0` è il **nome** dell'apparato. I nomi dei rami aiutano a leggerlo: `iso(1).org(3).dod(6).internet(1).mgmt(2).mib-2(1).system(1).sysName(5)`, più lo `.0` finale, che indica l'unico esemplare di quella variabile.
 
-<a id="T-L47-01"></a>
+<a id="t-l47-01"></a>
 **Tabella 47.1 · T-L47-01** · alcune variabili della MIB standard
 
 | Nome | OID | Che cosa contiene |
@@ -125,14 +125,14 @@ Un contatore conta i byte entrati da un'interfaccia. Alle 10:00 vale 1.000.000, 
 
 Per le interfacce, l'ultimo numero *n* è l'**indice** dell'interfaccia (*ifIndex*), un numero che l'agent assegna a ciascuna: è come il numero di una riga in una tabella. Non coincide con il numero della porta: negli esempi di questa lezione, su `R1-OFFICINA` l'indice **3** è quello di `G0/0/0`, l'interfaccia verso il provider. Quindi `ifHCInOctets.3` sono i byte entrati da `G0/0/0`. Il manager scopre quale indice ha ogni interfaccia leggendo `ifDescr`.
 
-<a id="F-L47-01"></a>
+<a id="f-l47-01"></a>
 **Figura 47.1**
 
 ![Albero della MIB: dalla radice si scende per iso 1, org 3, dod 6, internet 1, mgmt 2, mib-2 1; da qui il ramo system con sysName, OID 1.3.6.1.2.1.1.5.0, e il ramo interfaces con stato e contatori di ogni interfaccia. Un ramo separato, private.enterprises, contiene le variabili dei costruttori, come Cisco con il numero 9.](../figure/L47/F-L47-01.svg)
 
 Un pezzo dell'albero della MIB: il percorso numerato dalla radice fino a `sysName` e alle variabili delle interfacce.
 
-<a id="Q-L47-01"></a>
+<a id="q-l47-01"></a>
 **Ferma e prova · Q-L47-01** · *scelta singola*
 
 Dove «vive» la MIB di uno switch?
@@ -156,7 +156,7 @@ Dove «vive» la MIB di uno switch?
 
 ---
 
-<a id="L47_3"></a>
+<a id="l47_3"></a>
 ## 47.3 Domande e avvisi: le operazioni di SNMP
 
 SNMP lavora in due modi.
@@ -178,7 +178,7 @@ Ecco la risposta a **P-L47-01**: è la **B**. Quando l'interfaccia `G0/0/2` è c
 
 Ecco la risposta a **P-L47-02**: è la **D**. Ogni interfaccia ha un **contatore** di byte entrati e usciti, che cresce sempre (`ifHCInOctets`, `ifHCOutOctets`). Il pannello lo legge ogni cinque minuti con una Get e divide la differenza per il tempo: ottiene la velocità media. Un avviso per ogni pacchetto (**A**) sommergerebbe la rete; catturare tutto (**C**) sarebbe un altro mestiere, molto più pesante; e il provider (**B**) non c'entra con il pannello dell'officina.
 
-<a id="T-L47-02"></a>
+<a id="t-l47-02"></a>
 **Tabella 47.2 · T-L47-02** · chi parla, verso quale porta
 
 | Messaggio | Da → a | Porta UDP di destinazione |
@@ -190,14 +190,14 @@ Ecco la risposta a **P-L47-02**: è la **D**. Ogni interfaccia ha un **contatore
 
 SNMP usa **UDP**: le domande sono piccole, e se una risposta si perde il manager rifà la domanda al giro successivo. Un modo semplice per ricordare le porte: l'**agent ascolta** sulla **161**, il **manager ascolta** sulla **162**.
 
-<a id="F-L47-02"></a>
+<a id="f-l47-02"></a>
 **Figura 47.2**
 
 ![Il manager interroga periodicamente l'agent del router, sulla porta UDP 161, e riceve le risposte con i contatori. Quando un'interfaccia cade, il router manda di sua iniziativa una trap alla porta UDP 162 del manager, che aggiorna subito lo schema.](../figure/L47/F-L47-02.svg)
 
 Interrogazioni e notifiche: il manager chiede ogni cinque minuti sulla porta 161; l'agent avvisa subito sulla porta 162.
 
-<a id="ES-L47-01"></a>
+<a id="es-l47-01"></a>
 **Esempio svolto · ES-L47-01** · dal contatore al grafico
 
 Il pannello legge `ifHCInOctets.3`, cioè il contatore dell'interfaccia verso il provider, `G0/0/0` (indice 3), due volte a cinque minuti di distanza.
@@ -215,7 +215,7 @@ Il pannello legge `ifHCInOctets.3`, cioè il contatore dell'interfaccia verso il
 
 **Il ragionamento in breve:** un contatore non dice la velocità, dice il totale; la velocità è la differenza fra due letture, diviso il tempo, per 8. E il grafico mostra una **media** su cinque minuti: un picco di dieci secondi a 100 Mbit/s si «spalma» e non si vede.
 
-<a id="Q-L47-02"></a>
+<a id="q-l47-02"></a>
 **Ferma e prova · Q-L47-02** · *abbinamento*
 
 Abbina l'operazione alla sua descrizione.
@@ -236,7 +236,7 @@ Abbina l'operazione alla sua descrizione.
 
 ---
 
-<a id="L47_4"></a>
+<a id="l47_4"></a>
 ## 47.4 Tre versioni, due modi di proteggersi
 
 Di SNMP si usano ancora tre versioni. La differenza che conta di più è **come l'agent decide di chi fidarsi**.
@@ -247,7 +247,7 @@ La **v2c** (la «c» sta proprio per *community*) ha la stessa sicurezza della v
 
 **SNMPv3: utenti, autenticazione e cifratura.** Al posto della community ci sono **utenti**, ciascuno con un livello di sicurezza.
 
-<a id="T-L47-03"></a>
+<a id="t-l47-03"></a>
 **Tabella 47.3 · T-L47-03** · i tre livelli di sicurezza di SNMPv3
 
 | Livello | Parola chiave IOS | Autenticazione | Cifratura | In pratica |
@@ -258,7 +258,7 @@ La **v2c** (la «c» sta proprio per *community*) ha la stessa sicurezza della v
 
 *Auth* sta per autenticazione: ogni messaggio porta un codice calcolato con la password dell'utente, così l'agent sa che viene davvero da lui e che nessuno l'ha modificato per strada. *Priv* sta per *privacy*: il contenuto è cifrato, e chi cattura il pacchetto non legge niente.
 
-<a id="T-L47-04"></a>
+<a id="t-l47-04"></a>
 **Tabella 47.4 · T-L47-04** · le tre versioni a confronto
 
 | | v1 | v2c | v3 |
@@ -269,7 +269,7 @@ La **v2c** (la «c» sta proprio per *community*) ha la stessa sicurezza della v
 | GetBulk e Inform | no | sì | sì |
 | Contatori a 64 bit | no | sì | sì |
 
-<a id="Q-L47-03"></a>
+<a id="q-l47-03"></a>
 **Ferma e prova · Q-L47-03** · *scelta singola*
 
 Quale versione e livello garantiscono che chi cattura il traffico SNMP **non** possa leggere i valori?
@@ -297,7 +297,7 @@ Quale versione e livello garantiscono che chi cattura il traffico SNMP **non** p
 
 ---
 
-<a id="L47_5"></a>
+<a id="l47_5"></a>
 ## 47.5 Configurare SNMPv2c su IOS
 
 Il tecnico vuole prima provare il pannello in modo semplice, con la v2c, e solo dopo passare alla v3. Su un apparato Cisco l'agent SNMP è spento finché non scrivi il primo comando `snmp-server`; per rispondere alle domande gli serve poi almeno una community o un utente.
@@ -331,7 +331,7 @@ Officina Rossi, armadio dell'ufficio
 
 In `show snmp host` la porta di destinazione è la **162**, e la community compare come «user»: in v2c ne fa le veci. Il comando `show snmp` mostra invece i contatori dei pacchetti SNMP entrati e usciti, utili per capire se il manager sta davvero interrogando.
 
-<a id="Q-L47-04"></a>
+<a id="q-l47-04"></a>
 **Ferma e prova · Q-L47-04** · *trova l'errore*
 
 Su `SW3-OFFICINA` qualcuno ha scritto:
@@ -355,7 +355,7 @@ A questo si aggiunge che, essendo v2c, la community viaggia in chiaro. La correz
 
 ---
 
-<a id="L47_6"></a>
+<a id="l47_6"></a>
 ## 47.6 Configurare SNMPv3
 
 Il pannello funziona, e il tecnico passa alla v3 con il livello **authPriv**. In IOS la v3 si configura in tre pezzi: una **vista** (che cosa si può leggere), un **gruppo** (con quale livello di sicurezza e quale vista) e un **utente** (con le sue password, dentro il gruppo).
@@ -392,7 +392,7 @@ Si legge: l'utente esiste, è attivo, usa SHA per l'autenticazione e AES a 128 b
 
 > **Nel mondo reale · Dopo SNMP.** SNMP ha più di trent'anni ed è ancora ovunque, perché tutto lo parla, dalla stampante al gruppo di continuità. Ma il modello «chiedo ogni cinque minuti» mostra i suoi limiti nelle reti grandi: troppi apparati, medie troppo lunghe. Gli apparati moderni sanno anche **spingere** i loro dati da soli, di continuo, verso un raccoglitore: è la **telemetria**, che vedrai in L75 insieme a NetFlow.
 
-<a id="CG-L47-01"></a>
+<a id="cg-l47-01"></a>
 **Caso guidato · CG-L47-01** · lo stesso su `SW1-UFFICIO`
 
 Configura `SW1-UFFICIO` come `R1-OFFICINA`: v3 authPriv, solo `SRV-GESTIONE` può interrogare, trap di interfaccia verso di lui. Usa la stessa ACL, lo stesso gruppo e lo stesso utente (con le stesse password d'esempio).
@@ -424,12 +424,12 @@ Controlli: scrivi `priv` sia nel gruppo sia nella riga `snmp-server host`, perch
 
 ---
 
-<a id="L47_7"></a>
+<a id="l47_7"></a>
 ## 47.7 Rischi e buone pratiche
 
 SNMP è nato quando le reti erano piccole e fidate. Usato male, diventa una delle porte più comode per chi attacca.
 
-<a id="T-L47-05"></a>
+<a id="t-l47-05"></a>
 **Tabella 47.5 · T-L47-05** · i rischi di SNMP e le difese
 
 | Rischio | Perché | Difesa |
@@ -443,7 +443,7 @@ SNMP è nato quando le reti erano piccole e fidate. Usato male, diventa una dell
 
 In officina il tecnico applica tutte le difese: solo v3 authPriv, solo lettura, solo da `SRV-GESTIONE`, e nessuna risposta a chi chiede da Internet. Su quest'ultimo punto serve attenzione. Gli switch hanno indirizzi privati e da fuori non si raggiungono. `R1-OFFICINA` invece ha un indirizzo pubblico **suo**, `198.51.100.37`: una domanda mandata alla sua porta 161 gli arriva, e il PAT di L45 non la ferma. Oggi la fa ignorare l'ACL 10, che ammette solo `SRV-GESTIONE`; il tecnico vuole anche un filtro esplicito sull'interfaccia esterna, che scriverai in L56.
 
-<a id="CT-L47-01"></a>
+<a id="ct-l47-01"></a>
 **Caso tuo · CT-L47-01** · il riquadro grigio
 
 Dopo il passaggio alla v3, sul pannello il riquadro di `SW3-OFFICINA` è **grigio** («nessuna risposta SNMP»), mentre il ping verso di lui funziona. Gli altri apparati sono verdi. Su `SW3-OFFICINA` trovi:
@@ -485,10 +485,10 @@ Il collega sbaglia perché il **ping** usa ICMP: dice che lo switch è acceso e 
 
 ---
 
-<a id="L47_8"></a>
+<a id="l47_8"></a>
 ## 47.8 Laboratorio: interrogare un router
 
-<a id="A-L47-01"></a>
+<a id="a-l47-01"></a>
 **Attività · A-L47-01** · SNMPv2c e il MIB Browser di Packet Tracer
 
 Riapri `L46_syslog_ntp.pkt`, salvato alla fine di A-L46-01 (o il file di partenza: per questa attività NTP e syslog non servono). Packet Tracer ha sui PC e sui server, nella scheda *Desktop*, un piccolo manager: il **MIB Browser**.
@@ -512,7 +512,7 @@ Packet Tracer supporta SNMP in modo semplificato. GetBulk c'è, e lo puoi provar
 
 </details>
 
-<a id="A-L47-02"></a>
+<a id="a-l47-02"></a>
 **Attività · A-L47-02** · variante senza istruzioni
 
 Sullo stesso file, senza passi guidati:
@@ -532,10 +532,10 @@ Sullo stesso file, senza passi guidati:
 
 ---
 
-<a id="L47_9"></a>
+<a id="l47_9"></a>
 ## 47.9 Spiegalo con parole tue
 
-<a id="E-L47-01"></a>
+<a id="e-l47-01"></a>
 **Spiegalo con parole tue · E-L47-01** · *risposta aperta*
 
 Marta chiede: «Il pannello ha due modi di sapere le cose, mi ha detto il tecnico. Quali, e perché servono tutti e due?». Rispondi in 5–7 righe, usando le parole domanda, avviso, contatore e porta.
@@ -556,7 +556,7 @@ Marta chiede: «Il pannello ha due modi di sapere le cose, mi ha detto il tecnic
 
 ---
 
-<a id="L47_R2"></a>
+<a id="l47_r2"></a>
 ## Riepilogo
 
 - **Manager** (NMS): il programma centrale che chiede e raccoglie. **Agent**: dentro ogni apparato, risponde e avvisa. **MIB**: il catalogo ad albero delle variabili dell'apparato. **OID**: l'indirizzo numerico di una variabile (`1.3.6.1.2.1.1.5.0` = `sysName`).
@@ -568,12 +568,12 @@ Marta chiede: «Il pannello ha due modi di sapere le cose, mi ha detto il tecnic
 
 ---
 
-<a id="L47_V"></a>
+<a id="l47_v"></a>
 ## 47.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L46, L22, L45 e L26. Annota la sicurezza, poi controlla nel paragrafo 47.11.
 
-<a id="V-L47-01"></a>
+<a id="v-l47-01"></a>
 ### V-L47-01 · scelta singola
 
 Su quale porta UDP il manager riceve Trap e Inform?
@@ -583,12 +583,12 @@ Su quale porta UDP il manager riceve Trap e Inform?
 - **C.** 162
 - **D.** 123
 
-<a id="V-L47-02"></a>
+<a id="v-l47-02"></a>
 ### V-L47-02 · vero o falso, con motivazione
 
 «Una Trap viene confermata dal manager; se la conferma non arriva, l'agent la rimanda.»
 
-<a id="V-L47-03"></a>
+<a id="v-l47-03"></a>
 ### V-L47-03 · scelta multipla (più risposte giuste)
 
 Che cosa aggiunge SNMPv2c rispetto a SNMPv1? Seleziona tutte le risposte corrette.
@@ -599,7 +599,7 @@ Che cosa aggiunge SNMPv2c rispetto a SNMPv1? Seleziona tutte le risposte corrett
 - **D.** I contatori a 64 bit.
 - **E.** Gli utenti con password.
 
-<a id="V-L47-04"></a>
+<a id="v-l47-04"></a>
 ### V-L47-04 · lettura di un output
 
 ```
@@ -613,12 +613,12 @@ Group-name: SOLA-LETTURA
 
 Qual è il livello di sicurezza di questo utente? Che cosa vede chi cattura il traffico SNMP fra lui e l'apparato?
 
-<a id="V-L47-05"></a>
+<a id="v-l47-05"></a>
 ### V-L47-05 · calcolo
 
 Un contatore a 32 bit di byte in uscita, su un'interfaccia da 100 Mbit/s, passa, in cinque minuti, da 4.100.000.000 a 250.000.000. Il contatore non è stato azzerato. Quanti byte sono usciti, e qual è la velocità media in Mbit/s (arrotonda a una cifra decimale)?
 
-<a id="V-L47-06"></a>
+<a id="v-l47-06"></a>
 ### V-L47-06 · scelta singola
 
 Quale operazione usa un programma che vuole elencare **tutte** le interfacce di uno switch, senza sapere in anticipo quante sono?
@@ -628,12 +628,12 @@ Quale operazione usa un programma che vuole elencare **tutte** le interfacce di 
 - **C.** GetNext (o GetBulk)
 - **D.** Inform
 
-<a id="V-L47-07"></a>
+<a id="v-l47-07"></a>
 ### V-L47-07 · scenario
 
 In un'azienda la community di lettura e scrittura è `private`, senza ACL, e la porta UDP 161 del router di confine è raggiungibile da Internet. Descrivi due cose che un attaccante potrebbe fare e tre correzioni.
 
-<a id="V-L47-08"></a>
+<a id="v-l47-08"></a>
 ### V-L47-08 · abbinamento
 
 Abbina il livello di SNMPv3 alla sua descrizione.
@@ -644,7 +644,7 @@ Abbina il livello di SNMPv3 alla sua descrizione.
 | 2. authNoPriv | b. solo il nome utente, niente autenticazione né cifratura |
 | 3. authPriv | c. autenticazione senza cifratura |
 
-<a id="V-L47-09"></a>
+<a id="v-l47-09"></a>
 ### V-L47-09 · ripasso L46 · scelta singola
 
 Sia syslog sia le Trap SNMP avvisano quando cade un'interfaccia. Quale affermazione è corretta?
@@ -654,7 +654,7 @@ Sia syslog sia le Trap SNMP avvisano quando cade un'interfaccia. Quale affermazi
 - **C.** I messaggi syslog si leggono solo con un manager SNMP.
 - **D.** Tutti e due partono dall'apparato senza che nessuno li chieda.
 
-<a id="V-L47-10"></a>
+<a id="v-l47-10"></a>
 ### V-L47-10 · ripasso L22 · scelta singola
 
 Perché per SNMP va bene UDP?
@@ -664,12 +664,12 @@ Perché per SNMP va bene UDP?
 - **C.** Perché UDP garantisce che le Trap arrivino.
 - **D.** Perché TCP non può usare le porte 161 e 162.
 
-<a id="V-L47-11"></a>
+<a id="v-l47-11"></a>
 ### V-L47-11 · ripasso L45 · calcolo
 
 Vuoi che la community SNMP accetti domande da tutta la rete di gestione `192.168.10.224/28` invece che dal solo server. Scrivi la riga dell'ACL standard 11 e indica primo e ultimo indirizzo scelti.
 
-<a id="V-L47-12"></a>
+<a id="v-l47-12"></a>
 ### V-L47-12 · ripasso L26 · scelta singola
 
 Il pannello legge, per l'interfaccia di uno switch, `ifAdminStatus` = 1 (up) e `ifOperStatus` = 2 (down). Che cosa vedresti con `show interfaces` su quella porta?
@@ -681,10 +681,10 @@ Il pannello legge, per l'interfaccia di uno switch, `ifAdminStatus` = 1 (up) e `
 
 ---
 
-<a id="L47_S"></a>
+<a id="l47_s"></a>
 ## 47.11 Soluzioni ragionate
 
-<a id="S-V-L47-01"></a>
+<a id="s-v-l47-01"></a>
 ### Soluzione V-L47-01
 
 **Risposta corretta: C.**
@@ -694,14 +694,14 @@ Il pannello legge, per l'interfaccia di uno switch, `ifAdminStatus` = 1 (up) e `
 - **C.** Corretta: il manager ascolta sulla 162.
 - **D.** La 123 è di NTP.
 
-Rileggi [47.3](#L47_3).
+Rileggi [47.3](#l47_3).
 
-<a id="S-V-L47-02"></a>
+<a id="s-v-l47-02"></a>
 ### Soluzione V-L47-02
 
-**Falso.** È la descrizione dell'**Inform**. La Trap parte e basta: l'agent non sa se è arrivata. Rileggi [47.3](#L47_3).
+**Falso.** È la descrizione dell'**Inform**. La Trap parte e basta: l'agent non sa se è arrivata. Rileggi [47.3](#l47_3).
 
-<a id="S-V-L47-03"></a>
+<a id="s-v-l47-03"></a>
 ### Soluzione V-L47-03
 
 **Risposte corrette: A, B, D.**
@@ -712,19 +712,19 @@ Rileggi [47.3](#L47_3).
 - **D.** Corretta.
 - **E.** Gli utenti arrivano con la v3.
 
-Rileggi [47.4](#L47_4).
+Rileggi [47.4](#l47_4).
 
-<a id="S-V-L47-04"></a>
+<a id="s-v-l47-04"></a>
 ### Soluzione V-L47-04
 
-**authNoPriv**: c'è un protocollo di autenticazione (SHA) ma nessuna cifratura (`Privacy Protocol: None`). Chi cattura il traffico **legge i valori** (nomi, contatori, stati), ma non può fingersi `monitor` né modificare i messaggi senza che l'agent se ne accorga. Rileggi [47.4](#L47_4) e [47.6](#L47_6).
+**authNoPriv**: c'è un protocollo di autenticazione (SHA) ma nessuna cifratura (`Privacy Protocol: None`). Chi cattura il traffico **legge i valori** (nomi, contatori, stati), ma non può fingersi `monitor` né modificare i messaggi senza che l'agent se ne accorga. Rileggi [47.4](#l47_4) e [47.6](#l47_6).
 
-<a id="S-V-L47-05"></a>
+<a id="s-v-l47-05"></a>
 ### Soluzione V-L47-05
 
-Il valore è sceso senza un azzeramento: il contatore ha fatto il **giro** (dopo 4.294.967.295 riparte da 0), e uno solo: a 100 Mbit/s in cinque minuti escono al massimo 3.750.000.000 byte, meno di un giro intero. Byte usciti: (4.294.967.296 − 4.100.000.000) + 250.000.000 = 194.967.296 + 250.000.000 = **444.967.296** byte. Velocità: 444.967.296 × 8 ÷ 300 ≈ 11.865.795 bit/s ≈ **11,9 Mbit/s**. Con un contatore a 64 bit il problema non si porrebbe. Rileggi [ES-L47-01](#ES-L47-01).
+Il valore è sceso senza un azzeramento: il contatore ha fatto il **giro** (dopo 4.294.967.295 riparte da 0), e uno solo: a 100 Mbit/s in cinque minuti escono al massimo 3.750.000.000 byte, meno di un giro intero. Byte usciti: (4.294.967.296 − 4.100.000.000) + 250.000.000 = 194.967.296 + 250.000.000 = **444.967.296** byte. Velocità: 444.967.296 × 8 ÷ 300 ≈ 11.865.795 bit/s ≈ **11,9 Mbit/s**. Con un contatore a 64 bit il problema non si porrebbe. Rileggi [ES-L47-01](#es-l47-01).
 
-<a id="S-V-L47-06"></a>
+<a id="s-v-l47-06"></a>
 ### Soluzione V-L47-06
 
 **Risposta corretta: C.**
@@ -734,21 +734,21 @@ Il valore è sceso senza un azzeramento: il contatore ha fatto il **giro** (dopo
 - **C.** Corretta: GetNext percorre l'albero una variabile alla volta; GetBulk ne chiede molte in un colpo.
 - **D.** Anche l'Inform è una notifica dell'agent.
 
-Rileggi [47.3](#L47_3).
+Rileggi [47.3](#l47_3).
 
-<a id="S-V-L47-07"></a>
+<a id="s-v-l47-07"></a>
 ### Soluzione V-L47-07
 
 **Che cosa può fare un attaccante:** leggere tutto ciò che la MIB espone (interfacce, indirizzi, routing: una mappa della rete); **cambiare** valori con Set, per esempio spegnere interfacce o, su molti apparati, copiare o sostituire la configurazione; usare il router come amplificatore in un attacco verso terzi.
 
-**Correzioni** (ne bastano tre): togliere la community RW o sostituirla con una RO; usare SNMPv3 authPriv; limitare con un'ACL gli indirizzi ammessi; bloccare la porta UDP 161 dall'esterno; cambiare le community prevedibili. Rileggi [47.7](#L47_7).
+**Correzioni** (ne bastano tre): togliere la community RW o sostituirla con una RO; usare SNMPv3 authPriv; limitare con un'ACL gli indirizzi ammessi; bloccare la porta UDP 161 dall'esterno; cambiare le community prevedibili. Rileggi [47.7](#l47_7).
 
-<a id="S-V-L47-08"></a>
+<a id="s-v-l47-08"></a>
 ### Soluzione V-L47-08
 
 **1–b, 2–c, 3–a.**
 
-<a id="S-V-L47-09"></a>
+<a id="s-v-l47-09"></a>
 ### Soluzione V-L47-09
 
 **Risposta corretta: D.**
@@ -758,9 +758,9 @@ Rileggi [47.3](#L47_3).
 - **C.** I messaggi syslog si leggono con un server syslog, o sull'apparato con `show logging`.
 - **D.** Corretta: sono entrambi messaggi spontanei dell'apparato.
 
-Rileggi [46.4 in L46](L46_syslog_ntp.md#L46_4).
+Rileggi [46.4 in L46](L46_syslog_ntp.md#l46_4).
 
-<a id="S-V-L47-10"></a>
+<a id="s-v-l47-10"></a>
 ### Soluzione V-L47-10
 
 **Risposta corretta: A.**
@@ -770,14 +770,14 @@ Rileggi [46.4 in L46](L46_syslog_ntp.md#L46_4).
 - **C.** È il contrario: UDP non garantisce niente, ed è per questo che esistono gli Inform.
 - **D.** Anche TCP ha le sue porte 161 e 162: usare UDP è stata una scelta di chi ha progettato SNMP, non un obbligo.
 
-Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
-<a id="S-V-L47-11"></a>
+<a id="s-v-l47-11"></a>
 ### Soluzione V-L47-11
 
-`access-list 11 permit 192.168.10.224 0.0.0.15`. Una /28 ha maschera `255.255.255.240`; wildcard 255 − 240 = **15**. Sceglie da **`192.168.10.224`** a **`192.168.10.239`**. Rileggi [45.5 in L45](L45_nat.md#L45_5).
+`access-list 11 permit 192.168.10.224 0.0.0.15`. Una /28 ha maschera `255.255.255.240`; wildcard 255 − 240 = **15**. Sceglie da **`192.168.10.224`** a **`192.168.10.239`**. Rileggi [45.5 in L45](L45_nat.md#l45_5).
 
-<a id="S-V-L47-12"></a>
+<a id="s-v-l47-12"></a>
 ### Soluzione V-L47-12
 
 **Risposta corretta: B.**
@@ -787,11 +787,11 @@ Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
 - **C.** Con `ifOperStatus` = 2 la porta non è operativa.
 - **D.** `show interfaces` elenca tutte le porte, anche quelle senza cavo.
 
-Rileggi [26.3 in L26](L26_interfacce.md#L26_3).
+Rileggi [26.3 in L26](L26_interfacce.md#l26_3).
 
 ---
 
-<a id="L47_K"></a>
+<a id="l47_k"></a>
 ## 47.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -809,7 +809,7 @@ Rileggi [26.3 in L26](L26_interfacce.md#L26_3).
 
 ---
 
-<a id="L47_F"></a>
+<a id="l47_f"></a>
 ## Fonti della lezione
 
 - J. Case e altri, *A Simple Network Management Protocol (SNMP)*, RFC 1157, 1990 (v1).

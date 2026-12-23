@@ -1,4 +1,4 @@
-<a id="L41"></a>
+<a id="l41"></a>
 # Lezione 41 · OSPFv3 per IPv6
 
 *Parte V · Trovare la strada*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e mezza. La pausa naturale è dopo il paragrafo 41.4. |
 | **Ti serve** | Quaderno e Packet Tracer con il file salvato in L40, `L40_ospf_punto_punto.pkt`. |
-| **Prima di questa lezione** | [L38 Route statiche IPv6](L38_statiche_ipv6.md#L38) (next hop link-local, `ipv6 unicast-routing`) e [L40 OSPFv2: punto-punto e broadcast](L40_ospf_reti.md#L40) (stati, DR e BDR, requisiti). |
+| **Prima di questa lezione** | [L38 Route statiche IPv6](L38_statiche_ipv6.md#l38) (next hop link-local, `ipv6 unicast-routing`) e [L40 OSPFv2: punto-punto e broadcast](L40_ospf_reti.md#l40) (stati, DR e BDR, requisiti). |
 | **Esame CCNA v2.0** | 3.3: le stesse abilità di L39 e L40 (adiacenze, punto-punto, broadcast, router ID), applicate a OSPFv3 in area singola. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L41_1"></a>
+<a id="l41_1"></a>
 ## 41.1 Il problema di oggi: e per IPv6?
 
 Da qualche giorno officina e carrozzeria si scambiano le route con OSPF. Il tecnico, però, apre la configurazione di R1 e indica una riga che conosci bene, perché l'hai scritta tu in L38:
@@ -37,10 +37,10 @@ Marta, che passa di lì con un caffè, ha una domanda più diretta:
 
 La domanda è buona. L'OSPF che hai configurato in L39 è la **versione 2**, e i suoi messaggi hanno spazio solo per indirizzi IPv4. Per IPv6 esiste la **versione 3**, **OSPFv3**: stessa logica, messaggi riscritti. La buona notizia è che quasi tutto quello che sai vale ancora. Oggi impari le poche cose che cambiano.
 
-<a id="L41_P"></a>
+<a id="l41_p"></a>
 ### Prova a indovinare
 
-<a id="P-L41-01"></a>
+<a id="p-l41-01"></a>
 **Prova a indovinare · P-L41-01** · *previsione*
 
 Due router OSPFv3 si mandano gli Hello sul collegamento che li unisce. Quale indirizzo usano come **origine** di quei pacchetti?
@@ -50,7 +50,7 @@ Due router OSPFv3 si mandano gli Hello sul collegamento che li unisce. Quale ind
 - **C.** Il loro indirizzo IPv4, perché OSPF nasce per IPv4.
 - **D.** Il router ID, per esempio `1.1.1.1`.
 
-<a id="P-L41-02"></a>
+<a id="p-l41-02"></a>
 **Prova a indovinare · P-L41-02** · *previsione*
 
 Un router ha **solo** indirizzi IPv6, nessun IPv4 su nessuna interfaccia. Accendi OSPFv3 senza scrivere `router-id`. Che cosa succede?
@@ -62,10 +62,10 @@ Un router ha **solo** indirizzi IPv6, nessun IPv4 su nessuna interfaccia. Accend
 
 Le risposte arriveranno nei paragrafi 41.3 e 41.5.
 
-<a id="L41_R"></a>
+<a id="l41_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L41-01"></a>
+<a id="r-l41-01"></a>
 **Controllo lampo · R-L41-01**
 
 Nella tabella IPv6 di un router, perché una route con next hop `fe80::1` deve riportare anche l'interfaccia?
@@ -73,11 +73,11 @@ Nella tabella IPv6 di un router, perché una route con next hop `fe80::1` deve r
 <details>
 <summary>Riscontro</summary>
 
-Perché un link-local vale **solo sul suo collegamento**: lo stesso `fe80::1` può esistere su più interfacce del router. Senza l'interfaccia il next hop è ambiguo. Rileggi [38.4 in L38](L38_statiche_ipv6.md#L38_4).
+Perché un link-local vale **solo sul suo collegamento**: lo stesso `fe80::1` può esistere su più interfacce del router. Senza l'interfaccia il next hop è ambiguo. Rileggi [38.4 in L38](L38_statiche_ipv6.md#l38_4).
 
 </details>
 
-<a id="R-L41-02"></a>
+<a id="r-l41-02"></a>
 **Controllo lampo · R-L41-02**
 
 Quali parametri devono coincidere perché due router OSPFv2 diventino adiacenti? Citane almeno quattro.
@@ -85,11 +85,11 @@ Quali parametri devono coincidere perché due router OSPFv2 diventino adiacenti?
 <details>
 <summary>Riscontro</summary>
 
-Area, subnet (e maschera sui segmenti broadcast), Hello e dead interval, autenticazione, MTU. I router ID, invece, devono essere **diversi**. Rileggi [40.6 in L40](L40_ospf_reti.md#L40_6).
+Area, subnet (e maschera sui segmenti broadcast), Hello e dead interval, autenticazione, MTU. I router ID, invece, devono essere **diversi**. Rileggi [40.6 in L40](L40_ospf_reti.md#l40_6).
 
 </details>
 
-<a id="R-L41-03"></a>
+<a id="r-l41-03"></a>
 **Controllo lampo · R-L41-03**
 
 Quale comando globale serve perché un router Cisco inoltri i pacchetti IPv6?
@@ -97,13 +97,13 @@ Quale comando globale serve perché un router Cisco inoltri i pacchetti IPv6?
 <details>
 <summary>Riscontro</summary>
 
-`ipv6 unicast-routing`. Senza, il router ha i suoi indirizzi IPv6 ma non fa da router. Rileggi [38.2 in L38](L38_statiche_ipv6.md#L38_2).
+`ipv6 unicast-routing`. Senza, il router ha i suoi indirizzi IPv6 ma non fa da router. Rileggi [38.2 in L38](L38_statiche_ipv6.md#l38_2).
 
 </details>
 
 ---
 
-<a id="L41_2"></a>
+<a id="l41_2"></a>
 ## 41.2 Che cosa resta uguale
 
 Quasi tutto. Se chiudi gli occhi e ripensi a L39 e L40, ritrovi in OSPFv3:
@@ -121,7 +121,7 @@ Chi sa diagnosticare un'adiacenza OSPFv2 sa già diagnosticare, per nove decimi,
 
 ---
 
-<a id="L41_3"></a>
+<a id="l41_3"></a>
 ## 41.3 Che cosa cambia
 
 ### I vicini si parlano con i link-local
@@ -147,7 +147,7 @@ In OSPFv2 avevi due modi: il comando `network` con la wildcard, oppure `ip ospf 
 
 In OSPFv2 gli LSA di tipo 1 e 2 contengono, insieme, la forma della rete («sono collegato a questi router») e gli indirizzi. OSPFv3 separa le due cose: gli LSA di tipo 1 e 2 descrivono **solo la forma**, e i prefissi IPv6 viaggiano in un LSA a parte, l'*Intra-Area Prefix LSA* (tipo 9). Un altro LSA nuovo, il *Link LSA* (tipo 8), comunica ai vicini il link-local e i prefissi del collegamento, e non esce dal collegamento. All'esame basta l'idea: la mappa da una parte, gli indirizzi dall'altra.
 
-<a id="T-L41-01"></a>
+<a id="t-l41-01"></a>
 **Tabella 41.1 · T-L41-01** · OSPFv2 e OSPFv3 a confronto
 
 | | OSPFv2 | OSPFv3 |
@@ -165,7 +165,7 @@ In OSPFv2 gli LSA di tipo 1 e 2 contengono, insieme, la forma della rete («sono
 | Autenticazione | nel protocollo (password o hash) | affidata a IPsec, o a un'estensione più recente |
 | Hello e dead, costo, SPF, DR e BDR, stati, AD 110 | come in L39 e L40 | **identici** |
 
-<a id="F-L41-01"></a>
+<a id="f-l41-01"></a>
 **Figura 41.1**
 
 ![Fra due router passano due conversazioni separate: OSPFv2, con indirizzi IPv4 e multicast 224.0.0.5, e OSPFv3, con indirizzi link-local e multicast ff02::5. Ognuna riempie il proprio database; se una si ferma, l'altra continua.](../figure/L41/F-L41-01.svg)
@@ -178,7 +178,7 @@ OSPFv2 e OSPFv3 sullo stesso router sono **due protocolli separati**: due proces
 
 > **Sotto il cofano · `router ospfv3`.** Su IOS XE esiste anche una forma più nuova, `router ospfv3 1`, che con le *address family* può portare le route di IPv4 e di IPv6 sotto la stessa configurazione; sull'interfaccia si scrive `ospfv3 1 ipv6 area 0` e si verifica con `show ospfv3 neighbor`. Qui usiamo la forma classica, `ipv6 router ospf`, che è quella di Packet Tracer. Se incontri l'altra in una configurazione vera, il ragionamento è lo stesso.
 
-<a id="Q-L41-01"></a>
+<a id="q-l41-01"></a>
 **Ferma e prova · Q-L41-01** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni su OSPFv3 sono vere? Seleziona tutte le risposte corrette.
@@ -204,7 +204,7 @@ Quali affermazioni su OSPFv3 sono vere? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L41_4"></a>
+<a id="l41_4"></a>
 ## 41.4 OSPFv3 in officina
 
 Il lavoro è breve: il router inoltra già IPv6 (`ipv6 unicast-routing` è acceso su entrambi da prima, L38) e gli indirizzi ci sono. Ricorda la mappa del collegamento: R1 ha `2001:db8:4f2a:10f0::1` e `fe80::1`, R-CARROZZERIA `…10f0::2` e `fe80::2`.
@@ -312,7 +312,7 @@ Sei reti, una per VLAN con IPv6, tutte a costo 2 (uscita di R-CARROZZERIA più i
 
 Il tecnico controlla, salva le configurazioni e scrive sul quaderno della rete: «OSPFv3 area 0, stessi router ID di OSPFv2; statiche IPv6 fra le sedi tolte». E Marta ha la sua risposta: OSPF può portare anche gli indirizzi lunghi, ma ci voleva la versione giusta.
 
-<a id="Q-L41-02"></a>
+<a id="q-l41-02"></a>
 **Ferma e prova · Q-L41-02** · *lettura di un output*
 
 Su R-CARROZZERIA leggi:
@@ -345,7 +345,7 @@ Chi è `FE80::1`?
 
 ---
 
-<a id="L41_5"></a>
+<a id="l41_5"></a>
 ## 41.5 Il router ID, quando non c'è IPv4
 
 OSPFv3 sceglie il router ID con lo **stesso ordine** di OSPFv2 (L39): il comando `router-id`; poi la loopback attiva con l'indirizzo **IPv4** più alto; poi l'interfaccia attiva con l'indirizzo **IPv4** più alto. Hai letto bene: cerca indirizzi **IPv4**, perché gli servono 32 bit.
@@ -367,7 +367,7 @@ Se cambi il router ID di un processo già attivo, vale quello che sai: serve un 
 
 > **Errore tipico · `ip` e `ipv6`.** I due processi sono separati anche nei comandi. `clear ip ospf process` riavvia solo OSPFv2, `show ip ospf neighbor` mostra solo i vicini OSPFv2. Se cerchi un vicino IPv6 nell'output sbagliato, concluderai che non c'è. Nel dubbio, guarda la parola dopo `show`.
 
-<a id="Q-L41-03"></a>
+<a id="q-l41-03"></a>
 **Ferma e prova · Q-L41-03** · *scelta singola*
 
 Un router ha una loopback attiva con il solo indirizzo `2001:db8::9/128` e un'interfaccia attiva con `192.0.2.14/24` e `2001:db8:0:a::1/64`. Nessun `router-id`. Quale router ID usa OSPFv3?
@@ -391,12 +391,12 @@ Un router ha una loopback attiva con il solo indirizzo `2001:db8::9/128` e un'in
 
 ---
 
-<a id="L41_6"></a>
+<a id="l41_6"></a>
 ## 41.6 Costi separati, strade diverse
 
 Il fatto che i due processi siano indipendenti ha un effetto curioso, che nel laboratorio vedrai con i tuoi occhi.
 
-<a id="ES-L41-01"></a>
+<a id="es-l41-01"></a>
 **Esempio svolto · ES-L41-01** · la stessa destinazione, due strade
 
 Nel triangolo di L39 il collegamento R1–R3 è dichiarato a 100 Mbit/s (`bandwidth 100000`) e in **OSPFv2** hai messo `auto-cost reference-bandwidth 10000` su tutti i router. Ora accendi OSPFv3 senza toccare il suo riferimento. Da R1, che strada prende il traffico verso la LAN di R3?
@@ -417,7 +417,7 @@ Adesso anche IPv6 passa dalla carrozzeria, a costo 30.
 
 **Il ragionamento in breve:** il valore `bandwidth` dell'interfaccia è uno solo e vale per tutti; il **riferimento** appartiene al processo e va impostato in ciascuno. Se devi cambiare il costo a mano su un'interfaccia, anche i comandi sono due: `ip ospf cost` e `ipv6 ospf cost`.
 
-<a id="Q-L41-04"></a>
+<a id="q-l41-04"></a>
 **Ferma e prova · Q-L41-04** · *vero o falso, con motivazione*
 
 «Ho impostato `auto-cost reference-bandwidth 10000` in `router ospf 1` su tutti i router: anche i costi di OSPFv3 sono a posto.»
@@ -429,7 +429,7 @@ Adesso anche IPv6 passa dalla carrozzeria, a costo 30.
 
 </details>
 
-<a id="CG-L41-01"></a>
+<a id="cg-l41-01"></a>
 **Caso guidato · CG-L41-01** · OSPFv3 su R3-LAB
 
 `R3-LAB` ha G0/0/0 verso R1, G0/0/1 verso R-CARROZZERIA e G0/0/2 verso la sua LAN. Gli indirizzi IPv6 ci sono già. Completa la configurazione.
@@ -455,12 +455,12 @@ Adesso anche IPv6 passa dalla carrozzeria, a costo 30.
 
 ---
 
-<a id="L41_7"></a>
+<a id="l41_7"></a>
 ## 41.7 Quando l'adiacenza non sale
 
 Il metodo è quello di L40. Cambiano poche voci dell'elenco.
 
-<a id="T-L41-02"></a>
+<a id="t-l41-02"></a>
 **Tabella 41.2 · T-L41-02** · sintomi e cause in OSPFv3
 
 | Sintomo | Dove guardare | Causa tipica |
@@ -486,7 +486,7 @@ Gi0/0/1.10   1     0               12         1     DR    0/0
 
 Anche qui un numero, l'*Intf ID*, sostituisce l'indirizzo. Le colonne utili sono le altre: area, costo, stato, vicini.
 
-<a id="Q-L41-05"></a>
+<a id="q-l41-05"></a>
 **Ferma e prova · Q-L41-05** · *scelta singola*
 
 Due router OSPFv3 collegati direttamente hanno, per errore, `2001:db8:0:a::1/64` da una parte e `2001:db8:0:b::2/64` dall'altra. Link-local, area e timer sono a posto. Che cosa succede?
@@ -510,14 +510,14 @@ Due router OSPFv3 collegati direttamente hanno, per errore, `2001:db8:0:a::1/64`
 
 ---
 
-<a id="L41_8"></a>
+<a id="l41_8"></a>
 ## 41.8 Laboratorio: il triangolo in IPv6
 
 Riparti da `L40_ospf_punto_punto.pkt`: il triangolo con OSPFv2 funzionante, il riferimento a 10 000 e la linea R1–R3 dichiarata a 100 Mbit/s. Ci aggiungi IPv6.
 
 Le reti che nella storia non esistono, quelle di R3-LAB, usano prefissi **solo di laboratorio** che ricordano i loro gemelli IPv4: `10.0.13.0` diventa `2001:db8:0:13::`, `10.0.23.0` diventa `2001:db8:0:23::`, `172.16.3.0` diventa `2001:db8:0:3::`.
 
-<a id="T-L41-03"></a>
+<a id="t-l41-03"></a>
 **Tabella 41.3 · T-L41-03** · indirizzi IPv6 del laboratorio
 
 | Router | Interfaccia | Globale | Link-local | Verso |
@@ -534,14 +534,14 @@ Le reti che nella storia non esistono, quelle di R3-LAB, usano prefissi **solo d
 
 Sui PC, il gateway IPv6 è `fe80::1`. Come in L39, nel laboratorio la scatoletta non c'è e la G0/0/0 di R1 va a R3-LAB: per questo lì R1 ha `fe80::1` e non l'`fe80::2` che usa in officina.
 
-<a id="F-L41-02"></a>
+<a id="f-l41-02"></a>
 **Figura 41.2**
 
 ![Triangolo di tre router in area 0 con indirizzi IPv6. Ogni collegamento ha un prefisso /64 e due indirizzi link-local diversi ai capi: fe80::1 per R1, fe80::2 per R-CARROZZERIA, fe80::3 per R3. Ogni LAN ha come gateway fe80::1.](../figure/L41/F-L41-02.svg)
 
 Il triangolo di L39 con IPv6: sui collegamenti fra router contano i link-local, diversi ai due capi; sulle LAN il gateway è sempre fe80::1.
 
-<a id="A-L41-01"></a>
+<a id="a-l41-01"></a>
 **Attività · A-L41-01** · OSPFv3 sul triangolo, passo passo
 
 1. **Indirizzi.** Su ogni router `ipv6 unicast-routing`, poi gli indirizzi della tabella 41.3: su ogni interfaccia una riga `ipv6 address <globale>/64` e una `ipv6 address <link-local> link-local`. Configura i tre PC. Controlla con `show ipv6 interface brief`.
@@ -586,7 +586,7 @@ Se al punto 4 vedi DR e BDR anche in OSPFv2, il file di partenza non ha i colleg
 
 </details>
 
-<a id="A-L41-02"></a>
+<a id="a-l41-02"></a>
 **Attività · A-L41-02** · variante senza istruzioni: un collegamento senza indirizzi globali
 
 Lavora su una copia di `L41_ospfv3_fatto.pkt`. Sul collegamento R-CARROZZERIA–R3 togli gli indirizzi IPv6 **globali** da entrambi i lati, lasciando i link-local. Prima di farlo, scrivi sul quaderno tre previsioni: l'adiacenza OSPFv3 resta? Da PC-UFFICIO si raggiunge ancora PC-LAB in IPv6? Quale rete sparisce dalla tabella di R1? Poi verifica.
@@ -604,7 +604,7 @@ In un `tracert` IPv6 il salto di R3 può ora mostrare un altro indirizzo globale
 
 </details>
 
-<a id="CT-L41-01"></a>
+<a id="ct-l41-01"></a>
 **Caso tuo · CT-L41-01** · la cantina passa a OSPFv3
 
 Ricordi la **Cantina Moretti** di L38 (caso inventato)? `R-SEDE` e `R-CANTINA` sono uniti da una fibra (G0/0/0 su entrambi) e da un ponte radio di riserva (G0/0/1 su entrambi); le due LAN stanno sulle G0/0/2. I router hanno **solo IPv6**. Il tecnico della cantina ha sostituito le statiche con OSPFv3, ma non sale nessun vicino. Su R-SEDE tutto è corretto, con router ID `10.0.0.1` e area 0 ovunque. Su R-CANTINA trovi:
@@ -645,10 +645,10 @@ ipv6 router ospf 1
 
 ---
 
-<a id="L41_9"></a>
+<a id="l41_9"></a>
 ## 41.9 Spiegalo con parole tue
 
-<a id="E-L41-01"></a>
+<a id="e-l41-01"></a>
 **Spiegalo con parole tue · E-L41-01** · *risposta aperta*
 
 Un compagno di studi ha capito bene OSPFv2 e ti chiede: «OSPFv3 lo devo studiare da capo?». Rispondigli in 6–8 righe: che cosa può riusare, e quali sono le tre differenze da ricordare.
@@ -670,7 +670,7 @@ Un compagno di studi ha capito bene OSPFv2 e ti chiede: «OSPFv3 lo devo studiar
 
 ---
 
-<a id="L41_R2"></a>
+<a id="l41_r2"></a>
 ## Riepilogo
 
 - **OSPFv3** (RFC 5340) porta le route **IPv6** con la stessa logica di OSPFv2: Hello 10/40, stati, LSDB, SPF, costo, DR e BDR, aree, AD **110**, protocollo 89.
@@ -683,12 +683,12 @@ Un compagno di studi ha capito bene OSPFv2 e ti chiede: «OSPFv3 lo devo studiar
 
 ---
 
-<a id="L41_V"></a>
+<a id="l41_v"></a>
 ## 41.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L18, L19, L39 e L40. Annota la sicurezza, poi controlla nel paragrafo 41.11.
 
-<a id="V-L41-01"></a>
+<a id="v-l41-01"></a>
 ### V-L41-01 · scelta singola
 
 A quale indirizzo un router manda gli Hello OSPFv3?
@@ -698,7 +698,7 @@ A quale indirizzo un router manda gli Hello OSPFv3?
 - **C.** `ff02::2`
 - **D.** `ff02::5`
 
-<a id="V-L41-02"></a>
+<a id="v-l41-02"></a>
 ### V-L41-02 · scelta singola
 
 Un router ha la LAN `2001:db8:0:3::/64` sulla G0/0/1. Come si include in OSPFv3, area 0, processo 1?
@@ -708,7 +708,7 @@ Un router ha la LAN `2001:db8:0:3::/64` sulla G0/0/1. Come si include in OSPFv3,
 - **C.** Su G0/0/1, con `ip ospf 1 area 0`.
 - **D.** Da sola: OSPFv3 include tutte le interfacce con IPv6.
 
-<a id="V-L41-03"></a>
+<a id="v-l41-03"></a>
 ### V-L41-03 · abbinamento
 
 Abbina ogni voce di OSPFv2 a quella corrispondente di OSPFv3.
@@ -721,7 +721,7 @@ Abbina ogni voce di OSPFv2 a quella corrispondente di OSPFv3.
 | 4. `show ip route ospf` | | d. `clear ipv6 ospf process` |
 | 5. `clear ip ospf process` | | e. `ipv6 router ospf 1` |
 
-<a id="V-L41-04"></a>
+<a id="v-l41-04"></a>
 ### V-L41-04 · trova l'errore
 
 Un router nuovo, solo IPv6, non forma vicini. La configurazione:
@@ -738,7 +738,7 @@ ipv6 router ospf 1
 
 Il vicino, dall'altra parte, è configurato bene. Che cosa manca, e quale messaggio ti aspetti nel log?
 
-<a id="V-L41-05"></a>
+<a id="v-l41-05"></a>
 ### V-L41-05 · lettura di un output
 
 ```
@@ -751,7 +751,7 @@ O   2001:DB8:0:70::/64 [110/3]
 
 Quante strade ha R9 verso `2001:db8:0:70::/64`? Il next hop `FE80::5` è per forza lo stesso router nei due casi?
 
-<a id="V-L41-06"></a>
+<a id="v-l41-06"></a>
 ### V-L41-06 · scelta multipla (più risposte giuste)
 
 Quali condizioni sono necessarie perché due router OSPFv3 collegati direttamente diventino adiacenti? Seleziona tutte le risposte corrette.
@@ -762,17 +762,17 @@ Quali condizioni sono necessarie perché due router OSPFv3 collegati direttament
 - **D.** Router ID diversi.
 - **E.** Lo stesso process ID.
 
-<a id="V-L41-07"></a>
+<a id="v-l41-07"></a>
 ### V-L41-07 · scenario
 
 Sul triangolo, tutti i vicini OSPFv3 sono FULL, ma da R1 non si raggiunge la LAN di R3 (`2001:db8:0:3::/64`): la rete non compare in `show ipv6 route`. Le altre reti ci sono. Su quale router guardi, con quale comando, e che cosa ti aspetti di trovare?
 
-<a id="V-L41-08"></a>
+<a id="v-l41-08"></a>
 ### V-L41-08 · vero o falso, con motivazione
 
 «Se per errore cancello `router ospf 1` su R1, anche le route IPv6 imparate da R-CARROZZERIA spariscono.»
 
-<a id="V-L41-09"></a>
+<a id="v-l41-09"></a>
 ### V-L41-09 · ripasso L18 · scelta singola
 
 Quale di questi valori può comparire come next hop in una route imparata da OSPFv3?
@@ -782,17 +782,17 @@ Quale di questi valori può comparire come next hop in una route imparata da OSP
 - **C.** `::1`
 - **D.** `2001:db8:0:13::/64`
 
-<a id="V-L41-10"></a>
+<a id="v-l41-10"></a>
 ### V-L41-10 · ripasso L19 · calcolo
 
 Su un'interfaccia nessuno ha scritto un link-local a mano: il router Cisco lo costruisce con l'EUI-64 modificato dal MAC `5c:71:0d:a4:0b:02`. Quale link-local vedrà il suo vicino OSPFv3?
 
-<a id="V-L41-11"></a>
+<a id="v-l41-11"></a>
 ### V-L41-11 · ripasso L39 · calcolo
 
 In OSPFv3, riferimento 10 000 su tutti i router. Da R-X a una LAN la strada attraversa, in uscita: una porta 10 Gigabit, una GigabitEthernet, una FastEthernet; la LAN finale è GigabitEthernet. Quanto costa in tutto?
 
-<a id="V-L41-12"></a>
+<a id="v-l41-12"></a>
 ### V-L41-12 · ripasso L40 · scelta singola
 
 Tre router OSPFv3 sullo stesso switch, accesi insieme. Priorità e router ID: RX 1 e `9.9.9.9`; RY 5 e `1.1.1.1`; RZ 5 e `2.2.2.2`. Chi è il DR?
@@ -804,10 +804,10 @@ Tre router OSPFv3 sullo stesso switch, accesi insieme. Priorità e router ID: RX
 
 ---
 
-<a id="L41_S"></a>
+<a id="l41_s"></a>
 ## 41.11 Soluzioni ragionate
 
-<a id="S-V-L41-01"></a>
+<a id="s-v-l41-01"></a>
 ### Soluzione V-L41-01
 
 **Risposta corretta: D.**
@@ -817,9 +817,9 @@ Tre router OSPFv3 sullo stesso switch, accesi insieme. Priorità e router ID: RX
 - **C.** `ff02::2` sono tutti i router, anche quelli senza OSPF: lo usano le Router Solicitation (L19).
 - **D.** Corretta: tutti i router OSPF del collegamento.
 
-Rileggi [41.3](#L41_3).
+Rileggi [41.3](#l41_3).
 
-<a id="S-V-L41-02"></a>
+<a id="s-v-l41-02"></a>
 ### Soluzione V-L41-02
 
 **Risposta corretta: B.**
@@ -829,24 +829,24 @@ Rileggi [41.3](#L41_3).
 - **C.** `ip ospf` riguarda OSPFv2: annuncerebbe la rete IPv4 di quella interfaccia.
 - **D.** Nessuna interfaccia entra in OSPFv3 senza il comando.
 
-Rileggi [41.3](#L41_3).
+Rileggi [41.3](#l41_3).
 
-<a id="S-V-L41-03"></a>
+<a id="s-v-l41-03"></a>
 ### Soluzione V-L41-03
 
-**1–c, 2–e, 3–b, 4–a, 5–d.** Quasi sempre basta scambiare `ip` con `ipv6`; nella tabella la default perde l'asterisco. Rileggi la [tabella 41.1](#T-L41-01).
+**1–c, 2–e, 3–b, 4–a, 5–d.** Quasi sempre basta scambiare `ip` con `ipv6`; nella tabella la default perde l'asterisco. Rileggi la [tabella 41.1](#t-l41-01).
 
-<a id="S-V-L41-04"></a>
+<a id="s-v-l41-04"></a>
 ### Soluzione V-L41-04
 
-Manca **`router-id`**: il router non ha nessun indirizzo IPv4 da cui ricavarlo. Il processo non ottiene un router ID, e il log chiede di configurarlo. Si corregge con, per esempio, `router-id 4.4.4.4` in `ipv6 router ospf 1`. L'assenza di un link-local scritto a mano non è un errore: il router se lo crea da solo. Rileggi [41.5](#L41_5).
+Manca **`router-id`**: il router non ha nessun indirizzo IPv4 da cui ricavarlo. Il processo non ottiene un router ID, e il log chiede di configurarlo. Si corregge con, per esempio, `router-id 4.4.4.4` in `ipv6 router ospf 1`. L'assenza di un link-local scritto a mano non è un errore: il router se lo crea da solo. Rileggi [41.5](#l41_5).
 
-<a id="S-V-L41-05"></a>
+<a id="s-v-l41-05"></a>
 ### Soluzione V-L41-05
 
-**Due** strade a costo uguale, 3: ECMP, una per G0/0/1 e una per G0/0/2. No, `FE80::5` **non** è per forza lo stesso router: un link-local vale solo sul suo collegamento, e due router diversi possono usare `fe80::5` su collegamenti diversi. Per saperlo si guarda `show ipv6 ospf neighbor`, che per ogni interfaccia riporta il router ID. Rileggi [41.4](#L41_4).
+**Due** strade a costo uguale, 3: ECMP, una per G0/0/1 e una per G0/0/2. No, `FE80::5` **non** è per forza lo stesso router: un link-local vale solo sul suo collegamento, e due router diversi possono usare `fe80::5` su collegamenti diversi. Per saperlo si guarda `show ipv6 ospf neighbor`, che per ogni interfaccia riporta il router ID. Rileggi [41.4](#l41_4).
 
-<a id="S-V-L41-06"></a>
+<a id="s-v-l41-06"></a>
 ### Soluzione V-L41-06
 
 **Risposte corrette: A, C, D.**
@@ -857,19 +857,19 @@ Manca **`router-id`**: il router non ha nessun indirizzo IPv4 da cui ricavarlo. 
 - **D.** Corretta: il router ID è il nome, e due router con lo stesso nome non possono diventare adiacenti.
 - **E.** Il process ID è locale, come in OSPFv2.
 
-Rileggi [41.3](#L41_3).
+Rileggi [41.3](#l41_3).
 
-<a id="S-V-L41-07"></a>
+<a id="s-v-l41-07"></a>
 ### Soluzione V-L41-07
 
-Su **R3-LAB**, il router che possiede la rete: `show ipv6 ospf interface brief`. Ci si aspetta di **non** trovare G0/0/2: manca `ipv6 ospf 1 area 0` sulla LAN. I vicini sono FULL perché dipendono dalle altre due interfacce. Se invece G0/0/2 c'è, si controlla che sia accesa e che abbia l'indirizzo giusto. L'interfaccia passiva non è un sospetto: passiva, ma annunciata. Rileggi [CG-L41-01](#CG-L41-01).
+Su **R3-LAB**, il router che possiede la rete: `show ipv6 ospf interface brief`. Ci si aspetta di **non** trovare G0/0/2: manca `ipv6 ospf 1 area 0` sulla LAN. I vicini sono FULL perché dipendono dalle altre due interfacce. Se invece G0/0/2 c'è, si controlla che sia accesa e che abbia l'indirizzo giusto. L'interfaccia passiva non è un sospetto: passiva, ma annunciata. Rileggi [CG-L41-01](#cg-l41-01).
 
-<a id="S-V-L41-08"></a>
+<a id="s-v-l41-08"></a>
 ### Soluzione V-L41-08
 
-**Falso.** `router ospf 1` è il processo OSPFv2: spariscono le route **IPv4**. OSPFv3 è un processo separato, con vicini e database suoi, e continua a lavorare. Rileggi [41.3](#L41_3).
+**Falso.** `router ospf 1` è il processo OSPFv2: spariscono le route **IPv4**. OSPFv3 è un processo separato, con vicini e database suoi, e continua a lavorare. Rileggi [41.3](#l41_3).
 
-<a id="S-V-L41-09"></a>
+<a id="s-v-l41-09"></a>
 ### Soluzione V-L41-09
 
 **Risposta corretta: A.**
@@ -879,23 +879,23 @@ Su **R3-LAB**, il router che possiede la rete: `show ipv6 ospf interface brief`.
 - **C.** È il loopback: indica il dispositivo stesso.
 - **D.** È un prefisso, cioè una rete, non l'indirizzo di un vicino.
 
-Rileggi [18.5 in L18](L18_ipv6.md#L18_5).
+Rileggi [18.5 in L18](L18_ipv6.md#l18_5).
 
-<a id="S-V-L41-10"></a>
+<a id="s-v-l41-10"></a>
 ### Soluzione V-L41-10
 
 1. Si divide il MAC a metà e si inserisce `ff:fe`: `5c:71:0d:ff:fe:a4:0b:02`.
 2. Si inverte il settimo bit del primo byte: `5c` = `01011100` → `01011110` = `5e`.
 3. Si raggruppa: `5e71:0dff:fea4:0b02`.
 
-Link-local: **`fe80::5e71:dff:fea4:b02`**. Rileggi [19.3 in L19](L19_ipv6_prefissi.md#L19_3).
+Link-local: **`fe80::5e71:dff:fea4:b02`**. Rileggi [19.3 in L19](L19_ipv6_prefissi.md#l19_3).
 
-<a id="S-V-L41-11"></a>
+<a id="s-v-l41-11"></a>
 ### Soluzione V-L41-11
 
-10 Gigabit: 10 000 ÷ 10 000 = 1. GigabitEthernet: 10. FastEthernet: 100. LAN finale GigabitEthernet: 10. Totale 1 + 10 + 100 + 10 = **121**. La formula è la stessa di OSPFv2. Rileggi [39.5 in L39](L39_ospf.md#L39_5).
+10 Gigabit: 10 000 ÷ 10 000 = 1. GigabitEthernet: 10. FastEthernet: 100. LAN finale GigabitEthernet: 10. Totale 1 + 10 + 100 + 10 = **121**. La formula è la stessa di OSPFv2. Rileggi [39.5 in L39](L39_ospf.md#l39_5).
 
-<a id="S-V-L41-12"></a>
+<a id="s-v-l41-12"></a>
 ### Soluzione V-L41-12
 
 **Risposta corretta: C.**
@@ -905,11 +905,11 @@ Link-local: **`fe80::5e71:dff:fea4:b02`**. Rileggi [19.3 in L19](L19_ipv6_prefis
 - **C.** Corretta: priorità 5, e `2.2.2.2` batte `1.1.1.1`.
 - **D.** OSPFv3 elegge DR e BDR come OSPFv2.
 
-Rileggi [40.4 in L40](L40_ospf_reti.md#L40_4).
+Rileggi [40.4 in L40](L40_ospf_reti.md#l40_4).
 
 ---
 
-<a id="L41_K"></a>
+<a id="l41_k"></a>
 ## 41.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -926,7 +926,7 @@ Rileggi [40.4 in L40](L40_ospf_reti.md#L40_4).
 
 ---
 
-<a id="L41_F"></a>
+<a id="l41_f"></a>
 ## Fonti della lezione
 
 - R. Coltun, D. Ferguson, J. Moy, A. Lindem, *OSPF for IPv6*, RFC 5340, 2008: link-local come origine, assenza del controllo sulla subnet, router ID a 32 bit, Link LSA e Intra-Area Prefix LSA, `ff02::5` e `ff02::6`.

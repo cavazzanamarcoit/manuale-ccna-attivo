@@ -1,4 +1,4 @@
-<a id="L56"></a>
+<a id="l56"></a>
 # Lezione 56 · ACL estese
 
 *Parte VIII · Difendere la rete*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore, laboratorio compreso. La pausa naturale è dopo il paragrafo 56.5. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio 56.9. |
-| **Prima di questa lezione** | [L22 TCP e UDP](L22_tcp_udp.md) (porte, bandierine SYN e ACK) e [L55 ACL standard](L55_acl_standard.md#L55) (wildcard, ordine delle righe, `deny` implicito). |
+| **Prima di questa lezione** | [L22 TCP e UDP](L22_tcp_udp.md) (porte, bandierine SYN e ACK) e [L55 ACL standard](L55_acl_standard.md#l55) (wildcard, ordine delle righe, `deny` implicito). |
 | **Esame CCNA v2.0** | 4.6: configurare e verificare le liste di controllo degli accessi (ACL) IPv4, anche estese, numerate e nominate. |
 
 **Alla fine di questa lezione saprai:**
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L56_1"></a>
+<a id="l56_1"></a>
 ## 56.1 Il problema di oggi: il gestionale sì, il resto no
 
 In L55 hai tenuto il magazzino fuori dalla rete dell'amministrazione con una ACL standard. Funziona, ma Marta si è dimenticata di avvisare Giorgio, e il lunedì mattina lui si presenta in ufficio con il tablet in mano.
@@ -32,10 +32,10 @@ Il gestionale sta sul server `192.168.10.170`, nella VLAN 10 dell'ufficio. I PC 
 
 Il tecnico ti guarda: «Con quello che hai scritto in L55 non ci arrivi. Ti serve un'ACL che guardi anche *dove* va il pacchetto e *a quale servizio*».
 
-<a id="L56_P"></a>
+<a id="l56_p"></a>
 ### Prova a indovinare
 
-<a id="P-L56-01"></a>
+<a id="p-l56-01"></a>
 **Prova a indovinare · P-L56-01** · *previsione*
 
 Con un'ACL **standard** puoi lasciar passare i tablet del magazzino verso il gestionale **solo** per la porta 443, bloccando tutto il resto verso l'ufficio?
@@ -45,7 +45,7 @@ Con un'ACL **standard** puoi lasciar passare i tablet del magazzino verso il ges
 - **C.** Sì, se scegli bene la wildcard.
 - **D.** No: le ACL non possono filtrare il traffico fra due VLAN interne.
 
-<a id="P-L56-02"></a>
+<a id="p-l56-02"></a>
 **Prova a indovinare · P-L56-02** · *previsione*
 
 L'ACL nuova controllerà origine, destinazione e porta. Dove conviene applicarla sul router?
@@ -57,10 +57,10 @@ L'ACL nuova controllerà origine, destinazione e porta. Dove conviene applicarla
 
 Le risposte arriveranno nei paragrafi 56.2 e 56.5.
 
-<a id="L56_R"></a>
+<a id="l56_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L56-01"></a>
+<a id="r-l56-01"></a>
 **Controllo lampo · R-L56-01**
 
 Qual è la wildcard della rete del magazzino, `192.168.10.192/28`? E quella dell'ufficio, `192.168.10.160/27`?
@@ -68,11 +68,11 @@ Qual è la wildcard della rete del magazzino, `192.168.10.192/28`? E quella dell
 <details>
 <summary>Riscontro</summary>
 
-`/28` ha maschera `255.255.255.240`, quindi wildcard **`0.0.0.15`**; `/27` ha maschera `255.255.255.224`, wildcard **`0.0.0.31`**. La wildcard è 255 meno ogni ottetto della maschera. Rileggi [55.3 in L55](L55_acl_standard.md#L55_3).
+`/28` ha maschera `255.255.255.240`, quindi wildcard **`0.0.0.15`**; `/27` ha maschera `255.255.255.224`, wildcard **`0.0.0.31`**. La wildcard è 255 meno ogni ottetto della maschera. Rileggi [55.3 in L55](L55_acl_standard.md#l55_3).
 
 </details>
 
-<a id="R-L56-02"></a>
+<a id="r-l56-02"></a>
 **Controllo lampo · R-L56-02**
 
 Su quale trasporto e porta viaggiano HTTPS, DNS e il DHCP verso il server?
@@ -80,11 +80,11 @@ Su quale trasporto e porta viaggiano HTTPS, DNS e il DHCP verso il server?
 <details>
 <summary>Riscontro</summary>
 
-HTTPS: **TCP 443**. DNS: **UDP 53** (e TCP 53 per le risposte grandi). DHCP verso il server: **UDP 67** (il client riceve sulla 68). Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+HTTPS: **TCP 443**. DNS: **UDP 53** (e TCP 53 per le risposte grandi). DHCP verso il server: **UDP 67** (il client riceve sulla 68). Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
 </details>
 
-<a id="R-L56-03"></a>
+<a id="r-l56-03"></a>
 **Controllo lampo · R-L56-03**
 
 Un router confronta un pacchetto con le righe di un'ACL. Che cosa succede alla prima riga che corrisponde? E se non corrisponde nessuna riga?
@@ -92,13 +92,13 @@ Un router confronta un pacchetto con le righe di un'ACL. Che cosa succede alla p
 <details>
 <summary>Riscontro</summary>
 
-Alla prima corrispondenza il router applica `permit` o `deny` e **smette di leggere**. Se nessuna riga corrisponde, il pacchetto è scartato dal **`deny` implicito** in fondo a ogni ACL. Rileggi [55.2 in L55](L55_acl_standard.md#L55_2).
+Alla prima corrispondenza il router applica `permit` o `deny` e **smette di leggere**. Se nessuna riga corrisponde, il pacchetto è scartato dal **`deny` implicito** in fondo a ogni ACL. Rileggi [55.2 in L55](L55_acl_standard.md#l55_2).
 
 </details>
 
 ---
 
-<a id="L56_2"></a>
+<a id="l56_2"></a>
 ## 56.2 Anatomia di una riga estesa
 
 Un'ACL standard fa una sola domanda: «da dove vieni?». Un'**ACL estesa** (*extended ACL*) ne fa molte di più, tutte nella stessa riga:
@@ -119,14 +119,14 @@ Si legge da sinistra a destra: «**permetti** i segmenti **TCP** che vengono dal
 
 Ecco la risposta a **P-L56-01**: è la **B**. Un'ACL standard vede soltanto l'indirizzo di origine: può dire «il magazzino sì» o «il magazzino no», mai «il magazzino sì, ma solo verso il gestionale e solo in HTTPS». Scrivere `host 192.168.10.170` in una standard (**A**) descriverebbe il server come **origine**, non come destinazione. Nessuna wildcard (**C**) aggiunge alla riga un campo che non c'è. E le ACL filtrano benissimo il traffico fra VLAN (**D**): passa dal router, che lo controlla come ogni altro.
 
-<a id="F-L56-01"></a>
+<a id="f-l56-01"></a>
 **Figura 56.1**
 
 ![Una riga di ACL estesa divisa in cinque parti: l'azione permit, il protocollo tcp, l'origine 192.168.10.192 con wildcard 0.0.0.15, la destinazione host 192.168.10.170 e la condizione sulla porta eq 443. Sotto, i campi dell'intestazione IP e TCP che ogni parte controlla.](../figure/L56/F-L56-01.svg)
 
 Una riga di ACL estesa letta da sinistra a destra: azione, protocollo, origine, destinazione, porta. Ogni campo restringe il traffico che la riga descrive.
 
-<a id="T-L56-01"></a>
+<a id="t-l56-01"></a>
 **Tabella 56.1 · T-L56-01** · i campi di una riga estesa
 
 | Campo | Esempi | Note |
@@ -143,7 +143,7 @@ Due abbreviazioni che conosci già da L55: `host 192.168.10.170` vale `192.168.1
 
 > **Errore tipico · `ip` dopo una riga `tcp`.** `permit ip …` permette **tutto**: TCP, UDP, ICMP e il resto. Se scrivi prima `deny tcp A B eq 23` e poi `permit ip A B`, stai dicendo «niente Telnet, tutto il resto sì». Se scrivi le stesse righe al contrario, la riga `permit ip` cattura anche il Telnet e la riga `deny` non viene mai letta.
 
-<a id="Q-L56-01"></a>
+<a id="q-l56-01"></a>
 **Ferma e prova · Q-L56-01** · *scelta singola*
 
 Quale riga descrive «i PC dell'ufficio che fanno ping a qualunque destinazione»?
@@ -167,12 +167,12 @@ Quale riga descrive «i PC dell'ufficio che fanno ping a qualunque destinazione�
 
 ---
 
-<a id="L56_3"></a>
+<a id="l56_3"></a>
 ## 56.3 Le porte: `eq`, `gt`, `lt`, `range`
 
 Con `tcp` e `udp` puoi aggiungere una condizione sulla porta. Gli operatori sono cinque.
 
-<a id="T-L56-02"></a>
+<a id="t-l56-02"></a>
 **Tabella 56.2 · T-L56-02** · gli operatori sulle porte
 
 | Operatore | Significato | Esempio | Porte che corrispondono |
@@ -198,7 +198,7 @@ La prima riga descrive segmenti con **porta di origine** 443 diretti al PC di Ma
 
 > **Errore tipico · La porta attaccata all'indirizzo sbagliato.** `permit tcp 192.168.10.192 0.0.0.15 eq 443 host 192.168.10.170` sembra quasi uguale alla riga di Giorgio, ma chiede che la porta **di origine** del tablet sia 443. Il browser del tablet usa una porta temporanea (per esempio 51734): la riga non corrisponde mai e il tablet resta fuori. IOS accetta la riga senza protestare, perché è sintatticamente corretta.
 
-<a id="Q-L56-02"></a>
+<a id="q-l56-02"></a>
 **Ferma e prova · Q-L56-02** · *scelta multipla (più risposte giuste)*
 
 Il PC `192.168.10.176` (porta temporanea 50112) apre una connessione TCP verso `203.0.113.200`, porta 443. Quali righe corrispondono al **primo segmento** (il SYN)? Seleziona tutte le risposte corrette.
@@ -224,7 +224,7 @@ Il PC `192.168.10.176` (porta temporanea 50112) apre una connessione TCP verso `
 
 ---
 
-<a id="L56_4"></a>
+<a id="l56_4"></a>
 ## 56.4 Numerate e nominate
 
 Come le standard, anche le estese esistono in due forme.
@@ -249,7 +249,7 @@ R1-OFFICINA(config-ext-nacl)# permit ip any any
 R1-OFFICINA(config-ext-nacl)# exit
 ```
 
-<a id="ES-L56-01"></a>
+<a id="es-l56-01"></a>
 **Esempio svolto · ES-L56-01** · l'ACL del magazzino, riga per riga
 
 Il requisito di Marta, tradotto:
@@ -281,7 +281,7 @@ La riga 15 finisce **fra** la 10 e la 20; `no 30` cancella solo la riga 30. (È 
 
 > **Sotto il cofano · Perché le nominate.** Un nome come `MAGAZZINO-IN` dice a chi legge la configurazione, fra due anni, a che cosa serve l'ACL e in che verso è applicata. Un numero no. Le due forme sono equivalenti per il router; le nominate sono più comode per le persone, e la `remark` aggiunge una riga di commento che il router ignora.
 
-<a id="Q-L56-03"></a>
+<a id="q-l56-03"></a>
 **Ferma e prova · Q-L56-03** · *scelta singola*
 
 Nell'ACL `MAGAZZINO-IN` (righe 10, 20, 30) vuoi che i tablet possano anche stampare sulla stampante dell'ufficio `192.168.10.171`, porta TCP 9100. Che cosa scrivi?
@@ -305,7 +305,7 @@ Nell'ACL `MAGAZZINO-IN` (righe 10, 20, 30) vuoi che i tablet possano anche stamp
 
 ---
 
-<a id="L56_5"></a>
+<a id="l56_5"></a>
 ## 56.5 Dove e in che verso
 
 **In che verso.** Un'ACL si applica a un'interfaccia con `ip access-group`, indicando il **verso** visto dal router: `in` per i pacchetti che **entrano** nel router da quell'interfaccia, `out` per quelli che **escono**.
@@ -326,7 +326,7 @@ Il motivo è lo stesso, visto da due lati. Un'ACL estesa descrive il traffico co
 
 Ecco la risposta a **P-L56-02**: è la **D**. All'officina il magazzino entra nel router dalla sottointerfaccia `G0/0/1.20`: lì, **in ingresso**, l'ACL scarta i pacchetti vietati appena arrivano. Applicata in uscita sulla sottointerfaccia dell'ufficio (**A**) funzionerebbe lo stesso per questo traffico, ma il router farebbe tutto il lavoro di instradamento prima di buttare il pacchetto. Non è indifferente (**C**): cambia quanto traffico attraversa la rete e, come vedrai fra poco, quale traffico viene controllato. E il traffico fra magazzino e ufficio non passa mai dall'interfaccia verso Internet (**B**).
 
-<a id="F-L56-02"></a>
+<a id="f-l56-02"></a>
 **Figura 56.2**
 
 ![Il router R1-OFFICINA ha un'ACL in ingresso sulla sottointerfaccia del magazzino. Una richiesta HTTPS dal tablet al server del gestionale passa per la riga 10; una richiesta alle cartelle condivise dello stesso server viene scartata dalla riga 20; una richiesta verso Internet passa per la riga 30.](../figure/L56/F-L56-02.svg)
@@ -380,9 +380,9 @@ R2-OFFICINA(config)# no ip access-list standard PROTEGGI-UFFICIO
 
 `GESTIONE-VTY` invece resta dov'è, su tutti gli apparati. Resta anche un effetto che conosci da L55: se il PC di Marta fa ping a un tablet, la richiesta arriva, ma la risposta entra dalla `.20`, va verso l'ufficio e la riga 20 la scarta. Per l'officina va bene così.
 
-> **Nel mondo reale · Che cosa passa dalla riga 30.** Dalla `.20` entrano anche pacchetti che non c'entrano con i tablet e l'ufficio: gli Hello che l'altro router manda per HSRP ([42.4 in L42](L42_hsrp_vrrp.md#L42_4)), le richieste DHCP, le domande DNS a R1. Li lascia passare `permit ip any any`. Un'ACL che finisse con il solo `deny` implicito li scarterebbe, e ciascun router, non sentendo più l'altro, si crederebbe l'unico: due gateway attivi nello stesso momento. OSPF qui non corre rischi, perché parla solo sul collegamento con la carrozzeria (L39).
+> **Nel mondo reale · Che cosa passa dalla riga 30.** Dalla `.20` entrano anche pacchetti che non c'entrano con i tablet e l'ufficio: gli Hello che l'altro router manda per HSRP ([42.4 in L42](L42_hsrp_vrrp.md#l42_4)), le richieste DHCP, le domande DNS a R1. Li lascia passare `permit ip any any`. Un'ACL che finisse con il solo `deny` implicito li scarterebbe, e ciascun router, non sentendo più l'altro, si crederebbe l'unico: due gateway attivi nello stesso momento. OSPF qui non corre rischi, perché parla solo sul collegamento con la carrozzeria (L39).
 
-<a id="Q-L56-04"></a>
+<a id="q-l56-04"></a>
 **Ferma e prova · Q-L56-04** · *scelta singola*
 
 Un collega applica `MAGAZZINO-IN` con `ip access-group MAGAZZINO-IN out` sulla sottointerfaccia `G0/0/1.20`. Che cosa succede?
@@ -408,7 +408,7 @@ Un collega applica `MAGAZZINO-IN` con `ip access-group MAGAZZINO-IN out` sulla s
 
 ---
 
-<a id="L56_6"></a>
+<a id="l56_6"></a>
 ## 56.6 Verificare: contatori e interfacce
 
 Tre comandi bastano quasi sempre.
@@ -442,7 +442,7 @@ GigabitEthernet0/0/1.20 is up, line protocol is up
 
 L'indirizzo `.205` è quello reale di R1 nella VLAN 20 (il `.193` è l'indirizzo virtuale di HSRP, L42). Le righe «Common» riguardano una funzione che non usiamo: interessano le due righe «Outgoing access list» e «Inbound access list».
 
-**Chi viene scartato:** aggiungi `log` in fondo a una riga e il router scrive un messaggio syslog ([46.2 in L46](L46_syslog_ntp.md#L46_2)) quando la riga corrisponde.
+**Chi viene scartato:** aggiungi `log` in fondo a una riga e il router scrive un messaggio syslog ([46.2 in L46](L46_syslog_ntp.md#l46_2)) quando la riga corrisponde.
 
 ```
 R1-OFFICINA(config-ext-nacl)# no 20
@@ -457,7 +457,7 @@ R1-OFFICINA(config-ext-nacl)# 20 deny ip 192.168.10.192 0.0.0.15 192.168.10.160 
 
 Il router non scrive un messaggio per ogni pacchetto: raccoglie e riassume a intervalli, per non sommergersi. Usa `log` per una diagnosi, poi toglilo.
 
-<a id="CG-L56-01"></a>
+<a id="cg-l56-01"></a>
 **Caso guidato · CG-L56-01** · leggere i contatori
 
 Giorgio prova tre cose dal tablet; prima hai azzerato i contatori. Dopo le prove leggi:
@@ -486,7 +486,7 @@ Extended IP access list MAGAZZINO-IN
 
 ---
 
-<a id="L56_7"></a>
+<a id="l56_7"></a>
 ## 56.7 Il caso: l'ACL che blocca troppo
 
 Lasciamo per un momento l'officina. Lo **Studio legale Valenti** (un caso inventato) ha una LAN `10.1.1.0/24` e un router `R-STUDIO`: `G0/0/1` verso la LAN (`10.1.1.1`, anche server DHCP dei PC), `G0/0/0` verso il provider, con il PAT. Il DNS è quello del provider, `198.51.100.53`.
@@ -505,7 +505,7 @@ Il giorno dopo arrivano tre lamentele.
 2. «Il ping non funziona più, nemmeno verso il router.»
 3. Tre giorni dopo: «Il PC nuovo non prende la rete, e stamattina anche un vecchio PC ha un indirizzo `169.254`.»
 
-<a id="ES-L56-02"></a>
+<a id="es-l56-02"></a>
 **Esempio svolto · ES-L56-02** · tre sintomi, una causa
 
 La causa è una sola: il **`deny` implicito**. Tutto ciò che non è TCP 80 o TCP 443 dalla LAN viene scartato appena entra nel router.
@@ -550,13 +550,13 @@ ip access-list extended DA-INTERNET
  50 permit icmp any any time-exceeded
 ```
 
-Guarda la riga 20: la porta 53 è dopo l'**origine**, perché è la risposta del DNS. `established` vale solo per TCP: per UDP bisogna descrivere le risposte a mano. La destinazione è `any` perché sull'interfaccia esterna, in ingresso, il pacchetto ha ancora come destinazione l'indirizzo pubblico del router: il NAT lo traduce dopo ([45.2 in L45](L45_nat.md#L45_2)).
+Guarda la riga 20: la porta 53 è dopo l'**origine**, perché è la risposta del DNS. `established` vale solo per TCP: per UDP bisogna descrivere le risposte a mano. La destinazione è `any` perché sull'interfaccia esterna, in ingresso, il pacchetto ha ancora come destinazione l'indirizzo pubblico del router: il NAT lo traduce dopo ([45.2 in L45](L45_nat.md#l45_2)).
 
-> **Nel mondo reale · `established` non è un firewall.** Chiunque può costruire un segmento con l'ACK acceso: `established` scarta i tentativi di connessione «normali», non un attaccante deciso. Un vero **firewall con stato** (*stateful*) ricorda ogni connessione aperta dall'interno e lascia entrare solo le risposte a quella connessione, UDP compreso. Lo vedrai in [L73](L73_sicurezza_avanzata.md#L73). Le ACL restano lo strumento giusto per separare reti interne e proteggere gli apparati.
+> **Nel mondo reale · `established` non è un firewall.** Chiunque può costruire un segmento con l'ACK acceso: `established` scarta i tentativi di connessione «normali», non un attaccante deciso. Un vero **firewall con stato** (*stateful*) ricorda ogni connessione aperta dall'interno e lascia entrare solo le risposte a quella connessione, UDP compreso. Lo vedrai in [L73](L73_sicurezza_avanzata.md#l73). Le ACL restano lo strumento giusto per separare reti interne e proteggere gli apparati.
 
 > **Nel mondo reale · Una promessa di L47.** Il tecnico voleva un filtro esplicito sulle domande SNMP (UDP 161) che arrivano da Internet. Ora sai scriverlo. Su `R1-OFFICINA` bastano due righe, in ingresso su `G0/0/0`: `10 deny udp any any eq snmp` e `20 permit ip any any`, in un'ACL estesa `INTERNET-IN`. Blocca solo ciò che nomina: la porta 161 è di **destinazione**, quindi le risposte alle connessioni dell'officina non ne risentono. Un filtro completo verso Internet è un lavoro da firewall.
 
-<a id="Q-L56-05"></a>
+<a id="q-l56-05"></a>
 **Ferma e prova · Q-L56-05** · *scelta singola*
 
 Quale riga lascia entrare da Internet le **risposte** dei server web HTTPS alle connessioni aperte dallo studio, e **non** i tentativi di connessione da fuori?
@@ -578,7 +578,7 @@ Quale riga lascia entrare da Internet le **risposte** dei server web HTTPS alle 
 
 </details>
 
-<a id="CT-L56-01"></a>
+<a id="ct-l56-01"></a>
 **Caso tuo · CT-L56-01** · il server che non risponde più
 
 Un'azienda (inventata) ha la VLAN dei server `10.20.30.0/24` e quella dei PC `10.20.10.0/24`. Il tecnico applica in **uscita** sull'interfaccia dei server questa ACL:
@@ -604,7 +604,7 @@ Una buona risposta individua almeno: il `deny` implicito, la porta NTP come **or
 
 ---
 
-<a id="L56_8"></a>
+<a id="l56_8"></a>
 ## 56.8 Un cenno alle ACL IPv6
 
 Anche IPv6 ha le sue ACL, con poche differenze da ricordare:
@@ -612,7 +612,7 @@ Anche IPv6 ha le sue ACL, con poche differenze da ricordare:
 - sono **solo nominate** ed estese per natura: `ipv6 access-list NOME`;
 - si scrivono con i **prefissi**, non con le wildcard: `2001:db8:4f2a:1030::/64`;
 - si applicano con **`ipv6 traffic-filter NOME in`** (non `ip access-group`);
-- in fondo, prima del `deny ipv6 any any` implicito, ci sono **due permessi impliciti** per il Neighbor Discovery: `permit icmp any any nd-na` e `permit icmp any any nd-ns` ([21.6 in L21](L21_icmp_ping_traceroute.md#L21_6)). Se scrivi tu un `deny ipv6 any any` esplicito in fondo, scavalchi anche quei permessi e rompi il Neighbor Discovery. Non tutte le piattaforme li hanno: sugli ASR 1000, per esempio, mancano. Per questo molti tecnici scrivono sempre le due righe a mano, prima dei `deny`.
+- in fondo, prima del `deny ipv6 any any` implicito, ci sono **due permessi impliciti** per il Neighbor Discovery: `permit icmp any any nd-na` e `permit icmp any any nd-ns` ([21.6 in L21](L21_icmp_ping_traceroute.md#l21_6)). Se scrivi tu un `deny ipv6 any any` esplicito in fondo, scavalchi anche quei permessi e rompi il Neighbor Discovery. Non tutte le piattaforme li hanno: sugli ASR 1000, per esempio, mancano. Per questo molti tecnici scrivono sempre le due righe a mano, prima dei `deny`.
 
 ```
 R1-OFFICINA(config)# ipv6 access-list MAGAZZINO-IN-V6
@@ -636,7 +636,7 @@ R1-OFFICINA(config)# line vty 0 15
 R1-OFFICINA(config-line)# ipv6 access-class GESTIONE-VTY-V6 in
 ```
 
-<a id="Q-L56-06"></a>
+<a id="q-l56-06"></a>
 **Ferma e prova · Q-L56-06** · *vero o falso, con motivazione*
 
 «Un'ACL IPv6 che finisce con il `deny` implicito blocca anche i Neighbor Solicitation, quindi i PC non trovano più il gateway.»
@@ -650,10 +650,10 @@ R1-OFFICINA(config-line)# ipv6 access-class GESTIONE-VTY-V6 in
 
 ---
 
-<a id="L56_9"></a>
+<a id="l56_9"></a>
 ## 56.9 Laboratorio: l'ACL del magazzino
 
-<a id="A-L56-01"></a>
+<a id="a-l56-01"></a>
 **Attività · A-L56-01** · configurare e verificare `MAGAZZINO-IN` in Packet Tracer
 
 Usa il file `L56_acl_estese.pkt`. Se non ce l'hai, costruisci la topologia: un router **ISR4331** (`R1-OFFICINA`) collegato da `G0/0/1` alla porta Fa0/24 di uno switch **2960-24TT** (`SW1-UFFICIO`, trunk); sulla Fa0/1 un **Server-PT** (gestionale, VLAN 10, `192.168.10.170/27`, gateway `.161`), sulla Fa0/2 un PC (ufficio, VLAN 10, `192.168.10.175/27`), sulla Fa0/3 un PC che fa da tablet (VLAN 20, `192.168.10.196/28`, gateway `.193`). Nel laboratorio non c'è R2 né HSRP: le sottointerfacce di R1 hanno direttamente l'indirizzo del gateway, `.161` e `.193`, come prima di L42.
@@ -676,7 +676,7 @@ Se il passo 6 non funziona, controlla con `show access-lists` che la riga 15 sti
 
 </details>
 
-<a id="A-L56-02"></a>
+<a id="a-l56-02"></a>
 **Attività · A-L56-02** · variante senza istruzioni: gli ospiti
 
 Aggiungi al laboratorio la VLAN 40 OSPITI (`192.168.10.0/25`, gateway `.1` su `G0/0/1.40`), un PC ospite su Fa0/4 e, al posto del provider, un **Server-PT** su `G0/0/0` con `198.51.100.38/30` e gateway `198.51.100.37`, l'indirizzo di R1 su `G0/0/0` (`/30`), che fa da «sito su Internet» con HTTP attivo. Scrivi e applica l'ACL `OSPITI-IN` con questi requisiti: gli ospiti raggiungono «Internet»; **nessuna** rete interna `192.168.10.0`–`192.168.11.255`; il DHCP del router (se lo configuri, L43) deve funzionare.
@@ -697,7 +697,7 @@ ip access-list extended OSPITI-IN
 
 </details>
 
-**All'officina: addio al filtro provvisorio.** Prima di aprire il Wi-Fi ai clienti il tecnico aveva messo sul router un filtro provvisorio per la VLAN 40 ([50.4 in L50](L50_architetture_wireless.md#L50_4)): un'ACL `OSPITI-PROVV`, in ingresso su `G0/0/1.40`. Ora la sostituisci con la tua, che ha in più il DNS di R1:
+**All'officina: addio al filtro provvisorio.** Prima di aprire il Wi-Fi ai clienti il tecnico aveva messo sul router un filtro provvisorio per la VLAN 40 ([50.4 in L50](L50_architetture_wireless.md#l50_4)): un'ACL `OSPITI-PROVV`, in ingresso su `G0/0/1.40`. Ora la sostituisci con la tua, che ha in più il DNS di R1:
 
 ```
 R1-OFFICINA(config)# ip access-list extended OSPITI-IN
@@ -716,10 +716,10 @@ Non serve togliere prima il vecchio `ip access-group`: c'è posto per una sola A
 
 ---
 
-<a id="L56_10"></a>
+<a id="l56_10"></a>
 ## 56.10 Spiegalo con parole tue
 
-<a id="E-L56-01"></a>
+<a id="e-l56-01"></a>
 **Spiegalo con parole tue · E-L56-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, perché l'ACL di L55 non bastava per il tablet di Giorgio e che cosa fa quella nuova. Usa le parole origine, destinazione e porta.
@@ -739,7 +739,7 @@ Spiega a Marta, in 5–7 righe, perché l'ACL di L55 non bastava per il tablet d
 
 ---
 
-<a id="L56_R2"></a>
+<a id="l56_r2"></a>
 ## Riepilogo
 
 - Un'ACL **estesa** controlla **protocollo, origine, destinazione** e, per TCP e UDP, **porte**. Ordine dei campi: azione, protocollo, origine [porta], destinazione [porta], opzioni.
@@ -753,12 +753,12 @@ Spiega a Marta, in 5–7 righe, perché l'ACL di L55 non bastava per il tablet d
 
 ---
 
-<a id="L56_V"></a>
+<a id="l56_v"></a>
 ## 56.11 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L22, L55, L21 e L43. Annota la sicurezza, poi controlla nel paragrafo 56.12.
 
-<a id="V-L56-01"></a>
+<a id="v-l56-01"></a>
 ### V-L56-01 · scelta singola
 
 Quale di questi numeri identifica un'ACL IPv4 **estesa**?
@@ -768,7 +768,7 @@ Quale di questi numeri identifica un'ACL IPv4 **estesa**?
 - **C.** 2050
 - **D.** 2800
 
-<a id="V-L56-02"></a>
+<a id="v-l56-02"></a>
 ### V-L56-02 · lettura di un output
 
 ```
@@ -781,7 +781,7 @@ Extended IP access list 120
 
 Il PC `192.168.10.176` apre una connessione SSH (TCP 22) verso `192.168.10.170`. Quale riga decide, e con quale esito? E un PC del magazzino, `192.168.10.196`, che fa la stessa cosa?
 
-<a id="V-L56-03"></a>
+<a id="v-l56-03"></a>
 ### V-L56-03 · trova l'errore
 
 Un collega vuole permettere al server `192.168.10.170` di ricevere connessioni HTTPS da qualunque PC e scrive, in ingresso sull'interfaccia dei PC:
@@ -792,7 +792,7 @@ permit tcp host 192.168.10.170 eq 443 any
 
 Perché i PC non raggiungono il server? Scrivi la riga corretta.
 
-<a id="V-L56-04"></a>
+<a id="v-l56-04"></a>
 ### V-L56-04 · scelta singola
 
 Quale riga corrisponde a **tutte e sole** le porte di destinazione TCP da 1024 in su?
@@ -802,7 +802,7 @@ Quale riga corrisponde a **tutte e sole** le porte di destinazione TCP da 1024 i
 - **C.** `permit tcp any any lt 1024`
 - **D.** `permit tcp any gt 1023 any`
 
-<a id="V-L56-05"></a>
+<a id="v-l56-05"></a>
 ### V-L56-05 · riordino
 
 Metti in ordine i passi per modificare un'ACL nominata già applicata, aggiungendo un'eccezione prima di una riga `deny` che ha il numero 20.
@@ -812,12 +812,12 @@ Metti in ordine i passi per modificare un'ACL nominata già applicata, aggiungen
 - **C.** Entri nella modalità dell'ACL con `ip access-list extended NOME`.
 - **D.** Provi il traffico e controlli che il contatore della riga 15 aumenti.
 
-<a id="V-L56-06"></a>
+<a id="v-l56-06"></a>
 ### V-L56-06 · vero o falso, con motivazione
 
 «Un'ACL applicata in uscita su un'interfaccia filtra anche il ping lanciato dal router stesso da quell'interfaccia.»
 
-<a id="V-L56-07"></a>
+<a id="v-l56-07"></a>
 ### V-L56-07 · scelta multipla
 
 Un'ACL in ingresso sull'interfaccia LAN di un router contiene solo `permit tcp 10.1.1.0 0.0.0.255 any eq 443`. Il router è anche server DHCP e i PC usano il DNS `198.51.100.53`. Quali problemi compaiono? Seleziona tutte le risposte corrette.
@@ -828,12 +828,12 @@ Un'ACL in ingresso sull'interfaccia LAN di un router contiene solo `permit tcp 1
 - **D.** Il ping verso Internet non funziona.
 - **E.** Le risposte dei server HTTPS vengono scartate da questa ACL.
 
-<a id="V-L56-08"></a>
+<a id="v-l56-08"></a>
 ### V-L56-08 · scenario
 
 Nell'ACL `DA-INTERNET` dello Studio Valenti vuoi lasciar entrare le risposte NTP del server pubblico `203.0.113.123` al router (il router chiede l'ora con UDP, porta 123). Scrivi la riga.
 
-<a id="V-L56-09"></a>
+<a id="v-l56-09"></a>
 ### V-L56-09 · ripasso L22 · scelta singola
 
 Un segmento TCP ha attive le bandierine SYN e ACK. Corrisponde a una riga con `established`?
@@ -843,7 +843,7 @@ Un segmento TCP ha attive le bandierine SYN e ACK. Corrisponde a una riga con `e
 - **C.** Sì: ha l'ACK attivo.
 - **D.** No: `established` vale solo per le connessioni già chiuse.
 
-<a id="V-L56-10"></a>
+<a id="v-l56-10"></a>
 ### V-L56-10 · ripasso L55 · scelta singola
 
 Quale coppia indirizzo-wildcard descrive esattamente `192.168.10.208/28`, la rete dell'officina?
@@ -853,7 +853,7 @@ Quale coppia indirizzo-wildcard descrive esattamente `192.168.10.208/28`, la ret
 - **C.** `192.168.10.208 0.0.0.16`
 - **D.** `192.168.10.200 0.0.0.15`
 
-<a id="V-L56-11"></a>
+<a id="v-l56-11"></a>
 ### V-L56-11 · ripasso L21 · scelta singola
 
 Un PC sta dietro un router che, sull'interfaccia verso Internet, ha due ACL: quella in uscita permette solo `icmp … echo`, quella in ingresso solo `icmp … echo-reply`. Un traceroute di Windows (`tracert`) dal PC mostra il primo salto (quel router), poi solo asterischi fino all'ultimo salto, che invece risponde. Perché?
@@ -863,7 +863,7 @@ Un PC sta dietro un router che, sull'interfaccia verso Internet, ha due ACL: que
 - **C.** I router intermedi non rispondono mai ai traceroute.
 - **D.** I router oltre il primo rispondono con ICMP Time Exceeded, che l'ACL in ingresso scarta.
 
-<a id="V-L56-12"></a>
+<a id="v-l56-12"></a>
 ### V-L56-12 · ripasso L43 · scelta singola
 
 Il server DHCP è il router e i PC hanno un contratto di 8 giorni. Alle 10 un collega applica un'ACL in ingresso sull'interfaccia LAN che scarta il DHCP. Quando se ne accorgono i PC già accesi?
@@ -875,10 +875,10 @@ Il server DHCP è il router e i PC hanno un contratto di 8 giorni. Alle 10 un co
 
 ---
 
-<a id="L56_S"></a>
+<a id="l56_s"></a>
 ## 56.12 Soluzioni ragionate
 
-<a id="S-V-L56-01"></a>
+<a id="s-v-l56-01"></a>
 ### Soluzione V-L56-01
 
 **Risposta corretta: C.**
@@ -888,16 +888,16 @@ Il server DHCP è il router e i PC hanno un contratto di 8 giorni. Alle 10 un co
 - **C.** Corretta: 2050 sta in 2000–2699, la seconda serie delle estese.
 - **D.** 2800 è fuori da tutti e due gli intervalli delle ACL IP.
 
-Rileggi [56.4](#L56_4).
+Rileggi [56.4](#l56_4).
 
-<a id="S-V-L56-02"></a>
+<a id="s-v-l56-02"></a>
 ### Soluzione V-L56-02
 
 Per `192.168.10.176` decide la **riga 20**: è TCP, l'origine è nella rete dell'ufficio (`.160`–`.191`), la destinazione è il server; la riga non chiede porte, quindi vale per qualunque porta. Esito: **permesso**. La riga 10 non corrisponde, perché la porta è 22 e non 23.
 
-Per `192.168.10.196` (magazzino) la riga 20 non corrisponde: l'origine non sta nel `/27` dell'ufficio. Decide la **riga 30**: **scartato**. Rileggi [56.2](#L56_2).
+Per `192.168.10.196` (magazzino) la riga 20 non corrisponde: l'origine non sta nel `/27` dell'ufficio. Decide la **riga 30**: **scartato**. Rileggi [56.2](#l56_2).
 
-<a id="S-V-L56-03"></a>
+<a id="s-v-l56-03"></a>
 ### Soluzione V-L56-03
 
 La riga descrive pacchetti con **origine** il server e **porta di origine** 443: sono le risposte del server, non le richieste dei PC. Le richieste hanno origine nei PC, destinazione il server e **porta di destinazione** 443:
@@ -906,9 +906,9 @@ La riga descrive pacchetti con **origine** il server e **porta di origine** 443:
 permit tcp any host 192.168.10.170 eq 443
 ```
 
-Rileggi [56.3](#L56_3).
+Rileggi [56.3](#l56_3).
 
-<a id="S-V-L56-04"></a>
+<a id="s-v-l56-04"></a>
 ### Soluzione V-L56-04
 
 **Risposta corretta: A.**
@@ -918,19 +918,19 @@ Rileggi [56.3](#L56_3).
 - **C.** `lt 1024` sono le porte da 0 a 1023, l'opposto.
 - **D.** La condizione è dopo l'origine: è la porta **di origine**.
 
-Rileggi [56.3](#L56_3).
+Rileggi [56.3](#l56_3).
 
-<a id="S-V-L56-05"></a>
+<a id="s-v-l56-05"></a>
 ### Soluzione V-L56-05
 
-**Ordine corretto: C, B, A, D.** Prima entri nell'ACL, poi scrivi la riga con un numero fra 10 e 20, poi controlli dove è finita, infine provi il traffico. Rileggi [56.4](#L56_4) e [56.6](#L56_6).
+**Ordine corretto: C, B, A, D.** Prima entri nell'ACL, poi scrivi la riga con un numero fra 10 e 20, poi controlli dove è finita, infine provi il traffico. Rileggi [56.4](#l56_4) e [56.6](#l56_6).
 
-<a id="S-V-L56-06"></a>
+<a id="s-v-l56-06"></a>
 ### Soluzione V-L56-06
 
-**Falso.** Un'ACL in uscita non controlla il traffico **generato dal router**: il ping lanciato dal router esce comunque. Per questo, per provare un'ACL, si usa un PC dietro il router, non il router stesso. Rileggi [56.5](#L56_5).
+**Falso.** Un'ACL in uscita non controlla il traffico **generato dal router**: il ping lanciato dal router esce comunque. Per questo, per provare un'ACL, si usa un PC dietro il router, non il router stesso. Rileggi [56.5](#l56_5).
 
-<a id="S-V-L56-07"></a>
+<a id="s-v-l56-07"></a>
 ### Soluzione V-L56-07
 
 **Risposte corrette: A, C, D.**
@@ -941,18 +941,18 @@ Rileggi [56.3](#L56_3).
 - **D.** Corretta: il ping (ICMP) non è permesso.
 - **E.** Le risposte escono dal router **verso** la LAN: un'ACL in ingresso sulla LAN non le vede.
 
-Rileggi [56.7](#L56_7).
+Rileggi [56.7](#l56_7).
 
-<a id="S-V-L56-08"></a>
+<a id="s-v-l56-08"></a>
 ### Soluzione V-L56-08
 
 ```
 permit udp host 203.0.113.123 eq ntp any
 ```
 
-La porta 123 è la porta **di origine** della risposta, quindi va dopo l'origine. Va bene anche `eq 123`. La destinazione può essere `any` o, più precisa, l'indirizzo pubblico del router. Ricorda che in ingresso questa ACL controlla anche il traffico **diretto al router**: senza questa riga il router non sincronizza l'ora. Rileggi [56.7](#L56_7).
+La porta 123 è la porta **di origine** della risposta, quindi va dopo l'origine. Va bene anche `eq 123`. La destinazione può essere `any` o, più precisa, l'indirizzo pubblico del router. Ricorda che in ingresso questa ACL controlla anche il traffico **diretto al router**: senza questa riga il router non sincronizza l'ora. Rileggi [56.7](#l56_7).
 
-<a id="S-V-L56-09"></a>
+<a id="s-v-l56-09"></a>
 ### Soluzione V-L56-09
 
 **Risposta corretta: C.**
@@ -962,9 +962,9 @@ La porta 123 è la porta **di origine** della risposta, quindi va dopo l'origine
 - **C.** Corretta: per questo `established` lascia passare la risposta del server al SYN del client.
 - **D.** Vale per i segmenti di connessioni aperte, non chiuse.
 
-Rileggi [22.4 in L22](L22_tcp_udp.md#L22_4).
+Rileggi [22.4 in L22](L22_tcp_udp.md#l22_4).
 
-<a id="S-V-L56-10"></a>
+<a id="s-v-l56-10"></a>
 ### Soluzione V-L56-10
 
 **Risposta corretta: A.**
@@ -974,9 +974,9 @@ Rileggi [22.4 in L22](L22_tcp_udp.md#L22_4).
 - **C.** Hai usato la dimensione del blocco (16) invece di 16 − 1.
 - **D.** `.200` non è l'inizio di un blocco da 16: i blocchi sono `.192`, `.208`…
 
-Rileggi [55.3 in L55](L55_acl_standard.md#L55_3).
+Rileggi [55.3 in L55](L55_acl_standard.md#l55_3).
 
-<a id="S-V-L56-11"></a>
+<a id="s-v-l56-11"></a>
 ### Soluzione V-L56-11
 
 **Risposta corretta: D.**
@@ -986,9 +986,9 @@ Rileggi [55.3 in L55](L55_acl_standard.md#L55_3).
 - **C.** Di solito rispondono, e qui il primo lo fa; le risposte degli altri vengono scartate.
 - **D.** Corretta: ogni router intermedio risponde con un **Time Exceeded**, non con un `echo-reply`. Le risposte dei router oltre il primo entrano da Internet, e l'ACL le scarta. Il primo salto si vede perché è il router stesso a rispondere, dal lato della LAN: la sua risposta non passa dall'ACL in ingresso. La destinazione finale risponde con `echo-reply`, che passa. È il motivo della riga `time-exceeded` in `DA-INTERNET`.
 
-Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#L21_4).
+Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#l21_4).
 
-<a id="S-V-L56-12"></a>
+<a id="s-v-l56-12"></a>
 ### Soluzione V-L56-12
 
 **Risposta corretta: B.**
@@ -998,11 +998,11 @@ Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#L21_4).
 - **C.** Il rinnovo è parte del DHCP.
 - **D.** Il ping non c'entra con il contratto.
 
-Rileggi [43.4 in L43](L43_dhcpv4.md#L43_4).
+Rileggi [43.4 in L43](L43_dhcpv4.md#l43_4).
 
 ---
 
-<a id="L56_K"></a>
+<a id="l56_k"></a>
 ## 56.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1020,7 +1020,7 @@ Rileggi [43.4 in L43](L43_dhcpv4.md#L43_4).
 
 ---
 
-<a id="L56_F"></a>
+<a id="l56_f"></a>
 ## Fonti della lezione
 
 - Cisco, *Security and VPN Configuration Guide*, Cisco IOS XE 17.x (sezioni su ACL estese IPv4, ACL nominate, numeri di sequenza, `established`, logging).

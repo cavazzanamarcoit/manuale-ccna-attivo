@@ -1,4 +1,4 @@
-<a id="L07"></a>
+<a id="l07"></a>
 # Lezione 7 · Regole condivise: protocolli e livelli
 
 *Parte II · Come viaggiano i messaggi*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L07_1"></a>
+<a id="l07_1"></a>
 ## 7.1 Il problema di oggi: la lettera dentro la busta dentro il pacco
 
 Marta ordina un ricambio sul sito del fornitore. Fra il suo PC e il server del fornitore ci sono la scatoletta del provider, decine di router di aziende diverse, cavi di rame, fibre ottiche, forse un tratto via radio. Apparecchi di cento marche diverse, che nessuno ha messo d'accordo fra loro uno per uno.
@@ -31,10 +31,10 @@ Pensa a un ordine spedito per posta, all'antica. Marta scrive la **lettera** con
 
 Le reti funzionano esattamente così. Oggi vediamo come.
 
-<a id="L07_P"></a>
+<a id="l07_p"></a>
 ### Prova a indovinare
 
-<a id="P-L07-01"></a>
+<a id="p-l07-01"></a>
 **Prova a indovinare · P-L07-01** · *previsione*
 
 Il preventivo di Marta attraversa un router del provider. Che cosa legge il router?
@@ -44,7 +44,7 @@ Il preventivo di Marta attraversa un router del provider. Che cosa legge il rout
 - **C.** Tutto, e lo traduce nel formato della rete successiva.
 - **D.** Niente: lo inoltra a caso, e prima o poi arriva.
 
-<a id="P-L07-02"></a>
+<a id="p-l07-02"></a>
 **Prova a indovinare · P-L07-02** · *previsione*
 
 Le regole delle reti sono organizzate a **livelli**, uno sopra l'altro. Qual è il vantaggio principale?
@@ -56,10 +56,10 @@ Le regole delle reti sono organizzate a **livelli**, uno sopra l'altro. Qual è 
 
 Le risposte arriveranno nei paragrafi 7.3 e 7.7.
 
-<a id="L07_R"></a>
+<a id="l07_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L07-01"></a>
+<a id="r-l07-01"></a>
 **Controllo lampo · R-L07-01**
 
 In L03 hai visto quattro ingredienti di una rete. Qual è quello di cui parliamo oggi?
@@ -67,11 +67,11 @@ In L03 hai visto quattro ingredienti di una rete. Qual è quello di cui parliamo
 <details>
 <summary>Riscontro</summary>
 
-Le **regole**, cioè i **protocolli**. Gli altri tre sono dispositivi, collegamenti e messaggi. Se non te lo ricordavi, rileggi [3.2 in L03](L03_che_cos_e_una_rete.md#L03_2).
+Le **regole**, cioè i **protocolli**. Gli altri tre sono dispositivi, collegamenti e messaggi. Se non te lo ricordavi, rileggi [3.2 in L03](L03_che_cos_e_una_rete.md#l03_2).
 
 </details>
 
-<a id="R-L07-02"></a>
+<a id="r-l07-02"></a>
 **Controllo lampo · R-L07-02**
 
 Che differenza c'è fra un host e un apparato di rete?
@@ -79,13 +79,13 @@ Che differenza c'è fra un host e un apparato di rete?
 <details>
 <summary>Riscontro</summary>
 
-L'**host** usa la rete: è mittente o destinatario. L'**apparato di rete** (switch, router) la fa funzionare: inoltra i messaggi degli altri. Oggi scoprirai che i due tipi di dispositivi «guardano» livelli diversi del messaggio. Rileggi [3.3 in L03](L03_che_cos_e_una_rete.md#L03_3).
+L'**host** usa la rete: è mittente o destinatario. L'**apparato di rete** (switch, router) la fa funzionare: inoltra i messaggi degli altri. Oggi scoprirai che i due tipi di dispositivi «guardano» livelli diversi del messaggio. Rileggi [3.3 in L03](L03_che_cos_e_una_rete.md#l03_3).
 
 </details>
 
 ---
 
-<a id="L07_2"></a>
+<a id="l07_2"></a>
 ## 7.2 Protocolli: accordi scritti
 
 Un **protocollo** è un insieme di regole scritte su come due dispositivi si scambiano un certo tipo di messaggi: in che formato, in che ordine, che cosa fare se qualcosa va storto. Per esempio, il protocollo che il browser usa per chiedere una pagina web stabilisce come si scrive la richiesta, come si scrive la risposta, che cosa vuol dire «pagina non trovata».
@@ -101,7 +101,7 @@ Hai già incontrato qualche RFC nelle fonti in fondo alle lezioni: ora sai che c
 
 > **Nel mondo reale.** Accanto agli standard esistono protocolli **proprietari**, inventati da un'azienda per i suoi prodotti. Cisco ne ha diversi, e alcuni sono nel programma d'esame, come CDP (L33). Funzionano bene fra apparati Cisco, ma con altri marchi si usa l'equivalente standard: per CDP è LLDP.
 
-<a id="Q-L07-01"></a>
+<a id="q-l07-01"></a>
 **Ferma e prova · Q-L07-01** · *scelta singola*
 
 Perché il PC di Marta, di una marca, riesce a comunicare con il server del fornitore, di tutt'altra marca?
@@ -125,7 +125,7 @@ Perché il PC di Marta, di una marca, riesce a comunicare con il server del forn
 
 ---
 
-<a id="L07_3"></a>
+<a id="l07_3"></a>
 ## 7.3 L'idea dei livelli
 
 Spedire un messaggio da un PC a un server dall'altra parte del mondo è un problema enorme. Il trucco è **spezzarlo** in problemi più piccoli, ciascuno affidato a un **livello** (in inglese *layer*, a volte tradotto «strato»):
@@ -142,12 +142,12 @@ Ecco la risposta a **P-L07-02**: è la **D**. Se sposti un portatile dal cavo al
 
 ---
 
-<a id="L07_4"></a>
+<a id="l07_4"></a>
 ## 7.4 Il modello TCP/IP
 
 Le reti che usiamo tutti i giorni seguono il **modello TCP/IP**, che prende il nome dai suoi due protocolli più famosi. In questo libro lo descriviamo con **cinque livelli**, come fa la guida ufficiale all'esame di Cisco Press; altri materiali Cisco ne usano quattro (vedi la nota qui sotto).
 
-<a id="T-L07-01"></a>
+<a id="t-l07-01"></a>
 **Tabella 7.1 · T-L07-01** · i cinque livelli del modello TCP/IP
 
 | N. | Livello | Che cosa fa | Esempi di protocolli | Apparato tipico | Nel paragone della posta |
@@ -167,12 +167,12 @@ Leggila dal basso verso l'alto: i livelli bassi sono vicini al cavo, quelli alti
 
 ---
 
-<a id="L07_5"></a>
+<a id="l07_5"></a>
 ## 7.5 Il modello OSI
 
 Esiste un secondo modello, nato qualche anno dopo i primi lavori su TCP/IP e mai diventato davvero una rete di uso comune: il **modello OSI** (*Open Systems Interconnection*), con **sette** livelli. Perché studiarlo, allora? Perché il suo **vocabolario** ha vinto: quando un tecnico dice «è un problema di livello 1» o «uno switch di livello 3», usa la numerazione OSI.
 
-<a id="F-L07-01"></a>
+<a id="f-l07-01"></a>
 **Figura 7.1**
 
 ![Il modello OSI con sette livelli accanto al modello TCP/IP con cinque. Fisico, collegamento dati, rete e trasporto corrispondono uno a uno; sessione, presentazione e applicazione dell'OSI formano il solo livello applicazione del TCP/IP.](../figure/L07/F-L07-01.svg)
@@ -193,7 +193,7 @@ Per ricordare l'ordine dal basso: «**F**ra **C**ento **R**agazzi, **T**re **S**
 
 > **Errore tipico · Mescolare le numerazioni.** «Livello 4» vuol dire **trasporto** in entrambi i modelli, ma «livello 5» nell'OSI è la sessione, mentre nel nostro TCP/IP è l'applicazione. Regola pratica: quando senti un **numero**, pensa all'OSI. Così parlano i tecnici e così ragiona l'esame.
 
-<a id="Q-L07-02"></a>
+<a id="q-l07-02"></a>
 **Ferma e prova · Q-L07-02** · *scelta singola*
 
 Un collega dice: «È un problema di livello 3». Di che cosa sta probabilmente parlando?
@@ -219,7 +219,7 @@ Un collega dice: «È un problema di livello 3». Di che cosa sta probabilmente 
 
 ---
 
-<a id="L07_6"></a>
+<a id="l07_6"></a>
 ## 7.6 Incapsulamento: buste dentro buste
 
 Ora mettiamo in movimento i livelli. Quando Marta invia l'ordine, il messaggio **scende** i livelli del suo PC, dall'alto verso il basso. Ogni livello prende ciò che riceve da sopra, **senza aprirlo**, e ci aggiunge davanti la sua **intestazione** (in inglese *header*): le informazioni che servono a lui. È come infilare la lettera in una busta, la busta in un pacco, e scrivere su ogni involucro solo ciò che serve a chi lo maneggerà. Questo processo si chiama **incapsulamento**.
@@ -228,7 +228,7 @@ All'arrivo, sul server, il messaggio **risale** i livelli: ognuno legge la sua i
 
 Il pacchetto con tutte le sue buste ha un nome diverso a ogni livello. In generale si chiama **PDU** (*Protocol Data Unit*, unità di dati del protocollo).
 
-<a id="T-L07-02"></a>
+<a id="t-l07-02"></a>
 **Tabella 7.2 · T-L07-02** · i nomi delle PDU
 
 | Livello | Che cosa aggiunge | Nome della PDU |
@@ -241,7 +241,7 @@ Il pacchetto con tutte le sue buste ha un nome diverso a ogni livello. In genera
 
 Di norma il livello di collegamento dati è l'unico che aggiunge qualcosa anche **in fondo**: un piccolo campo di controllo che permette di scoprire se il frame si è rovinato per strada. Lo vedrai in L11. Finora abbiamo usato «pacchetto» in senso generico, come in L03: da qui in poi, quando la precisione conta, useremo il nome giusto.
 
-<a id="ES-L07-01"></a>
+<a id="es-l07-01"></a>
 **Esempio svolto · ES-L07-01** · l'ordine di Marta, livello per livello
 
 1. **Applicazione.** Il browser scrive la richiesta: «invia l'ordine: 2 filtri olio, 1 cinghia». Questi sono i **dati**.
@@ -252,14 +252,14 @@ Di norma il livello di collegamento dati è l'unico che aggiunge qualcosa anche 
 
 **Che cosa notare:** il MAC di destinazione al punto 4 **non** è quello del server, ma quello del primo apparato della strada. Il livello 2 si occupa di un tratto per volta; il viaggio completo lo organizza il livello 3.
 
-<a id="F-L07-02"></a>
+<a id="f-l07-02"></a>
 **Figura 7.2**
 
 ![I dati dell'ordine scendono i livelli del PC: il trasporto aggiunge l'intestazione TCP formando un segmento, la rete l'intestazione IP formando un pacchetto, il collegamento dati l'intestazione Ethernet e la coda di controllo formando un frame, il fisico lo trasmette come bit. Sul server il processo si inverte.](../figure/L07/F-L07-02.svg)
 
 Scendendo i livelli, ogni livello aggiunge la sua intestazione; salendo, ogni livello toglie la sua.
 
-<a id="Q-L07-03"></a>
+<a id="q-l07-03"></a>
 **Ferma e prova · Q-L07-03** · *scelta singola*
 
 Come si chiama la PDU del livello di collegamento dati, quella che contiene gli indirizzi MAC?
@@ -285,7 +285,7 @@ Per ricordarli dall'alto: **dati, segmento, pacchetto, frame, bit**. Qualcuno us
 
 ---
 
-<a id="L07_7"></a>
+<a id="l07_7"></a>
 ## 7.7 Chi guarda che cosa
 
 Ora possiamo rispondere a **P-L07-01**: è la **A**. Ogni apparato apre solo le buste che gli servono.
@@ -296,14 +296,14 @@ Ora possiamo rispondere a **P-L07-01**: è la **A**. Ogni apparato apre solo le 
 
 Il router non controlla il preventivo (**B**): non è affar suo. Non lo «traduce» (**C**): cambia solo la busta esterna, il frame, per il tratto successivo, ma il pacchetto IP viaggia sostanzialmente intatto da un capo all'altro (con qualche eccezione, come il NAT di L45, che cambia un indirizzo). E non inoltra a caso (**D**): sceglie la strada in base all'indirizzo, come vedrai nella Parte V.
 
-<a id="F-L07-03"></a>
+<a id="f-l07-03"></a>
 **Figura 7.3**
 
 ![Un frame attraversa uno switch, che legge solo l'intestazione di livello 2, e un router, che toglie il frame, legge l'indirizzo IP del pacchetto e lo racchiude in un nuovo frame per il tratto successivo.](../figure/L07/F-L07-03.svg)
 
 Lungo il percorso lo switch guarda solo il frame, il router apre il frame, legge il pacchetto e lo rimette in un frame nuovo.
 
-<a id="CG-L07-01"></a>
+<a id="cg-l07-01"></a>
 **Caso guidato · CG-L07-01** · a che livello sta?
 
 Completa con il numero del livello OSI.
@@ -333,7 +333,7 @@ L'ultima è un piccolo tranello: il Wi-Fi è uno standard dei livelli 1 e 2, ma 
 
 </details>
 
-<a id="CT-L07-01"></a>
+<a id="ct-l07-01"></a>
 **Caso tuo · CT-L07-01** · dal basso verso l'alto
 
 La stampante dell'officina, collegata con il Wi-Fi, ogni tanto non stampa. Un tecnico esperto ragiona **per livelli, dal basso verso l'alto**: prima verifica il livello 1, poi il 2, poi il 3, e così via. Per ognuno dei primi tre livelli, scrivi una domanda che il tecnico potrebbe farsi e un controllo che potrebbe fare con ciò che sai finora.
@@ -353,10 +353,10 @@ Ogni domanda che riguardi il livello giusto va bene. Il metodo «dal basso» ha 
 
 ---
 
-<a id="L07_8"></a>
+<a id="l07_8"></a>
 ## 7.8 Guarda i livelli in Packet Tracer
 
-<a id="A-L07-01"></a>
+<a id="a-l07-01"></a>
 **Attività · A-L07-01** · aprire le buste
 
 1. Apri in Packet Tracer il file `L02_primo_lab.pkt` (se non l'hai salvato, ricostruisci in pochi minuti la rete di L02: due o tre PC e uno switch).
@@ -376,10 +376,10 @@ I nomi delle schede possono cambiare leggermente fra le versioni di Packet Trace
 
 ---
 
-<a id="L07_9"></a>
+<a id="l07_9"></a>
 ## 7.9 Spiegalo con parole tue
 
-<a id="E-L07-01"></a>
+<a id="e-l07-01"></a>
 **Spiegalo con parole tue · E-L07-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe e usando il paragone della posta, perché il suo ordine arriva al fornitore anche se passa da apparati di tante marche diverse. Usa le parole protocollo, livello, incapsulamento, router.
@@ -400,7 +400,7 @@ Spiega a Marta, in 5–7 righe e usando il paragone della posta, perché il suo 
 
 ---
 
-<a id="L07_R2"></a>
+<a id="l07_r2"></a>
 ## Riepilogo
 
 - Un **protocollo** è un insieme di regole scritte per scambiarsi messaggi. Gli **standard** (RFC dell'IETF, IEEE 802) permettono a marche diverse di capirsi.
@@ -414,12 +414,12 @@ Spiega a Marta, in 5–7 righe e usando il paragone della posta, perché il suo 
 
 ---
 
-<a id="L07_V"></a>
+<a id="l07_v"></a>
 ## 7.10 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L04, L05 e L06. Annota la sicurezza, poi controlla nel paragrafo 7.11.
 
-<a id="V-L07-01"></a>
+<a id="v-l07-01"></a>
 ### V-L07-01 · riordino
 
 Metti in ordine dal livello 1 al livello 7 del modello OSI.
@@ -433,7 +433,7 @@ Metti in ordine dal livello 1 al livello 7 del modello OSI.
 
 *(La Presentazione, livello 6, è già al suo posto fra la Sessione e l'Applicazione.)*
 
-<a id="V-L07-02"></a>
+<a id="v-l07-02"></a>
 ### V-L07-02 · abbinamento
 
 Abbina ogni PDU al suo livello.
@@ -445,7 +445,7 @@ Abbina ogni PDU al suo livello.
 | 3. Segmento | c. Fisico |
 | 4. Bit | d. Collegamento dati |
 
-<a id="V-L07-03"></a>
+<a id="v-l07-03"></a>
 ### V-L07-03 · scelta singola
 
 Quale organizzazione pubblica gli RFC, come quello che descrive IP?
@@ -455,32 +455,32 @@ Quale organizzazione pubblica gli RFC, come quello che descrive IP?
 - **C.** Cisco
 - **D.** Il provider di ciascun paese
 
-<a id="V-L07-04"></a>
+<a id="v-l07-04"></a>
 ### V-L07-04 · vero o falso, con motivazione
 
 «Un router, per inoltrare un pacchetto, deve leggerne il contenuto applicativo, per esempio il testo dell'e-mail.»
 
-<a id="V-L07-05"></a>
+<a id="v-l07-05"></a>
 ### V-L07-05 · trova l'errore
 
 Uno studente scrive: «Nell'incapsulamento, il livello di rete aggiunge gli indirizzi MAC e il livello di collegamento dati aggiunge gli indirizzi IP». Correggi.
 
-<a id="V-L07-06"></a>
+<a id="v-l07-06"></a>
 ### V-L07-06 · scenario
 
 Un utente dice: «Da stamattina nessun sito si apre, e la spia del cavo di rete è spenta». Da quale livello OSI cominci, e perché?
 
-<a id="V-L07-07"></a>
+<a id="v-l07-07"></a>
 ### V-L07-07 · risposta aperta
 
 Nell'esempio ES-L07-01, perché il MAC di destinazione del frame che esce dal PC di Marta non è quello del server del fornitore?
 
-<a id="V-L07-08"></a>
+<a id="v-l07-08"></a>
 ### V-L07-08 · ripasso L06 · calcolo
 
 Un collegamento è da 1 Gbit/s. Quanti secondi servono, idealmente, per trasferire un file da 250 MB?
 
-<a id="V-L07-09"></a>
+<a id="v-l07-09"></a>
 ### V-L07-09 · ripasso L05 · scelta singola
 
 Quanti bit contiene un indirizzo MAC?
@@ -490,27 +490,27 @@ Quanti bit contiene un indirizzo MAC?
 - **C.** 48
 - **D.** 128
 
-<a id="V-L07-10"></a>
+<a id="v-l07-10"></a>
 ### V-L07-10 · ripasso L04 · calcolo
 
 Scrivi in binario a 8 bit il numero **20**.
 
 ---
 
-<a id="L07_S"></a>
+<a id="l07_s"></a>
 ## 7.11 Soluzioni ragionate
 
-<a id="S-V-L07-01"></a>
+<a id="s-v-l07-01"></a>
 ### Soluzione V-L07-01
 
 **Ordine corretto: B, F, D, A, E, C** (Fisico, Collegamento dati, Rete, Trasporto, Sessione, [Presentazione], Applicazione). Con la frase: «Fra Cento Ragazzi, Tre Sanno Parlare Arabo».
 
-<a id="S-V-L07-02"></a>
+<a id="s-v-l07-02"></a>
 ### Soluzione V-L07-02
 
 **1–d, 2–a, 3–b, 4–c.**
 
-<a id="S-V-L07-03"></a>
+<a id="s-v-l07-03"></a>
 ### Soluzione V-L07-03
 
 **Risposta corretta: B.**
@@ -520,32 +520,32 @@ Scrivi in binario a 8 bit il numero **20**.
 - **C.** Cisco scrive la documentazione dei suoi prodotti e alcuni protocolli proprietari; molti suoi ingegneri partecipano all'IETF, ma gli RFC sono dell'IETF.
 - **D.** I provider applicano gli standard, non li scrivono.
 
-<a id="S-V-L07-04"></a>
+<a id="s-v-l07-04"></a>
 ### Soluzione V-L07-04
 
 **Falso.** Il router legge l'intestazione del **pacchetto** (livello 3), in particolare l'IP di destinazione, e non apre le buste interne. Il contenuto applicativo lo legge solo l'host di destinazione. (Esistono funzioni e apparati, come il NAT di L45, le ACL estese di L56 e certi firewall, che possono guardare anche più in profondità; ma non è ciò che serve a un router per inoltrare.)
 
-<a id="S-V-L07-05"></a>
+<a id="s-v-l07-05"></a>
 ### Soluzione V-L07-05
 
 Lo studente ha invertito i due livelli: è il livello di **rete** ad aggiungere gli indirizzi **IP**, e il livello di **collegamento dati** ad aggiungere gli indirizzi **MAC** (più la coda di controllo).
 
-<a id="S-V-L07-06"></a>
+<a id="s-v-l07-06"></a>
 ### Soluzione V-L07-06
 
 Dal **livello 1**, il fisico. La spia del cavo spenta suggerisce che non c'è collegamento fisico: cavo staccato o rotto, porta spenta. Finché il livello 1 non funziona, controllare indirizzi o siti è inutile. È il metodo «dal basso verso l'alto» di CT-L07-01.
 
-<a id="S-V-L07-07"></a>
+<a id="s-v-l07-07"></a>
 ### Soluzione V-L07-07
 
 Perché il livello 2 si occupa di **un solo tratto**, quello fino al prossimo apparato. Il server è in un'altra rete, lontana: il frame deve arrivare al primo apparato sulla strada, la scatoletta del provider, che fa da router. Il viaggio completo fino al server lo garantisce l'indirizzo **IP**, al livello 3. A ogni router il pacchetto viene messo in un frame nuovo, con nuovi MAC.
 
-<a id="S-V-L07-08"></a>
+<a id="s-v-l07-08"></a>
 ### Soluzione V-L07-08
 
-**2 secondi.** 250 MB × 8 = 2.000 Mbit; 1 Gbit/s = 1.000 Mbit/s; 2.000 : 1.000 = 2 s. Se ti sei bloccato, rileggi [6.6 in L06](L06_velocita_e_misure.md#L06_6).
+**2 secondi.** 250 MB × 8 = 2.000 Mbit; 1 Gbit/s = 1.000 Mbit/s; 2.000 : 1.000 = 2 s. Se ti sei bloccato, rileggi [6.6 in L06](L06_velocita_e_misure.md#l06_6).
 
-<a id="S-V-L07-09"></a>
+<a id="s-v-l07-09"></a>
 ### Soluzione V-L07-09
 
 **Risposta corretta: C.**
@@ -555,16 +555,16 @@ Perché il livello 2 si occupa di **un solo tratto**, quello fino al prossimo ap
 - **C.** Corretta: 48 bit, 6 byte.
 - **D.** 128 sono i bit di un indirizzo IPv6.
 
-Rileggi [5.7 in L05](L05_esadecimale.md#L05_7).
+Rileggi [5.7 in L05](L05_esadecimale.md#l05_7).
 
-<a id="S-V-L07-10"></a>
+<a id="s-v-l07-10"></a>
 ### Soluzione V-L07-10
 
-**`00010100`** = 16 + 4. Rileggi il [metodo delle sottrazioni in L04](L04_bit_byte_binario.md#L04_4).
+**`00010100`** = 16 + 4. Rileggi il [metodo delle sottrazioni in L04](L04_bit_byte_binario.md#l04_4).
 
 ---
 
-<a id="L07_K"></a>
+<a id="l07_k"></a>
 ## 7.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -580,7 +580,7 @@ Rileggi [5.7 in L05](L05_esadecimale.md#L05_7).
 
 ---
 
-<a id="L07_F"></a>
+<a id="l07_f"></a>
 ## Fonti della lezione
 
 - R. Braden (a cura di), *Requirements for Internet Hosts — Communication Layers*, RFC 1122, 1989: il modello TCP/IP a quattro livelli.

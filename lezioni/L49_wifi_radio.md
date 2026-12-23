@@ -1,4 +1,4 @@
-<a id="L49"></a>
+<a id="l49"></a>
 # Lezione 49 · Onde radio e Wi-Fi
 
 *Parte VII · Senza fili*
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L49_1"></a>
+<a id="l49_1"></a>
 ## 49.1 Il problema di oggi: il Wi-Fi che non arriva in magazzino
 
 La rete nuova dell'officina funziona: VLAN, router, DHCP, DNS, tutto al suo posto. Manca un pezzo che tutti vedono, anzi, che tutti **non** vedono: il Wi-Fi.
@@ -34,10 +34,10 @@ Marta ha deciso: Wi-Fi in tutta l'officina, per i dipendenti e per i clienti in 
 
 Alla fine della lezione saprai risponderle con i numeri.
 
-<a id="L49_P"></a>
+<a id="l49_p"></a>
 ### Prova a indovinare
 
-<a id="P-L49-01"></a>
+<a id="p-l49-01"></a>
 **Prova a indovinare · P-L49-01** · *previsione*
 
 Il tablet di Giorgio, a 2,4 GHz, perde la connessione verso mezzogiorno, anche vicino alla porta del magazzino. Accanto alla porta c'è l'angolo cucina dei dipendenti. Qual è la causa più probabile?
@@ -47,7 +47,7 @@ Il tablet di Giorgio, a 2,4 GHz, perde la connessione verso mezzogiorno, anche v
 - **C.** Il server DHCP esaurisce gli indirizzi all'ora di pranzo.
 - **D.** L'access point si riavvia ogni giorno a mezzogiorno.
 
-<a id="P-L49-02"></a>
+<a id="p-l49-02"></a>
 **Prova a indovinare · P-L49-02** · *previsione*
 
 In Europa la banda a 2,4 GHz offre **13 canali**. Quante reti Wi-Fi, nello stesso posto, possono trasmettere su canali che **non si sovrappongono**, secondo la regola che si usa all'esame e nella pratica?
@@ -59,10 +59,10 @@ In Europa la banda a 2,4 GHz offre **13 canali**. Quante reti Wi-Fi, nello stess
 
 Le risposte arriveranno nei paragrafi 49.5 e 49.9.
 
-<a id="L49_R"></a>
+<a id="l49_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L49-01"></a>
+<a id="r-l49-01"></a>
 **Controllo lampo · R-L49-01**
 
 Sulla scatola di un access point c'è scritto «fino a 1200 Mbit/s». Perché sul tuo portatile, in un'altra stanza, misuri molto meno?
@@ -70,11 +70,11 @@ Sulla scatola di un access point c'è scritto «fino a 1200 Mbit/s». Perché su
 <details>
 <summary>Riscontro</summary>
 
-Perché quella è la **velocità nominale**, il massimo teorico. Il **throughput** reale è sempre più basso: intestazioni, linea condivisa e, per il Wi-Fi, distanza, muri e interferenze. Rileggi [6.7 in L06](L06_velocita_e_misure.md#L06_7).
+Perché quella è la **velocità nominale**, il massimo teorico. Il **throughput** reale è sempre più basso: intestazioni, linea condivisa e, per il Wi-Fi, distanza, muri e interferenze. Rileggi [6.7 in L06](L06_velocita_e_misure.md#l06_7).
 
 </details>
 
-<a id="R-L49-02"></a>
+<a id="r-l49-02"></a>
 **Controllo lampo · R-L49-02**
 
 In un hub, quanti dispositivi possono trasmettere nello stesso momento senza fare danni? Come si chiama il modo di lavorare in cui si parla a turno?
@@ -82,11 +82,11 @@ In un hub, quanti dispositivi possono trasmettere nello stesso momento senza far
 <details>
 <summary>Riscontro</summary>
 
-**Uno solo**: se due trasmettono insieme, i segnali si mescolano ed è una **collisione**. Parlare a turno, mai insieme, è l'**half duplex**. Rileggi [12.5 in L12](L12_switch.md#L12_5). Il Wi-Fi, vedrai, funziona in modo molto simile.
+**Uno solo**: se due trasmettono insieme, i segnali si mescolano ed è una **collisione**. Parlare a turno, mai insieme, è l'**half duplex**. Rileggi [12.5 in L12](L12_switch.md#l12_5). Il Wi-Fi, vedrai, funziona in modo molto simile.
 
 </details>
 
-<a id="R-L49-03"></a>
+<a id="r-l49-03"></a>
 **Controllo lampo · R-L49-03**
 
 Il MAC `3e:91:c2:57:08:1d` del telefono di Marta è universale o amministrato localmente? Perché un telefono usa un MAC così sul Wi-Fi?
@@ -94,13 +94,13 @@ Il MAC `3e:91:c2:57:08:1d` del telefono di Marta è universale o amministrato lo
 <details>
 <summary>Riscontro</summary>
 
-**Locale**: la seconda cifra è `e`, quindi il bit U/L vale 1. È un **MAC casuale**, che il telefono usa sul Wi-Fi per proteggere la privacy. Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
+**Locale**: la seconda cifra è `e`, quindi il bit U/L vale 1. È un **MAC casuale**, che il telefono usa sul Wi-Fi per proteggere la privacy. Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#l11_6).
 
 </details>
 
 ---
 
-<a id="L49_2"></a>
+<a id="l49_2"></a>
 ## 49.2 Le onde: frequenza e lunghezza d'onda
 
 Butta un sasso in uno stagno: dal punto in cui cade partono cerchi che si allargano. Il Wi-Fi fa qualcosa di simile con un'onda **elettromagnetica**, la stessa famiglia della luce, ma invisibile. L'antenna dell'access point la produce facendo oscillare una corrente elettrica avanti e indietro, moltissime volte al secondo, e l'onda si allarga nello spazio.
@@ -114,7 +114,7 @@ Le due cose sono legate. L'onda viaggia alla velocità della luce, circa 300.000
 
 **lunghezza d'onda = velocità della luce ÷ frequenza**
 
-<a id="T-L49-01"></a>
+<a id="t-l49-01"></a>
 **Tabella 49.1 · T-L49-01** · le bande del Wi-Fi e le loro lunghezze d'onda
 
 | Banda | Frequenza | Lunghezza d'onda (circa) |
@@ -127,14 +127,14 @@ Il calcolo per 2,4 GHz: 300.000.000 m/s ÷ 2.400.000.000 Hz = 0,125 m, cioè 12,
 
 Perché ti interessa? Per una conseguenza pratica: **a parità di potenza, le frequenze più alte arrivano meno lontano** e passano peggio attraverso gli ostacoli. Le antenne dei client sono piccole e raccolgono meno energia da un'onda più corta, e muri e corpi la frenano di più. In un edificio, a parità di condizioni, la copertura a 5 GHz è più piccola di quella a 2,4 GHz, e quella a 6 GHz ancora un po' più piccola.
 
-<a id="F-L49-01"></a>
+<a id="f-l49-01"></a>
 **Figura 49.1**
 
 ![Due onde a confronto: quella a 2,4 GHz ha le creste distanti 12,5 centimetri, quella a 5 GHz distanti 6 centimetri. A frequenza più alta corrisponde una lunghezza d'onda più corta.](../figure/L49/F-L49-01.svg)
 
 Frequenza e lunghezza d'onda: più oscillazioni al secondo, creste più vicine.
 
-<a id="Q-L49-01"></a>
+<a id="q-l49-01"></a>
 **Ferma e prova · Q-L49-01** · *scelta singola*
 
 Un access point trasmette con la stessa potenza a 2,4 GHz e a 5 GHz. In fondo al magazzino, dietro due muri, quale rete ti aspetti di ricevere meglio?
@@ -158,7 +158,7 @@ Un access point trasmette con la stessa potenza a 2,4 GHz e a 5 GHz. In fondo al
 
 ---
 
-<a id="L49_3"></a>
+<a id="l49_3"></a>
 ## 49.3 Che cosa succede all'onda per strada
 
 Fra l'antenna dell'access point e quella del tablet di Giorgio l'onda incontra aria, muri, scaffali, persone. Ogni incontro le toglie qualcosa o le cambia strada. Questi comportamenti sono le **caratteristiche della radiofrequenza** (*RF characteristics*) che l'esame ti chiede di conoscere.
@@ -169,7 +169,7 @@ Fra l'antenna dell'access point e quella del tablet di Giorgio l'onda incontra a
 - **Percorsi multipli** (*multipath*). Per effetto delle riflessioni, al client arrivano più copie dello stesso segnale, con piccoli ritardi diversi. Le schede moderne sanno sfruttarle, ma le copie possono anche sommarsi male e indebolire il segnale.
 - **Rifrazione** (*refraction*), **diffrazione** (*diffraction*) e **diffusione** (*scattering*). L'onda devia passando da un materiale all'altro (vetro, aria calda e fredda), aggira gli spigoli e si sparpaglia su superfici irregolari, per esempio su una pila di cerchioni.
 
-<a id="T-L49-02"></a>
+<a id="t-l49-02"></a>
 **Tabella 49.2 · T-L49-02** · quanto frenano gli ostacoli (valori indicativi a 2,4 GHz)
 
 | Ostacolo | Perdita tipica | Effetto principale |
@@ -183,14 +183,14 @@ Fra l'antenna dell'access point e quella del tablet di Giorgio l'onda incontra a
 
 Che cosa vuol dire «dB»? Lo vedi fra un attimo, in 49.4: per ora leggilo come «quanto si perde». I valori sono indicativi: cambiano con lo spessore, l'umidità e la frequenza (a 5 GHz di solito si perde di più).
 
-<a id="F-L49-02"></a>
+<a id="f-l49-02"></a>
 **Figura 49.2**
 
 ![Pianta dell'officina con un access point di prova in ufficio. Il segnale è forte in ufficio, si indebolisce nel corridoio dopo il muro e diventa debolissimo in fondo al magazzino, dietro gli scaffali metallici che lo riflettono.](../figure/L49/F-L49-02.svg)
 
 Il sopralluogo nell'officina: il segnale dell'AP di prova cala con la distanza, i muri e gli scaffali metallici.
 
-<a id="Q-L49-02"></a>
+<a id="q-l49-02"></a>
 **Ferma e prova · Q-L49-02** · *abbinamento*
 
 Abbina la situazione al fenomeno.
@@ -210,7 +210,7 @@ Abbina la situazione al fenomeno.
 
 ---
 
-<a id="L49_4"></a>
+<a id="l49_4"></a>
 ## 49.4 Misurare il segnale: milliwatt, dBm, RSSI e SNR
 
 Un access point trasmette con una potenza di qualche decina di **milliwatt** (mW): 100 mW è il massimo consentito in Europa a 2,4 GHz, contando anche il **guadagno** dell'antenna, cioè quanto l'antenna concentra l'onda in certe direzioni (la somma si chiama **EIRP**). Le antenne degli AP da soffitto sono di solito **omnidirezionali**: distribuiscono il segnale tutto intorno. Quelle **direzionali** lo concentrano da una parte, per esempio lungo un corridoio. Al tablet di Giorgio, però, arriva una potenza piccolissima: per esempio 0,0000001 mW. Scrivere numeri così è scomodo e si sbaglia facilmente uno zero.
@@ -222,7 +222,7 @@ Per questo si usano i **decibel** (dB), che trasformano le **moltiplicazioni** i
 
 I **dBm** sono decibel riferiti a **1 milliwatt**: **0 dBm = 1 mW**. Da lì si sale e si scende con le due regole.
 
-<a id="T-L49-03"></a>
+<a id="t-l49-03"></a>
 **Tabella 49.3 · T-L49-03** · milliwatt e dBm
 
 | Potenza | dBm | Come ci arrivi |
@@ -243,7 +243,7 @@ I valori con il 3 sono arrotondati: 2 mW sono 3,01 dBm, 50 mW sono 16,99 dBm. Pe
 
 > **Errore tipico · Pensare che −70 sia «poco meno» di −60.** Sono numeri negativi su una scala che moltiplica: −70 dBm è un segnale **dieci volte più debole** di −60 dBm, e −80 dBm cento volte più debole. Più il numero è vicino a zero, più il segnale è forte.
 
-<a id="ES-L49-01"></a>
+<a id="es-l49-01"></a>
 **Esempio svolto · ES-L49-01** · dal soffitto al tablet
 
 L'AP di prova trasmette a **20 dBm** (100 mW). In fondo al magazzino il portatile riceve **−84 dBm**. Quanto si è perso per strada?
@@ -262,7 +262,7 @@ L'AP di prova trasmette a **20 dBm** (100 mW). In fondo al magazzino il portatil
 
 Esempio: segnale −67 dBm, rumore −92 dBm → SNR = −67 − (−92) = **25 dB**. Pensa a una conversazione in un bar: conta quanto la voce del tuo amico supera il chiasso, non solo quanto è forte.
 
-<a id="T-L49-04"></a>
+<a id="t-l49-04"></a>
 **Tabella 49.4 · T-L49-04** · come leggere RSSI e SNR (valori di riferimento)
 
 | RSSI | Giudizio | SNR | Giudizio |
@@ -275,7 +275,7 @@ Esempio: segnale −67 dBm, rumore −92 dBm → SNR = −67 − (−92) = **25 
 
 Le soglie **−67 dBm** e **25 dB** sono quelle che Cisco raccomanda nelle guide di progetto per voce e video: ricordale.
 
-<a id="T-L49-05"></a>
+<a id="t-l49-05"></a>
 **Tabella 49.5 · T-L49-05** · il sopralluogo nell'officina (AP di prova in ufficio, 2,4 GHz e 5 GHz)
 
 | Punto di misura | 2,4 GHz | 5 GHz | Rumore a 2,4 GHz |
@@ -286,7 +286,7 @@ Le soglie **−67 dBm** e **25 dB** sono quelle che Cisco raccomanda nelle guide
 | Fondo magazzino, dietro gli scaffali | −84 dBm | −90 dBm | −95 dBm |
 | Porta del magazzino, a mezzogiorno | −61 dBm | −69 dBm | **−70 dBm** |
 
-<a id="CG-L49-01"></a>
+<a id="cg-l49-01"></a>
 **Caso guidato · CG-L49-01** · leggere il sopralluogo
 
 Usa T-L49-04 e T-L49-05. Completa.
@@ -308,7 +308,7 @@ Usa T-L49-04 e T-L49-05. Completa.
 
 ---
 
-<a id="L49_5"></a>
+<a id="l49_5"></a>
 ## 49.5 Bande e canali
 
 Una **banda** è un intervallo di frequenze che la legge riserva a un certo uso. Il Wi-Fi usa bande **senza licenza**: chiunque può trasmettere, rispettando i limiti di potenza, senza chiedere permessi. Il prezzo è che le condividi con i vicini, con il Bluetooth, con il forno a microonde. Dentro ogni banda lo spazio è diviso in **canali**: fette di frequenze su cui lavora una rete.
@@ -329,7 +329,7 @@ Ecco la risposta a **P-L49-02**: è la **C**, tre. Non 13 (**A**): tredici reti 
 
 > **Sotto il cofano · E in Europa, con 13 canali?** Con 13 canali ci sarebbe spazio per altre combinazioni. Per esempio **1, 7, 13** non si sovrappongono neppure a 22 MHz, e **1, 5, 9, 13** ci stanno se tutti usano canali da 20 MHz (802.11g e successivi): sono quattro fette che si toccano senza margine. Perché allora si consiglia **1, 6, 11** anche in Europa? Per tre motivi pratici. **Primo:** le reti dei vicini usano quasi tutte 1, 6 e 11; se tu scegli il 9, ti sovrapponi in parte a **due** di loro (il 6 e l'11); se scegli il 5, ti sovrapponi per tre quarti al 6 e resti attaccato all'1, senza margine. In entrambi i casi è peggio che condividere pulito un canale con una sola. **Secondo:** alcuni dispositivi, impostati per il mercato americano, non vedono i canali 12 e 13: una rete sul 13 per loro non esiste. **Terzo:** le fette da 20 MHz non hanno bordi perfettamente netti; senza margine, un po' di energia sconfina nel vicino. La regola da ricordare per l'esame e per il lavoro è quindi **1, 6, 11**, sapendo che in un ambiente isolato e controllato un piano a quattro canali è tecnicamente possibile.
 
-<a id="F-L49-03"></a>
+<a id="f-l49-03"></a>
 **Figura 49.3**
 
 ![La banda a 2,4 GHz con 13 canali i cui centri distano 5 MHz. Ogni canale è largo circa 20–22 MHz, quindi si sovrappone ai vicini. I canali 1, 6 e 11 sono evidenziati: sono i tre del piano consigliato e non si sovrappongono fra loro.](../figure/L49/F-L49-03.svg)
@@ -346,7 +346,7 @@ A **6 GHz** c'è spazio nuovo, usato solo dai dispositivi più recenti (Wi-Fi 6E
 
 Si possono **unire** più canali da 20 MHz in uno solo da **40, 80, 160** e, con il Wi-Fi 7 a 6 GHz, **320 MHz**. Un canale più largo è come un'autostrada con più corsie: porta più dati. Ma le corsie sono quelle: se le usi tutte tu, ne restano meno per gli altri AP.
 
-<a id="T-L49-06"></a>
+<a id="t-l49-06"></a>
 **Tabella 49.6 · T-L49-06** · le tre bande a confronto
 
 | | 2,4 GHz | 5 GHz | 6 GHz |
@@ -359,7 +359,7 @@ Si possono **unire** più canali da 20 MHz in uno solo da **40, 80, 160** e, con
 
 > **All'esame.** Tre fatti da sapere a memoria: a 2,4 GHz i canali che non si sovrappongono sono **1, 6, 11**; a 5 GHz i canali da 20 MHz **non** si sovrappongono e sono molti di più; a 2,4 GHz si usano canali da **20 MHz**, perché un canale da 40 MHz occuperebbe quasi metà della banda.
 
-<a id="Q-L49-03"></a>
+<a id="q-l49-03"></a>
 **Ferma e prova · Q-L49-03** · *scelta singola*
 
 Hai tre access point vicini, tutti a 2,4 GHz con canali da 20 MHz. Quale piano di canali scegli?
@@ -383,7 +383,7 @@ Hai tre access point vicini, tutti a 2,4 GHz con canali da 20 MHz. Quale piano d
 
 ---
 
-<a id="L49_6"></a>
+<a id="l49_6"></a>
 ## 49.6 Chi parla con chi: SSID, BSSID, BSS ed ESS
 
 Quando apri l'elenco delle reti sul telefono, vedi dei **nomi**. Dietro ogni nome ci sono alcune idee precise.
@@ -395,14 +395,14 @@ Quando apri l'elenco delle reti sul telefono, vedi dei **nomi**. Dietro ogni nom
 
 Esiste anche un modo senza access point, in cui i dispositivi parlano direttamente fra loro (**IBSS**, *ad hoc*): oggi si usa poco, ma lo trovi nei libri e all'esame.
 
-<a id="F-L49-04"></a>
+<a id="f-l49-04"></a>
 **Figura 49.4**
 
 ![Tre access point, ciascuno con la sua cella e il suo BSSID, trasmettono lo stesso SSID su canali diversi, 1, 6 e 11. Sono collegati allo stesso switch e insieme formano un ESS.](../figure/L49/F-L49-04.svg)
 
 Tre BSS formano un ESS: lo stesso SSID su tre AP, ciascuno con il suo BSSID e il suo canale, collegati dalla rete cablata.
 
-<a id="Q-L49-04"></a>
+<a id="q-l49-04"></a>
 **Ferma e prova · Q-L49-04** · *scelta singola*
 
 Sul portatile vedi due reti dello stesso AP: `Rossi-Staff` con BSSID `…:4e:21:a1` e `Rossi-Clienti` con BSSID `…:4e:21:a2`. Che cosa ti dice?
@@ -426,7 +426,7 @@ Sul portatile vedi due reti dello stesso AP: `Rossi-Staff` con BSSID `…:4e:21:
 
 ---
 
-<a id="L49_7"></a>
+<a id="l49_7"></a>
 ## 49.7 Uno alla volta: CSMA/CA
 
 Ricordi l'hub di L12? Un solo filo condiviso, un solo dispositivo alla volta, collisioni quando due parlano insieme. Il Wi-Fi è in una situazione molto simile: **tutti i dispositivi su un canale condividono lo stesso «filo», l'aria**. Per giunta, una radio non può ascoltare mentre trasmette: la sua stessa voce copre quella degli altri, quindi **non si accorge** di una collisione mentre avviene. Il Wi-Fi è sempre **half duplex**.
@@ -440,7 +440,7 @@ Invece di rilevare le collisioni come faceva il vecchio Ethernet (CSMA/CD), il W
 
 Un problema classico è il **nodo nascosto** (*hidden node*): due client lontani fra loro, ai lati opposti dell'AP, non si sentono; ognuno crede il canale libero e trasmettono insieme, e all'AP arriva un miscuglio. Una difesa è lo scambio **RTS/CTS** (*Request to Send / Clear to Send*): il client chiede la parola, l'AP la concede a voce alta, così tutti sanno che il canale è occupato.
 
-<a id="F-L49-05"></a>
+<a id="f-l49-05"></a>
 **Figura 49.5**
 
 ![Linea del tempo di due client e un access point. Quando il canale si libera, i due client aspettano un tempo casuale; quello con l'attesa più breve trasmette e riceve un ACK dall'AP, l'altro aspetta e trasmette subito dopo.](../figure/L49/F-L49-05.svg)
@@ -452,7 +452,7 @@ Due conseguenze pratiche:
 - **Il tempo d'aria è condiviso.** Su un canale, se un client parla lentamente (perché è lontano e usa una velocità bassa), occupa l'aria più a lungo e **rallenta tutti**. Per questo un solo dispositivo con segnale debole può peggiorare la rete di un'intera stanza.
 - **Un Wi-Fi debole o disturbato fa ballare i tempi.** Frame persi, attese, ritrasmissioni: è il ping «da 1 a 310 ms» del caso di L21, che puntava proprio al Wi-Fi. Ora sai il perché.
 
-<a id="Q-L49-05"></a>
+<a id="q-l49-05"></a>
 **Ferma e prova · Q-L49-05** · *riordino*
 
 Metti in ordine i passi di una trasmissione con CSMA/CA.
@@ -471,12 +471,12 @@ Metti in ordine i passi di una trasmissione con CSMA/CA.
 
 ---
 
-<a id="L49_8"></a>
+<a id="l49_8"></a>
 ## 49.8 Gli standard 802.11 e i nomi Wi-Fi
 
 Il Wi-Fi è descritto dalla famiglia di standard **IEEE 802.11** (L07). Ogni nuova versione ha una o due lettere dopo il numero. Dal 2018 la **Wi-Fi Alliance**, il consorzio di produttori che certifica i dispositivi, usa anche nomi più semplici: **Wi-Fi 4, 5, 6, 6E, 7**.
 
-<a id="T-L49-07"></a>
+<a id="t-l49-07"></a>
 **Tabella 49.7 · T-L49-07** · gli standard principali
 
 | Standard IEEE | Nome commerciale | Anno | Bande | Velocità massima teorica |
@@ -497,7 +497,7 @@ Che cosa porta ogni generazione, in breve: **Wi-Fi 4** più antenne che trasmett
 
 > **All'esame.** Sai abbinare standard, nome e banda: **802.11n = Wi-Fi 4** (2,4 e 5), **802.11ac = Wi-Fi 5** (solo 5), **802.11ax = Wi-Fi 6** (2,4 e 5) e **Wi-Fi 6E** (anche 6 GHz), **802.11be = Wi-Fi 7**. I nomi 1, 2 e 3 non sono mai stati usati ufficialmente.
 
-<a id="Q-L49-06"></a>
+<a id="q-l49-06"></a>
 **Ferma e prova · Q-L49-06** · *abbinamento*
 
 Abbina lo standard al nome commerciale.
@@ -518,7 +518,7 @@ Abbina lo standard al nome commerciale.
 
 ---
 
-<a id="L49_9"></a>
+<a id="l49_9"></a>
 ## 49.9 Interferenza e scelta dei canali
 
 Ora hai tutti gli attrezzi per capire che cosa disturba il Wi-Fi. Le **cause di interferenza** si dividono in tre famiglie.
@@ -544,7 +544,7 @@ Ecco la risposta a **P-L49-01**: è la **B**. Il **forno a microonde** lavora in
 
 Ecco anche la risposta per Marta: un AP più potente al centro **non** basta. Il segnale arriverebbe in fondo al magazzino, forse, ma il tablet non riuscirebbe a rispondere con la stessa forza; gli scaffali farebbero comunque ombra; e il forno a microonde resterebbe lì.
 
-<a id="ES-L49-02"></a>
+<a id="es-l49-02"></a>
 **Esempio svolto · ES-L49-02** · il piano dei canali dell'officina
 
 Dati del sopralluogo: in **sala clienti** arriva forte la rete del bar accanto, sul canale **6** (−62 dBm); in **magazzino** si sente debole un vicino sul canale **1** (−80 dBm); in **ufficio** ci sono due reti domestiche su canali «storti», una debole sul **3** (−75 dBm) e una più forte sul **9** (−66 dBm).
@@ -557,7 +557,7 @@ Dati del sopralluogo: in **sala clienti** arriva forte la rete del bar accanto, 
 
 **Il ragionamento in breve:** misura, poi tre canali separati a 2,4 GHz, scelti in base ai vicini; a 5 GHz canali diversi per AP vicini; potenza moderata e verifica finale.
 
-<a id="CG-L49-02"></a>
+<a id="cg-l49-02"></a>
 **Caso guidato · CG-L49-02** · e se il bar cambia canale?
 
 Un mese dopo, il bar accanto sposta la sua rete dal 6 all'11 (−62 dBm in sala clienti). Completa il ragionamento.
@@ -577,7 +577,7 @@ Un mese dopo, il bar accanto sposta la sua rete dal 6 all'11 (−62 dBm in sala 
 
 </details>
 
-<a id="CT-L49-01"></a>
+<a id="ct-l49-01"></a>
 **Caso tuo · CT-L49-01** · lo studio su due piani
 
 Uno studio di architetti (caso inventato) ha due piani; su ogni piano due AP. I due piani sono separati da un solaio in cemento armato che toglie circa 15 dB. Al piano terra l'analizzatore vede un vicino forte sul canale 1. Proponi i canali a 2,4 GHz per i quattro AP e motiva in due righe. Poi rispondi: a 2,4 GHz useresti canali da 40 MHz?
@@ -593,10 +593,10 @@ Canali da 40 MHz a 2,4 GHz: **no**. Un canale da 40 MHz occupa quasi metà della
 
 ---
 
-<a id="L49_10"></a>
+<a id="l49_10"></a>
 ## 49.10 Il Wi-Fi intorno a te
 
-<a id="A-L49-01"></a>
+<a id="a-l49-01"></a>
 **Attività · A-L49-01** · il tuo sopralluogo
 
 Sono comandi che **osservano** soltanto. Le etichette possono cambiare con la versione del sistema; li vedrai da vicino in L52.
@@ -622,7 +622,7 @@ Sono comandi che **osservano** soltanto. Le etichette possono cambiare con la ve
 
 </details>
 
-<a id="A-L49-02"></a>
+<a id="a-l49-02"></a>
 **Attività · A-L49-02** · tre AP sui canali giusti in Packet Tracer
 
 Packet Tracer semplifica molto la radio: non aspettarti le misure di una stanza vera. Ti serve però per abituarti a configurare SSID e canali.
@@ -645,10 +645,10 @@ Variante: il quarto AP va sul canale **1**, l'unico che non usa nessuno dei suoi
 
 ---
 
-<a id="L49_11"></a>
+<a id="l49_11"></a>
 ## 49.11 Spiegalo con parole tue
 
-<a id="E-L49-01"></a>
+<a id="e-l49-01"></a>
 **Spiegalo con parole tue · E-L49-01** · *risposta aperta*
 
 Marta ripete: «Non basta un access point più potente, al centro?». Rispondile in 5–7 righe. Usa le parole ostacoli, rumore e canali.
@@ -669,7 +669,7 @@ Marta ripete: «Non basta un access point più potente, al centro?». Rispondile
 
 ---
 
-<a id="L49_R2"></a>
+<a id="l49_r2"></a>
 ## Riepilogo
 
 - **Frequenza** (Hz) e **lunghezza d'onda** sono legate: λ = velocità della luce ÷ frequenza; 2,4 GHz ≈ 12,5 cm, 5 GHz ≈ 6 cm. A frequenza più alta, a parità di potenza, meno portata.
@@ -683,17 +683,17 @@ Marta ripete: «Non basta un access point più potente, al centro?». Rispondile
 
 ---
 
-<a id="L49_V"></a>
+<a id="l49_v"></a>
 ## 49.12 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L06, L11, L12 e L21. Annota la sicurezza, poi controlla nel paragrafo 49.13.
 
-<a id="V-L49-01"></a>
+<a id="v-l49-01"></a>
 ### V-L49-01 · calcolo
 
 Un access point trasmette a 50 mW. Quanti dBm sono? E se la potenza scende a 25 mW? Usa la regola del 3 e del 10.
 
-<a id="V-L49-02"></a>
+<a id="v-l49-02"></a>
 ### V-L49-02 · scelta singola
 
 Un client misura segnale −70 dBm e rumore −88 dBm. Quanto vale l'SNR?
@@ -703,7 +703,7 @@ Un client misura segnale −70 dBm e rumore −88 dBm. Quanto vale l'SNR?
 - **C.** 18 dB
 - **D.** 0,8 dB
 
-<a id="V-L49-03"></a>
+<a id="v-l49-03"></a>
 ### V-L49-03 · scelta multipla (più risposte giuste)
 
 Quali sono cause di interferenza per una rete a 2,4 GHz? Seleziona tutte le risposte corrette.
@@ -714,12 +714,12 @@ Quali sono cause di interferenza per una rete a 2,4 GHz? Seleziona tutte le risp
 - **D.** Cuffie Bluetooth.
 - **E.** Un radar meteorologico.
 
-<a id="V-L49-04"></a>
+<a id="v-l49-04"></a>
 ### V-L49-04 · vero o falso, con motivazione
 
 «In Europa, poiché a 2,4 GHz ci sono 13 canali, possono convivere nello stesso punto 13 reti senza disturbarsi.»
 
-<a id="V-L49-05"></a>
+<a id="v-l49-05"></a>
 ### V-L49-05 · scelta singola
 
 Che cos'è il BSSID?
@@ -729,7 +729,7 @@ Che cos'è il BSSID?
 - **C.** L'insieme di più AP con lo stesso nome.
 - **D.** La password della rete.
 
-<a id="V-L49-06"></a>
+<a id="v-l49-06"></a>
 ### V-L49-06 · abbinamento
 
 Abbina il nome commerciale alla banda o alle bande in cui lavora.
@@ -740,17 +740,17 @@ Abbina il nome commerciale alla banda o alle bande in cui lavora.
 | 2. Wi-Fi 4 (802.11n) | b. solo 5 GHz |
 | 3. Wi-Fi 6E | c. anche 6 GHz |
 
-<a id="V-L49-07"></a>
+<a id="v-l49-07"></a>
 ### V-L49-07 · scenario
 
 In una sala riunioni piena di persone, il segnale del portatile scende da −58 a −66 dBm rispetto alla sala vuota. Quale caratteristica RF lo spiega? Di quante volte è diminuita circa la potenza ricevuta?
 
-<a id="V-L49-08"></a>
+<a id="v-l49-08"></a>
 ### V-L49-08 · risposta aperta
 
 Perché nel Wi-Fi si usa CSMA/CA, che **evita** le collisioni, e non CSMA/CD, che le **rileva**?
 
-<a id="V-L49-09"></a>
+<a id="v-l49-09"></a>
 ### V-L49-09 · ripasso L12 · scelta singola
 
 Un hub riceve un frame su una porta. Che cosa fa?
@@ -760,7 +760,7 @@ Un hub riceve un frame su una porta. Che cosa fa?
 - **C.** Lo scarta se il destinatario è sconosciuto.
 - **D.** Lo ripete su tutte le altre porte, senza guardare gli indirizzi.
 
-<a id="V-L49-10"></a>
+<a id="v-l49-10"></a>
 ### V-L49-10 · ripasso L11 · scelta singola
 
 Il BSSID di un AP è `02:4e:7a:10:22:31`. Che cosa ti dice la seconda cifra?
@@ -770,27 +770,27 @@ Il BSSID di un AP è `02:4e:7a:10:22:31`. Che cosa ti dice la seconda cifra?
 - **C.** Che è un indirizzo amministrato localmente.
 - **D.** Che è un broadcast.
 
-<a id="V-L49-11"></a>
+<a id="v-l49-11"></a>
 ### V-L49-11 · ripasso L06 · calcolo
 
 Il portatile di Marta, sul Wi-Fi, indica una velocità di collegamento di 400 Mbit/s. Il throughput reale è circa la metà. Quanto tempo serve, circa, per copiare un file di 500 MB dal server del gestionale?
 
-<a id="V-L49-12"></a>
+<a id="v-l49-12"></a>
 ### V-L49-12 · ripasso L21 · scenario
 
 Dal portatile in sala riunioni, il ping al gateway mostra tempi fra 3 e 240 ms e qualche «Richiesta scaduta». Lo stesso ping da un PC cablato è stabile sotto 1 ms. Dove cerchi il problema, e quale grandezza del Wi-Fi misuri per prima?
 
 ---
 
-<a id="L49_S"></a>
+<a id="l49_s"></a>
 ## 49.13 Soluzioni ragionate
 
-<a id="S-V-L49-01"></a>
+<a id="s-v-l49-01"></a>
 ### Soluzione V-L49-01
 
-50 mW = 100 mW ÷ 2 → 20 − 3 = **17 dBm**. 25 mW = 50 mW ÷ 2 → 17 − 3 = **14 dBm**. (Valori esatti: 16,99 e 13,98 dBm.) Rileggi [49.4](#L49_4).
+50 mW = 100 mW ÷ 2 → 20 − 3 = **17 dBm**. 25 mW = 50 mW ÷ 2 → 17 − 3 = **14 dBm**. (Valori esatti: 16,99 e 13,98 dBm.) Rileggi [49.4](#l49_4).
 
-<a id="S-V-L49-02"></a>
+<a id="s-v-l49-02"></a>
 ### Soluzione V-L49-02
 
 **Risposta corretta: C.**
@@ -800,9 +800,9 @@ Dal portatile in sala riunioni, il ping al gateway mostra tempi fra 3 e 240 ms e
 - **C.** Corretta: −70 − (−88) = 18 dB. Sufficiente per i dati, non per voce e video.
 - **D.** Hai diviso i due numeri: con i dB non si divide, si sottrae.
 
-Rileggi [49.4](#L49_4).
+Rileggi [49.4](#l49_4).
 
-<a id="S-V-L49-03"></a>
+<a id="s-v-l49-03"></a>
 ### Soluzione V-L49-03
 
 **Risposte corrette: A, B, D.**
@@ -813,14 +813,14 @@ Rileggi [49.4](#L49_4).
 - **D.** Corretta: il Bluetooth usa la banda a 2,4 GHz.
 - **E.** I radar interessano la banda a **5 GHz** (DFS), non quella a 2,4.
 
-Rileggi [49.9](#L49_9).
+Rileggi [49.9](#l49_9).
 
-<a id="S-V-L49-04"></a>
+<a id="s-v-l49-04"></a>
 ### Soluzione V-L49-04
 
-**Falso.** I centri dei canali distano solo 5 MHz, ma ogni rete occupa 20–22 MHz: ogni canale si sovrappone ai vicini. Nel piano consigliato le reti separate sono **tre**, sui canali **1, 6, 11**. Con molta cura e solo canali da 20 MHz se ne possono far stare quattro (1, 5, 9, 13), mai tredici. Rileggi [49.5](#L49_5).
+**Falso.** I centri dei canali distano solo 5 MHz, ma ogni rete occupa 20–22 MHz: ogni canale si sovrappone ai vicini. Nel piano consigliato le reti separate sono **tre**, sui canali **1, 6, 11**. Con molta cura e solo canali da 20 MHz se ne possono far stare quattro (1, 5, 9, 13), mai tredici. Rileggi [49.5](#l49_5).
 
-<a id="S-V-L49-05"></a>
+<a id="s-v-l49-05"></a>
 ### Soluzione V-L49-05
 
 **Risposta corretta: A.**
@@ -830,24 +830,24 @@ Rileggi [49.9](#L49_9).
 - **C.** Più AP con lo stesso SSID formano un **ESS**.
 - **D.** La password non ha niente a che fare con gli identificativi.
 
-Rileggi [49.6](#L49_6).
+Rileggi [49.6](#l49_6).
 
-<a id="S-V-L49-06"></a>
+<a id="s-v-l49-06"></a>
 ### Soluzione V-L49-06
 
-**1–b, 2–a, 3–c.** Wi-Fi 5 lavora solo a 5 GHz; Wi-Fi 4 a 2,4 e 5; Wi-Fi 6E aggiunge i 6 GHz. Rileggi [49.8](#L49_8).
+**1–b, 2–a, 3–c.** Wi-Fi 5 lavora solo a 5 GHz; Wi-Fi 4 a 2,4 e 5; Wi-Fi 6E aggiunge i 6 GHz. Rileggi [49.8](#l49_8).
 
-<a id="S-V-L49-07"></a>
+<a id="s-v-l49-07"></a>
 ### Soluzione V-L49-07
 
-È l'**assorbimento**: i corpi delle persone, fatti in gran parte d'acqua, assorbono l'onda. Da −58 a −66 dBm sono **8 dB** in meno: circa 3 + 3 + 2, cioè fra 4 e 8 volte meno potenza, più vicino a **6 volte**. (Valore esatto: 10^0,8 ≈ 6,3.) Rileggi [49.3](#L49_3).
+È l'**assorbimento**: i corpi delle persone, fatti in gran parte d'acqua, assorbono l'onda. Da −58 a −66 dBm sono **8 dB** in meno: circa 3 + 3 + 2, cioè fra 4 e 8 volte meno potenza, più vicino a **6 volte**. (Valore esatto: 10^0,8 ≈ 6,3.) Rileggi [49.3](#l49_3).
 
-<a id="S-V-L49-08"></a>
+<a id="s-v-l49-08"></a>
 ### Soluzione V-L49-08
 
-Perché una radio **non può ascoltare mentre trasmette**: la sua stessa trasmissione copre tutto il resto, quindi non si accorgerebbe di una collisione mentre avviene. Il Wi-Fi allora cerca di **evitarle**: ascolta, aspetta un tempo casuale, trasmette, e usa l'**ACK** per sapere se il frame è arrivato; senza ACK ritrasmette. Rileggi [49.7](#L49_7).
+Perché una radio **non può ascoltare mentre trasmette**: la sua stessa trasmissione copre tutto il resto, quindi non si accorgerebbe di una collisione mentre avviene. Il Wi-Fi allora cerca di **evitarle**: ascolta, aspetta un tempo casuale, trasmette, e usa l'**ACK** per sapere se il frame è arrivato; senza ACK ritrasmette. Rileggi [49.7](#l49_7).
 
-<a id="S-V-L49-09"></a>
+<a id="s-v-l49-09"></a>
 ### Soluzione V-L49-09
 
 **Risposta corretta: D.**
@@ -857,9 +857,9 @@ Perché una radio **non può ascoltare mentre trasmette**: la sua stessa trasmis
 - **C.** Scartare un destinatario sconosciuto non lo fa né l'hub né lo switch (che inonda).
 - **D.** Corretta: l'hub ripete i bit su tutte le porte, come il Wi-Fi su un canale, dove tutti sentono tutto.
 
-Rileggi [12.5 in L12](L12_switch.md#L12_5).
+Rileggi [12.5 in L12](L12_switch.md#l12_5).
 
-<a id="S-V-L49-10"></a>
+<a id="s-v-l49-10"></a>
 ### Soluzione V-L49-10
 
 **Risposta corretta: C.**
@@ -869,21 +869,21 @@ Rileggi [12.5 in L12](L12_switch.md#L12_5).
 - **C.** Corretta: seconda cifra **2** → bit U/L a 1, indirizzo locale. Molti AP usano indirizzi locali per i BSSID dei loro SSID aggiuntivi.
 - **D.** Il broadcast è `ff:ff:ff:ff:ff:ff`.
 
-Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
+Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#l11_6).
 
-<a id="S-V-L49-11"></a>
+<a id="s-v-l49-11"></a>
 ### Soluzione V-L49-11
 
-Throughput circa **200 Mbit/s**. 500 MB = 500 × 8 = **4000 Mbit**. 4000 ÷ 200 = **20 secondi** circa. L'errore tipico è dimenticare il × 8 fra byte e bit. Rileggi [6.6 in L06](L06_velocita_e_misure.md#L06_6).
+Throughput circa **200 Mbit/s**. 500 MB = 500 × 8 = **4000 Mbit**. 4000 ÷ 200 = **20 secondi** circa. L'errore tipico è dimenticare il × 8 fra byte e bit. Rileggi [6.6 in L06](L06_velocita_e_misure.md#l06_6).
 
-<a id="S-V-L49-12"></a>
+<a id="s-v-l49-12"></a>
 ### Soluzione V-L49-12
 
-Il problema è **locale** e riguarda il **collegamento senza fili** del portatile: il cablato è pulito. Si misurano per primi **segnale (RSSI) e rumore**, quindi l'**SNR**, nel punto in cui sta il portatile, e si guarda su quale canale e banda lavora. Tempi che ballano e perdite sono il segno di ritrasmissioni e attese di CSMA/CA (49.7). Rileggi [21.7 in L21](L21_icmp_ping_traceroute.md#L21_7).
+Il problema è **locale** e riguarda il **collegamento senza fili** del portatile: il cablato è pulito. Si misurano per primi **segnale (RSSI) e rumore**, quindi l'**SNR**, nel punto in cui sta il portatile, e si guarda su quale canale e banda lavora. Tempi che ballano e perdite sono il segno di ritrasmissioni e attese di CSMA/CA (49.7). Rileggi [21.7 in L21](L21_icmp_ping_traceroute.md#l21_7).
 
 ---
 
-<a id="L49_K"></a>
+<a id="l49_k"></a>
 ## 49.14 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -901,7 +901,7 @@ Il problema è **locale** e riguarda il **collegamento senza fili** del portatil
 
 ---
 
-<a id="L49_F"></a>
+<a id="l49_f"></a>
 ## Fonti della lezione
 
 - IEEE, *IEEE Std 802.11-2024* (sostituisce la 802.11-2020 e le sue modifiche, compresa la 802.11ax): livello fisico, canali a 2,4 e 5 GHz, accesso al mezzo con CSMA/CA (DCF), BSS, ESS e BSSID.

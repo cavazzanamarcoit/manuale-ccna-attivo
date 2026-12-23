@@ -1,4 +1,4 @@
-<a id="L01"></a>
+<a id="l01"></a>
 # Lezione 1 · Come usare questo libro (e come si impara davvero)
 
 *Parte 0 · Prima di cominciare*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L01_1"></a>
+<a id="l01_1"></a>
 ## 1.1 Il problema di oggi: «basta comprare un router nuovo»
 
 Ti presentiamo **Marta Rossi**. Ha un'officina meccanica alla periferia della città, l'**Officina Rossi**: tre ponti sollevatori, un magazzino di ricambi, un piccolo ufficio. Nell'ufficio ci sono tre computer, una stampante e una scatoletta con le lucine che il provider ha installato anni fa e che nessuno ha più toccato.
@@ -33,12 +33,12 @@ Forse sei nella sua stessa situazione: non hai mai studiato le reti, non sai che
 
 Ma prima di parlare di reti dobbiamo parlare di un'altra cosa: **come si impara**. Perché il modo in cui userai questo libro conta quasi quanto quello che c'è scritto dentro.
 
-<a id="L01_P"></a>
+<a id="l01_p"></a>
 ### Prova a indovinare
 
 Ogni lezione comincia con una o due domande a cui non sai ancora rispondere. Non è un trucco e non è un esame: tra poco capirai perché lo facciamo. Rispondi d'istinto, scrivendo la lettera sul quaderno.
 
-<a id="P-L01-01"></a>
+<a id="p-l01-01"></a>
 **Prova a indovinare · P-L01-01** · *previsione*
 
 Devi ricordare bene un capitolo per un esame fra un mese. Quale di questi modi di usare un'ora di studio funziona meglio?
@@ -48,7 +48,7 @@ Devi ricordare bene un capitolo per un esame fra un mese. Quale di questi modi d
 - **C.** Scrivere a libro chiuso ciò che ricordi.
 - **D.** Copiare sul quaderno le frasi principali.
 
-<a id="P-L01-02"></a>
+<a id="p-l01-02"></a>
 **Prova a indovinare · P-L01-02** · *previsione*
 
 Hai a disposizione tre ore per ripassare lo stesso argomento. Che cosa ti fa ricordare di più dopo un mese?
@@ -64,7 +64,7 @@ Torneremo su queste due risposte nei paragrafi 1.4 e 1.6.
 
 ---
 
-<a id="L01_2"></a>
+<a id="l01_2"></a>
 ## 1.2 Per chi è questo libro (e che cosa non ti serve)
 
 Questo libro presuppone pochissimo:
@@ -83,12 +83,12 @@ Questo libro presuppone pochissimo:
 
 ---
 
-<a id="L01_3"></a>
+<a id="l01_3"></a>
 ## 1.3 Com'è fatta una lezione
 
 Tutte le lezioni hanno la stessa struttura. Ti conviene conoscerla subito, così saprai sempre dove ti trovi e perché un certo pezzo è lì.
 
-<a id="F-L01-01"></a>
+<a id="f-l01-01"></a>
 **Figura 1.1**
 
 ![Percorso a tappe di una lezione, dal problema iniziale alle carte da ripasso. Le prime tappe servono a insegnare, quelle centrali a rafforzare, le ultime a mettere alla prova.](../figure/L01/F-L01-01.svg)
@@ -122,7 +122,7 @@ Ecco le tappe, con il motivo per cui ci sono.
 
 > **All'esame.** Come l'argomento compare nell'esame CCNA e a che cosa stare attento.
 
-<a id="Q-L01-01"></a>
+<a id="q-l01-01"></a>
 **Ferma e prova · Q-L01-01** · *scelta singola*
 
 Stai leggendo la prima volta una lezione e trovi un box «Sotto il cofano» che non capisci bene. Che cosa conviene fare?
@@ -146,7 +146,7 @@ Stai leggendo la prima volta una lezione e trovi un box «Sotto il cofano» che 
 
 ---
 
-<a id="L01_4"></a>
+<a id="l01_4"></a>
 ## 1.4 Perché ti facciamo domande prima di spiegare
 
 Torniamo alla prima pagina. Ti abbiamo chiesto di indovinare quando non potevi ancora sapere la risposta. Perché?
@@ -161,7 +161,7 @@ Per questo nelle previsioni:
 
 Ed ecco la risposta a **P-L01-01**: la scelta migliore è la **C**, chiudere il libro e provare a scrivere ciò che ricordi. Ne parliamo nel prossimo paragrafo. Se avevi scelto la **A** o la **B**, sei in ottima compagnia: nei sondaggi fra studenti universitari rileggere è risultato il metodo più usato, e insieme al sottolineare è fra quelli che la ricerca giudica meno efficaci. La **D**, copiare le frasi, assomiglia al rileggere: tieni gli occhi sul testo e non fai lo sforzo di ricordare.
 
-<a id="Q-L01-02"></a>
+<a id="q-l01-02"></a>
 **Ferma e prova · Q-L01-02** · *vero o falso, con motivazione*
 
 «Se sbaglio una previsione, vuol dire che non sono portato per questa materia.» Vero o falso?
@@ -175,7 +175,7 @@ Ed ecco la risposta a **P-L01-01**: la scelta migliore è la **C**, chiudere il 
 
 ---
 
-<a id="L01_5"></a>
+<a id="l01_5"></a>
 ## 1.5 Richiamare invece di rileggere
 
 Immagina di aver letto con attenzione una pagina sulle porte di uno switch. La rileggi: tutto sembra chiaro, familiare, «lo so». Il giorno dopo un collega ti fa una domanda su quella pagina e... il vuoto.
@@ -191,14 +191,14 @@ La ricerca su questo punto è molto solida: **sforzarsi di ricordare** un'inform
 
 > **Errore tipico · Guardare il riscontro «per vedere se avevo ragione» senza aver risposto.** Sembra innocuo, ma trasforma una domanda in una rilettura: riconosci la risposta giusta e ti convinci di averla saputa. Scrivi prima la lettera, poi vai al riscontro. Se ti accorgi di averlo fatto, nessun dramma: segna la domanda e rifalla il giorno dopo.
 
-<a id="F-L01-02"></a>
+<a id="f-l01-02"></a>
 **Figura 1.2**
 
 ![Confronto fra rileggere il libro aperto, che dà l'impressione di sapere, e scrivere a libro chiuso ciò che si ricorda, che lascia un ricordo più duraturo.](../figure/L01/F-L01-02.svg)
 
 Riconoscere e richiamare. Rileggere allena il primo; le domande allenano il secondo, quello che serve davvero.
 
-<a id="Q-L01-03"></a>
+<a id="q-l01-03"></a>
 **Ferma e prova · Q-L01-03** · *scelta singola*
 
 Hai finito di studiare un paragrafo. Quale di queste attività è un esercizio di **richiamo**?
@@ -222,14 +222,14 @@ Hai finito di studiare un paragrafo. Quale di queste attività è un esercizio d
 
 ---
 
-<a id="L01_6"></a>
+<a id="l01_6"></a>
 ## 1.6 Distanziare e mescolare
 
 Ora la risposta a **P-L01-02**: è la **A**. Tre ore distribuite su più giorni fanno ricordare molto di più, a distanza di settimane, di tre ore concentrate in una sera. È uno dei risultati più confermati della ricerca sulla memoria, e si chiama **effetto di spaziatura** (*spacing*). Se avevi risposto **B**, hai descritto il «ripassone» della sera prima: dà buoni risultati il giorno dopo, ma svanisce in fretta. La **C** sembra logica, ma i ricordi non si comportano come un salvadanaio: *quando* ripassi conta quanto *quanto*. La **D** sottovaluta il metodo: la spaziatura aiuta tutti, non solo chi «ha memoria».
 
 Perché funziona? Una spiegazione intuitiva è questa: quando torni su un argomento dopo qualche giorno, una parte l'hai un po' dimenticata, e lo sforzo di recuperarla è proprio il richiamo del paragrafo precedente. Ripassare quando ricordi ancora tutto perfettamente serve molto meno.
 
-<a id="F-L01-03"></a>
+<a id="f-l01-03"></a>
 **Figura 1.3**
 
 ![Grafico illustrativo: senza ripasso il ricordo cala rapidamente; con ripassi a 1, 3, 7 e 14 giorni il ricordo risale ogni volta e cala sempre più lentamente.](../figure/L01/F-L01-03.svg)
@@ -244,7 +244,7 @@ Ecco come il libro mette in pratica queste due abitudini:
 - **le carte da ripasso** sono fatte per essere riprese a distanza: il giorno dopo, dopo tre giorni, dopo una settimana, dopo due;
 - **le lezioni finali** (Parte X) mescolano tutto, come succede nella realtà.
 
-<a id="ES-L01-01"></a>
+<a id="es-l01-01"></a>
 **Esempio svolto · ES-L01-01** · usare le carte
 
 Hai finito la lezione 15 il lunedì. Ecco come Marco, un altro lettore del libro, usa le sue carte:
@@ -256,14 +256,14 @@ Hai finito la lezione 15 il lunedì. Ecco come Marco, un altro lettore del libro
 
 Per sapere che cosa fare ogni giorno, su ogni scatola (o su ogni carta) scrivi la data del prossimo ripasso: ogni giorno prendi soltanto le carte «scadute». Così le carte che conosci bene le rivedi di rado, e quelle difficili spesso. Di solito bastano dieci minuti al giorno. È una versione semplificata del sistema reso popolare negli anni Settanta dal giornalista e divulgatore Sebastian Leitner.
 
-<a id="F-L01-04"></a>
+<a id="f-l01-04"></a>
 **Figura 1.4**
 
 ![Quattro scatole con intervalli crescenti. Una carta risposta bene avanza alla scatola successiva; una carta sbagliata torna alla prima.](../figure/L01/F-L01-04.svg)
 
 Le scatole delle carte. Una risposta giusta sposta la carta nella scatola successiva, con un intervallo più lungo; una sbagliata la riporta alla prima.
 
-<a id="CG-L01-01"></a>
+<a id="cg-l01-01"></a>
 **Caso guidato · CG-L01-01** · dove va la carta?
 
 Completa: una carta è nella scatola «fra 1 settimana». Oggi la ripassi e **sbagli**. Va nella scatola **____**. Domani la ripassi e rispondi **giusto**: va nella scatola **____**.
@@ -275,7 +275,7 @@ Dopo l'errore torna in **«domani»**. Domani, con la risposta giusta, passa in 
 
 </details>
 
-<a id="Q-L01-04"></a>
+<a id="q-l01-04"></a>
 **Ferma e prova · Q-L01-04** · *scelta singola*
 
 Quale di queste sessioni di esercizio applica meglio il principio del **mescolare**?
@@ -299,7 +299,7 @@ Quale di queste sessioni di esercizio applica meglio il principio del **mescolar
 
 ---
 
-<a id="L01_7"></a>
+<a id="l01_7"></a>
 ## 1.7 Riscontri e soluzioni: usarli senza ingannarsi
 
 Ogni «Ferma e prova» ha il suo **riscontro**, tenuto separato dalla domanda perché l'occhio non ci cada prima del tempo. Sullo schermo è nascosto sotto la domanda, e sei tu ad aprirlo. Nel libro stampato e nel PDF sta in fondo alla lezione: accanto alla domanda trovi il numero di pagina a cui andare. In fondo alla lezione ci sono sempre anche le **soluzioni ragionate** della verifica. Ecco come usarli bene.
@@ -315,7 +315,7 @@ Ogni «Ferma e prova» ha il suo **riscontro**, tenuto separato dalla domanda pe
 - *quale aiuto* hai usato (il riscontro, un rimando, un paragrafo riletto);
 - *il nuovo tentativo*, il giorno dopo, su un caso simile ma con numeri diversi.
 
-<a id="F-L01-05"></a>
+<a id="f-l01-05"></a>
 **Figura 1.5**
 
 ![Tabella del quaderno di bordo con identificativo della domanda, risposta data, grado di sicurezza, esito, punto di blocco con l'aiuto usato e data del nuovo tentativo.](../figure/L01/F-L01-05.svg)
@@ -324,7 +324,7 @@ Una pagina del quaderno di bordo: la risposta, la sicurezza, l'esito e, quando s
 
 > **All'esame.** Libri, appunti e telefono restano fuori: hai solo la tua testa. Ogni volta che ti alleni rispondendo «a libro chiuso» e annotando la sicurezza, ti stai già preparando a quella situazione. Le simulazioni della lezione [L68](L68_verso_esame.md) funzionano proprio così.
 
-<a id="Q-L01-05"></a>
+<a id="q-l01-05"></a>
 **Ferma e prova · Q-L01-05** · *scelta singola*
 
 Rispondi giusto a una domanda, ma sul quaderno avevi scritto «a caso». Che cosa fai?
@@ -348,12 +348,12 @@ Rispondi giusto a una domanda, ma sul quaderno avevi scritto «a caso». Che cos
 
 ---
 
-<a id="L01_8"></a>
+<a id="l01_8"></a>
 ## 1.8 Dove ti porta il libro
 
 Il libro è diviso in dodici parti e segue la crescita della rete dell'Officina Rossi. All'inizio ti prendiamo per mano, con molti esempi e aiuti. Parte dopo parte ti lasceremo più spazio, fino a farti lavorare da solo, come un professionista.
 
-<a id="F-L01-06"></a>
+<a id="f-l01-06"></a>
 **Figura 1.6**
 
 ![Sei schemi in sequenza mostrano la rete dell'officina che cresce: dall'ufficio con tre PC fino a più sedi con Wi-Fi, sicurezza, server virtualizzati, cloud e automazione.](../figure/L01/F-L01-06.svg)
@@ -391,7 +391,7 @@ All'inizio di ogni lezione trovi gli obiettivi d'esame che tratta, e in appendic
 
 > **Nel mondo reale.** La certificazione apre porte, ma chi assume guarda soprattutto se sai ragionare davanti a un problema vero. Per questo il libro non si ferma alle domande d'esame: ti fa progettare, sbagliare in laboratorio e riparare, e nell'ultima parte ti porta oltre il programma.
 
-<a id="Q-L01-06"></a>
+<a id="q-l01-06"></a>
 **Ferma e prova · Q-L01-06** · *scelta singola*
 
 In quale parte del libro imparerai a configurare per la prima volta uno switch Cisco?
@@ -415,7 +415,7 @@ In quale parte del libro imparerai a configurare per la prima volta uno switch C
 
 ---
 
-<a id="L01_9"></a>
+<a id="l01_9"></a>
 ## 1.9 Il tuo piano di studio
 
 Un libro come questo non si legge in un weekend. Contiene 76 lezioni: quasi tutte richiedono da una a tre ore, tre ne richiedono di più. La durata è scritta all'inizio di ognuna, e spesso comprende già il laboratorio. A questo tempo aggiungi quello per il ripasso. Meglio saperlo subito, e organizzarsi.
@@ -429,7 +429,7 @@ Ecco un ritmo che funziona per molte persone che lavorano o studiano:
 
 Con questo ritmo ci vogliono diversi mesi per arrivare in fondo, ed è normale. Se hai più tempo puoi andare più veloce; se ne hai meno, rallenta, ma **non saltare il ripasso**: è la parte che fa restare le cose.
 
-<a id="A-L01-01"></a>
+<a id="a-l01-01"></a>
 **Attività · A-L01-01** · prepara il tuo kit di studio
 
 1. Prendi un quaderno o crea un documento: sarà il tuo **quaderno di bordo** per tutto il libro. Nella prima pagina scrivi la data di oggi e perché hai cominciato questo libro, in una o due frasi.
@@ -446,10 +446,10 @@ Non esiste un piano giusto per tutti. Un buon piano ha giorni e orari precisi (�
 
 ---
 
-<a id="L01_10"></a>
+<a id="l01_10"></a>
 ## 1.10 Spiegalo con parole tue
 
-<a id="E-L01-01"></a>
+<a id="e-l01-01"></a>
 **Spiegalo con parole tue · E-L01-01** · *risposta aperta*
 
 Un amico ti dice: «Io studio rileggendo il libro tre volte la sera prima, e mi sembra di sapere tutto». In 4–6 righe, spiegagli perché potrebbe avere una brutta sorpresa e che cosa gli consiglieresti di fare invece.
@@ -469,7 +469,7 @@ Un amico ti dice: «Io studio rileggendo il libro tre volte la sera prima, e mi 
 
 ---
 
-<a id="L01_R"></a>
+<a id="l01_r"></a>
 ## Riepilogo
 
 - Ogni lezione segue lo stesso percorso: problema, previsione, prerequisiti, spiegazione con «Ferma e prova», esempi con aiuti decrescenti, verifica, soluzioni, carte.
@@ -482,12 +482,12 @@ Un amico ti dice: «Io studio rileggendo il libro tre volte la sera prima, e mi 
 
 ---
 
-<a id="L01_V"></a>
+<a id="l01_v"></a>
 ## 1.11 Verifica della lezione
 
 Dieci domande. In questa prima lezione non ci sono domande su lezioni precedenti, perché non ce ne sono: dalla prossima, circa una domanda su tre riguarderà le lezioni passate. Rispondi a tutte prima di guardare le soluzioni, e annota la sicurezza.
 
-<a id="V-L01-01"></a>
+<a id="v-l01-01"></a>
 ### V-L01-01 · scelta singola
 
 A che cosa serve, soprattutto, la tappa «Prova a indovinare»?
@@ -497,12 +497,12 @@ A che cosa serve, soprattutto, la tappa «Prova a indovinare»?
 - **C.** A ripassare la lezione precedente.
 - **D.** A preparare la mente a cercare la risposta durante la spiegazione.
 
-<a id="V-L01-02"></a>
+<a id="v-l01-02"></a>
 ### V-L01-02 · vero o falso, con motivazione
 
 «Se dopo aver riletto un paragrafo mi sembra tutto chiaro, posso considerarlo imparato.»
 
-<a id="V-L01-03"></a>
+<a id="v-l01-03"></a>
 ### V-L01-03 · scelta multipla (più risposte giuste)
 
 Quali di queste attività sono esercizi di **richiamo**? Seleziona tutte le risposte corrette.
@@ -513,7 +513,7 @@ Quali di queste attività sono esercizi di **richiamo**? Seleziona tutte le risp
 - **D.** Ripassare le carte leggendo la domanda e rispondendo prima di girarle.
 - **E.** Leggere le soluzioni ragionate di una verifica che non hai fatto.
 
-<a id="V-L01-04"></a>
+<a id="v-l01-04"></a>
 ### V-L01-04 · riordino
 
 Metti in ordine gli intervalli delle scatole per le carte, dal più breve al più lungo.
@@ -523,12 +523,12 @@ Metti in ordine gli intervalli delle scatole per le carte, dal più breve al pi�
 - **C.** Fra 2 settimane
 - **D.** Fra 3 giorni
 
-<a id="V-L01-05"></a>
+<a id="v-l01-05"></a>
 ### V-L01-05 · scenario
 
 Giulia ha studiato il subnetting per due ore filate e ha fatto 30 esercizi uguali, tutti giusti. Una settimana dopo, in una verifica mista, non riconosce che una domanda richiede proprio il subnetting e sbaglia. Quale principio le è mancato? Che cosa le consiglieresti?
 
-<a id="V-L01-06"></a>
+<a id="v-l01-06"></a>
 ### V-L01-06 · scelta singola
 
 Quale box puoi saltare alla prima lettura senza perdere il filo della lezione?
@@ -538,7 +538,7 @@ Quale box puoi saltare alla prima lettura senza perdere il filo della lezione?
 - **C.** All'esame
 - **D.** Ferma e prova
 
-<a id="V-L01-07"></a>
+<a id="v-l01-07"></a>
 ### V-L01-07 · abbinamento
 
 Abbina ogni tappa della lezione alla sua funzione principale.
@@ -550,14 +550,14 @@ Abbina ogni tappa della lezione alla sua funzione principale.
 | 3. Caso guidato | | c. Preparare la mente prima della spiegazione |
 | 4. Carte da ripasso | | d. Passare dall'esempio al fare da soli, con un aiuto |
 
-<a id="V-L01-08"></a>
+<a id="v-l01-08"></a>
 ### V-L01-08 · trova l'errore
 
 Ecco il piano di studio di Paolo. Trova i due punti più deboli e correggili.
 
 > «Studio tutto il sabato, dalle 9 alle 18. Leggo una parte intera, poi la rileggo la domenica mattina. Le carte non le faccio perché perdo tempo.»
 
-<a id="V-L01-09"></a>
+<a id="v-l01-09"></a>
 ### V-L01-09 · scelta singola
 
 Che cosa indica il numero «200-301»?
@@ -567,17 +567,17 @@ Che cosa indica il numero «200-301»?
 - **C.** Il punteggio minimo per superare l'esame.
 - **D.** I minuti a disposizione per l'esame.
 
-<a id="V-L01-10"></a>
+<a id="v-l01-10"></a>
 ### V-L01-10 · risposta aperta
 
 Un caso guidato ti ha bloccato al terzo passaggio. Descrivi che cosa scrivi sul quaderno di bordo e che cosa fai il giorno dopo.
 
 ---
 
-<a id="L01_S"></a>
+<a id="l01_s"></a>
 ## 1.12 Soluzioni ragionate
 
-<a id="S-V-L01-01"></a>
+<a id="s-v-l01-01"></a>
 ### Soluzione V-L01-01
 
 **Risposta corretta: D.**
@@ -587,12 +587,12 @@ Un caso guidato ti ha bloccato al terzo passaggio. Descrivi che cosa scrivi sul 
 - **C.** Il ripasso delle lezioni precedenti si fa con «Cosa ti serve già sapere» e con le verifiche miste.
 - **D.** Corretta: avere un'ipotesi ti fa leggere la spiegazione cercando la risposta, e il confronto ti aiuta a ricordare.
 
-<a id="S-V-L01-02"></a>
+<a id="s-v-l01-02"></a>
 ### Soluzione V-L01-02
 
-**Falso.** Rileggendo **riconosci** il testo, e questo dà una sensazione di sicurezza che può ingannare. Per sapere se l'hai imparato, chiudi il libro e prova a **richiamare**: rispondi a una domanda o spiega il paragrafo a voce. Se ci riesci, e ci riesci ancora qualche giorno dopo, allora l'hai imparato. Rileggi [1.5](#L01_5).
+**Falso.** Rileggendo **riconosci** il testo, e questo dà una sensazione di sicurezza che può ingannare. Per sapere se l'hai imparato, chiudi il libro e prova a **richiamare**: rispondi a una domanda o spiega il paragrafo a voce. Se ci riesci, e ci riesci ancora qualche giorno dopo, allora l'hai imparato. Rileggi [1.5](#l01_5).
 
-<a id="S-V-L01-03"></a>
+<a id="s-v-l01-03"></a>
 ### Soluzione V-L01-03
 
 **Risposte corrette: A, C, D.**
@@ -603,18 +603,18 @@ Un caso guidato ti ha bloccato al terzo passaggio. Descrivi che cosa scrivi sul 
 - **D.** Corretta: rispondi prima di vedere il retro.
 - **E.** Leggere soluzioni senza aver risposto è una rilettura, non un richiamo.
 
-<a id="S-V-L01-04"></a>
+<a id="s-v-l01-04"></a>
 ### Soluzione V-L01-04
 
 **Ordine corretto: B, D, A, C** (domani, fra 3 giorni, fra 1 settimana, fra 2 settimane). Gli intervalli crescono perché, ogni volta che ricordi una carta, il ricordo diventa più stabile e può aspettare di più prima del ripasso successivo.
 
-<a id="S-V-L01-05"></a>
+<a id="s-v-l01-05"></a>
 ### Soluzione V-L01-05
 
 Le è mancato soprattutto il **mescolare**. Trenta esercizi identici le hanno insegnato il *procedimento*, ma non a *riconoscere quando serve*: nella sessione sapeva già che ogni esercizio era di subnetting. Ha pesato anche la mancanza di **spaziatura**: due ore filate, nessun ripasso nei giorni successivi.
 **Consiglio:** alternare esercizi di tipo diverso e distribuirli in più giorni, per esempio dieci minuti di subnetting dentro ogni sessione dedicata ad altri argomenti.
 
-<a id="S-V-L01-06"></a>
+<a id="s-v-l01-06"></a>
 ### Soluzione V-L01-06
 
 **Risposta corretta: B.**
@@ -624,12 +624,12 @@ Le è mancato soprattutto il **mescolare**. Trenta esercizi identici le hanno in
 - **C.** «All'esame» si può leggere anche dopo, ma contiene consigli pratici che conviene non perdere.
 - **D.** Il «Ferma e prova» è il cuore del metodo: saltarlo significa rinunciare al richiamo.
 
-<a id="S-V-L01-07"></a>
+<a id="s-v-l01-07"></a>
 ### Soluzione V-L01-07
 
 **1-c, 2-a, 3-d, 4-b.**
 
-<a id="S-V-L01-08"></a>
+<a id="s-v-l01-08"></a>
 ### Soluzione V-L01-08
 
 I punti deboli principali sono due.
@@ -639,7 +639,7 @@ I punti deboli principali sono due.
 
 Se hai indicato anche «legge una parte intera tutta insieme», hai colto un altro aspetto: dividere lo studio in sedute più brevi permette di distribuirlo nei giorni e di fare richiamo fra una seduta e l'altra.
 
-<a id="S-V-L01-09"></a>
+<a id="s-v-l01-09"></a>
 ### Soluzione V-L01-09
 
 **Risposta corretta: A.**
@@ -649,7 +649,7 @@ Se hai indicato anche «legge una parte intera tutta insieme», hai colto un alt
 - **C.** Il punteggio non fa parte del codice.
 - **D.** La durata, secondo il programma ufficiale, è di 120 minuti; non c'entra con il codice.
 
-<a id="S-V-L01-10"></a>
+<a id="s-v-l01-10"></a>
 ### Soluzione V-L01-10
 
 Una buona risposta contiene:
@@ -661,7 +661,7 @@ Non basta ricopiare la soluzione: l'obiettivo è riuscire *da solo* su un caso n
 
 ---
 
-<a id="L01_K"></a>
+<a id="l01_k"></a>
 ## 1.13 Carte da ripasso
 
 Le tue prime carte. Copiale, e ripassale domani.
@@ -678,7 +678,7 @@ Le tue prime carte. Copiale, e ripassale domani.
 
 ---
 
-<a id="L01_F"></a>
+<a id="l01_f"></a>
 ## Fonti della lezione
 
 - J. Dunlosky, K. A. Rawson, E. J. Marsh, M. J. Nathan, D. T. Willingham, *Improving Students' Learning With Effective Learning Techniques*, Psychological Science in the Public Interest 14(1), 2013: utilità alta della pratica di recupero e della pratica distribuita, bassa di rilettura e sottolineatura.

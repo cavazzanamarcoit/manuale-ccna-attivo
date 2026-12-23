@@ -1,4 +1,4 @@
-<a id="L26"></a>
+<a id="l26"></a>
 # Lezione 26 · Interfacce: stato, velocità, duplex ed errori
 
 *Parte IV · Le mani sugli apparati*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore. La pausa naturale è dopo il paragrafo 26.4. |
 | **Ti serve** | Quaderno, calcolatrice, Packet Tracer e il file `L25_ssh.pkt` dell'attività A-L25-01. |
-| **Prima di questa lezione** | [L09 Il rame](L09_rame.md) (coppie, 100BASE-TX e 1000BASE-T), [L10 La fibra e i moduli](L10_fibra_e_moduli.md) (moduli che devono combaciare), [L25 Configurazione di base](L25_configurazione_base_ssh.md) (`show ip interface brief`, SVI). Ti servono anche l'FCS di [11.5 in L11](L11_ethernet_frame_mac.md#L11_5) e il duplex di [12.5 in L12](L12_switch.md#L12_5). |
+| **Prima di questa lezione** | [L09 Il rame](L09_rame.md) (coppie, 100BASE-TX e 1000BASE-T), [L10 La fibra e i moduli](L10_fibra_e_moduli.md) (moduli che devono combaciare), [L25 Configurazione di base](L25_configurazione_base_ssh.md) (`show ip interface brief`, SVI). Ti servono anche l'FCS di [11.5 in L11](L11_ethernet_frame_mac.md#l11_5) e il duplex di [12.5 in L12](L12_switch.md#l12_5). |
 | **Esame CCNA v2.0** | 1.1: diagnosticare problemi di interfacce e cavi, in rame e in fibra (collisioni, errori, duplex e velocità non concordati, distanza, livelli del segnale, pinout, tipi di cavo). 2.1.a: configurare le interfacce fisiche. 2.4: diagnosticare con i comandi `show`. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L26_1"></a>
+<a id="l26_1"></a>
 ## 26.1 Il caso di oggi: il PC lento solo nell'ufficio 3
 
 *Caso indipendente, con nomi inventati.* Lo **Studio Moretti** è uno studio di architetti con tre uffici, una stampante e un server per i progetti, tutti collegati a un vecchio switch Catalyst 2960 chiamato `SW-STUDIO`. Da mesi l'architetta che lavora nell'ufficio 3 si lamenta: aprire un progetto dal server richiede un'eternità, mentre negli uffici 1 e 2 gli stessi file si aprono in pochi secondi.
@@ -42,10 +42,10 @@ Fa0/4     Stampante          connected    1          a-full  a-100 10/100BaseTX
 
 Alla fine della lezione saprai leggere quella foto, e anche l'altro output che le chiederai di mandarti. E ritroverai, sul banco di prova dell'Officina Rossi, il cavo schiacciato di L09 e gli errori CRC che L11 ti aveva promesso.
 
-<a id="L26_P"></a>
+<a id="l26_p"></a>
 ### Prova a indovinare
 
-<a id="P-L26-01"></a>
+<a id="p-l26-01"></a>
 **Prova a indovinare · P-L26-01** · *previsione*
 
 Una porta dello switch è configurata a mano con velocità 100 e full duplex. Il PC collegato ha la scheda di rete in automatico, come tutte di fabbrica. Che cosa succede?
@@ -55,7 +55,7 @@ Una porta dello switch è configurata a mano con velocità 100 e full duplex. Il
 - **C.** Si accende a 100 Mbit/s in full duplex da tutte e due le parti: tutto bene.
 - **D.** Il PC capisce che lo switch è veloce e si collega a 1 Gbit/s.
 
-<a id="P-L26-02"></a>
+<a id="p-l26-02"></a>
 **Prova a indovinare · P-L26-02** · *previsione*
 
 Il contatore degli errori CRC di una porta vale **4.817**. È un problema?
@@ -67,10 +67,10 @@ Il contatore degli errori CRC di una porta vale **4.817**. È un problema?
 
 Le risposte arriveranno nei paragrafi 26.4 e 26.5.
 
-<a id="L26_R"></a>
+<a id="l26_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L26-01"></a>
+<a id="r-l26-01"></a>
 **Controllo lampo · R-L26-01**
 
 Quante coppie di fili usano 100BASE-TX e 1000BASE-T? Che cosa può succedere a un collegamento Gigabit se una coppia è danneggiata?
@@ -78,11 +78,11 @@ Quante coppie di fili usano 100BASE-TX e 1000BASE-T? Che cosa può succedere a u
 <details>
 <summary>Riscontro</summary>
 
-100BASE-TX ne usa **2**, 1000BASE-T **tutte e 4**. Con una coppia danneggiata molte schede **ripiegano** su 100 Mbit/s, che non ne ha bisogno. Rileggi [9.6 in L09](L09_rame.md#L09_6).
+100BASE-TX ne usa **2**, 1000BASE-T **tutte e 4**. Con una coppia danneggiata molte schede **ripiegano** su 100 Mbit/s, che non ne ha bisogno. Rileggi [9.6 in L09](L09_rame.md#l09_6).
 
 </details>
 
-<a id="R-L26-02"></a>
+<a id="r-l26-02"></a>
 **Controllo lampo · R-L26-02**
 
 Che cosa fa una scheda di rete quando il controllo dell'FCS di un frame non torna?
@@ -90,11 +90,11 @@ Che cosa fa una scheda di rete quando il controllo dell'FCS di un frame non torn
 <details>
 <summary>Riscontro</summary>
 
-**Scarta** il frame, in silenzio: il CRC scopre l'errore ma non lo corregge, ed Ethernet non chiede di rimandarlo. Se serve, rimedierà TCP. Rileggi [11.5 in L11](L11_ethernet_frame_mac.md#L11_5).
+**Scarta** il frame, in silenzio: il CRC scopre l'errore ma non lo corregge, ed Ethernet non chiede di rimandarlo. Se serve, rimedierà TCP. Rileggi [11.5 in L11](L11_ethernet_frame_mac.md#l11_5).
 
 </details>
 
-<a id="R-L26-03"></a>
+<a id="r-l26-03"></a>
 **Controllo lampo · R-L26-03**
 
 Che differenza c'è fra half duplex e full duplex? In quale dei due ci possono essere collisioni?
@@ -102,13 +102,13 @@ Che differenza c'è fra half duplex e full duplex? In quale dei due ci possono e
 <details>
 <summary>Riscontro</summary>
 
-In **half duplex** si trasmette o si riceve, a turno, e se due trasmettono insieme c'è una **collisione**. In **full duplex** si trasmette e si riceve insieme, e le collisioni non esistono. Rileggi [12.5 in L12](L12_switch.md#L12_5).
+In **half duplex** si trasmette o si riceve, a turno, e se due trasmettono insieme c'è una **collisione**. In **full duplex** si trasmette e si riceve insieme, e le collisioni non esistono. Rileggi [12.5 in L12](L12_switch.md#l12_5).
 
 </details>
 
 ---
 
-<a id="L26_2"></a>
+<a id="l26_2"></a>
 ## 26.2 Le interfacce: nomi, descrizioni, accensione
 
 In IOS ogni porta fisica è un'**interfaccia**, con un nome fatto di tipo e numeri (L24). Sul 2960: `FastEthernet0/3` (si abbrevia `Fa0/3`) o `GigabitEthernet0/1` (`Gi0/1`). Sugli switch IOS XE, che possono essere impilati in gruppi, c'è un numero in più: `GigabitEthernet1/0/3` vuol dire switch 1, modulo 0, porta 3. Le porte a 10 Gbit/s si chiamano `TenGigabitEthernet`.
@@ -133,7 +133,7 @@ SW-STUDIO(config-if-range)#description Libera
 
 ---
 
-<a id="L26_3"></a>
+<a id="l26_3"></a>
 ## 26.3 Lo stato di un'interfaccia, in due parole
 
 La prima riga di `show interfaces`, e le colonne *Status* e *Protocol* di `show ip interface brief` che hai visto in L25, descrivono un'interfaccia con **due** parole.
@@ -141,7 +141,7 @@ La prima riga di `show interfaces`, e le colonne *Status* e *Protocol* di `show 
 - La prima (*line status*) riguarda il **livello 1**: c'è un segnale, il collegamento fisico è acceso?
 - La seconda (*line protocol*) riguarda il **livello 2**: il collegamento funziona davvero, i frame passano?
 
-<a id="T-L26-01"></a>
+<a id="t-l26-01"></a>
 **Tabella 26.1 · T-L26-01** · gli stati di un'interfaccia
 
 | Stato (`show interfaces`) | In `show interfaces status` | Che cosa vuol dire | Dove cerchi |
@@ -183,7 +183,7 @@ Il dettaglio che l'amica dello studio non ha notato è il prefisso **`a-`**, che
 
 (In Packet Tracer il prefisso può mancare: su una porta negoziata puoi trovare semplicemente `auto auto`. La differenza con una porta fissata a mano, `full 100`, si vede lo stesso.)
 
-<a id="Q-L26-01"></a>
+<a id="q-l26-01"></a>
 **Ferma e prova · Q-L26-01** · *lettura di un output*
 
 Nella riga `Fa0/6     Sala riunioni      disabled     1            auto   auto 10/100BaseTX`, che cosa vuol dire `disabled`, e con quale comando la porta tornerebbe a funzionare?
@@ -207,7 +207,7 @@ Nella riga `Fa0/6     Sala riunioni      disabled     1            auto   auto 1
 
 ---
 
-<a id="L26_4"></a>
+<a id="l26_4"></a>
 ## 26.4 Velocità, duplex e autonegoziazione
 
 Una porta `10/100/1000BaseTX` sa lavorare a tre velocità, in half o full duplex. Il PC dall'altra parte, di solito, anche. Chi decide? Di fabbrica decidono **insieme**: all'accensione del collegamento le due schede si scambiano un breve messaggio con l'elenco di ciò che sanno fare, e scelgono la combinazione migliore che hanno in comune. È l'**autonegoziazione** (*autonegotiation*), definita nello standard Ethernet. Sullo switch corrisponde a `speed auto` e `duplex auto`, i valori predefiniti.
@@ -231,7 +231,7 @@ Ecco la risposta a **P-L26-01**: è la **B**. Il PC capisce la velocità, 100 Mb
 
 È esattamente la situazione dello Studio Moretti: qualcuno, anni fa, ha fissato `Fa0/3` a `speed 100` e `duplex full` (forse per una vecchia stampante che non negoziava bene), e quella configurazione è rimasta lì quando al posto della stampante è arrivato un PC.
 
-<a id="T-L26-02"></a>
+<a id="t-l26-02"></a>
 **Tabella 26.2 · T-L26-02** · che cosa succede ai due capi di un cavo (porte 10/100)
 
 | Lato A | Lato B | Risultato |
@@ -246,7 +246,7 @@ La regola pratica: **auto da tutte e due le parti**, salvo rare eccezioni; se pr
 
 > **Sotto il cofano · E a 1 Gbit/s?** Su rame, 1000BASE-T **richiede** l'autonegoziazione: le due schede la usano anche per accordarsi su chi fa da riferimento per il tempo del segnale. Per questo il duplex mismatch è un problema quasi solo dei collegamenti a 10 e 100 Mbit/s, e a 1 Gbit/s l'half duplex in pratica non si usa. Chi vuole solo il gigabit, secondo lo standard, continua a negoziare e propone soltanto quella velocità. Che cosa fa di preciso una porta in rame quando scrivi `speed 1000` cambia fra modelli: controlla la guida del tuo apparato.
 
-<a id="Q-L26-02"></a>
+<a id="q-l26-02"></a>
 **Ferma e prova · Q-L26-02** · *scelta singola*
 
 Quale di queste coppie di impostazioni produce un duplex mismatch?
@@ -272,7 +272,7 @@ Quale di queste coppie di impostazioni produce un duplex mismatch?
 
 ---
 
-<a id="L26_5"></a>
+<a id="l26_5"></a>
 ## 26.5 I contatori di `show interfaces`
 
 `show interfaces status` dice **come** è collegata una porta. Per sapere **come sta lavorando** serve `show interfaces` seguito dal nome della porta: una pagina intera di informazioni. È l'output che hai chiesto all'amica dello studio.
@@ -312,7 +312,7 @@ FastEthernet0/3 is up, line protocol is up (connected)
 
 Non devi capire ogni riga. Devi saper trovare le **sei cose** che contano.
 
-<a id="F-L26-01"></a>
+<a id="f-l26-01"></a>
 **Figura 26.1**
 
 ![L'output del comando show interfaces per la porta FastEthernet0/3, con sei zone evidenziate: lo stato up/up nella prima riga; l'indirizzo MAC e la descrizione; il full duplex a 100 Mbit/s; la riga che dice che i contatori non sono mai stati azzerati; il traffico degli ultimi cinque minuti; e i contatori di errore, con 27.419 runts, 103.562 input errors e 76.143 CRC.](../figure/L26/F-L26-01.svg)
@@ -329,7 +329,7 @@ Le prime zone si leggono in fretta.
 
 La zona 6 è quella che interessa a te.
 
-<a id="T-L26-03"></a>
+<a id="t-l26-03"></a>
 **Tabella 26.3 · T-L26-03** · i contatori da conoscere
 
 | Contatore | Che cosa conta | Cause tipiche |
@@ -363,7 +363,7 @@ SW-STUDIO#
 
 Da quel momento la zona 4 dirà da quanto tempo contano, per esempio `Last clearing of "show interface" counters 00:10:04`. Azzerare non ripara niente: serve a vedere **adesso**.
 
-<a id="ES-L26-01"></a>
+<a id="es-l26-01"></a>
 **Esempio svolto · ES-L26-01** · il tasso di errore della porta 3 (il conto promesso in L11)
 
 In L11 hai imparato che un frame rovinato viene scartato e **contato**. Ecco come si usa quel conteggio.
@@ -380,7 +380,7 @@ In L11 hai imparato che un frame rovinato viene scartato e **contato**. Ecco com
 
 ---
 
-<a id="L26_6"></a>
+<a id="l26_6"></a>
 ## 26.6 Il duplex mismatch, e il caso risolto
 
 Perché un disaccordo sul duplex produce proprio runts ed errori CRC? Segui i due lati.
@@ -390,7 +390,7 @@ Perché un disaccordo sul duplex produce proprio runts ed errori CRC? Segui i du
 
 Quando lo switch manda al PC una parte di file mentre il PC sta trasmettendo a sua volta, il PC vede una «collisione», tronca il suo frame e lo rimanda. Lo switch riceve un pezzo di frame: se è più corto di 64 byte lo conta come **runt**, se è più lungo ma troncato il suo FCS non torna e lo conta come **CRC**. E quando il PC sente la «collisione» dopo aver già trasmesso più di 64 byte, la collisione è **tardiva**: il PC conta **late collisions**, che in una rete half duplex costruita a regola d'arte non dovrebbero mai esserci. Dopo una collisione tardiva molte schede **non** rimandano il frame: è perso, e deve rimediare TCP, più lentamente.
 
-<a id="F-L26-02"></a>
+<a id="f-l26-02"></a>
 **Figura 26.2**
 
 ![In half duplex due dispositivi trasmettono a turno e le collisioni si scoprono entro i primi 64 byte. In full duplex trasmettono insieme senza collisioni. In un duplex mismatch il PC in half duplex interrompe i suoi frame quando lo switch trasmette: il PC conta collisioni tardive, lo switch riceve frame troncati e conta runts ed errori CRC.](../figure/L26/F-L26-02.svg)
@@ -417,7 +417,7 @@ Il collegamento si spegne e si riaccende per un attimo, il tempo di negoziare. D
 
 > **Nel mondo reale · Il messaggio che ti avvisa, fra apparati Cisco.** Quando dall'altra parte del cavo c'è un altro apparato Cisco, i due si presentano a vicenda con il protocollo **CDP** (lo vedrai in L33), che fra le altre cose dice il duplex di ciascuno. Se non concorda, compare un messaggio come questo: `%CDP-4-DUPLEX_MISMATCH: duplex mismatch discovered on FastEthernet0/1 (not full duplex), with SW-B FastEthernet0/1 (full duplex).` Con un PC o una stampante, che non parlano CDP, nessuno ti avvisa: devi accorgertene tu, dai contatori.
 
-<a id="CG-L26-01"></a>
+<a id="cg-l26-01"></a>
 **Caso guidato · CG-L26-01** · prima e dopo la correzione
 
 Prima di correggere, l'amica dello studio azzera i contatori di `Fa0/3` e, dopo dieci minuti di lavoro, rilancia `show interfaces FastEthernet0/3`. Ecco le righe utili:
@@ -452,7 +452,7 @@ Completa.
 
 > **All'esame.** Tre regole da sapere a memoria. **Velocità** diverse fissate ai due capi → collegamento **giù**. **Duplex** diverso → collegamento **su**, ma con errori: il lato in **half** conta **late collisions**, il lato in **full** conta **runts** ed errori **CRC**. Un lato fisso e l'altro in automatico → il lato automatico sceglie **half** (a 10 e 100 Mbit/s).
 
-<a id="Q-L26-03"></a>
+<a id="q-l26-03"></a>
 **Ferma e prova · Q-L26-03** · *scelta singola*
 
 Su una porta dello switch vedi crescere le **late collisions**, mentre runts e CRC restano a zero. Che cosa ne deduci?
@@ -476,12 +476,12 @@ Su una porta dello switch vedi crescere le **late collisions**, mentre runts e C
 
 ---
 
-<a id="L26_7"></a>
+<a id="l26_7"></a>
 ## 26.7 Cavi e fibre, visti dallo switch
 
 In L09 e L10 hai guardato i cavi da vicino. Lo switch li vede da un'altra angolazione: non vede la guaina schiacciata, vede i suoi effetti.
 
-<a id="T-L26-04"></a>
+<a id="t-l26-04"></a>
 **Tabella 26.4 · T-L26-04** · dal sintomo alla causa
 
 | Che cosa vedi sullo switch | Cause probabili | Lezione |
@@ -527,7 +527,7 @@ GigabitEthernet1/0/5 is up, line protocol is up (connected)
 
 **La fibra e i livelli del segnale.** Sulle porte in fibra c'è un'informazione in più. Molti moduli SFP misurano la **potenza della luce** che trasmettono e che ricevono (si esprime in dBm) e gli switch la mostrano con `show interfaces transceiver` (il comando non esiste in Packet Tracer). Una potenza ricevuta troppo bassa rispetto ai valori della scheda tecnica del modulo indica una fibra troppo lunga per quel modulo, un connettore sporco, una curva troppo stretta o una giunta difettosa (L10): prima i CRC, poi, se peggiora, il collegamento che cade.
 
-<a id="Q-L26-04"></a>
+<a id="q-l26-04"></a>
 **Ferma e prova · Q-L26-04** · *scelta multipla (più risposte giuste)*
 
 Su una porta in full duplex, con velocità e duplex negoziati correttamente, gli errori CRC crescono. Quali cause sono plausibili? Seleziona tutte le risposte corrette.
@@ -553,10 +553,10 @@ Su una porta in full duplex, con velocità e duplex negoziati correttamente, gli
 
 ---
 
-<a id="L26_8"></a>
+<a id="l26_8"></a>
 ## 26.8 Laboratorio: stati, velocità e duplex
 
-<a id="A-L26-01"></a>
+<a id="a-l26-01"></a>
 **Attività · A-L26-01** · interfacce in Packet Tracer
 
 1. **Il file.** Apri `L25_ssh.pkt` e salvalo come `L26_interfacce.pkt`. Aggiungi un secondo switch **2960** e chiamalo `SW-PROVA` (`hostname SW-PROVA`). Collega `Fa0/1` di `SW1-UFFICIO` a `Fa0/1` di `SW-PROVA` con un cavo **incrociato** in rame (*Copper Cross-Over*): fra due switch, in Packet Tracer, è la scelta sicura (L09). Per scrivere i comandi usa la scheda **CLI** di ciascuno switch; su `SW1-UFFICIO` entra con l'utente `allievo` e le password di L25. Aspetta che gli indicatori diventino verdi.
@@ -581,7 +581,7 @@ Su una porta in full duplex, con velocità e duplex negoziati correttamente, gli
 
 </details>
 
-<a id="A-L26-02"></a>
+<a id="a-l26-02"></a>
 **Attività · A-L26-02** · variante senza istruzioni: lo Studio Moretti in laboratorio
 
 In un file nuovo, ricrea lo Studio Moretti in piccolo: un 2960 chiamato `SW-STUDIO` e tre PC sulle porte `Fa0/1`, `Fa0/2`, `Fa0/3`, con descrizioni sensate. Poi, senza guardare i passi:
@@ -599,7 +599,7 @@ In un file nuovo, ricrea lo Studio Moretti in piccolo: un 2960 chiamato `SW-STUD
 
 </details>
 
-<a id="CT-L26-01"></a>
+<a id="ct-l26-01"></a>
 **Caso tuo · CT-L26-01** · la cassa che si blocca
 
 *Caso indipendente, con nomi inventati.* Nella **Ferramenta Gatti** la cassa si blocca per qualche secondo, più volte al giorno, quando stampa gli scontrini e aggiorna il magazzino sul server. Il PC della cassa è collegato alla porta `Fa0/8` dello switch del negozio. Qualcuno, mesi fa, ha impostato a mano la scheda di rete del PC su «100 Mbit full duplex». Ecco le righe utili di `show interfaces FastEthernet0/8`, venti minuti dopo un azzeramento:
@@ -638,10 +638,10 @@ Una buona risposta individua il lato half dalle late collisions, propone di aver
 
 ---
 
-<a id="L26_9"></a>
+<a id="l26_9"></a>
 ## 26.9 Spiegalo con parole tue
 
-<a id="E-L26-01"></a>
+<a id="e-l26-01"></a>
 **Spiegalo con parole tue · E-L26-01** · *risposta aperta*
 
 L'architetta dell'ufficio 3 ti chiede: «Ma se il cavo era nuovo e il PC pure, che cosa c'era che non andava?». Rispondile in 5–7 righe, usando le parole impostazione, accordo, a turno e errori.
@@ -662,7 +662,7 @@ L'architetta dell'ufficio 3 ti chiede: «Ma se il cavo era nuovo e il PC pure, c
 
 ---
 
-<a id="L26_R2"></a>
+<a id="l26_r2"></a>
 ## Riepilogo
 
 - Nomi: `FastEthernet0/3` (`Fa0/3`), `GigabitEthernet1/0/3` (switch/modulo/porta). `description` documenta; `interface range` configura più porte; `shutdown` / `no shutdown`. Porte di switch accese di fabbrica, interfacce di router spente.
@@ -676,12 +676,12 @@ L'architetta dell'ufficio 3 ti chiede: «Ma se il cavo era nuovo e il PC pure, c
 
 ---
 
-<a id="L26_V"></a>
+<a id="l26_v"></a>
 ## 26.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L10, L11, L24 e L25. Annota la sicurezza, poi controlla nel paragrafo 26.11.
 
-<a id="V-L26-01"></a>
+<a id="v-l26-01"></a>
 ### V-L26-01 · scelta singola
 
 `show interfaces` mostra `FastEthernet0/9 is administratively down, line protocol is down (disabled)`. Qual è la causa?
@@ -691,12 +691,12 @@ Dodici domande; le ultime quattro ripassano L10, L11, L24 e L25. Annota la sicur
 - **C.** Lo switch ha spento la porta per una violazione.
 - **D.** La porta è stata spenta con `shutdown`.
 
-<a id="V-L26-02"></a>
+<a id="v-l26-02"></a>
 ### V-L26-02 · lettura di un output
 
 Un PC nuovo ha una scheda Gigabit ed è collegato con un cavo di 20 m a una porta `10/100/1000BaseTX`. In `show interfaces status` la sua porta è `connected  1  a-full  a-100`. Qual è la causa più probabile, e che cosa fai?
 
-<a id="V-L26-03"></a>
+<a id="v-l26-03"></a>
 ### V-L26-03 · abbinamento
 
 Abbina il contatore al suo significato.
@@ -708,12 +708,12 @@ Abbina il contatore al suo significato.
 | 3. CRC | c. collisioni dopo i primi 64 byte del frame |
 | 4. late collision | d. frame il cui FCS non corrisponde al contenuto |
 
-<a id="V-L26-04"></a>
+<a id="v-l26-04"></a>
 ### V-L26-04 · calcolo
 
 Dopo un azzeramento, una porta ha ricevuto 1.200.000 frame e contato 3.000 errori CRC. Qual è la proporzione di frame scartati? Ogni quanti frame ricevuti, in media, uno è rovinato?
 
-<a id="V-L26-05"></a>
+<a id="v-l26-05"></a>
 ### V-L26-05 · scelta singola
 
 Su un collegamento fra due switch, il lato A ha `speed 100`, il lato B `speed 10`, entrambi con `duplex full`. Che cosa succede?
@@ -723,17 +723,17 @@ Su un collegamento fra due switch, il lato A ha `speed 100`, il lato B `speed 10
 - **C.** Il collegamento non si accende.
 - **D.** Il collegamento sale, ma in half duplex.
 
-<a id="V-L26-06"></a>
+<a id="v-l26-06"></a>
 ### V-L26-06 · vero o falso, con motivazione
 
 «Su una porta che lavora in full duplex, il contatore `collisions` dovrebbe restare a zero.»
 
-<a id="V-L26-07"></a>
+<a id="v-l26-07"></a>
 ### V-L26-07 · scenario
 
 Una porta dello switch ha `a-half a-100` in `show interfaces status`. Il PC collegato è stato impostato a mano su 100 Mbit full duplex. Quale lato conta le late collisions, quale i runts? Qual è la correzione migliore?
 
-<a id="V-L26-08"></a>
+<a id="v-l26-08"></a>
 ### V-L26-08 · scelta multipla (più risposte giuste)
 
 Quali situazioni portano una porta in rame allo stato `notconnect`? Seleziona tutte le risposte corrette.
@@ -744,7 +744,7 @@ Quali situazioni portano una porta in rame allo stato `notconnect`? Seleziona tu
 - **D.** L'apparato collegato è senza corrente.
 - **E.** Il cavo è staccato dal PC.
 
-<a id="V-L26-09"></a>
+<a id="v-l26-09"></a>
 ### V-L26-09 · ripasso L25 · scelta singola
 
 `show ip interface brief` mostra `Vlan99  192.168.10.226  YES manual up  down`. Qual è la causa più probabile?
@@ -754,12 +754,12 @@ Quali situazioni portano una porta in rame allo stato `notconnect`? Seleziona tu
 - **C.** La SVI è in `shutdown`.
 - **D.** Manca `ip domain-name`.
 
-<a id="V-L26-10"></a>
+<a id="v-l26-10"></a>
 ### V-L26-10 · ripasso L10 · scenario
 
 Il tecnico collega due switch in fibra. Da un capo mette un modulo SFP 1000BASE-SX, dall'altro un SFP 1000BASE-LX, con una fibra multimodale. Le due porte restano `notconnect`. Perché? Come si risolve?
 
-<a id="V-L26-11"></a>
+<a id="v-l26-11"></a>
 ### V-L26-11 · ripasso L11 · scelta singola
 
 Un runt è un frame più corto del minimo di Ethernet. Quanti byte misura quel minimo, dal MAC di destinazione all'FCS?
@@ -769,7 +769,7 @@ Un runt è un frame più corto del minimo di Ethernet. Quanti byte misura quel m
 - **C.** 1500
 - **D.** 1518
 
-<a id="V-L26-12"></a>
+<a id="v-l26-12"></a>
 ### V-L26-12 · ripasso L24 · scelta singola
 
 Vuoi riportare `Fa0/3` in automatico. In quale modalità scrivi `duplex auto`?
@@ -781,10 +781,10 @@ Vuoi riportare `Fa0/3` in automatico. In quale modalità scrivi `duplex auto`?
 
 ---
 
-<a id="L26_S"></a>
+<a id="l26_s"></a>
 ## 26.11 Soluzioni ragionate
 
-<a id="S-V-L26-01"></a>
+<a id="s-v-l26-01"></a>
 ### Soluzione V-L26-01
 
 **Risposta corretta: D.**
@@ -796,22 +796,22 @@ Vuoi riportare `Fa0/3` in automatico. In quale modalità scrivi `duplex auto`?
 
 Rileggi la tabella 26.1.
 
-<a id="S-V-L26-02"></a>
+<a id="s-v-l26-02"></a>
 ### Soluzione V-L26-02
 
-La porta e il PC sanno andare a 1 Gbit/s, la distanza è ben sotto i 100 m, eppure hanno **negoziato 100**: la causa più probabile è il **cavo**, con una coppia danneggiata, un connettore montato male o un vecchio cavo con due sole coppie (L09). Si sostituisce il cavo (o si rifà il connettore) e si ricontrolla che diventi `a-1000`. Rileggi [26.7](#L26_7) e [9.6 in L09](L09_rame.md#L09_6).
+La porta e il PC sanno andare a 1 Gbit/s, la distanza è ben sotto i 100 m, eppure hanno **negoziato 100**: la causa più probabile è il **cavo**, con una coppia danneggiata, un connettore montato male o un vecchio cavo con due sole coppie (L09). Si sostituisce il cavo (o si rifà il connettore) e si ricontrolla che diventi `a-1000`. Rileggi [26.7](#l26_7) e [9.6 in L09](L09_rame.md#l09_6).
 
-<a id="S-V-L26-03"></a>
+<a id="s-v-l26-03"></a>
 ### Soluzione V-L26-03
 
 **1–b, 2–a, 3–d, 4–c.**
 
-<a id="S-V-L26-04"></a>
+<a id="s-v-l26-04"></a>
 ### Soluzione V-L26-04
 
 3.000 / 1.200.000 = 0,0025 = **0,25%**; 1.200.000 / 3.000 = **400**: in media un frame rovinato ogni **400**. Su un collegamento in rame sano dovrebbe essere zero: va cercata la causa. Rileggi ES-L26-01.
 
-<a id="S-V-L26-05"></a>
+<a id="s-v-l26-05"></a>
 ### Soluzione V-L26-05
 
 **Risposta corretta: C.**
@@ -821,17 +821,17 @@ La porta e il PC sanno andare a 1 Gbit/s, la distanza è ben sotto i 100 m, eppu
 - **C.** Corretta: `notconnect` da tutte e due le parti.
 - **D.** Il ripiego su half riguarda il duplex, quando un lato negozia e l'altro no.
 
-<a id="S-V-L26-06"></a>
+<a id="s-v-l26-06"></a>
 ### Soluzione V-L26-06
 
-**Vero.** In full duplex si trasmette e si riceve contemporaneamente, su canali separati: le collisioni non esistono. Collisioni su una porta in full sono il segno di un problema (o di un contatore rimasto da un periodo in half). Rileggi [12.5 in L12](L12_switch.md#L12_5) e la tabella 26.3.
+**Vero.** In full duplex si trasmette e si riceve contemporaneamente, su canali separati: le collisioni non esistono. Collisioni su una porta in full sono il segno di un problema (o di un contatore rimasto da un periodo in half). Rileggi [12.5 in L12](L12_switch.md#l12_5) e la tabella 26.3.
 
-<a id="S-V-L26-07"></a>
+<a id="s-v-l26-07"></a>
 ### Soluzione V-L26-07
 
 Lo **switch** è in half (`a-half`: ha negoziato senza ricevere risposta dal PC e ha scelto half), il **PC** è in full. Lo switch, lato half, conta **collisioni e late collisions**; il PC, lato full, conta **runts** ed errori **CRC**. Correzione migliore: rimettere **in automatico** la scheda del PC: lo switch è già in `auto`, e i due si accorderanno su `a-full a-100`. È la situazione di CT-L26-01, ma qui il prefisso `a-` toglie un dubbio: la porta dello switch non è fissata a mano.
 
-<a id="S-V-L26-08"></a>
+<a id="s-v-l26-08"></a>
 ### Soluzione V-L26-08
 
 **Risposte corrette: B, D, E.**
@@ -842,7 +842,7 @@ Lo **switch** è in half (`a-half`: ha negoziato senza ricevere risposta dal PC 
 - **D.** Corretta: una scheda senza corrente non manda segnale. (Un PC soltanto spento, ma con la spina inserita, a volte tiene accesa la scheda di rete, e il collegamento resta su.)
 - **E.** Corretta: niente segnale.
 
-<a id="S-V-L26-09"></a>
+<a id="s-v-l26-09"></a>
 ### Soluzione V-L26-09
 
 **Risposta corretta: A.**
@@ -852,14 +852,14 @@ Lo **switch** è in half (`a-half`: ha negoziato senza ricevere risposta dal PC 
 - **C.** In quel caso vedresti `administratively down`.
 - **D.** Il dominio serve per le chiavi di SSH, non per la SVI.
 
-Rileggi [25.5 in L25](L25_configurazione_base_ssh.md#L25_5).
+Rileggi [25.5 in L25](L25_configurazione_base_ssh.md#l25_5).
 
-<a id="S-V-L26-10"></a>
+<a id="s-v-l26-10"></a>
 ### Soluzione V-L26-10
 
-I moduli **devono combaciare**: SX e LX usano luce di lunghezza d'onda diversa e sono pensati per fibre diverse (SX multimodale, LX soprattutto monomodale). Il ricevitore di un capo non capisce il trasmettitore dell'altro, e il collegamento non si accende. Si risolve mettendo due moduli **uguali** adatti alla fibra posata: con la multimodale e distanze entro circa 550 m, due **1000BASE-SX**. Rileggi [10.6 in L10](L10_fibra_e_moduli.md#L10_6).
+I moduli **devono combaciare**: SX e LX usano luce di lunghezza d'onda diversa e sono pensati per fibre diverse (SX multimodale, LX soprattutto monomodale). Il ricevitore di un capo non capisce il trasmettitore dell'altro, e il collegamento non si accende. Si risolve mettendo due moduli **uguali** adatti alla fibra posata: con la multimodale e distanze entro circa 550 m, due **1000BASE-SX**. Rileggi [10.6 in L10](L10_fibra_e_moduli.md#l10_6).
 
-<a id="S-V-L26-11"></a>
+<a id="s-v-l26-11"></a>
 ### Soluzione V-L26-11
 
 **Risposta corretta: B.**
@@ -869,9 +869,9 @@ I moduli **devono combaciare**: SX e LX usano luce di lunghezza d'onda diversa e
 - **C.** 1500 è il massimo dei dati (MTU).
 - **D.** 1518 è il frame **massimo**: sopra, si parla di giants.
 
-Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#L11_2).
+Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#l11_2).
 
-<a id="S-V-L26-12"></a>
+<a id="s-v-l26-12"></a>
 ### Soluzione V-L26-12
 
 **Risposta corretta: C.**
@@ -881,11 +881,11 @@ Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#L11_2).
 - **C.** Corretta.
 - **D.** La modalità di linea riguarda console e accessi remoti.
 
-Rileggi [24.4 in L24](L24_ios.md#L24_4).
+Rileggi [24.4 in L24](L24_ios.md#l24_4).
 
 ---
 
-<a id="L26_K"></a>
+<a id="l26_k"></a>
 ## 26.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -903,7 +903,7 @@ Rileggi [24.4 in L24](L24_ios.md#L24_4).
 
 ---
 
-<a id="L26_F"></a>
+<a id="l26_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.3-2022, *IEEE Standard for Ethernet*: clausola 28 (autonegoziazione e rilevamento parallelo), clausola 40 (1000BASE-T, autonegoziazione obbligatoria), clausola 4 (CSMA/CD, finestra di collisione di 512 bit).

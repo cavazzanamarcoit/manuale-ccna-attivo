@@ -1,4 +1,4 @@
-<a id="L03"></a>
+<a id="l03"></a>
 # Lezione 3 · Che cos'è una rete
 
 *Parte I · Il linguaggio delle macchine*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L03_1"></a>
+<a id="l03_1"></a>
 ## 3.1 Il problema di oggi: la stampa del preventivo
 
 Lunedì mattina Marta apre l'officina, accende il computer e manda in stampa il preventivo per un cliente. La stampante, dall'altra parte della stanza, si sveglia e comincia a lavorare.
@@ -29,10 +29,10 @@ Sembra una cosa da niente. Ma pensaci un momento. Come ha fatto il computer a «
 
 Ricordi i tre problemi che Marta ti ha raccontato in L01? Il preventivo che a volte non si stampa, il gestionale lento, la videochiamata che si blocca. Prima di cercare le cause, ti serve un vocabolario per descriverli. È quello che costruiamo oggi.
 
-<a id="L03_P"></a>
+<a id="l03_p"></a>
 ### Prova a indovinare
 
-<a id="P-L03-01"></a>
+<a id="p-l03-01"></a>
 **Prova a indovinare · P-L03-01** · *previsione*
 
 Marta manda in stampa il preventivo. Il PC e la stampante sono collegati alla rete dell'ufficio, uno con il cavo e l'altra con il Wi-Fi. Che strada fa il messaggio?
@@ -42,7 +42,7 @@ Marta manda in stampa il preventivo. Il PC e la stampante sono collegati alla re
 - **C.** Passa da un apparato dell'ufficio che collega i dispositivi fra loro.
 - **D.** Non viaggia: è la stampante che legge periodicamente il disco del PC.
 
-<a id="P-L03-02"></a>
+<a id="p-l03-02"></a>
 **Prova a indovinare · P-L03-02** · *previsione*
 
 Che cos'è Internet?
@@ -54,10 +54,10 @@ Che cos'è Internet?
 
 Le risposte arriveranno nei paragrafi 3.5 e 3.6.
 
-<a id="L03_R"></a>
+<a id="l03_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L03-01"></a>
+<a id="r-l03-01"></a>
 **Controllo lampo · R-L03-01**
 
 In L02 hai letto il tuo indirizzo IP. A che cosa serve, in parole semplici?
@@ -65,11 +65,11 @@ In L02 hai letto il tuo indirizzo IP. A che cosa serve, in parole semplici?
 <details>
 <summary>Riscontro</summary>
 
-È come un **numero civico**: permette agli altri dispositivi di trovare il tuo nella rete. Se non lo ricordavi va bene: in questa lezione lo riprendiamo. Se non hai ancora fatto L02, rileggi [2.4](L02_il_tuo_laboratorio.md#L02_4).
+È come un **numero civico**: permette agli altri dispositivi di trovare il tuo nella rete. Se non lo ricordavi va bene: in questa lezione lo riprendiamo. Se non hai ancora fatto L02, rileggi [2.4](L02_il_tuo_laboratorio.md#l02_4).
 
 </details>
 
-<a id="R-L03-02"></a>
+<a id="r-l03-02"></a>
 **Controllo lampo · R-L03-02**
 
 Prima di guardare un riscontro, hai scritto la tua risposta e quanto eri sicuro?
@@ -77,13 +77,13 @@ Prima di guardare un riscontro, hai scritto la tua risposta e quanto eri sicuro?
 <details>
 <summary>Riscontro</summary>
 
-Se sì, bene. Se no, fallo da adesso: è l'abitudine più importante del libro. Le previsioni P-L03-01 e P-L03-02 valgono anche se sbagliate, purché tu le abbia **scritte**. Rileggi [1.4 in L01](L01_come_usare_il_libro.md#L01_4).
+Se sì, bene. Se no, fallo da adesso: è l'abitudine più importante del libro. Le previsioni P-L03-01 e P-L03-02 valgono anche se sbagliate, purché tu le abbia **scritte**. Rileggi [1.4 in L01](L01_come_usare_il_libro.md#l01_4).
 
 </details>
 
 ---
 
-<a id="L03_2"></a>
+<a id="l03_2"></a>
 ## 3.2 Quattro ingredienti
 
 Una **rete** è un insieme di dispositivi che si scambiano **messaggi** attraverso dei **collegamenti**, seguendo delle **regole** comuni.
@@ -97,7 +97,7 @@ Ogni parola di questa definizione conta. Prendiamole una per una.
 | **Messaggi** | Quello che si scambiano: un documento da stampare, una pagina web, una voce in una videochiamata | Il preventivo, le schermate del gestionale |
 | **Regole** (*protocolli*) | Gli accordi su come si scrive, si indirizza e si consegna un messaggio | Invisibili, ma ci sono: senza, PC e stampante non si capirebbero |
 
-<a id="F-L03-01"></a>
+<a id="f-l03-01"></a>
 **Figura 3.1**
 
 ![Schema dell'ufficio con PC, stampante, smartphone e la scatoletta del provider collegati da cavi e Wi-Fi; una busta viaggia su un cavo; un libretto rappresenta le regole comuni.](../figure/L03/F-L03-01.svg)
@@ -108,7 +108,7 @@ Una rete può essere minuscola, come due computer collegati con un cavo. Oppure 
 
 > **Sotto il cofano · Perché «protocollo»?** La parola viene dalla diplomazia: il protocollo è l'insieme di regole su chi parla per primo, come ci si saluta, come si chiude un incontro. Anche i dispositivi hanno bisogno di accordi di questo tipo: chi inizia, in che formato, che cosa fare se un messaggio si perde. Dedicheremo ai protocolli la lezione L07.
 
-<a id="Q-L03-01"></a>
+<a id="q-l03-01"></a>
 **Ferma e prova · Q-L03-01** · *scelta singola*
 
 Due PC sono collegati con un cavo funzionante, ma usano regole di comunicazione incompatibili. Si scambiano messaggi?
@@ -132,7 +132,7 @@ Due PC sono collegati con un cavo funzionante, ma usano regole di comunicazione 
 
 ---
 
-<a id="L03_3"></a>
+<a id="l03_3"></a>
 ## 3.3 Chi usa la rete e chi la fa funzionare
 
 Non tutti i dispositivi hanno lo stesso ruolo. Distinguiamo due famiglie.
@@ -142,7 +142,7 @@ Non tutti i dispositivi hanno lo stesso ruolo. Distinguiamo due famiglie.
 
 Un modo semplice per ricordarlo: un host è un **mittente** o un **destinatario**; un apparato di rete è un **postino**.
 
-<a id="L03_3_1"></a>
+<a id="l03_3_1"></a>
 ### 3.3.1 Client e server
 
 Fra gli host c'è un'altra distinzione, che riguarda il **ruolo** in una conversazione.
@@ -152,14 +152,14 @@ Fra gli host c'è un'altra distinzione, che riguarda il **ruolo** in una convers
 
 Attenzione: client e server sono **ruoli**, non tipi di apparecchio. Un normale PC che condivide una cartella con i colleghi fa da server per quella cartella; nello stesso momento, mentre Marta naviga, fa da client verso un sito. Esistono anche computer progettati apposta per fare i server, più robusti e sempre accesi, ma il principio non cambia: **server è chi risponde**.
 
-<a id="F-L03-02"></a>
+<a id="f-l03-02"></a>
 **Figura 3.2**
 
 ![Il PC di Marta chiede una pagina al sito del fornitore, quindi fa da client; nello stesso momento risponde alla collega che apre una sua cartella condivisa, quindi fa da server.](../figure/L03/F-L03-02.svg)
 
 Lo stesso PC può fare da client verso il sito del fornitore e da server per la cartella condivisa.
 
-<a id="Q-L03-02"></a>
+<a id="q-l03-02"></a>
 **Ferma e prova · Q-L03-02** · *scelta multipla (più risposte giuste)*
 
 Quali di questi sono **host**? Seleziona tutte le risposte corrette.
@@ -183,7 +183,7 @@ Quali di questi sono **host**? Seleziona tutte le risposte corrette.
 
 </details>
 
-<a id="Q-L03-03"></a>
+<a id="q-l03-03"></a>
 **Ferma e prova · Q-L03-03** · *scelta singola*
 
 Marta apre dal suo PC il gestionale del magazzino, che è installato su un altro dei tre PC dell'ufficio, quello in fondo alla stanza. In questa conversazione, chi fa da server?
@@ -207,7 +207,7 @@ Marta apre dal suo PC il gestionale del magazzino, che è installato su un altro
 
 ---
 
-<a id="L03_4"></a>
+<a id="l03_4"></a>
 ## 3.4 Che cosa viaggia: messaggi in pezzi, ciascuno con il suo indirizzo
 
 Il preventivo di Marta è un documento di qualche centinaio di kilobyte (migliaia di byte: che cosa sia un byte lo vedrai in L04). Non viaggia tutto in un blocco: viene diviso in tanti **pezzi**, e ogni pezzo viaggia per conto suo. Ognuno porta con sé, come una busta, almeno due informazioni: **chi lo manda** e **a chi è destinato**. All'arrivo i pezzi vengono rimessi insieme nell'ordine giusto.
@@ -220,14 +220,14 @@ Perché dividerlo? Per tre buone ragioni.
 
 In questo libro chiameremo questi pezzi, in modo generico, **pacchetti**. Più avanti scoprirai che a ogni livello della rete hanno un nome preciso (frame, pacchetto, segmento): lo vedremo in L07.
 
-<a id="F-L03-03"></a>
+<a id="f-l03-03"></a>
 **Figura 3.3**
 
 ![Il preventivo viene diviso in cinque pacchetti, ciascuno con mittente, destinatario e numero d'ordine; i pacchetti viaggiano mescolati a quelli di un altro PC e la stampante li rimette in ordine.](../figure/L03/F-L03-03.svg)
 
 Il preventivo viene diviso in pacchetti; ciascuno porta mittente e destinatario; all'arrivo i pacchetti vengono rimessi in ordine.
 
-<a id="Q-L03-04"></a>
+<a id="q-l03-04"></a>
 **Ferma e prova · Q-L03-04** · *scelta singola*
 
 Durante l'invio del preventivo uno dei pacchetti si rovina. Che cosa succede, di norma?
@@ -253,7 +253,7 @@ Durante l'invio del preventivo uno dei pacchetti si rovina. Che cosa succede, di
 
 ---
 
-<a id="L03_5"></a>
+<a id="l03_5"></a>
 ## 3.5 Gli apparati che fanno funzionare la rete
 
 Ora possiamo rispondere a **P-L03-01**: la risposta è la **C**. Il messaggio passa da un apparato dell'ufficio che collega i dispositivi fra loro. Nel caso di Marta è la scatoletta del provider: dentro ha più apparati in uno, come vedremo fra poco. Il PC è collegato con il cavo, la stampante con il Wi-Fi: i due non sono collegati direttamente (**A**), quindi serve qualcuno che faccia da tramite. Non occorre uscire su Internet (**B**), perché PC e stampante sono nella stessa rete. E la stampante non va a «leggere» il PC (**D**): è il PC a spedirle il documento, come una lettera.
@@ -268,14 +268,14 @@ Conosciamo i tre apparati principali. Per ora basta il loro **compito**; come lo
 
 E la scatoletta del provider? A casa e nei piccoli uffici è quasi sempre un **apparecchio tutto in uno**: contiene un piccolo switch (le porte per i cavi sul retro), un access point (il Wi-Fi), un router (il collegamento fra la rete di casa e la rete del provider) e un **modem**, che adatta i segnali alla linea telefonica o alla fibra (con la fibra, a volte, questa parte è una scatola a parte). Nel linguaggio comune la si chiama «router» o «modem», ma ora sai che fa quattro mestieri. Nelle aziende questi mestieri sono quasi sempre affidati ad apparecchi separati: lo vedrai in L08.
 
-<a id="F-L03-04"></a>
+<a id="f-l03-04"></a>
 **Figura 3.4**
 
 ![Un modem-router domestico visto in trasparenza: contiene uno switch per i cavi, un access point per il Wi-Fi, un router che collega la rete di casa a quella del provider e un modem per la linea.](../figure/L03/F-L03-04.svg)
 
 Il «router di casa» è in realtà quattro apparati in uno: switch, access point, router e modem.
 
-<a id="Q-L03-05"></a>
+<a id="q-l03-05"></a>
 **Ferma e prova · Q-L03-05** · *scelta singola*
 
 Quale apparato serve per collegare la rete dell'ufficio alla rete del provider, cioè **due reti diverse**?
@@ -299,7 +299,7 @@ Quale apparato serve per collegare la rete dell'ufficio alla rete del provider, 
 
 ---
 
-<a id="L03_6"></a>
+<a id="l03_6"></a>
 ## 3.6 LAN, WAN e Internet
 
 Le reti si distinguono anche per **dimensione** e per **chi le possiede**.
@@ -308,14 +308,14 @@ Le reti si distinguono anche per **dimensione** e per **chi le possiede**.
 - **WAN** (*Wide Area Network*, rete geografica): collega **luoghi lontani**, per esempio due sedi di un'azienda in città diverse. Quasi sempre usa linee di un **operatore** (il provider), che l'azienda affitta: stendere un cavo proprio da una città all'altra costa troppo per quasi tutte le aziende.
 - **Internet**: è la risposta a **P-L03-02**, cioè la **B**. È una **rete di reti**: milioni di reti di proprietari diversi, case, aziende, università, operatori, collegate fra loro e d'accordo sulle stesse regole. Non è un computer centrale (**A**): nessuno la possiede tutta. Non è il Wi-Fi (**C**): il Wi-Fi è solo il modo in cui il tuo telefono entra nella rete di casa, che a sua volta è collegata a Internet. E non è il browser (**D**): il browser è un programma che usa Internet, come un telefono usa la rete telefonica.
 
-<a id="F-L03-05"></a>
+<a id="f-l03-05"></a>
 **Figura 3.5**
 
 ![La rete locale dell'officina è collegata alla seconda sede con una linea geografica e a Internet, rappresentata come tante reti diverse collegate. Tre messaggi raggiungono rispettivamente la stampante, la seconda sede e il sito del fornitore.](../figure/L03/F-L03-05.svg)
 
 Tre viaggi di diversa lunghezza: dal PC alla stampante (LAN), a un'eventuale seconda sede (WAN), al sito del fornitore (Internet).
 
-<a id="ES-L03-01"></a>
+<a id="es-l03-01"></a>
 **Esempio svolto · ES-L03-01** · dove viaggia ogni messaggio
 
 Prendiamo quattro attività dell'officina e chiediamoci fin dove arriva il messaggio. È un ragionamento che un tecnico fa d'istinto: ti dice **dove cercare** quando qualcosa non va.
@@ -331,7 +331,7 @@ Prendiamo quattro attività dell'officina e chiediamoci fin dove arriva il messa
 
 > **Nel mondo reale.** Molte aziende piccole non hanno una vera WAN privata: collegano le sedi **attraverso Internet**, proteggendo i messaggi con una specie di tunnel cifrato, una VPN. Per gli utenti l'effetto è simile. Le VPN le vedrai in L59.
 
-<a id="CG-L03-01"></a>
+<a id="cg-l03-01"></a>
 **Caso guidato · CG-L03-01** · il gestionale si sposta
 
 Marta valuta di spostare il gestionale dal PC in fondo all'ufficio a un servizio «in cloud», cioè su un server di un'azienda esterna, raggiungibile via Internet. Completa il ragionamento.
@@ -353,7 +353,7 @@ Questo è un ragionamento che userai spesso: quando qualcosa smette di funzionar
 
 </details>
 
-<a id="CT-L03-01"></a>
+<a id="ct-l03-01"></a>
 **Caso tuo · CT-L03-01** · la biblioteca comunale
 
 Nella biblioteca comunale ci sono: dieci PC per il pubblico, una stampante, un computer con il catalogo dei libri, il Wi-Fi per i visitatori. Il catalogo è consultabile anche dalle altre biblioteche della provincia, collegate con una linea dedicata. I PC del pubblico servono soprattutto per navigare.
@@ -373,7 +373,7 @@ Se hai scritto «Wi-Fi» al posto di «LAN» in (c), correggi così: il Wi-Fi è
 
 ---
 
-<a id="L03_7"></a>
+<a id="l03_7"></a>
 ## 3.7 Vicino o lontano: il primo passo di ogni diagnosi
 
 Torniamo ai problemi di Marta. Con il vocabolario di oggi puoi già metterli in ordine.
@@ -388,7 +388,7 @@ Non abbiamo ancora risolto nulla, ma abbiamo già capito una cosa importante: i 
 
 > **Errore tipico · Confondere «il Wi-Fi» con «Internet».** «Non va Internet» e «non va il Wi-Fi» sono problemi diversi. Se il telefono è collegato al Wi-Fi ma i siti non si aprono, il collegamento senza fili c'è: il problema è probabilmente più avanti, nel modem-router o verso Internet. Se invece il telefono non si collega proprio al Wi-Fi, il problema è nella LAN. In L02 hai già visto lo strumento per distinguere i due casi: un ping al gateway e uno verso un sito.
 
-<a id="A-L03-01"></a>
+<a id="a-l03-01"></a>
 **Attività · A-L03-01** · l'inventario della tua rete
 
 1. Fai il giro della casa (o dell'ufficio, se hai il permesso) e scrivi sul quaderno **tutti** i dispositivi collegati alla rete: non dimenticare TV, console, stampanti, assistenti vocali, telecamere, lampadine «smart».
@@ -407,10 +407,10 @@ Se vuoi controllare, molti modem-router hanno un'app o una pagina con l'elenco d
 
 ---
 
-<a id="L03_8"></a>
+<a id="l03_8"></a>
 ## 3.8 Spiegalo con parole tue
 
-<a id="E-L03-01"></a>
+<a id="e-l03-01"></a>
 **Spiegalo con parole tue · E-L03-01** · *risposta aperta*
 
 Il cugino di Marta insiste: «Il problema è il router, punto». Spiegagli in 4–6 righe, senza tecnicismi, perché i tre problemi dell'officina potrebbero avere cause diverse. Usa almeno tre di queste parole: LAN, Internet, host, server, router.
@@ -430,7 +430,7 @@ Il cugino di Marta insiste: «Il problema è il router, punto». Spiegagli in 4�
 
 ---
 
-<a id="L03_R2"></a>
+<a id="l03_r2"></a>
 ## Riepilogo
 
 - Una **rete** ha quattro ingredienti: **dispositivi**, **collegamenti**, **messaggi**, **regole** (protocolli).
@@ -444,12 +444,12 @@ Il cugino di Marta insiste: «Il problema è il router, punto». Spiegagli in 4�
 
 ---
 
-<a id="L03_V"></a>
+<a id="l03_v"></a>
 ## 3.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L01 e L02. Rispondi a tutte, annota la sicurezza, poi controlla nel paragrafo 3.10.
 
-<a id="V-L03-01"></a>
+<a id="v-l03-01"></a>
 ### V-L03-01 · scelta singola
 
 Quale di questi elenchi contiene i quattro ingredienti di una rete?
@@ -459,12 +459,12 @@ Quale di questi elenchi contiene i quattro ingredienti di una rete?
 - **C.** LAN, WAN, Internet, VPN.
 - **D.** Dispositivi, collegamenti, messaggi, regole.
 
-<a id="V-L03-02"></a>
+<a id="v-l03-02"></a>
 ### V-L03-02 · vero o falso, con motivazione
 
 «Un server è sempre un computer speciale, diverso dai PC che usiamo tutti i giorni.»
 
-<a id="V-L03-03"></a>
+<a id="v-l03-03"></a>
 ### V-L03-03 · abbinamento
 
 Abbina ogni apparato al suo compito.
@@ -476,12 +476,12 @@ Abbina ogni apparato al suo compito.
 | 3. Router | c. Collega con il cavo i dispositivi di una rete locale |
 | 4. Modem | d. Porta i dispositivi senza fili nella rete locale |
 
-<a id="V-L03-04"></a>
+<a id="v-l03-04"></a>
 ### V-L03-04 · scenario
 
 Un dentista ha due studi in due paesi vicini. In ogni studio ci sono tre PC e una stampante. Le cartelle dei pazienti stanno su un computer nel primo studio e vengono consultate anche dal secondo, attraverso una linea dedicata dell'operatore. Indica: (a) quante LAN ci sono; (b) che tipo di rete collega i due studi; (c) chi fa da server quando la segretaria del secondo studio apre una cartella.
 
-<a id="V-L03-05"></a>
+<a id="v-l03-05"></a>
 ### V-L03-05 · scelta singola
 
 Perché i messaggi vengono divisi in pacchetti? Scegli la ragione **sbagliata**.
@@ -491,17 +491,17 @@ Perché i messaggi vengono divisi in pacchetti? Scegli la ragione **sbagliata**.
 - **C.** Perché un messaggio intero non potrebbe contenere l'indirizzo del destinatario.
 - **D.** Perché su una rete grande i pezzi possono seguire strade diverse.
 
-<a id="V-L03-06"></a>
+<a id="v-l03-06"></a>
 ### V-L03-06 · trova l'errore
 
 Un collega scrive nella documentazione dell'ufficio: «Rete aziendale: la nostra WAN è composta dai 12 PC dell'ufficio, dalla stampante e dal Wi-Fi, tutti al primo piano». Dov'è l'errore?
 
-<a id="V-L03-07"></a>
+<a id="v-l03-07"></a>
 ### V-L03-07 · scenario
 
 A casa il telefono risulta collegato al Wi-Fi, con il simbolo pieno, ma nessun sito si apre. Il PC fisso, collegato con il cavo allo stesso modem-router, ha lo stesso problema. In quale tratto della strada cerchi per primo il guasto, e perché?
 
-<a id="V-L03-08"></a>
+<a id="v-l03-08"></a>
 ### V-L03-08 · ripasso L02 · scelta singola
 
 Che cosa dimostra un ping a `127.0.0.1` che risponde?
@@ -511,7 +511,7 @@ Che cosa dimostra un ping a `127.0.0.1` che risponde?
 - **C.** Che il software di rete del computer funziona.
 - **D.** Che il Wi-Fi è acceso.
 
-<a id="V-L03-09"></a>
+<a id="v-l03-09"></a>
 ### V-L03-09 · ripasso L02 · scelta singola
 
 Dove fai le prove che **modificano** la configurazione di una rete?
@@ -521,17 +521,17 @@ Dove fai le prove che **modificano** la configurazione di una rete?
 - **C.** Sulla rete dell'ufficio, se il capo è d'accordo.
 - **D.** Da nessuna parte: in questo libro non si configura niente.
 
-<a id="V-L03-10"></a>
+<a id="v-l03-10"></a>
 ### V-L03-10 · ripasso L01 · risposta aperta
 
 Hai finito questa lezione oggi. Secondo il sistema delle scatole di L01, quando rivedrai per la prima volta le sue carte da ripasso? E che cosa fai se una carta ti mette in difficoltà dopo una settimana?
 
 ---
 
-<a id="L03_S"></a>
+<a id="l03_s"></a>
 ## 3.10 Soluzioni ragionate
 
-<a id="S-V-L03-01"></a>
+<a id="s-v-l03-01"></a>
 ### Soluzione V-L03-01
 
 **Risposta corretta: D.**
@@ -541,24 +541,24 @@ Hai finito questa lezione oggi. Secondo il sistema delle scatole di L01, quando 
 - **C.** Sono tipi di rete, non ingredienti.
 - **D.** Corretta.
 
-<a id="S-V-L03-02"></a>
+<a id="s-v-l03-02"></a>
 ### Soluzione V-L03-02
 
-**Falso.** Server è un **ruolo**: è server chi risponde alle richieste. Un normale PC che condivide una cartella fa da server. Esistono computer costruiti apposta per fare i server, più robusti e sempre accesi, ma non è questo a renderli server. Rileggi [3.3.1](#L03_3_1).
+**Falso.** Server è un **ruolo**: è server chi risponde alle richieste. Un normale PC che condivide una cartella fa da server. Esistono computer costruiti apposta per fare i server, più robusti e sempre accesi, ma non è questo a renderli server. Rileggi [3.3.1](#l03_3_1).
 
-<a id="S-V-L03-03"></a>
+<a id="s-v-l03-03"></a>
 ### Soluzione V-L03-03
 
 **1–c, 2–d, 3–a, 4–b.** Se hai scambiato switch e router, ricorda: lo switch lavora **dentro** una rete locale, il router **fra** reti diverse.
 
-<a id="S-V-L03-04"></a>
+<a id="s-v-l03-04"></a>
 ### Soluzione V-L03-04
 
 - **(a)** **Due** LAN, una per studio.
 - **(b)** Una **WAN**: collega due luoghi lontani usando la linea di un operatore.
 - **(c)** Il **computer delle cartelle** nel primo studio: risponde alla richiesta. Il PC della segretaria è il client.
 
-<a id="S-V-L03-05"></a>
+<a id="s-v-l03-05"></a>
 ### Soluzione V-L03-05
 
 **Risposta corretta: C.** È la ragione sbagliata.
@@ -568,17 +568,17 @@ Hai finito questa lezione oggi. Secondo il sistema delle scatole di L01, quando 
 - **C.** Corretta, perché è la ragione falsa: non c'è niente che impedisca di indirizzare un messaggio intero. Ogni pacchetto porta l'indirizzo proprio perché viaggia da solo.
 - **D.** Ragione vera: su reti grandi i pezzi possono seguire strade diverse.
 
-<a id="S-V-L03-06"></a>
+<a id="s-v-l03-06"></a>
 ### Soluzione V-L03-06
 
 Quella descritta è una **LAN**, non una WAN: dispositivi tutti nello stesso luogo, al primo piano, in una rete dell'azienda. Una WAN collega luoghi **lontani**. Un secondo errore, più piccolo: il Wi-Fi non è un dispositivo della rete, è un modo di collegarsi; il dispositivo è l'access point.
 
-<a id="S-V-L03-07"></a>
+<a id="s-v-l03-07"></a>
 ### Soluzione V-L03-07
 
 Cerca **dal modem-router in poi**: nel modem-router stesso o nella linea del provider. Il motivo: due dispositivi diversi, uno con il Wi-Fi e uno con il cavo, hanno lo stesso problema. Il tratto che hanno **in comune** è il modem-router e quello che c'è dopo. Il telefono, poi, è collegato al Wi-Fi: il collegamento senza fili c'è. Un ping al gateway (L02) ti aiuterebbe a capire se il guasto è nel modem-router o più avanti.
 
-<a id="S-V-L03-08"></a>
+<a id="s-v-l03-08"></a>
 ### Soluzione V-L03-08
 
 **Risposta corretta: C.**
@@ -588,9 +588,9 @@ Cerca **dal modem-router in poi**: nel modem-router stesso o nella linea del pro
 - **C.** Corretta.
 - **D.** Funziona anche con il Wi-Fi spento.
 
-Se ti sei bloccato, rileggi [2.5 in L02](L02_il_tuo_laboratorio.md#L02_5).
+Se ti sei bloccato, rileggi [2.5 in L02](L02_il_tuo_laboratorio.md#l02_5).
 
-<a id="S-V-L03-09"></a>
+<a id="s-v-l03-09"></a>
 ### Soluzione V-L03-09
 
 **Risposta corretta: A.**
@@ -600,14 +600,14 @@ Se ti sei bloccato, rileggi [2.5 in L02](L02_il_tuo_laboratorio.md#L02_5).
 - **C.** Anche con un permesso, le prime prove si fanno nel simulatore: sulla rete vera si applica ciò che hai già provato.
 - **D.** Configurerai moltissimo, ma nel simulatore.
 
-<a id="S-V-L03-10"></a>
+<a id="s-v-l03-10"></a>
 ### Soluzione V-L03-10
 
-Le carte nuove partono dalla scatola «**domani**»: le rivedi per la prima volta domani. Se una carta ti mette in difficoltà, anche dopo una settimana, **torna alla prima scatola** e ricomincia il giro. Non è una punizione: è il sistema che ti fa rivedere più spesso proprio ciò che ti serve. Rileggi [1.6 in L01](L01_come_usare_il_libro.md#L01_6).
+Le carte nuove partono dalla scatola «**domani**»: le rivedi per la prima volta domani. Se una carta ti mette in difficoltà, anche dopo una settimana, **torna alla prima scatola** e ricomincia il giro. Non è una punizione: è il sistema che ti fa rivedere più spesso proprio ciò che ti serve. Rileggi [1.6 in L01](L01_come_usare_il_libro.md#l01_6).
 
 ---
 
-<a id="L03_K"></a>
+<a id="l03_k"></a>
 ## 3.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -623,7 +623,7 @@ Le carte nuove partono dalla scatola «**domani**»: le rivedi per la prima volt
 
 ---
 
-<a id="L03_F"></a>
+<a id="l03_f"></a>
 ## Fonti della lezione
 
 - R. Braden (a cura di), *Requirements for Internet Hosts — Communication Layers*, RFC 1122, 1989: definizione di host e distinzione dagli apparati che inoltrano (*gateway*, oggi router).

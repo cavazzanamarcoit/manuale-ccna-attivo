@@ -1,4 +1,4 @@
-<a id="L14"></a>
+<a id="l14"></a>
 # Lezione 14 · Pubblici, privati e speciali
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L14_1"></a>
+<a id="l14_1"></a>
 ## 14.1 Il caso di oggi: il 169.254 misterioso
 
 Lo **Studio Ferri**, un piccolo studio di commercialisti, chiama per un guasto. Il lunedì mattina il PC della segretaria non va né su Internet né sul server dei documenti. Gli altri PC funzionano.
@@ -35,10 +35,10 @@ La segretaria, guidata al telefono, scrive `ipconfig` e legge:
 
 Windows, per questi indirizzi, usa un'etichetta un po' diversa dal solito, che parla di configurazione automatica (la forma esatta cambia fra le versioni): è già un indizio. La rete dello studio è `192.168.1.0/24`. Quell'indirizzo, `169.254.37.112`, non è mai stato configurato da nessuno. Da dove viene? E che cosa dice del guasto?
 
-<a id="L14_P"></a>
+<a id="l14_p"></a>
 ### Prova a indovinare
 
-<a id="P-L14-01"></a>
+<a id="p-l14-01"></a>
 **Prova a indovinare · P-L14-01** · *previsione*
 
 Da dove viene, secondo te, l'indirizzo `169.254.37.112`?
@@ -48,7 +48,7 @@ Da dove viene, secondo te, l'indirizzo `169.254.37.112`?
 - **C.** Dal provider, che ha assegnato un indirizzo pubblico al PC.
 - **D.** Da un secondo router nascosto nella rete.
 
-<a id="P-L14-02"></a>
+<a id="p-l14-02"></a>
 **Prova a indovinare · P-L14-02** · *previsione*
 
 Quasi tutte le case e gli uffici d'Italia usano indirizzi che cominciano per `192.168.`. Come è possibile che non si «scontrino» su Internet?
@@ -60,10 +60,10 @@ Quasi tutte le case e gli uffici d'Italia usano indirizzi che cominciano per `19
 
 Le risposte arriveranno nei paragrafi 14.3 e 14.4.
 
-<a id="L14_R"></a>
+<a id="l14_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L14-01"></a>
+<a id="r-l14-01"></a>
 **Controllo lampo · R-L14-01**
 
 Qual è l'indirizzo di rete di `172.20.8.1/16`?
@@ -71,11 +71,11 @@ Qual è l'indirizzo di rete di `172.20.8.1/16`?
 <details>
 <summary>Riscontro</summary>
 
-**`172.20.0.0`**: con `/16` si tengono i primi due ottetti e si azzerano gli altri. Rileggi [13.4 in L13](L13_ipv4.md#L13_4).
+**`172.20.0.0`**: con `/16` si tengono i primi due ottetti e si azzerano gli altri. Rileggi [13.4 in L13](L13_ipv4.md#l13_4).
 
 </details>
 
-<a id="R-L14-02"></a>
+<a id="r-l14-02"></a>
 **Controllo lampo · R-L14-02**
 
 Un PC senza gateway che cosa riesce a raggiungere?
@@ -83,13 +83,13 @@ Un PC senza gateway che cosa riesce a raggiungere?
 <details>
 <summary>Riscontro</summary>
 
-Solo i dispositivi della **sua rete**. Per uscire serve il gateway. Rileggi [13.5 in L13](L13_ipv4.md#L13_5).
+Solo i dispositivi della **sua rete**. Per uscire serve il gateway. Rileggi [13.5 in L13](L13_ipv4.md#l13_5).
 
 </details>
 
 ---
 
-<a id="L14_2"></a>
+<a id="l14_2"></a>
 ## 14.2 Quattro miliardi non bastano
 
 Con 32 bit si scrivono 2³² = **4.294.967.296** indirizzi: poco più di quattro miliardi. Negli anni '80 sembravano infiniti. Oggi ci sono più persone che indirizzi, e ogni persona ha telefono, computer, televisore, orologio…
@@ -102,14 +102,14 @@ Per tirare avanti si sono usati tre rimedi, che vedrai uno per uno:
 2. una distribuzione più **attenta**, senza le vecchie classi (paragrafo 14.6);
 3. il rimedio definitivo: **IPv6**, con indirizzi da 128 bit (L18).
 
-<a id="L14_3"></a>
+<a id="l14_3"></a>
 ## 14.3 Pubblici e privati
 
 Un indirizzo **pubblico** è unico in tutto il mondo e circola su Internet: quello di un server web, quello che il provider dà alla scatoletta dell'officina sul lato della linea.
 
 Un indirizzo **privato** si può usare solo **dentro** una rete locale. Tre blocchi sono riservati a questo uso dalla RFC 1918, e **su Internet non valgono**: i provider non devono né accettarli né inoltrarli:
 
-<a id="T-L14-01"></a>
+<a id="t-l14-01"></a>
 **Tabella 14.1 · T-L14-01** · gli indirizzi privati (RFC 1918)
 
 | Blocco | Da… a… | Dove lo trovi |
@@ -122,14 +122,14 @@ Il blocco centrale è il più insidioso: con `/12` la parte di rete è di 12 bit
 
 Ecco la risposta a **P-L14-02**: è la **B**. Gli indirizzi privati valgono solo dentro la rete locale: milioni di case usano `192.168.1.x` senza disturbarsi, perché ciascuna li usa soltanto al proprio interno. All'uscita, la scatoletta **sostituisce** l'indirizzo privato con il proprio indirizzo pubblico: è il **NAT** (*Network Address Translation*), che vedrai in L45. Nessun provider controlla i `192.168` dei clienti (**A**), non ci sono conflitti da risolvere (**C**) e non c'entra la geografia (**D**).
 
-<a id="F-L14-01"></a>
+<a id="f-l14-01"></a>
 **Figura 14.1**
 
 ![Due case usano entrambe l'indirizzo privato 192.168.1.10. Passando dal modem-router, ciascun pacchetto riceve l'indirizzo pubblico di quella casa, diverso dall'altra; su Internet circolano solo indirizzi pubblici.](../figure/L14/F-L14-01.svg)
 
 Due reti di casa con gli stessi indirizzi privati escono su Internet con due indirizzi pubblici diversi: all'uscita il NAT sostituisce l'indirizzo.
 
-<a id="Q-L14-01"></a>
+<a id="q-l14-01"></a>
 **Ferma e prova · Q-L14-01** · *scelta multipla (più risposte giuste)*
 
 Quali indirizzi sono **privati**? Seleziona tutte le risposte corrette.
@@ -155,12 +155,12 @@ Quali indirizzi sono **privati**? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L14_4"></a>
+<a id="l14_4"></a>
 ## 14.4 Gli indirizzi speciali
 
 Oltre ai privati, alcuni blocchi hanno un significato fisso. Riconoscerli è metà della diagnosi.
 
-<a id="T-L14-02"></a>
+<a id="t-l14-02"></a>
 **Tabella 14.2 · T-L14-02** · gli indirizzi speciali da riconoscere
 
 | Blocco | Nome | Che cosa significa |
@@ -177,7 +177,7 @@ Ecco la risposta a **P-L14-01**: è la **B**. Un indirizzo `169.254.x.x` vuol di
 
 > **All'esame e nella vita · 169.254 = «il DHCP non ha risposto».** È uno dei sintomi più facili da riconoscere. Le cause tipiche: cavo o connettore che fa contatto male, porta dello switch in una VLAN sbagliata, dove nessun DHCP risponde (L27), server DHCP spento o senza indirizzi liberi. Se invece il cavo è **del tutto** scollegato o la porta dello switch è spenta, `ipconfig` non mostra un `169.254`: scrive «Supporto disconnesso», senza nessun indirizzo. Il passo successivo è controllare il collegamento fisico, poi il server DHCP.
 
-<a id="Q-L14-02"></a>
+<a id="q-l14-02"></a>
 **Ferma e prova · Q-L14-02** · *abbinamento*
 
 Abbina ogni indirizzo trovato su un PC al suo significato.
@@ -200,10 +200,10 @@ Abbina ogni indirizzo trovato su un PC al suo significato.
 
 ---
 
-<a id="L14_5"></a>
+<a id="l14_5"></a>
 ## 14.5 Torniamo allo Studio Ferri
 
-<a id="ES-L14-01"></a>
+<a id="es-l14-01"></a>
 **Esempio svolto · ES-L14-01** · leggere l'indirizzo come un sintomo
 
 1. **L'indirizzo** `169.254.37.112` è un **APIPA**: il PC non ha avuto risposta dal DHCP.
@@ -215,7 +215,7 @@ Abbina ogni indirizzo trovato su un PC al suo significato.
 
 **Il ragionamento in breve:** `169.254` non è il guasto, è il **sintomo**: dice «il DHCP non ha risposto a questo PC». Se gli altri PC funzionano, cerca vicino al PC; se nessuno funziona, cerca il server DHCP.
 
-<a id="CG-L14-01"></a>
+<a id="cg-l14-01"></a>
 **Caso guidato · CG-L14-01** · tutti a 169.254
 
 Il martedì, **tutti** i PC dello Studio Ferri hanno indirizzi `169.254.x.x`. Completa il ragionamento.
@@ -237,12 +237,12 @@ Il martedì, **tutti** i PC dello Studio Ferri hanno indirizzi `169.254.x.x`. Co
 
 ---
 
-<a id="L14_6"></a>
+<a id="l14_6"></a>
 ## 14.6 Le vecchie classi, e perché non si usano più
 
 Nei primi anni di Internet la maschera non si scriveva: la si **deduceva** dal primo ottetto dell'indirizzo. Gli indirizzi erano divisi in **classi**.
 
-<a id="T-L14-03"></a>
+<a id="t-l14-03"></a>
 **Tabella 14.3 · T-L14-03** · le classi storiche
 
 | Classe | Primo ottetto | Primi bit | Maschera implicita | Uso |
@@ -263,7 +263,7 @@ Perché impararle, allora? Perché il vocabolario è rimasto: si sente dire «un
 
 > **Errore tipico · «10.1.1.0/24 è una classe A, quindi la maschera è 255.0.0.0».** No. Oggi la maschera è quella **scritta**: `10.1.1.0/24` ha maschera 255.255.255.0. La classe dice solo da quale vecchia famiglia viene il primo ottetto.
 
-<a id="Q-L14-03"></a>
+<a id="q-l14-03"></a>
 **Ferma e prova · Q-L14-03** · *scelta singola*
 
 Di quale classe storica è l'indirizzo `172.16.5.9`?
@@ -287,10 +287,10 @@ Di quale classe storica è l'indirizzo `172.16.5.9`?
 
 ---
 
-<a id="L14_7"></a>
+<a id="l14_7"></a>
 ## 14.7 Il tuo indirizzo, dentro e fuori
 
-<a id="A-L14-01"></a>
+<a id="a-l14-01"></a>
 **Attività · A-L14-01** · privato e pubblico
 
 1. Con il comando di L13 (A-L13-01) leggi l'indirizzo del tuo computer. È privato? Di quale blocco?
@@ -312,7 +312,7 @@ Se l'indirizzo pubblico che leggi è diverso da quello che il modem-router mostr
 
 </details>
 
-<a id="CT-L14-01"></a>
+<a id="ct-l14-01"></a>
 **Caso tuo · CT-L14-01** · tre telefonate
 
 Tre clienti ti chiamano. Per ciascuno, dì che cosa significa l'indirizzo e quale controllo faresti per primo.
@@ -332,10 +332,10 @@ Tre clienti ti chiamano. Per ciascuno, dì che cosa significa l'indirizzo e qual
 
 ---
 
-<a id="L14_8"></a>
+<a id="l14_8"></a>
 ## 14.8 Spiegalo con parole tue
 
-<a id="E-L14-01"></a>
+<a id="e-l14-01"></a>
 **Spiegalo con parole tue · E-L14-01** · *risposta aperta*
 
 Spiega alla titolare dello Studio Ferri, in 4–6 righe, che cosa significava l'indirizzo `169.254` e perché è stato utile trovarlo.
@@ -355,7 +355,7 @@ Spiega alla titolare dello Studio Ferri, in 4–6 righe, che cosa significava l'
 
 ---
 
-<a id="L14_R2"></a>
+<a id="l14_r2"></a>
 ## Riepilogo
 
 - IPv4 ha 2³² ≈ **4,3 miliardi** di indirizzi: **esauriti**. Rimedi: privati + NAT, CIDR, IPv6.
@@ -365,12 +365,12 @@ Spiega alla titolare dello Studio Ferri, in 4–6 righe, che cosa significava l'
 
 ---
 
-<a id="L14_V"></a>
+<a id="l14_v"></a>
 ## 14.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L06, L11 e L13. Annota la sicurezza, poi controlla nel paragrafo 14.10.
 
-<a id="V-L14-01"></a>
+<a id="v-l14-01"></a>
 ### V-L14-01 · scelta singola
 
 Quale di questi indirizzi è **pubblico**?
@@ -380,12 +380,12 @@ Quale di questi indirizzi è **pubblico**?
 - **C.** `172.32.0.1`
 - **D.** `192.168.0.1`
 
-<a id="V-L14-02"></a>
+<a id="v-l14-02"></a>
 ### V-L14-02 · scenario
 
 Un utente scrive: «`ping 127.0.0.1` funziona, quindi la mia connessione a Internet è a posto». Ha ragione?
 
-<a id="V-L14-03"></a>
+<a id="v-l14-03"></a>
 ### V-L14-03 · scelta singola
 
 Tutti i PC di un ufficio, dopo un temporale, hanno indirizzi `169.254.x.x`. Qual è il controllo più sensato da fare per primo?
@@ -395,7 +395,7 @@ Tutti i PC di un ufficio, dopo un temporale, hanno indirizzi `169.254.x.x`. Qual
 - **C.** Cambiare a mano la maschera di ogni PC.
 - **D.** Chiamare il provider per farsi dare indirizzi pubblici.
 
-<a id="V-L14-04"></a>
+<a id="v-l14-04"></a>
 ### V-L14-04 · abbinamento
 
 Abbina il primo ottetto alla classe storica.
@@ -407,27 +407,27 @@ Abbina il primo ottetto alla classe storica.
 | 3. 200 | c. A |
 | 4. 230 | d. B |
 
-<a id="V-L14-05"></a>
+<a id="v-l14-05"></a>
 ### V-L14-05 · trova l'errore
 
 In un documento tecnico leggi: «Il server ha indirizzo `10.1.1.20/24`. Essendo di classe A, la sua maschera è 255.0.0.0». Correggi.
 
-<a id="V-L14-06"></a>
+<a id="v-l14-06"></a>
 ### V-L14-06 · vero o falso, con motivazione
 
 «Due case diverse possono usare entrambe la rete `192.168.1.0/24` senza alcun problema.»
 
-<a id="V-L14-07"></a>
+<a id="v-l14-07"></a>
 ### V-L14-07 · risposta aperta
 
 Perché il libro usa indirizzi come `203.0.113.80` per i «server su Internet», invece di indirizzi veri?
 
-<a id="V-L14-08"></a>
+<a id="v-l14-08"></a>
 ### V-L14-08 · ripasso L13 · calcolo
 
 Un PC ha `169.254.37.112/16`. Il server dello studio è `192.168.1.5`. Secondo il PC, il server è locale o remoto? Che cosa succede, visto che il gateway manca?
 
-<a id="V-L14-09"></a>
+<a id="v-l14-09"></a>
 ### V-L14-09 · ripasso L11 · scelta singola
 
 Il broadcast IP `255.255.255.255` viaggia, sulla rete locale, dentro un frame con quale MAC di destinazione?
@@ -437,17 +437,17 @@ Il broadcast IP `255.255.255.255` viaggia, sulla rete locale, dentro un frame co
 - **C.** `01:00:5e:00:00:01`
 - **D.** Il MAC del server DHCP
 
-<a id="V-L14-10"></a>
+<a id="v-l14-10"></a>
 ### V-L14-10 · ripasso L06 · calcolo
 
 Gli indirizzi IPv4 sono 2³². Quanti sono, all'incirca, in miliardi? E se fossero 2³³, quanti sarebbero?
 
 ---
 
-<a id="L14_S"></a>
+<a id="l14_s"></a>
 ## 14.10 Soluzioni ragionate
 
-<a id="S-V-L14-01"></a>
+<a id="s-v-l14-01"></a>
 ### Soluzione V-L14-01
 
 **Risposta corretta: C.**
@@ -457,12 +457,12 @@ Gli indirizzi IPv4 sono 2³². Quanti sono, all'incirca, in miliardi? E se fosse
 - **C.** Corretta: 32 è appena fuori dal blocco.
 - **D.** Privato, il più comune.
 
-<a id="S-V-L14-02"></a>
+<a id="s-v-l14-02"></a>
 ### Soluzione V-L14-02
 
 **No.** `127.0.0.1` è il **loopback**: il pacchetto non esce nemmeno dalla scheda di rete. Il ping dimostra solo che il software di rete del computer funziona. Per Internet servono scheda, collegamento, indirizzo, gateway e tutto il resto.
 
-<a id="S-V-L14-03"></a>
+<a id="s-v-l14-03"></a>
 ### Soluzione V-L14-03
 
 **Risposta corretta: B.**
@@ -472,32 +472,32 @@ Gli indirizzi IPv4 sono 2³². Quanti sono, all'incirca, in miliardi? E se fosse
 - **C.** La maschera di APIPA non è la causa, è un effetto.
 - **D.** Gli indirizzi dei PC di un ufficio sono privati; il provider non c'entra con il DHCP interno.
 
-<a id="S-V-L14-04"></a>
+<a id="s-v-l14-04"></a>
 ### Soluzione V-L14-04
 
 **1–c, 2–d, 3–a, 4–b.** 10 è A (1–126); 191 è l'ultimo della B (128–191); 200 è C (192–223); 230 è D (224–239).
 
-<a id="S-V-L14-05"></a>
+<a id="s-v-l14-05"></a>
 ### Soluzione V-L14-05
 
 Le classi non si usano più: la maschera è quella **scritta**. `10.1.1.20/24` ha maschera **255.255.255.0**. Che il primo ottetto sia della vecchia classe A non cambia nulla.
 
-<a id="S-V-L14-06"></a>
+<a id="s-v-l14-06"></a>
 ### Soluzione V-L14-06
 
 **Vero.** `192.168.1.0/24` è privato: vale solo dentro ciascuna casa, e all'uscita il NAT del modem-router sostituisce gli indirizzi con quello pubblico della casa. Le due reti non si incontrano mai.
 
-<a id="S-V-L14-07"></a>
+<a id="s-v-l14-07"></a>
 ### Soluzione V-L14-07
 
 Perché `203.0.113.0/24` (con `192.0.2.0/24` e `198.51.100.0/24`) è riservato alla **documentazione**: non appartiene a nessuno su Internet. Se un lettore copia un esempio in una rete vera, non manda pacchetti a un server reale di qualcun altro. Una buona risposta cita il fatto che sono riservati.
 
-<a id="S-V-L14-08"></a>
+<a id="s-v-l14-08"></a>
 ### Soluzione V-L14-08
 
-`169.254.37.112` AND 255.255.0.0 = `169.254.0.0`; `192.168.1.5` AND 255.255.0.0 = `192.168.0.0`. Reti diverse: per il PC il server è **remoto**. Servirebbe il gateway, che manca: il PC non può raggiungere il server. Rileggi [13.5 in L13](L13_ipv4.md#L13_5).
+`169.254.37.112` AND 255.255.0.0 = `169.254.0.0`; `192.168.1.5` AND 255.255.0.0 = `192.168.0.0`. Reti diverse: per il PC il server è **remoto**. Servirebbe il gateway, che manca: il PC non può raggiungere il server. Rileggi [13.5 in L13](L13_ipv4.md#l13_5).
 
-<a id="S-V-L14-09"></a>
+<a id="s-v-l14-09"></a>
 ### Soluzione V-L14-09
 
 **Risposta corretta: B.**
@@ -507,16 +507,16 @@ Perché `203.0.113.0/24` (con `192.0.2.0/24` e `198.51.100.0/24`) è riservato a
 - **C.** È un MAC multicast IPv4, non il broadcast.
 - **D.** Chi chiede un indirizzo spesso non conosce ancora il server DHCP: per questo usa il broadcast (L43).
 
-Rileggi [11.4 in L11](L11_ethernet_frame_mac.md#L11_4).
+Rileggi [11.4 in L11](L11_ethernet_frame_mac.md#l11_4).
 
-<a id="S-V-L14-10"></a>
+<a id="s-v-l14-10"></a>
 ### Soluzione V-L14-10
 
-2³² = 4.294.967.296, circa **4,3 miliardi**. Ogni bit in più raddoppia: 2³³ sarebbero circa **8,6 miliardi**, ancora pochi per tutti i dispositivi del mondo. IPv6, con 128 bit, risolve il problema per sempre (L18). Rileggi [6.3 in L06](L06_velocita_e_misure.md#L06_3) per i prefissi kilo, mega e giga.
+2³² = 4.294.967.296, circa **4,3 miliardi**. Ogni bit in più raddoppia: 2³³ sarebbero circa **8,6 miliardi**, ancora pochi per tutti i dispositivi del mondo. IPv6, con 128 bit, risolve il problema per sempre (L18). Rileggi [6.3 in L06](L06_velocita_e_misure.md#l06_3) per i prefissi kilo, mega e giga.
 
 ---
 
-<a id="L14_K"></a>
+<a id="l14_k"></a>
 ## 14.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -532,7 +532,7 @@ Rileggi [11.4 in L11](L11_ethernet_frame_mac.md#L11_4).
 
 ---
 
-<a id="L14_F"></a>
+<a id="l14_f"></a>
 ## Fonti della lezione
 
 - Y. Rekhter e altri, *Address Allocation for Private Internets*, RFC 1918, 1996.

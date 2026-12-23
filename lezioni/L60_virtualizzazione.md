@@ -1,4 +1,4 @@
-<a id="L60"></a>
+<a id="l60"></a>
 # Lezione 60 · Hypervisor, VM e container
 
 *Parte IX · La rete moderna*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti, laboratori compresi. La pausa naturale è dopo il paragrafo 60.5. |
 | **Ti serve** | Packet Tracer per l'attività A-L60-01. Per A-L60-02, un programma di virtualizzazione sul tuo computer (per esempio VirtualBox) e l'immagine di una distribuzione Linux: è la **VM Linux** che userai in tutta la Parte IX. |
-| **Prima di questa lezione** | [L29 Collegare il bordo della rete](L29_bordo_rete.md#L29_7) (porte verso host virtualizzati), [L28 Trunk 802.1Q](L28_trunk.md#L28_5), [L12 Come uno switch impara e inoltra](L12_switch.md) e, per le protezioni della porta, [L58 DHCP snooping e DAI](L58_snooping_dai.md#L58_6). |
+| **Prima di questa lezione** | [L29 Collegare il bordo della rete](L29_bordo_rete.md#l29_7) (porte verso host virtualizzati), [L28 Trunk 802.1Q](L28_trunk.md#l28_5), [L12 Come uno switch impara e inoltra](L12_switch.md) e, per le protezioni della porta, [L58 DHCP snooping e DAI](L58_snooping_dai.md#l58_6). |
 | **Esame CCNA v2.0** | 1.2 (ruolo e funzioni di hypervisor, macchine virtuali e container) e 2.2.d (porte dello switch verso host virtualizzati). |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L60_1"></a>
+<a id="l60_1"></a>
 ## 60.1 Il problema di oggi: il server che invecchia
 
 Il server del gestionale, `192.168.10.170` nella VLAN 10, è lo stesso piccolo server che il tecnico ha installato in L13. Da allora ha cambiato indirizzo, è finito in una VLAN, ha un nome nel DNS (`gestionale.officinarossi.example`), ma dentro è sempre lui: un disco che comincia a dare avvisi, la garanzia scaduta, e il fornitore del gestionale che annuncia una nuova versione «che richiede più memoria».
@@ -31,10 +31,10 @@ Marta ha davanti due preventivi.
 
 Il tecnico ti chiede di preparare la risposta per Marta e, già che ci sei, di pensare a che cosa cambia sulla porta dello switch dove arriverà il nuovo server.
 
-<a id="L60_P"></a>
+<a id="l60_p"></a>
 ### Prova a indovinare
 
-<a id="P-L60-01"></a>
+<a id="p-l60-01"></a>
 **Prova a indovinare · P-L60-01** · *previsione*
 
 Nell'host di virtualizzazione gireranno due cose che stanno in VLAN diverse: la VM del gestionale (VLAN 10, UFFICIO) e l'interfaccia di gestione dell'host stesso (VLAN 99, GESTIONE). L'host ha un solo cavo verso `SW1-UFFICIO`. Come va configurata quella porta dello switch?
@@ -44,7 +44,7 @@ Nell'host di virtualizzazione gireranno due cose che stanno in VLAN diverse: la 
 - **C.** Porta di accesso nella VLAN 99, perché è la VLAN di gestione.
 - **D.** Non importa: le VM non usano le VLAN.
 
-<a id="P-L60-02"></a>
+<a id="p-l60-02"></a>
 **Prova a indovinare · P-L60-02** · *previsione*
 
 Su un server Linux girano tre **container**, cioè tre programmi impacchettati e isolati fra loro. Che cosa condividono, fra loro e con il server? (Il **kernel** è il nucleo di un sistema operativo: la parte che parla con l'hardware e divide processore e memoria fra i programmi.)
@@ -56,10 +56,10 @@ Su un server Linux girano tre **container**, cioè tre programmi impacchettati e
 
 Le risposte arriveranno nei paragrafi 60.5 e 60.6.
 
-<a id="L60_R"></a>
+<a id="l60_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L60-01"></a>
+<a id="r-l60-01"></a>
 **Controllo lampo · R-L60-01**
 
 Su un trunk 802.1Q, come fa lo switch dall'altra parte a sapere a quale VLAN appartiene un frame? E che cosa succede ai frame della VLAN nativa?
@@ -67,11 +67,11 @@ Su un trunk 802.1Q, come fa lo switch dall'altra parte a sapere a quale VLAN app
 <details>
 <summary>Riscontro</summary>
 
-Ogni frame porta un'**etichetta** (*tag*) 802.1Q di 4 byte con il numero di VLAN. I frame della **VLAN nativa** viaggiano invece **senza etichetta**. Nell'officina la nativa è la 999, che non ha host. Rileggi [28.3 e 28.4 in L28](L28_trunk.md#L28_3).
+Ogni frame porta un'**etichetta** (*tag*) 802.1Q di 4 byte con il numero di VLAN. I frame della **VLAN nativa** viaggiano invece **senza etichetta**. Nell'officina la nativa è la 999, che non ha host. Rileggi [28.3 e 28.4 in L28](L28_trunk.md#l28_3).
 
 </details>
 
-<a id="R-L60-02"></a>
+<a id="r-l60-02"></a>
 **Controllo lampo · R-L60-02**
 
 Da quale campo del frame uno switch impara dove si trova un dispositivo? Che cosa succede se dietro una sola porta ci sono più dispositivi?
@@ -79,11 +79,11 @@ Da quale campo del frame uno switch impara dove si trova un dispositivo? Che cos
 <details>
 <summary>Riscontro</summary>
 
-Dal **MAC di origine**: lo switch lo associa alla porta d'ingresso. Se dietro una porta ci sono più dispositivi (per esempio uno switch non gestito), la tabella MAC avrà **più righe con la stessa porta**. Rileggi [12.2 in L12](L12_switch.md#L12_2).
+Dal **MAC di origine**: lo switch lo associa alla porta d'ingresso. Se dietro una porta ci sono più dispositivi (per esempio uno switch non gestito), la tabella MAC avrà **più righe con la stessa porta**. Rileggi [12.2 in L12](L12_switch.md#l12_2).
 
 </details>
 
-<a id="R-L60-03"></a>
+<a id="r-l60-03"></a>
 **Controllo lampo · R-L60-03**
 
 Che differenza c'è fra un servizio **on-premises** e un servizio **nel cloud**?
@@ -91,13 +91,13 @@ Che differenza c'è fra un servizio **on-premises** e un servizio **nel cloud**?
 <details>
 <summary>Riscontro</summary>
 
-On-premises: i server sono dell'azienda e stanno nei suoi locali. Cloud: i servizi girano su server di un fornitore, raggiungibili via Internet, e si pagano a consumo o in abbonamento. Rileggi [8.6 in L08](L08_dispositivi_e_topologie.md#L08_6).
+On-premises: i server sono dell'azienda e stanno nei suoi locali. Cloud: i servizi girano su server di un fornitore, raggiungibili via Internet, e si pagano a consumo o in abbonamento. Rileggi [8.6 in L08](L08_dispositivi_e_topologie.md#l08_6).
 
 </details>
 
 ---
 
-<a id="L60_2"></a>
+<a id="l60_2"></a>
 ## 60.2 Dal server fisico al server virtuale
 
 Comincia da un'osservazione che il tecnico fa spesso: **il server del gestionale lavora pochissimo**. Per gran parte della giornata il processore è quasi fermo, la memoria è piena solo a metà, il disco gira per le poche richieste dei PC. È normale: un server viene comprato per reggere il momento di punta, e il resto del tempo aspetta.
@@ -123,14 +123,14 @@ E che cosa **non** guadagna: se si rompe l'host, si fermano **tutte** le VM che 
 
 > **Errore tipico.** Pensare che un'istantanea sia un backup. L'istantanea sta **sullo stesso disco** dell'host: se si guasta l'host, si perdono la VM e le sue istantanee insieme. Serve per tornare indietro dopo un cambiamento, non per sopravvivere a un guasto.
 
-<a id="F-L60-01"></a>
+<a id="f-l60-01"></a>
 **Figura 60.1**
 
 ![Tre server fisici poco usati vengono sostituiti da un solo host. Sull'hardware dell'host gira l'hypervisor, che esegue tre macchine virtuali, ciascuna con il suo sistema operativo e il suo servizio. Se l'hardware dell'host si guasta, si fermano tutte e tre.](../figure/L60/F-L60-01.svg)
 
 A sinistra, tre server fisici che lavorano poco; a destra, un solo host che, grazie all'hypervisor, esegue tre macchine virtuali.
 
-<a id="Q-L60-01"></a>
+<a id="q-l60-01"></a>
 **Ferma e prova · Q-L60-01** · *scelta singola*
 
 Che cos'è, di solito, il disco di una macchina virtuale visto dall'host?
@@ -154,7 +154,7 @@ Che cos'è, di solito, il disco di una macchina virtuale visto dall'host?
 
 ---
 
-<a id="L60_3"></a>
+<a id="l60_3"></a>
 ## 60.3 Hypervisor di tipo 1 e di tipo 2
 
 Gli hypervisor si dividono in due famiglie, secondo **dove** stanno.
@@ -163,7 +163,7 @@ Gli hypervisor si dividono in due famiglie, secondo **dove** stanno.
 
 **Tipo 2** (*hosted*, «ospitato»). L'hypervisor è un **programma** che gira **sopra un sistema operativo normale** (Windows, macOS, Linux), come un qualsiasi altro programma. È comodo per chi studia o sviluppa: lo installi sul tuo portatile e crei VM mentre continui a usare il computer. Ogni richiesta della VM passa però anche dal sistema operativo sottostante, e questo costa un po' di prestazioni. Esempi: **Oracle VirtualBox**, **VMware Workstation**, **Parallels Desktop**.
 
-<a id="T-L60-01"></a>
+<a id="t-l60-01"></a>
 **Tabella 60.1 · T-L60-01** · i due tipi di hypervisor
 
 | | Tipo 1 (*bare metal*) | Tipo 2 (*hosted*) |
@@ -178,7 +178,7 @@ L'host che il tecnico propone a Marta avrà un hypervisor di **tipo 1**: è un s
 
 > **Nel mondo reale · i confini sfumati.** Alcuni prodotti non stanno comodi nella tabella. **KVM** è un modulo del kernel Linux: Linux diventa esso stesso l'hypervisor, e di solito lo si classifica di tipo 1 anche se sotto «c'è un sistema operativo». **Hyper-V** si attiva da Windows, ma una volta acceso si mette sotto Windows, che diventa a sua volta una specie di VM privilegiata: è di tipo 1. All'esame conta l'idea (sull'hardware o sopra un sistema operativo), non la disputa sui casi di confine. Anche nomi e licenze dei prodotti cambiano spesso: verifica sempre le condizioni attuali prima di scegliere.
 
-<a id="Q-L60-02"></a>
+<a id="q-l60-02"></a>
 **Ferma e prova · Q-L60-02** · *scelta singola*
 
 Un collega installa VirtualBox sul suo portatile Windows e ci crea una VM Linux per esercitarsi. Che tipo di hypervisor sta usando, e che cosa c'è fra la VM e l'hardware?
@@ -202,7 +202,7 @@ Un collega installa VirtualBox sul suo portatile Windows e ci crea una VM Linux 
 
 ---
 
-<a id="L60_4"></a>
+<a id="l60_4"></a>
 ## 60.4 La rete dentro l'host: vNIC e vSwitch
 
 Una VM ha una scheda di rete virtuale, la **vNIC**. Per il sistema ospite è una scheda Ethernet qualunque: ha un **MAC**, riceve un indirizzo IP, manda e riceve frame. Ma il cavo dove va?
@@ -217,14 +217,14 @@ Tre conseguenze, tutte importanti per chi gestisce la rete.
 
 I MAC delle vNIC li inventa l'hypervisor, di solito con un prefisso tutto suo. Molti usano MAC **amministrati localmente**, con il secondo bit del primo byte a 1 (L11): per esempio KVM usa di default il prefisso `52:54:00`, e `0x52` = `0101 0010` ha proprio quel bit acceso. VMware usa invece un prefisso registrato, `00:50:56`, e VirtualBox `08:00:27`. (VMware ha anche un secondo prefisso, `00:0C:29`: lo usa per esempio un host ESXi quando genera i MAC da solo, senza vCenter.) Riconoscerli in una tabella MAC è un indizio utile: «dietro questa porta c'è una macchina virtuale».
 
-<a id="F-L60-02"></a>
+<a id="f-l60-02"></a>
 **Figura 60.2**
 
 ![Nell'host HV1, la VM del gestionale e l'interfaccia di gestione dell'host sono collegate a due gruppi di porte di un vSwitch, nelle VLAN 10 e 99. Il vSwitch esce dall'host con una scheda fisica collegata alla porta Fa0/5 di SW1-UFFICIO, configurata come trunk 802.1Q. I frame delle VM ricevono l'etichetta della loro VLAN quando escono dall'host. Il traffico fra due VM dello stesso host e della stessa VLAN resta dentro il vSwitch.](../figure/L60/F-L60-02.svg)
 
 Dentro l'host, le vNIC delle VM si collegano al vSwitch; il vSwitch esce dall'host con un trunk 802.1Q verso `SW1-UFFICIO`.
 
-<a id="Q-L60-03"></a>
+<a id="q-l60-03"></a>
 **Ferma e prova · Q-L60-03** · *scelta multipla (più risposte giuste)*
 
 Due VM dello stesso host, entrambe nella VLAN 10, si scambiano un file. Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
@@ -250,7 +250,7 @@ Due VM dello stesso host, entrambe nella VLAN 10, si scambiano un file. Quali af
 
 ---
 
-<a id="L60_5"></a>
+<a id="l60_5"></a>
 ## 60.5 Il cavo verso l'host: un trunk 802.1Q
 
 Marta sceglie il secondo preventivo. Il tecnico installa l'host, lo chiama **`HV1`** e ci crea la VM del gestionale; poi trasferisce il sistema del vecchio server nella VM. La VM tiene **lo stesso indirizzo**, `192.168.10.170/27`, nella VLAN 10: per i PC dell'ufficio non cambia niente, nemmeno il nome nel DNS.
@@ -259,7 +259,7 @@ L'host, però, ha anche una sua **interfaccia di gestione**, quella da cui il te
 
 Sul cavo fra l'host e `SW1-UFFICIO` viaggiano quindi **due VLAN**. Ecco la risposta a **P-L60-01**: è la **B**, un **trunk 802.1Q** che porta le VLAN 10 e 99. Con una porta di accesso nella VLAN 10 (**A**) la VM funzionerebbe, ma l'interfaccia di gestione dell'host finirebbe nella VLAN sbagliata, o resterebbe isolata; con una porta di accesso nella VLAN 99 (**C**) succederebbe il contrario, e il gestionale sparirebbe per tutto l'ufficio. E le VM usano eccome le VLAN (**D**): è il vSwitch a mettere l'etichetta giusta su ogni frame.
 
-L'host prende il posto del vecchio server anche sullo switch: porta 5 di `SW1-UFFICIO`, fino a ieri una porta di **accesso** nella VLAN 10 (T-L29-04 in [L29](L29_bordo_rete.md#L29_8)). Il tecnico fa il cambio di sera, con il gestionale fermo. Nello switch vero la porta si chiama `GigabitEthernet1/0/5`; in Packet Tracer, con il 2960, è `FastEthernet0/5`, e qui usiamo questo nome. È una porta verso un **host**, non verso un altro switch: la configurazione riprende quello che hai visto in L28 e L29.
+L'host prende il posto del vecchio server anche sullo switch: porta 5 di `SW1-UFFICIO`, fino a ieri una porta di **accesso** nella VLAN 10 (T-L29-04 in [L29](L29_bordo_rete.md#l29_8)). Il tecnico fa il cambio di sera, con il gestionale fermo. Nello switch vero la porta si chiama `GigabitEthernet1/0/5`; in Packet Tracer, con il 2960, è `FastEthernet0/5`, e qui usiamo questo nome. È una porta verso un **host**, non verso un altro switch: la configurazione riprende quello che hai visto in L28 e L29.
 
 ```
 SW1-UFFICIO(config)#interface FastEthernet0/5
@@ -281,7 +281,7 @@ Riga per riga:
 
 **E le protezioni della Parte VIII?** Cambiare il dispositivo dietro una porta protetta vuol dire ricontrollare le protezioni, una per una.
 
-- **DAI** ([58.6 in L58](L58_snooping_dai.md#L58_6)): **va aggiornata**. Nella VLAN 10 lo switch controlla ogni ARP, e l'ACL `STATICI-UFFICIO` dice che `192.168.10.170` sta sul MAC del **vecchio server** (`00d8.61a4.0170`). La vNIC della VM ha un MAC nuovo: i suoi ARP verrebbero scartati, e il gestionale sparirebbe pur avendo lo stesso indirizzo IP. Il tecnico cambia la riga durante lo stesso intervento (sullo switch vero: Packet Tracer non ha le ACL ARP):
+- **DAI** ([58.6 in L58](L58_snooping_dai.md#l58_6)): **va aggiornata**. Nella VLAN 10 lo switch controlla ogni ARP, e l'ACL `STATICI-UFFICIO` dice che `192.168.10.170` sta sul MAC del **vecchio server** (`00d8.61a4.0170`). La vNIC della VM ha un MAC nuovo: i suoi ARP verrebbero scartati, e il gestionale sparirebbe pur avendo lo stesso indirizzo IP. Il tecnico cambia la riga durante lo stesso intervento (sullo switch vero: Packet Tracer non ha le ACL ARP):
 
 ```
 SW1-UFFICIO(config)#arp access-list STATICI-UFFICIO
@@ -332,7 +332,7 @@ Due MAC dietro una porta sola, in due VLAN diverse: quello della vNIC del gestio
 
 > **All'esame.** L'obiettivo 2.2.d chiede di configurare le porte verso gli **host virtualizzati**. Riconosci il caso dai segnali: più VLAN dietro una porta sola, più MAC sulla stessa porta, nessun BPDU dall'altra parte. La risposta è quasi sempre un **trunk** con le sole VLAN necessarie (e, se l'host ha due schede, magari un **EtherChannel** verso lo switch, L32). Se l'host avesse **una sola** VM in **una sola** VLAN, basterebbe una porta di accesso.
 
-<a id="ES-L60-01"></a>
+<a id="es-l60-01"></a>
 **Esempio svolto · ES-L60-01** · leggere i segni di un host virtualizzato
 
 Su un altro switch, in un'altra azienda, trovi questa tabella:
@@ -364,7 +364,7 @@ Total Mac Addresses for this criterion: 4
 
 ---
 
-<a id="L60_6"></a>
+<a id="l60_6"></a>
 ## 60.6 I container
 
 Una VM è un computer intero: il suo sistema operativo ha un kernel, i driver, i servizi di sistema, e occupa qualche gigabyte di disco e di memoria prima ancora di far girare il programma che ti serve. A volte è troppo. Se ti serve solo **un programma**, con le sue librerie, puoi impacchettare quello: è un **container**.
@@ -388,14 +388,14 @@ Una conseguenza pratica del kernel condiviso: un container fatto per Linux ha bi
 
 **I container in rete.** Il runtime crea di solito un **bridge** virtuale nell'host (con Docker si chiama `docker0` e usa per default la rete `172.17.0.0/16`): ogni container riceve lì un indirizzo privato. Per uscire verso la rete, l'host fa NAT con il proprio indirizzo; per raggiungere un servizio dentro il container dall'esterno, si **pubblica una porta**: con `-p 8080:80`, chi si collega alla porta TCP 8080 dell'host arriva alla porta 80 del container. È la stessa idea del port forwarding sui router (L45).
 
-<a id="F-L60-03"></a>
+<a id="f-l60-03"></a>
 **Figura 60.3**
 
 ![Confronto fra due pile. Macchine virtuali: hardware, hypervisor e tre VM, ciascuna con il proprio sistema operativo, kernel compreso, librerie e applicazione. Container: hardware, sistema operativo dell'host con un unico kernel, runtime dei container e tre container che contengono solo librerie e applicazione. Le VM sono più pesanti e lente ad avviarsi; i container più leggeri e rapidi.](../figure/L60/F-L60-03.svg)
 
 Le VM portano ciascuna il proprio sistema operativo sopra un hypervisor; i container condividono il kernel dell'host e portano solo il programma e le sue librerie. Tempi e pesi sono ordini di grandezza (T-L60-02).
 
-<a id="Q-L60-04"></a>
+<a id="q-l60-04"></a>
 **Ferma e prova · Q-L60-04** · *scelta singola*
 
 Il fornitore delle telecamere offre il suo software di registrazione come **container per Linux**. Dove lo può far girare l'officina?
@@ -421,12 +421,12 @@ Il fornitore delle telecamere offre il suo software di registrazione come **cont
 
 ---
 
-<a id="L60_7"></a>
+<a id="l60_7"></a>
 ## 60.7 VM o container?
 
 Non sono rivali: rispondono a domande diverse. Una VM imita **un computer**; un container impacchetta **un'applicazione**.
 
-<a id="T-L60-02"></a>
+<a id="t-l60-02"></a>
 **Tabella 60.2 · T-L60-02** · VM e container a confronto
 
 | | Macchina virtuale | Container |
@@ -444,7 +444,7 @@ Due osservazioni da tecnico. La prima: per **isolamento** le VM restano più for
 
 Quando i container diventano centinaia, sparsi su molti host, li si affida a un **orchestratore** (il più noto è **Kubernetes**), che decide dove avviarli, li riavvia se cadono e ne aggiunge copie quando il carico cresce. Per il CCNA basta sapere che esiste.
 
-<a id="CG-L60-01"></a>
+<a id="cg-l60-01"></a>
 **Caso guidato · CG-L60-01** · VM o container per l'officina
 
 Il tecnico ti chiede di scegliere per tre richieste. Completa.
@@ -464,14 +464,14 @@ Il tecnico ti chiede di scegliere per tre richieste. Completa.
 
 ---
 
-<a id="L60_8"></a>
+<a id="l60_8"></a>
 ## 60.8 Il cloud in breve
 
 La virtualizzazione è la base del **cloud**. Un fornitore di cloud ha data center pieni di host e ti affitta una parte delle loro risorse, via Internet, pagando a consumo. La definizione più citata (del NIST, l'ente di standard degli Stati Uniti) insiste su alcune caratteristiche: risorse **a richiesta**, che ti prendi da solo da un portale, **accessibili dalla rete**, **condivise** fra molti clienti, **elastiche** (crescono e calano in fretta) e **misurate** (paghi ciò che usi).
 
 Che cosa affitti? Dipende da **dove finisce il tuo lavoro** e comincia quello del fornitore.
 
-<a id="T-L60-03"></a>
+<a id="t-l60-03"></a>
 **Tabella 60.3 · T-L60-03** · modelli di servizio
 
 | Modello | Il fornitore gestisce | Tu gestisci | Esempio per l'officina |
@@ -490,7 +490,7 @@ L'officina, dopo questa lezione, è un piccolo caso **ibrido** in senso largo: i
 
 > **All'esame.** L'obiettivo 1.2 della v2.0 nomina hypervisor, VM e container, non il cloud. Le distinzioni di questo paragrafo sono il contesto in cui quelle tecnologie vivono, e possono comparire nelle domande su argomenti collegati, che il programma ammette. Non serve altro dettaglio.
 
-<a id="Q-L60-05"></a>
+<a id="q-l60-05"></a>
 **Ferma e prova · Q-L60-05** · *abbinamento*
 
 Abbina il servizio al modello.
@@ -510,10 +510,10 @@ Abbina il servizio al modello.
 
 ---
 
-<a id="L60_9"></a>
+<a id="l60_9"></a>
 ## 60.9 Laboratorio
 
-<a id="A-L60-01"></a>
+<a id="a-l60-01"></a>
 **Attività · A-L60-01** · il trunk verso l'host in Packet Tracer
 
 Packet Tracer non ha un hypervisor. Possiamo però **simulare** la parte di rete con un trucco onesto: un secondo switch 2960 fa la parte del **vSwitch** dentro l'host, e due server fanno la parte della VM e dell'interfaccia di gestione. Il comportamento visto da `SW1-UFFICIO` è lo stesso di un host vero: un trunk con due VLAN e due MAC.
@@ -546,7 +546,7 @@ Se il ping verso `.170` fallisce, controlla le VLAN ammesse **su entrambi** i la
 
 </details>
 
-<a id="A-L60-02"></a>
+<a id="a-l60-02"></a>
 **Attività · A-L60-02** · la tua VM Linux (e un container)
 
 Questa è la VM che userai in tutta la Parte IX. Le istruzioni sono generali, perché i menu cambiano fra versioni.
@@ -570,7 +570,7 @@ utente@labvm:~$ podman run --rm docker.io/library/alpine uname -r
 
 </details>
 
-<a id="CT-L60-01"></a>
+<a id="ct-l60-01"></a>
 **Caso tuo · CT-L60-01** · la seconda VM, senza istruzioni
 
 Il tecnico crea in `HV1` una seconda VM, Linux, chiamata `AUTOMAZIONE`: sarà il punto da cui gestirai gli apparati nelle prossime lezioni. Sta nella VLAN 99 con l'indirizzo `192.168.10.236/28`. Aggiungila al laboratorio di A-L60-01 e falla rispondere al ping da `SW1-UFFICIO`. Prima di cominciare, decidi: serve cambiare qualcosa sulla porta `Fa0/5` di `SW1-UFFICIO`? E su `HV1-VSWITCH`?
@@ -580,7 +580,7 @@ Il tecnico crea in `HV1` una seconda VM, Linux, chiamata `AUTOMAZIONE`: sarà il
 
 Sulla porta `Fa0/5` di `SW1-UFFICIO` **non serve cambiare niente**: la VLAN 99 è già ammessa sul trunk. Su `HV1-VSWITCH` basta collegare un nuovo Server-PT (`AUTOMAZIONE`) a una porta libera, per esempio `Fa0/3`, in accesso nella **VLAN 99**: è come collegare la nuova VM al gruppo di porte già esistente. Indirizzo `192.168.10.236`, maschera `255.255.255.240`, gateway `192.168.10.225`. Il ping da `SW1-UFFICIO` a `192.168.10.236` riesce, e `show mac address-table` mostra ora **tre** righe su `Fa0/5`, due delle quali nella VLAN 99, oltre a quella eventuale di `HV1-VSWITCH` stesso (se una manca, quel dispositivo tace da più di 5 minuti: fagli un ping e riguarda).
 
-Nella rete vera non serve toccare nemmeno le protezioni di 60.5: nella VLAN 99 snooping e DAI non sono attivi, e `AUTOMAZIONE` potrà aprire sessioni SSH verso gli apparati perché l'ACL `GESTIONE-VTY` ammette tutta la rete `192.168.10.224/28` ([55.8 in L55](L55_acl_standard.md#L55_8)).
+Nella rete vera non serve toccare nemmeno le protezioni di 60.5: nella VLAN 99 snooping e DAI non sono attivi, e `AUTOMAZIONE` potrà aprire sessioni SSH verso gli apparati perché l'ACL `GESTIONE-VTY` ammette tutta la rete `192.168.10.224/28` ([55.8 in L55](L55_acl_standard.md#l55_8)).
 
 Se invece la nuova VM fosse stata in una VLAN nuova (per esempio la 20), avresti dovuto aggiungere la VLAN su **entrambi** i trunk con `switchport trunk allowed vlan add 20`.
 
@@ -588,10 +588,10 @@ Se invece la nuova VM fosse stata in una VLAN nuova (per esempio la 20), avresti
 
 ---
 
-<a id="L60_10"></a>
+<a id="l60_10"></a>
 ## 60.10 Spiegalo con parole tue
 
-<a id="E-L60-01"></a>
+<a id="e-l60-01"></a>
 **Spiegalo con parole tue · E-L60-01** · *risposta aperta*
 
 Prepara per Marta la risposta alla sua domanda di 60.1, in 6–8 righe: che cosa compra con il secondo preventivo, che cosa ci guadagna e quale rischio nuovo si prende. Usa le parole host, macchina virtuale e istantanea.
@@ -611,7 +611,7 @@ Prepara per Marta la risposta alla sua domanda di 60.1, in 6–8 righe: che cosa
 
 ---
 
-<a id="L60_R2"></a>
+<a id="l60_r2"></a>
 ## Riepilogo
 
 - La **virtualizzazione** divide un server fisico (l'**host**) in più **macchine virtuali**. L'**hypervisor** crea le VM, divide le risorse e le isola.
@@ -625,12 +625,12 @@ Prepara per Marta la risposta alla sua domanda di 60.1, in 6–8 righe: che cosa
 
 ---
 
-<a id="L60_V"></a>
+<a id="l60_v"></a>
 ## 60.11 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L28, L12, L11 e L45. Annota la sicurezza, poi controlla nel paragrafo 60.12.
 
-<a id="V-L60-01"></a>
+<a id="v-l60-01"></a>
 ### V-L60-01 · scelta singola
 
 Quale frase descrive un hypervisor di tipo 1?
@@ -640,7 +640,7 @@ Quale frase descrive un hypervisor di tipo 1?
 - **C.** Il runtime che avvia i container.
 - **D.** Una VM con privilegi speciali che gestisce le altre.
 
-<a id="V-L60-02"></a>
+<a id="v-l60-02"></a>
 ### V-L60-02 · scelta multipla (più risposte giuste)
 
 Quali risorse ha una macchina virtuale? Seleziona tutte le risposte corrette.
@@ -651,12 +651,12 @@ Quali risorse ha una macchina virtuale? Seleziona tutte le risposte corrette.
 - **D.** Un collegamento fisico suo allo switch, obbligatorio.
 - **E.** Un proprio sistema operativo, con il suo kernel.
 
-<a id="V-L60-03"></a>
+<a id="v-l60-03"></a>
 ### V-L60-03 · vero o falso, con motivazione
 
 «Due VM sullo stesso host e nella stessa VLAN comunicano passando attraverso lo switch fisico a cui l'host è collegato.»
 
-<a id="V-L60-04"></a>
+<a id="v-l60-04"></a>
 ### V-L60-04 · trova l'errore
 
 Un host di virtualizzazione ha VM nelle VLAN 10 e 20 e la sua interfaccia di gestione nella VLAN 99. Le VM della VLAN 20 non comunicano con il resto della rete; le altre sì. Ecco la porta dello switch:
@@ -672,7 +672,7 @@ interface GigabitEthernet1/0/8
 
 Qual è l'errore e come lo correggi?
 
-<a id="V-L60-05"></a>
+<a id="v-l60-05"></a>
 ### V-L60-05 · scelta singola
 
 Un container avviato su un host Linux con kernel 6.8, a partire da un'immagine di un'altra distribuzione Linux, quale kernel usa?
@@ -682,7 +682,7 @@ Un container avviato su un host Linux con kernel 6.8, a partire da un'immagine d
 - **C.** Un kernel fornito dall'hypervisor.
 - **D.** Nessun kernel: i container non ne hanno bisogno.
 
-<a id="V-L60-06"></a>
+<a id="v-l60-06"></a>
 ### V-L60-06 · abbinamento
 
 Abbina il termine alla definizione.
@@ -694,12 +694,12 @@ Abbina il termine alla definizione.
 | 3. Runtime | c. Il pacchetto in sola lettura con programma e librerie |
 | 4. Container | d. Il magazzino da cui si scaricano le immagini |
 
-<a id="V-L60-07"></a>
+<a id="v-l60-07"></a>
 ### V-L60-07 · scenario
 
 Un'azienda vuole far girare sullo stesso server fisico un'applicazione che esiste solo per Windows Server e tre servizi Linux. Scegli fra VM e container per ciascuno e motiva in due righe.
 
-<a id="V-L60-08"></a>
+<a id="v-l60-08"></a>
 ### V-L60-08 · scelta singola
 
 Un'azienda affitta da un fornitore alcune VM, sulle quali installa e aggiorna da sé sistema operativo e programmi. Quale modello di servizio usa?
@@ -709,7 +709,7 @@ Un'azienda affitta da un fornitore alcune VM, sulle quali installa e aggiorna da
 - **C.** IaaS
 - **D.** Cloud privato
 
-<a id="V-L60-09"></a>
+<a id="v-l60-09"></a>
 ### V-L60-09 · ripasso L28 · scelta singola
 
 Sul trunk verso `HV1` la VLAN nativa è la 999. Il tecnico, per errore, configura nel vSwitch il gruppo di porte della VM del gestionale con «nessuna VLAN» (frame senza etichetta). A quale VLAN `SW1-UFFICIO` associa i frame della VM?
@@ -719,12 +719,12 @@ Sul trunk verso `HV1` la VLAN nativa è la 999. Il tecnico, per errore, configur
 - **C.** Alla VLAN 1, perché è quella predefinita.
 - **D.** Alla VLAN 999, perché è la nativa del trunk.
 
-<a id="V-L60-10"></a>
+<a id="v-l60-10"></a>
 ### V-L60-10 · ripasso L12 · scenario
 
 Di notte il tecnico sposta, senza spegnerla, una VM da un host collegato a `Gi1/0/11` a un altro host collegato a `Gi1/0/12` dello stesso switch (migrazione «a caldo», *live migration*). Il MAC della vNIC non cambia. Che cosa deve succedere nella tabella MAC dello switch, e che cosa lo provoca?
 
-<a id="V-L60-11"></a>
+<a id="v-l60-11"></a>
 ### V-L60-11 · ripasso L11 · scelta singola
 
 Il MAC `52:54:00:12:a1:70` di una vNIC: che cosa dice il suo primo byte?
@@ -734,7 +734,7 @@ Il MAC `52:54:00:12:a1:70` di una vNIC: che cosa dice il suo primo byte?
 - **C.** È un indirizzo amministrato localmente, unicast.
 - **D.** È l'indirizzo di broadcast.
 
-<a id="V-L60-12"></a>
+<a id="v-l60-12"></a>
 ### V-L60-12 · ripasso L45 · scelta singola
 
 Un container con un server web sulla porta 80 viene avviato con `-p 8080:80` su un host `192.168.10.236`. Quale indirizzo deve usare un browser di un PC della rete per raggiungerlo?
@@ -746,10 +746,10 @@ Un container con un server web sulla porta 80 viene avviato con `-p 8080:80` su 
 
 ---
 
-<a id="L60_S"></a>
+<a id="l60_s"></a>
 ## 60.12 Soluzioni ragionate
 
-<a id="S-V-L60-01"></a>
+<a id="s-v-l60-01"></a>
 ### Soluzione V-L60-01
 
 **Risposta corretta: B.**
@@ -759,9 +759,9 @@ Un container con un server web sulla porta 80 viene avviato con `-p 8080:80` su 
 - **C.** Il runtime gestisce container, non VM, e non è un hypervisor.
 - **D.** Alcuni hypervisor hanno una VM privilegiata di servizio, ma non è la definizione del tipo 1.
 
-Rileggi [60.3](#L60_3).
+Rileggi [60.3](#l60_3).
 
-<a id="S-V-L60-02"></a>
+<a id="s-v-l60-02"></a>
 ### Soluzione V-L60-02
 
 **Risposte corrette: A, B, C, E.**
@@ -772,19 +772,19 @@ Rileggi [60.3](#L60_3).
 - **D.** Le VM si collegano al vSwitch; il cavo fisico è dell'host ed è condiviso.
 - **E.** Corretta: è la differenza principale rispetto ai container.
 
-Rileggi [60.2](#L60_2).
+Rileggi [60.2](#l60_2).
 
-<a id="S-V-L60-03"></a>
+<a id="s-v-l60-03"></a>
 ### Soluzione V-L60-03
 
-**Falso.** Stessa VLAN e stesso host: il **vSwitch** consegna i frame direttamente, senza farli uscire dall'uplink. Lo switch fisico non vede quel traffico. Rileggi [60.4](#L60_4).
+**Falso.** Stessa VLAN e stesso host: il **vSwitch** consegna i frame direttamente, senza farli uscire dall'uplink. Lo switch fisico non vede quel traffico. Rileggi [60.4](#l60_4).
 
-<a id="S-V-L60-04"></a>
+<a id="s-v-l60-04"></a>
 ### Soluzione V-L60-04
 
-La VLAN **20** manca dalla lista ammessa: il trunk porta solo 10 e 99, e i frame etichettati 20 vengono scartati. Correzione, in modalità di configurazione dell'interfaccia: `switchport trunk allowed vlan add 20` (oppure `switchport trunk allowed vlan 10,20,99`). Attento a non scrivere `switchport trunk allowed vlan 20` da solo: **sostituirebbe** la lista e taglierebbe fuori le VLAN 10 e 99. Rileggi [60.5](#L60_5).
+La VLAN **20** manca dalla lista ammessa: il trunk porta solo 10 e 99, e i frame etichettati 20 vengono scartati. Correzione, in modalità di configurazione dell'interfaccia: `switchport trunk allowed vlan add 20` (oppure `switchport trunk allowed vlan 10,20,99`). Attento a non scrivere `switchport trunk allowed vlan 20` da solo: **sostituirebbe** la lista e taglierebbe fuori le VLAN 10 e 99. Rileggi [60.5](#l60_5).
 
-<a id="S-V-L60-05"></a>
+<a id="s-v-l60-05"></a>
 ### Soluzione V-L60-05
 
 **Risposta corretta: A.**
@@ -794,19 +794,19 @@ La VLAN **20** manca dalla lista ammessa: il trunk porta solo 10 e 99, e i frame
 - **C.** Nei container non c'è un hypervisor.
 - **D.** Ogni processo ha bisogno di un kernel: il container usa quello dell'host.
 
-Rileggi [60.6](#L60_6).
+Rileggi [60.6](#l60_6).
 
-<a id="S-V-L60-06"></a>
+<a id="s-v-l60-06"></a>
 ### Soluzione V-L60-06
 
-**1–c, 2–d, 3–a, 4–b.** Rileggi [60.6](#L60_6).
+**1–c, 2–d, 3–a, 4–b.** Rileggi [60.6](#l60_6).
 
-<a id="S-V-L60-07"></a>
+<a id="s-v-l60-07"></a>
 ### Soluzione V-L60-07
 
-L'applicazione Windows va in una **VM**: ha bisogno del suo sistema operativo, e un container su un host Linux condividerebbe un kernel Linux. I tre servizi Linux possono andare in **container** (leggeri, rapidi da aggiornare), per esempio dentro una VM Linux sullo stesso host; oppure in tre VM, se serve un isolamento più forte. Una risposta che mette tutto in VM non è sbagliata, ma spreca risorse. Rileggi [60.7](#L60_7).
+L'applicazione Windows va in una **VM**: ha bisogno del suo sistema operativo, e un container su un host Linux condividerebbe un kernel Linux. I tre servizi Linux possono andare in **container** (leggeri, rapidi da aggiornare), per esempio dentro una VM Linux sullo stesso host; oppure in tre VM, se serve un isolamento più forte. Una risposta che mette tutto in VM non è sbagliata, ma spreca risorse. Rileggi [60.7](#l60_7).
 
-<a id="S-V-L60-08"></a>
+<a id="s-v-l60-08"></a>
 ### Soluzione V-L60-08
 
 **Risposta corretta: C.**
@@ -816,9 +816,9 @@ L'applicazione Windows va in una **VM**: ha bisogno del suo sistema operativo, e
 - **C.** Corretta: affitti l'infrastruttura (VM) e curi tutto il resto.
 - **D.** «Privato» dice **per chi** è l'infrastruttura, non che cosa affitti: è un modello di distribuzione, non di servizio.
 
-Rileggi [60.8](#L60_8).
+Rileggi [60.8](#l60_8).
 
-<a id="S-V-L60-09"></a>
+<a id="s-v-l60-09"></a>
 ### Soluzione V-L60-09
 
 **Risposta corretta: D.**
@@ -828,14 +828,14 @@ Rileggi [60.8](#L60_8).
 - **C.** La VLAN 1 è la nativa **predefinita**, ma qui è stata cambiata in 999.
 - **D.** Corretta: per lo switch sono frame della 999, che su questo trunk non è nemmeno fra le VLAN ammesse: non arrivano a nessuno, e il gestionale sparisce. È uno dei motivi per cui l'etichetta nel gruppo di porte deve coincidere con lo switch.
 
-Rileggi [28.4 in L28](L28_trunk.md#L28_4).
+Rileggi [28.4 in L28](L28_trunk.md#l28_4).
 
-<a id="S-V-L60-10"></a>
+<a id="s-v-l60-10"></a>
 ### Soluzione V-L60-10
 
-La riga del MAC della VM deve passare da `Gi1/0/11` a `Gi1/0/12`. Lo switch la aggiorna appena riceve un frame **con quel MAC di origine** da `Gi1/0/12` (apprendimento dal MAC di origine, L12). Per non aspettare il primo frame spontaneo della VM, l'hypervisor di destinazione manda di solito subito un frame di annuncio (per esempio un ARP gratuito o un frame simile, L20) a nome della VM. Rileggi [12.2 in L12](L12_switch.md#L12_2).
+La riga del MAC della VM deve passare da `Gi1/0/11` a `Gi1/0/12`. Lo switch la aggiorna appena riceve un frame **con quel MAC di origine** da `Gi1/0/12` (apprendimento dal MAC di origine, L12). Per non aspettare il primo frame spontaneo della VM, l'hypervisor di destinazione manda di solito subito un frame di annuncio (per esempio un ARP gratuito o un frame simile, L20) a nome della VM. Rileggi [12.2 in L12](L12_switch.md#l12_2).
 
-<a id="S-V-L60-11"></a>
+<a id="s-v-l60-11"></a>
 ### Soluzione V-L60-11
 
 **Risposta corretta: C.**
@@ -845,9 +845,9 @@ La riga del MAC della VM deve passare da `Gi1/0/11` a `Gi1/0/12`. Lo switch la a
 - **C.** Corretta: amministrato localmente, unicast.
 - **D.** Il broadcast è `ff:ff:ff:ff:ff:ff`.
 
-Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
+Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#l11_6).
 
-<a id="S-V-L60-12"></a>
+<a id="s-v-l60-12"></a>
 ### Soluzione V-L60-12
 
 **Risposta corretta: B.**
@@ -857,11 +857,11 @@ Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
 - **C.** `172.17.0.2` sarebbe l'indirizzo privato del container, dietro il bridge dell'host: dagli altri PC non si raggiunge, e la porta interna non è la 8080.
 - **D.** Senza porta il browser usa la 80 dell'host, dove non c'è niente.
 
-Rileggi [60.6](#L60_6) e [45.7 in L45](L45_nat.md#L45_7).
+Rileggi [60.6](#l60_6) e [45.7 in L45](L45_nat.md#l45_7).
 
 ---
 
-<a id="L60_K"></a>
+<a id="l60_k"></a>
 ## 60.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -879,7 +879,7 @@ Rileggi [60.6](#L60_6) e [45.7 in L45](L45_nat.md#L45_7).
 
 ---
 
-<a id="L60_F"></a>
+<a id="l60_f"></a>
 ## Fonti della lezione
 
 - Cisco, programma ufficiale dell'esame 200-301 v2.0: obiettivi 1.2 e 2.2.d.

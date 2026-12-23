@@ -1,4 +1,4 @@
-<a id="L62"></a>
+<a id="l62"></a>
 # Lezione 62 · Dati strutturati e Ansible
 
 *Parte IX · La rete moderna*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore, laboratori compresi. La pausa naturale è dopo il paragrafo 62.4. |
 | **Ti serve** | La VM Linux di A-L60-02, con accesso a Internet per installare Ansible. Per A-L62-02, uno o più apparati Cisco **veri o virtuali** raggiungibili con SSH (Packet Tracer non basta: vedi 62.10). |
-| **Prima di questa lezione** | [L61 Modi di gestire una rete](L61_gestione_rete.md) (automazione, stile dichiarativo, idempotenza) e [L25](L25_configurazione_base_ssh.md#L25_6) (utenti locali e SSH). |
+| **Prima di questa lezione** | [L61 Modi di gestire una rete](L61_gestione_rete.md) (automazione, stile dichiarativo, idempotenza) e [L25](L25_configurazione_base_ssh.md#l25_6) (utenti locali e SSH). |
 | **Esame CCNA v2.0** | 5.5: usare meccanismi di gestione delle configurazioni come Ansible per eseguire comandi. JSON e YAML sono la base per leggere inventari, playbook e risposte delle API. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L62_1"></a>
+<a id="l62_1"></a>
 ## 62.1 Il problema di oggi: venti switch da aggiornare
 
 Il lavoro del tecnico per i **Supermercati Valli** (il caso inventato di L61) parte con una prima zona: il **magazzino centrale** con 5 switch e **5 negozi** con 3 switch ciascuno. In tutto **20 switch**. (I 5 del magazzino si aggiungono ai 300 dei negozi contati in L61.) Il cliente chiede due cose:
@@ -32,10 +32,10 @@ Il lavoro del tecnico per i **Supermercati Valli** (il caso inventato di L61) pa
 
 Il piano è quello di L61: scrivere il lavoro **una volta**, provarlo su pochi apparati, poi lanciarlo su tutti. Lo strumento è **Ansible**. Prima, però, devi imparare a leggere la lingua in cui Ansible si scrive.
 
-<a id="L62_P"></a>
+<a id="l62_p"></a>
 ### Prova a indovinare
 
-<a id="P-L62-01"></a>
+<a id="p-l62-01"></a>
 **Prova a indovinare · P-L62-01** · *previsione*
 
 Per gestire i 20 switch con Ansible, che cosa bisogna installare **sugli switch**?
@@ -45,7 +45,7 @@ Per gestire i 20 switch con Ansible, che cosa bisogna installare **sugli switch*
 - **C.** Python su ogni switch.
 - **D.** Un controller in ogni negozio.
 
-<a id="P-L62-02"></a>
+<a id="p-l62-02"></a>
 **Prova a indovinare · P-L62-02** · *previsione*
 
 Lanci un playbook che aggiunge una riga di configurazione ai 3 switch dell'officina. Tutto va bene. Lo rilanci subito, identico. Che cosa succede la seconda volta?
@@ -57,10 +57,10 @@ Lanci un playbook che aggiunge una riga di configurazione ai 3 switch dell'offic
 
 Le risposte arriveranno nei paragrafi 62.5 e 62.8.
 
-<a id="L62_R"></a>
+<a id="l62_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L62-01"></a>
+<a id="r-l62-01"></a>
 **Controllo lampo · R-L62-01**
 
 Che cosa deve avere uno switch perché tu possa collegarti con SSH usando un utente locale?
@@ -68,11 +68,11 @@ Che cosa deve avere uno switch perché tu possa collegarti con SSH usando un ute
 <details>
 <summary>Riscontro</summary>
 
-Un **hostname** e un **nome di dominio** (servono a generare le chiavi), le **chiavi RSA**, un **utente locale** con password (`username … secret …`), le linee **vty** con `login local` e `transport input ssh`, e un **indirizzo** raggiungibile (la SVI di gestione nella VLAN 99). Rileggi [25.6 in L25](L25_configurazione_base_ssh.md#L25_6).
+Un **hostname** e un **nome di dominio** (servono a generare le chiavi), le **chiavi RSA**, un **utente locale** con password (`username … secret …`), le linee **vty** con `login local` e `transport input ssh`, e un **indirizzo** raggiungibile (la SVI di gestione nella VLAN 99). Rileggi [25.6 in L25](L25_configurazione_base_ssh.md#l25_6).
 
 </details>
 
-<a id="R-L62-02"></a>
+<a id="r-l62-02"></a>
 **Controllo lampo · R-L62-02**
 
 Che differenza c'è fra uno stile di automazione **imperativo** e uno **dichiarativo**? Che cos'è l'idempotenza?
@@ -80,11 +80,11 @@ Che differenza c'è fra uno stile di automazione **imperativo** e uno **dichiara
 <details>
 <summary>Riscontro</summary>
 
-Imperativo: dici **i passi**. Dichiarativo: dici **lo stato finale**, e lo strumento fa solo ciò che manca. Idempotenza: applicare la stessa cosa più volte dà lo stesso risultato, senza danni. Rileggi [61.6 in L61](L61_gestione_rete.md#L61_6).
+Imperativo: dici **i passi**. Dichiarativo: dici **lo stato finale**, e lo strumento fa solo ciò che manca. Idempotenza: applicare la stessa cosa più volte dà lo stesso risultato, senza danni. Rileggi [61.6 in L61](L61_gestione_rete.md#l61_6).
 
 </details>
 
-<a id="R-L62-03"></a>
+<a id="r-l62-03"></a>
 **Controllo lampo · R-L62-03**
 
 La VM `AUTOMAZIONE` ha l'indirizzo `192.168.10.236/28`. Per raggiungere la SVI di `SW2-MAGAZZINO` (`192.168.10.227`) le serve il router?
@@ -92,13 +92,13 @@ La VM `AUTOMAZIONE` ha l'indirizzo `192.168.10.236/28`. Per raggiungere la SVI d
 <details>
 <summary>Riscontro</summary>
 
-**No**: `192.168.10.224/28` va da `.225` a `.238`, quindi `.236` e `.227` sono nella stessa rete, la VLAN 99. Rileggi [CT-L60-01 in L60](L60_virtualizzazione.md#CT-L60-01) e [15.3 in L15](L15_subnetting_1.md#L15_3).
+**No**: `192.168.10.224/28` va da `.225` a `.238`, quindi `.236` e `.227` sono nella stessa rete, la VLAN 99. Rileggi [CT-L60-01 in L60](L60_virtualizzazione.md#ct-l60-01) e [15.3 in L15](L15_subnetting_1.md#l15_3).
 
 </details>
 
 ---
 
-<a id="L62_2"></a>
+<a id="l62_2"></a>
 ## 62.2 Dati per le persone, dati per i programmi
 
 Guarda questa riga, che conosci bene:
@@ -123,7 +123,7 @@ I programmi preferiscono **dati strutturati**: ogni informazione ha un **nome** 
 
 Ora nessuno deve contare spazi: il valore di `vlan_nativa` è `999`, punto. Le **API** dei controller (L61) rispondono così; Ansible legge e scrive così. Due formati dominano: **JSON** e **YAML**. Descrivono gli **stessi** tipi di dato, con una scrittura diversa.
 
-<a id="T-L62-01"></a>
+<a id="t-l62-01"></a>
 **Tabella 62.1 · T-L62-01** · i tipi di dato
 
 | Tipo | Che cos'è | In JSON | In YAML |
@@ -139,7 +139,7 @@ I due tipi «contenitori», lista e oggetto, si possono annidare a piacere: una 
 
 ---
 
-<a id="L62_3"></a>
+<a id="l62_3"></a>
 ## 62.3 JSON
 
 **JSON** (*JavaScript Object Notation*, si legge «gèison») è nato per il web ed è il formato tipico delle **API REST**. Le regole sono poche e **rigide**:
@@ -184,7 +184,7 @@ Ecco una risposta semplificata (inventata) che un controller potrebbe dare all'A
 }
 ```
 
-<a id="ES-L62-01"></a>
+<a id="es-l62-01"></a>
 **Esempio svolto · ES-L62-01** · leggere una risposta JSON
 
 **Domanda:** di che tipo è il documento intero? Quanti elementi ha `apparati`? Quale switch non è raggiungibile? Quanto vale il terzo elemento della lista `vlan` del secondo apparato?
@@ -200,7 +200,7 @@ Nota un dettaglio: `"versione": "17.12.04"` è una **stringa**, non un numero. �
 
 > **Errore tipico.** Scrivere JSON «a mano» come si scrive un elenco: con le virgolette semplici, con la virgola dopo l'ultimo elemento, con `True` maiuscolo (come in Python), con un commento per ricordarsi che cosa vuol dire un valore. Ognuna di queste cose rende il documento **non valido**, e il programma che lo legge si ferma. Controllare è facile: `python3 -m json.tool file.json` stampa il documento ben formattato se è valido, oppure l'errore con riga e colonna.
 
-<a id="Q-L62-01"></a>
+<a id="q-l62-01"></a>
 **Ferma e prova · Q-L62-01** · *scelta singola*
 
 Quale di questi frammenti è JSON **valido**?
@@ -224,7 +224,7 @@ Quale di questi frammenti è JSON **valido**?
 
 ---
 
-<a id="L62_4"></a>
+<a id="l62_4"></a>
 ## 62.4 YAML
 
 **YAML** (si legge «iàmel»; il nome è un gioco di parole, *YAML Ain't Markup Language*) descrive gli stessi dati di JSON, ma pensando a **chi lo scrive a mano**: poche parentesi, poche virgolette, e la struttura data dal **rientro** (*indentation*), come in un indice. Ansible usa YAML per i suoi file. Le regole:
@@ -265,14 +265,14 @@ apparati:
 
 Osserva tre cose. Ogni apparato comincia con `- ` ed è un oggetto, le cui chiavi sono allineate dopo il trattino. La lista `vlan` si può scrivere in due modi: in linea fra quadre (lo stile di JSON, che YAML accetta) o una voce per riga. E le **versioni** sono fra virgolette. `17.12.04` resterebbe una stringa anche senza, perché con due punti non è un numero; ma una versione scritta `17.10` diventerebbe il numero 17.1, come spiega la Tabella 62.2. Metterle sempre evita di doverci pensare.
 
-<a id="F-L62-01"></a>
+<a id="f-l62-01"></a>
 **Figura 62.1**
 
 ![Lo stesso dato scritto in JSON, con graffe, quadre, virgole e virgolette, e in YAML, con rientri e trattini. In mezzo, l'albero comune: un oggetto con le chiavi rete, totale e apparati; apparati è una lista di oggetti, ciascuno con nome, ip, versione, raggiungibile e vlan.](../figure/L62/F-L62-01.svg)
 
 Gli stessi dati in JSON e in YAML, con i colori che collegano oggetti, liste e valori corrispondenti.
 
-<a id="T-L62-02"></a>
+<a id="t-l62-02"></a>
 **Tabella 62.2 · T-L62-02** · gli errori tipici in YAML (verificati con un lettore YAML 1.1, come quello di Ansible)
 
 | Scritto così | YAML capisce | Correzione |
@@ -288,7 +288,7 @@ Gli stessi dati in JSON e in YAML, con i colori che collegano oggetti, liste e v
 
 L'ultima riga ti servirà subito: in Ansible le **variabili** si scrivono `{{ nome }}`, e se il valore **comincia** con `{{` va messo fra virgolette.
 
-<a id="Q-L62-02"></a>
+<a id="q-l62-02"></a>
 **Ferma e prova · Q-L62-02** · *trova l'errore*
 
 Questo frammento YAML dovrebbe descrivere due VLAN, ciascuna con numero e nome. Un programma lo rifiuta. Dov'è l'errore?
@@ -318,7 +318,7 @@ vlan:
 
 </details>
 
-<a id="CG-L62-01"></a>
+<a id="cg-l62-01"></a>
 **Caso guidato · CG-L62-01** · da JSON a YAML
 
 Un controller descriverebbe così, in JSON, la porta verso `HV1` di L60. Completa la versione YAML.
@@ -359,7 +359,7 @@ La descrizione **deve** stare fra virgolette, perché contiene `: ` (due punti e
 
 ---
 
-<a id="L62_5"></a>
+<a id="l62_5"></a>
 ## 62.5 Ansible: come lavora
 
 **Ansible** è uno strumento libero (*open source*, oggi curato da Red Hat) di **gestione delle configurazioni** e di automazione. Le parole da conoscere:
@@ -373,7 +373,7 @@ La descrizione **deve** stare fra virgolette, perché contiene `: ` (due punti e
 
 E la parola più importante: Ansible è **senza agenti** (*agentless*). Sui nodi gestiti non si installa niente: Ansible si collega con **SSH**, come faresti tu, con un utente e una password o una chiave. Ecco la risposta a **P-L62-01**: è la **B**. Basta che gli switch accettino SSH (L25) con un utente adatto. Niente agente (**A**: altri strumenti, come Puppet e Chef, lo richiedono, ed è una differenza classica da esame); niente Python sugli switch (**C**: con i server Linux Ansible usa il loro Python, ma con gli apparati di rete i moduli girano **sul nodo di controllo**, che manda i comandi via SSH); niente controller (**D**: il nodo di controllo basta, e può stare ovunque raggiunga gli switch).
 
-<a id="T-L62-03"></a>
+<a id="t-l62-03"></a>
 **Tabella 62.3 · T-L62-03** · Ansible in una tabella
 
 | Concetto | Nell'officina |
@@ -385,14 +385,14 @@ E la parola più importante: Ansible è **senza agenti** (*agentless*). Sui nodi
 | Sistema degli apparati | `cisco.ios.ios` |
 | Modello di lavoro | *push*: è il nodo di controllo a collegarsi e a spingere il lavoro |
 
-<a id="F-L62-02"></a>
+<a id="f-l62-02"></a>
 **Figura 62.2**
 
 ![Il nodo di controllo legge l'inventario con i tre switch e il playbook con i task. Per ogni task si collega in parallelo agli switch con SSH, esegue il modulo e riceve un esito: ok se non è cambiato niente, changed se ha cambiato la configurazione, failed se c'è stato un errore. Passa al task successivo quando tutti hanno finito, e alla fine stampa un riepilogo per switch.](../figure/L62/F-L62-02.svg)
 
 `ansible-playbook` legge inventario e playbook, si collega agli switch con SSH, esegue i task in ordine e raccoglie i risultati nel riepilogo. Gli esiti sono d'esempio, scelti per mostrare i tre casi: nei lanci di 62.7 e 62.8 sugli switch dell'officina non fallisce niente.
 
-<a id="Q-L62-03"></a>
+<a id="q-l62-03"></a>
 **Ferma e prova · Q-L62-03** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni su Ansible sono vere? Seleziona tutte le risposte corrette.
@@ -418,10 +418,10 @@ Quali affermazioni su Ansible sono vere? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L62_6"></a>
+<a id="l62_6"></a>
 ## 62.6 L'inventario e le variabili
 
-Sulla VM `AUTOMAZIONE` crei una cartella `ansible-officina` e dentro il file `inventario.yml`. Serve anche un utente dedicato all'automazione, `ansible`, con privilegio 15: così entra direttamente in EXEC privilegiata, e nei registri si distingue ciò che ha fatto il programma da ciò che ha fatto una persona. Il tecnico lo crea una volta sola sul server AAA di `SRV-GESTIONE` (L54), e vale per tutti gli apparati; senza AAA lo si crea su ogni switch, con `username ansible privilege 15 secret …`. Le linee vty accettano SSH solo dalla VLAN 99 (`GESTIONE-VTY`, [55.8 in L55](L55_acl_standard.md#L55_8)): `AUTOMAZIONE`, con il suo `.236`, è già ammessa.
+Sulla VM `AUTOMAZIONE` crei una cartella `ansible-officina` e dentro il file `inventario.yml`. Serve anche un utente dedicato all'automazione, `ansible`, con privilegio 15: così entra direttamente in EXEC privilegiata, e nei registri si distingue ciò che ha fatto il programma da ciò che ha fatto una persona. Il tecnico lo crea una volta sola sul server AAA di `SRV-GESTIONE` (L54), e vale per tutti gli apparati; senza AAA lo si crea su ogni switch, con `username ansible privilege 15 secret …`. Le linee vty accettano SSH solo dalla VLAN 99 (`GESTIONE-VTY`, [55.8 in L55](L55_acl_standard.md#l55_8)): `AUTOMAZIONE`, con il suo `.236`, è già ammessa.
 
 ```yaml
 all:
@@ -466,7 +466,7 @@ utente@automazione:~/ansible-officina$ ansible-inventory -i inventario.yml --gra
 
 (L'aspetto esatto può variare un poco fra versioni di Ansible; `ungrouped` è il gruppo automatico degli apparati senza gruppo, qui vuoto.)
 
-<a id="Q-L62-04"></a>
+<a id="q-l62-04"></a>
 **Ferma e prova · Q-L62-04** · *scelta singola*
 
 Nell'inventario sopra, a quale indirizzo si collega Ansible per `SW2-MAGAZZINO`, e con quale utente?
@@ -490,7 +490,7 @@ Nell'inventario sopra, a quale indirizzo si collega Ansible per `SW2-MAGAZZINO`,
 
 ---
 
-<a id="L62_7"></a>
+<a id="l62_7"></a>
 ## 62.7 Il primo playbook: eseguire comandi
 
 La prima richiesta dei Supermercati Valli è leggere le versioni. La provi sui tuoi tre switch con il file `versioni.yml`:
@@ -562,7 +562,7 @@ Il numero di versione è d'esempio. Nel riepilogo, qui e più avanti, mancano le
 
 ---
 
-<a id="L62_8"></a>
+<a id="l62_8"></a>
 ## 62.8 Cambiare la configurazione e l'idempotenza
 
 Ora la modifica. Per non toccare subito il syslog dell'officina (che già funziona, L46), il tecnico ti fa provare `ios_config` con una riga innocua e utile: la **posizione SNMP**, che in L47 avevi scritto solo su `R1-OFFICINA` e che ora metti su ogni switch, presa dalla variabile `posizione` dell'inventario. File `posizione.yml`:
@@ -644,7 +644,7 @@ Per le righe che stanno **dentro** una sezione (un'interfaccia, una linea), `ios
 
 ---
 
-<a id="L62_9"></a>
+<a id="l62_9"></a>
 ## 62.9 Da 3 a 20 switch
 
 Provato sull'officina, il lavoro passa ai Supermercati Valli. Cambiano tre cose: l'inventario, la riga da configurare e la prudenza.
@@ -696,7 +696,7 @@ utente@automazione:~/valli$ ansible-playbook -i valli.yml syslog.yml --ask-pass
 
 Con i 5 *forks* predefiniti, Ansible lavora su 5 switch alla volta: per i 20 switch, ogni task si fa in 4 «ondate». Il valore si può alzare con `--forks` (o `-f`) se il nodo di controllo e la rete reggono.
 
-<a id="ES-L62-02"></a>
+<a id="es-l62-02"></a>
 **Esempio svolto · ES-L62-02** · leggere un riepilogo che non è tutto verde
 
 L'ultimo lancio termina così (righe scelte):
@@ -722,12 +722,12 @@ sw-n05-2.valli.example     : ok=0    changed=0    unreachable=0    failed=1    s
 
 ---
 
-<a id="L62_10"></a>
+<a id="l62_10"></a>
 ## 62.10 Laboratorio
 
 Packet Tracer non può fare da nodo gestito per Ansible: i suoi apparati vivono dentro il simulatore e non sono raggiungibili con SSH dalla tua VM. Il laboratorio ha quindi due parti: la prima si fa **solo con la VM** e allena la lingua; la seconda richiede apparati IOS o IOS XE **veri o virtuali**.
 
-<a id="A-L62-01"></a>
+<a id="a-l62-01"></a>
 **Attività · A-L62-01** · Ansible sulla tua VM, senza apparati
 
 1. Installa Ansible sulla VM Linux. Su Ubuntu o Debian il modo più semplice è `sudo apt install ansible`; in alternativa, con `pipx install --include-deps ansible` ottieni una versione più recente. Controlla con `ansible --version` e annota la versione.
@@ -766,7 +766,7 @@ Packet Tracer non può fare da nodo gestito per Ansible: i suoi apparati vivono 
 
 </details>
 
-<a id="A-L62-02"></a>
+<a id="a-l62-02"></a>
 **Attività · A-L62-02** · eseguire comandi su apparati veri o virtuali
 
 Ti serve almeno un apparato IOS o IOS XE raggiungibile con SSH dalla VM. Le strade possibili (condizioni e limiti cambiano nel tempo, verificali): **Cisco Modeling Labs** nella versione gratuita, con poche immagini virtuali; un **sandbox** sempre acceso di Cisco DevNet, raggiungibile su Internet; **GNS3** o **containerlab** con immagini Cisco per cui hai una licenza; uno switch vero di prova.
@@ -786,7 +786,7 @@ Ti serve almeno un apparato IOS o IOS XE raggiungibile con SSH dalla VM. Le stra
 
 </details>
 
-<a id="CT-L62-01"></a>
+<a id="ct-l62-01"></a>
 **Caso tuo · CT-L62-01** · il contatto SNMP, senza istruzioni
 
 Il tecnico vuole che ogni switch dell'officina riporti anche il **contatto** di chi lo gestisce, lo stesso già scritto su `R1-OFFICINA` in L47: la riga `snmp-server contact tecnico@officinarossi.example`. Scrivi il playbook `contatto.yml` per i tre switch, con salvataggio solo se serve, e prevedi che cosa mostrerà il riepilogo al primo e al secondo lancio. Bonus: dove metteresti il testo del contatto, se un giorno dovesse cambiare per tutti?
@@ -816,10 +816,10 @@ Primo lancio: `changed=1` su tutti e tre (se la riga non c'era). Secondo lancio:
 
 ---
 
-<a id="L62_11"></a>
+<a id="l62_11"></a>
 ## 62.11 Spiegalo con parole tue
 
-<a id="E-L62-01"></a>
+<a id="e-l62-01"></a>
 **Spiegalo con parole tue · E-L62-01** · *risposta aperta*
 
 Spiega al tecnico, in 6–8 righe, perché il playbook del syslog si può lanciare senza paura anche sui 18 switch che erano già stati aggiornati, e perché conviene comunque provarlo prima con `--check` e su un solo negozio. Usa le parole idempotenza, `changed` e `ios_config`.
@@ -839,7 +839,7 @@ Spiega al tecnico, in 6–8 righe, perché il playbook del syslog si può lancia
 
 ---
 
-<a id="L62_R2"></a>
+<a id="l62_r2"></a>
 ## Riepilogo
 
 - **Dati strutturati**: chiavi e valori. Tipi: stringa, numero, booleano, nullo, **lista**, **oggetto**.
@@ -852,17 +852,17 @@ Spiega al tecnico, in 6–8 righe, perché il playbook del syslog si può lancia
 
 ---
 
-<a id="L62_V"></a>
+<a id="l62_v"></a>
 ## 62.12 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L61, L60, L25 e L22. Annota la sicurezza, poi controlla nel paragrafo 62.13.
 
-<a id="V-L62-01"></a>
+<a id="v-l62-01"></a>
 ### V-L62-01 · lettura di un output
 
 Dato il JSON di 62.3, rispondi: quante VLAN ha `sw-n01-1`? Di che tipo è il valore di `totale`? Qual è il valore di `dati["apparati"][0]["ip"]`?
 
-<a id="V-L62-02"></a>
+<a id="v-l62-02"></a>
 ### V-L62-02 · scelta singola
 
 In YAML, che cosa diventa la riga `vlan_voce: 050`, letta da un lettore YAML 1.1 come quello di Ansible?
@@ -872,7 +872,7 @@ In YAML, che cosa diventa la riga `vlan_voce: 050`, letta da un lettore YAML 1.1
 - **C.** Il numero 40.
 - **D.** Un errore di sintassi.
 
-<a id="V-L62-03"></a>
+<a id="v-l62-03"></a>
 ### V-L62-03 · trova l'errore
 
 Questo task deve aggiungere un secondo server NTP, ma fallisce su tutti gli switch con un errore di comando non valido. Perché? Correggilo.
@@ -884,7 +884,7 @@ Questo task deve aggiungere un secondo server NTP, ma fallisce su tutti gli swit
           - ntp server 192.168.10.238
 ```
 
-<a id="V-L62-04"></a>
+<a id="v-l62-04"></a>
 ### V-L62-04 · scelta singola
 
 Che cosa fa `ansible-playbook -i inventario.yml posizione.yml --check`?
@@ -894,7 +894,7 @@ Che cosa fa `ansible-playbook -i inventario.yml posizione.yml --check`?
 - **C.** Applica le modifiche e poi controlla che siano andate a buon fine.
 - **D.** Controlla che gli switch siano raggiungibili con il ping.
 
-<a id="V-L62-05"></a>
+<a id="v-l62-05"></a>
 ### V-L62-05 · abbinamento
 
 Abbina il termine di Ansible alla sua definizione.
@@ -906,12 +906,12 @@ Abbina il termine di Ansible alla sua definizione.
 | 3. Task | c. L'elenco dei nodi gestiti, con gruppi e variabili |
 | 4. Modulo | d. Il file YAML con uno o più play |
 
-<a id="V-L62-06"></a>
+<a id="v-l62-06"></a>
 ### V-L62-06 · vero o falso, con motivazione
 
 «Se lancio due volte di seguito un playbook con `ios_config`, la seconda volta il riepilogo mostrerà `changed=1` su tutti gli switch, perché le righe vengono rimandate.»
 
-<a id="V-L62-07"></a>
+<a id="v-l62-07"></a>
 ### V-L62-07 · scelta multipla (più risposte giuste)
 
 Quali righe YAML vanno **messe fra virgolette** per ottenere la stringa voluta? Seleziona tutte le risposte corrette.
@@ -922,12 +922,12 @@ Quali righe YAML vanno **messe fra virgolette** per ottenere la stringa voluta? 
 - **D.** `descrizione: Uplink: verso R1`
 - **E.** `vlan: 10`
 
-<a id="V-L62-08"></a>
+<a id="v-l62-08"></a>
 ### V-L62-08 · scenario
 
 Con l'inventario dei Valli di 62.9, quanti switch contiene il gruppo `negozi`, e quali nomi corrispondono a `--limit 'sw-n02-*'`? Con 5 *forks*, in quante «ondate» Ansible esegue un task su tutto l'inventario?
 
-<a id="V-L62-09"></a>
+<a id="v-l62-09"></a>
 ### V-L62-09 · ripasso L61 · scelta singola
 
 Ansible, con un playbook di `ios_config` sotto Git, rivisto e lanciato periodicamente per riportare gli switch allo stato voluto, è un esempio di:
@@ -937,7 +937,7 @@ Ansible, con un playbook di `ios_config` sotto Git, rivisto e lanciato periodica
 - **C.** infrastruttura come codice.
 - **D.** API southbound di un controller.
 
-<a id="V-L62-10"></a>
+<a id="v-l62-10"></a>
 ### V-L62-10 · ripasso L60 · scelta singola
 
 La VM `AUTOMAZIONE` gira su `HV1` nella VLAN 99. Che cosa deve essere vero sulla porta `Fa0/5` di `SW1-UFFICIO` perché la VM raggiunga gli switch?
@@ -947,12 +947,12 @@ La VM `AUTOMAZIONE` gira su `HV1` nella VLAN 99. Che cosa deve essere vero sulla
 - **C.** La VLAN 99 deve essere la VLAN nativa del trunk.
 - **D.** La VLAN 99 deve essere fra le VLAN ammesse sul trunk.
 
-<a id="V-L62-11"></a>
+<a id="v-l62-11"></a>
 ### V-L62-11 · ripasso L25 · scenario
 
 `ansible-playbook` fallisce su `SW3-OFFICINA` con un errore di autenticazione, mentre funziona sugli altri due. Gli switch usano **utenti locali**. `ssh ansible@192.168.10.228` dalla VM chiede la password e la rifiuta. Che cosa controlli sullo switch? Indica due possibili cause.
 
-<a id="V-L62-12"></a>
+<a id="v-l62-12"></a>
 ### V-L62-12 · ripasso L22 · scelta singola
 
 Ansible si collega agli switch con `network_cli`. Quale trasporto e porta usa, per impostazione predefinita?
@@ -964,15 +964,15 @@ Ansible si collega agli switch con `network_cli`. Quale trasporto e porta usa, p
 
 ---
 
-<a id="L62_S"></a>
+<a id="l62_s"></a>
 ## 62.13 Soluzioni ragionate
 
-<a id="S-V-L62-01"></a>
+<a id="s-v-l62-01"></a>
 ### Soluzione V-L62-01
 
-`sw-n01-1` ha **2** VLAN (`[10, 99]`). `totale` è un **numero** (3, senza virgolette). `dati["apparati"][0]["ip"]` è l'`ip` del **primo** apparato (indice 0), `sw-mag-1`: **`"10.20.0.11"`**, una stringa. Rileggi [ES-L62-01](#ES-L62-01).
+`sw-n01-1` ha **2** VLAN (`[10, 99]`). `totale` è un **numero** (3, senza virgolette). `dati["apparati"][0]["ip"]` è l'`ip` del **primo** apparato (indice 0), `sw-mag-1`: **`"10.20.0.11"`**, una stringa. Rileggi [ES-L62-01](#es-l62-01).
 
-<a id="S-V-L62-02"></a>
+<a id="s-v-l62-02"></a>
 ### Soluzione V-L62-02
 
 **Risposta corretta: C.**
@@ -982,9 +982,9 @@ Ansible si collega agli switch con `network_cli`. Quale trasporto e porta usa, p
 - **C.** Corretta: in YAML 1.1 lo zero iniziale indica un numero **ottale**, e 050 in base 8 vale 5 × 8 = 40.
 - **D.** Non è un errore: è un numero valido, solo diverso da quello che volevi.
 
-Rileggi [T-L62-02](#T-L62-02).
+Rileggi [T-L62-02](#t-l62-02).
 
-<a id="S-V-L62-03"></a>
+<a id="s-v-l62-03"></a>
 ### Soluzione V-L62-03
 
 `ios_command` **non entra in configurazione**: manda `ntp server …` alla modalità privilegiata, dove il comando non esiste. Serve `ios_config`:
@@ -996,9 +996,9 @@ Rileggi [T-L62-02](#T-L62-02).
           - ntp server 192.168.10.238
 ```
 
-Rileggi l'errore tipico di [62.7](#L62_7).
+Rileggi l'errore tipico di [62.7](#l62_7).
 
-<a id="S-V-L62-04"></a>
+<a id="s-v-l62-04"></a>
 ### Soluzione V-L62-04
 
 **Risposta corretta: A.**
@@ -1008,19 +1008,19 @@ Rileggi l'errore tipico di [62.7](#L62_7).
 - **C.** È il lancio normale, senza opzioni.
 - **D.** Ansible non usa il ping ICMP per questo.
 
-Rileggi [62.8](#L62_8).
+Rileggi [62.8](#l62_8).
 
-<a id="S-V-L62-05"></a>
+<a id="s-v-l62-05"></a>
 ### Soluzione V-L62-05
 
-**1–c, 2–d, 3–b, 4–a.** Rileggi [62.5](#L62_5).
+**1–c, 2–d, 3–b, 4–a.** Rileggi [62.5](#l62_5).
 
-<a id="S-V-L62-06"></a>
+<a id="s-v-l62-06"></a>
 ### Soluzione V-L62-06
 
-**Falso.** `ios_config` confronta le righe con la configurazione in esecuzione e manda solo quelle che mancano: la seconda volta non manca niente, quindi `changed=0`. Fanno eccezione le righe **abbreviate**, che non vengono mai «trovate», e quelle con **`no`** che non compaiono nella *running-config* (è il caso più comune): il modulo le manda e segna `changed` a ogni lancio. Rileggi [62.8](#L62_8).
+**Falso.** `ios_config` confronta le righe con la configurazione in esecuzione e manda solo quelle che mancano: la seconda volta non manca niente, quindi `changed=0`. Fanno eccezione le righe **abbreviate**, che non vengono mai «trovate», e quelle con **`no`** che non compaiono nella *running-config* (è il caso più comune): il modulo le manda e segna `changed` a ogni lancio. Rileggi [62.8](#l62_8).
 
-<a id="S-V-L62-07"></a>
+<a id="s-v-l62-07"></a>
 ### Soluzione V-L62-07
 
 **Risposte corrette: A, C, D.**
@@ -1031,14 +1031,14 @@ Rileggi [62.8](#L62_8).
 - **D.** Corretta: `: ` dentro il valore confonde il lettore.
 - **E.** Il numero 10 va benissimo come numero.
 
-Rileggi [T-L62-02](#T-L62-02).
+Rileggi [T-L62-02](#t-l62-02).
 
-<a id="S-V-L62-08"></a>
+<a id="s-v-l62-08"></a>
 ### Soluzione V-L62-08
 
-`negozi` contiene **15** switch (5 negozi × 3). `--limit 'sw-n02-*'` seleziona i tre switch del negozio 2: `sw-n02-1.valli.example`, `sw-n02-2.valli.example`, `sw-n02-3.valli.example`. Su tutto l'inventario (20 switch) con 5 *forks*: 20 ÷ 5 = **4** ondate per task. Rileggi [62.9](#L62_9).
+`negozi` contiene **15** switch (5 negozi × 3). `--limit 'sw-n02-*'` seleziona i tre switch del negozio 2: `sw-n02-1.valli.example`, `sw-n02-2.valli.example`, `sw-n02-3.valli.example`. Su tutto l'inventario (20 switch) con 5 *forks*: 20 ÷ 5 = **4** ondate per task. Rileggi [62.9](#l62_9).
 
-<a id="S-V-L62-09"></a>
+<a id="s-v-l62-09"></a>
 ### Soluzione V-L62-09
 
 **Risposta corretta: C.**
@@ -1048,9 +1048,9 @@ Rileggi [T-L62-02](#T-L62-02).
 - **C.** Corretta: stato voluto in file versionati, rivisti, applicati da uno strumento.
 - **D.** Ansible qui parla direttamente con gli switch, senza controller.
 
-Rileggi [61.7 in L61](L61_gestione_rete.md#L61_7).
+Rileggi [61.7 in L61](L61_gestione_rete.md#l61_7).
 
-<a id="S-V-L62-10"></a>
+<a id="s-v-l62-10"></a>
 ### Soluzione V-L62-10
 
 **Risposta corretta: D.**
@@ -1060,14 +1060,14 @@ Rileggi [61.7 in L61](L61_gestione_rete.md#L61_7).
 - **C.** La nativa resta 999: la VLAN 99 viaggia con l'etichetta.
 - **D.** Corretta: i frame della VM escono dall'host etichettati 99 e devono essere ammessi.
 
-Rileggi [60.5 in L60](L60_virtualizzazione.md#L60_5).
+Rileggi [60.5 in L60](L60_virtualizzazione.md#l60_5).
 
-<a id="S-V-L62-11"></a>
+<a id="s-v-l62-11"></a>
 ### Soluzione V-L62-11
 
-Il problema non è Ansible: anche `ssh` a mano fallisce. Su `SW3-OFFICINA` controlla con `show running-config | include username` che l'utente **`ansible` esista** e che la password sia quella attesa (magari è stato creato con un'altra, o non è stato creato affatto su questo switch); e che le linee vty usino **`login local`** (con `login` e basta lo switch chiederebbe la password delle linee, non quella dell'utente; con AAA attivo, L54, guarda il server di autenticazione). Rileggi [25.4](L25_configurazione_base_ssh.md#L25_4) e [25.6 in L25](L25_configurazione_base_ssh.md#L25_6).
+Il problema non è Ansible: anche `ssh` a mano fallisce. Su `SW3-OFFICINA` controlla con `show running-config | include username` che l'utente **`ansible` esista** e che la password sia quella attesa (magari è stato creato con un'altra, o non è stato creato affatto su questo switch); e che le linee vty usino **`login local`** (con `login` e basta lo switch chiederebbe la password delle linee, non quella dell'utente; con AAA attivo, L54, guarda il server di autenticazione). Rileggi [25.4](L25_configurazione_base_ssh.md#l25_4) e [25.6 in L25](L25_configurazione_base_ssh.md#l25_6).
 
-<a id="S-V-L62-12"></a>
+<a id="s-v-l62-12"></a>
 ### Soluzione V-L62-12
 
 **Risposta corretta: B.**
@@ -1077,11 +1077,11 @@ Il problema non è Ansible: anche `ssh` a mano fallisce. Su `SW3-OFFICINA` contr
 - **C.** TCP 23 è Telnet.
 - **D.** TCP 443 è HTTPS, usato dalle API REST, non da `network_cli`.
 
-Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
 ---
 
-<a id="L62_K"></a>
+<a id="l62_k"></a>
 ## 62.14 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1099,7 +1099,7 @@ Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
 
 ---
 
-<a id="L62_F"></a>
+<a id="l62_f"></a>
 ## Fonti della lezione
 
 - Cisco, programma ufficiale dell'esame 200-301 v2.0: obiettivo 5.5.

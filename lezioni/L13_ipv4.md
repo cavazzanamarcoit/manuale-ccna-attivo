@@ -1,4 +1,4 @@
-<a id="L13"></a>
+<a id="l13"></a>
 # Lezione 13 · IPv4: indirizzo, maschera e gateway
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L13_1"></a>
+<a id="l13_1"></a>
 ## 13.1 Il problema di oggi: il PC che stampa ma non va su Internet
 
 All'officina sono successe due cose dall'ultima volta.
@@ -49,10 +49,10 @@ E per confronto quelle di un PC che funziona:
 
 Una riga è diversa. Ma perché proprio quella riga blocca Internet e non la stampa? Alla fine della lezione lo saprai spiegare, con un ragionamento che userai in ogni guasto di rete della tua vita.
 
-<a id="L13_P"></a>
+<a id="l13_p"></a>
 ### Prova a indovinare
 
-<a id="P-L13-01"></a>
+<a id="p-l13-01"></a>
 **Prova a indovinare · P-L13-01** · *previsione*
 
 Quando la stazione di diagnosi manda le schede alla stampante, che sta nella stessa rete dell'ufficio, usa il gateway?
@@ -62,7 +62,7 @@ Quando la stazione di diagnosi manda le schede alla stampante, che sta nella ste
 - **C.** Solo se la stampante è sul Wi-Fi.
 - **D.** Solo la prima volta, poi impara la strada diretta.
 
-<a id="P-L13-02"></a>
+<a id="p-l13-02"></a>
 **Prova a indovinare · P-L13-02** · *previsione*
 
 Un indirizzo IPv4 come `192.168.10.40` è fatto di…
@@ -74,10 +74,10 @@ Un indirizzo IPv4 come `192.168.10.40` è fatto di…
 
 Le risposte arriveranno nei paragrafi 13.2 e 13.5.
 
-<a id="L13_R"></a>
+<a id="l13_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L13-01"></a>
+<a id="r-l13-01"></a>
 **Controllo lampo · R-L13-01**
 
 Qual è il numero più grande che si può scrivere con 8 bit? E come si scrive in binario?
@@ -85,11 +85,11 @@ Qual è il numero più grande che si può scrivere con 8 bit? E come si scrive i
 <details>
 <summary>Riscontro</summary>
 
-**255**, cioè `11111111`: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1. Rileggi [4.4 in L04](L04_bit_byte_binario.md#L04_4).
+**255**, cioè `11111111`: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1. Rileggi [4.4 in L04](L04_bit_byte_binario.md#l04_4).
 
 </details>
 
-<a id="R-L13-02"></a>
+<a id="r-l13-02"></a>
 **Controllo lampo · R-L13-02**
 
 Due PC sono collegati allo stesso switch. Basta questo perché si parlino?
@@ -97,13 +97,13 @@ Due PC sono collegati allo stesso switch. Basta questo perché si parlino?
 <details>
 <summary>Riscontro</summary>
 
-**No.** Lo switch consegna i frame, ma ogni PC decide **da solo** se l'altro è un vicino, guardando gli indirizzi IP. Lo hai visto in L02 (CT-L02-01): con indirizzi di reti diverse il ping non andava, anche sullo stesso switch. Oggi scopri il perché. Rileggi [12.6 in L12](L12_switch.md#L12_6).
+**No.** Lo switch consegna i frame, ma ogni PC decide **da solo** se l'altro è un vicino, guardando gli indirizzi IP. Lo hai visto in L02 (CT-L02-01): con indirizzi di reti diverse il ping non andava, anche sullo stesso switch. Oggi scopri il perché. Rileggi [12.6 in L12](L12_switch.md#l12_6).
 
 </details>
 
 ---
 
-<a id="L13_2"></a>
+<a id="l13_2"></a>
 ## 13.2 L'indirizzo IPv4
 
 Ogni dispositivo che parla con il protocollo IP ha, su ogni sua scheda di rete, un **indirizzo IP**. Quello che usiamo qui è la versione 4, **IPv4**: la più diffusa, anche se il suo successore, IPv6, avanza (lo vedrai in L18).
@@ -123,7 +123,7 @@ Ecco la risposta a **P-L13-02**: è la **A**. Quattro numeri, ciascuno da **0 a 
 
 **MAC e IP: due indirizzi, due mestieri.** Il MAC (L11) è scritto nella scheda dal produttore e serve a consegnare i frame **dentro** una rete locale. L'indirizzo IP lo decide chi gestisce la rete e serve a raggiungere un dispositivo **ovunque**, anche attraverso molte reti. È come la differenza fra il nome sul campanello e l'indirizzo postale completo: il primo basta per chi è già sul pianerottolo, il secondo serve per arrivarci da un'altra città.
 
-<a id="Q-L13-01"></a>
+<a id="q-l13-01"></a>
 **Ferma e prova · Q-L13-01** · *scelta multipla (più risposte giuste)*
 
 Quali di questi sono indirizzi IPv4 scritti correttamente? Seleziona tutte le risposte corrette.
@@ -149,7 +149,7 @@ Quali di questi sono indirizzi IPv4 scritti correttamente? Seleziona tutte le ri
 
 ---
 
-<a id="L13_3"></a>
+<a id="l13_3"></a>
 ## 13.3 Rete e host: la maschera e il prefisso
 
 Un indirizzo IP ha **due parti**, come un indirizzo postale ha la via e il numero civico:
@@ -172,7 +172,7 @@ La maschera è fatta così: **una fila di 1, seguita da una fila di 0**. Gli 1 c
 
 Poiché gli 1 sono sempre tutti a sinistra, per descrivere la maschera basta dire **quanti sono**. È il **prefisso**, che si scrive dopo l'indirizzo con una barra: 255.255.255.0 ha 24 bit a 1, quindi si scrive **`/24`**. L'indirizzo della stazione di diagnosi con la sua maschera diventa **`192.168.10.40/24`**.
 
-<a id="T-L13-01"></a>
+<a id="t-l13-01"></a>
 **Tabella 13.1 · T-L13-01** · le tre maschere più semplici
 
 | Maschera | Prefisso | Parte di rete | Esempio |
@@ -185,7 +185,7 @@ Esistono anche maschere che tagliano **dentro** un ottetto, come 255.255.255.192
 
 > **Errore tipico · «255.0.255.0 è una maschera».** No. In una maschera gli 1 devono essere tutti consecutivi a sinistra: 255.0.255.0 in binario ha degli 0 in mezzo agli 1, quindi non è valida. Windows, per esempio, la rifiuta con un messaggio di errore. Per lo stesso motivo nei singoli ottetti di una maschera compaiono solo pochi valori: 0, 128, 192, 224, 240, 248, 252, 254, 255. Li incontrerai in L15.
 
-<a id="Q-L13-02"></a>
+<a id="q-l13-02"></a>
 **Ferma e prova · Q-L13-02** · *calcolo*
 
 1. Che prefisso corrisponde alla maschera 255.255.0.0?
@@ -203,7 +203,7 @@ Esistono anche maschere che tagliano **dentro** un ottetto, come 255.255.255.192
 
 ---
 
-<a id="L13_4"></a>
+<a id="l13_4"></a>
 ## 13.4 L'AND bit a bit: trovare la rete
 
 Un computer non «guarda» gli ottetti come facciamo noi. Per ricavare la rete a cui appartiene, fa un'operazione meccanica sui bit: l'**AND bit a bit** fra indirizzo e maschera.
@@ -219,7 +219,7 @@ L'AND fra due bit dà **1 solo se entrambi valgono 1**:
 
 Si mettono indirizzo e maschera uno sopra l'altro, in binario, e si fa l'AND colonna per colonna. Dove la maschera ha **1**, il bit dell'indirizzo **passa** così com'è; dove la maschera ha **0**, il risultato è **0**. Il risultato è l'**indirizzo di rete**: la parte di rete dell'indirizzo, con la parte di host azzerata.
 
-<a id="ES-L13-01"></a>
+<a id="es-l13-01"></a>
 **Esempio svolto · ES-L13-01** · la rete della stazione di diagnosi
 
 Indirizzo `192.168.10.40`, maschera 255.255.255.0.
@@ -237,14 +237,14 @@ Nota la scorciatoia: con un ottetto della maschera a **255** il risultato è l'o
 
 **Il ragionamento in breve:** indirizzo AND maschera = indirizzo di rete. Ottetto di maschera 255 → copia; 0 → azzera.
 
-<a id="F-L13-01"></a>
+<a id="f-l13-01"></a>
 **Figura 13.1**
 
 ![L'indirizzo 192.168.10.40 e la maschera 255.255.255.0 scritti in binario uno sopra l'altro. Nei primi 24 bit, dove la maschera vale 1, i bit dell'indirizzo passano nel risultato; negli ultimi 8, dove vale 0, il risultato è 0. Si ottiene 192.168.10.0.](../figure/L13/F-L13-01.svg)
 
 L'AND bit a bit: dove la maschera ha 1 il bit dell'indirizzo passa, dove ha 0 viene azzerato. Il risultato è l'indirizzo di rete.
 
-<a id="CG-L13-01"></a>
+<a id="cg-l13-01"></a>
 **Caso guidato · CG-L13-01** · tre reti
 
 Completa. Per il terzo usa il binario almeno per l'ottetto che cambia.
@@ -272,7 +272,7 @@ Nel terzo: 129 = `10000001`, AND `00000000` = `00000000`. Se nel secondo hai scr
 
 ---
 
-<a id="L13_5"></a>
+<a id="l13_5"></a>
 ## 13.5 Locale o remota? La decisione dell'host e il gateway
 
 Ogni volta che un computer deve spedire un pacchetto, prima di tutto si chiede: **il destinatario è nella mia rete?**
@@ -290,7 +290,7 @@ Attenzione al punto 2: il computer usa sempre la **propria** maschera, perché n
 
 Ecco la risposta a **P-L13-01**: è la **B**. La stampante è nella stessa rete: la stazione di diagnosi le consegna le schede **direttamente**, e il gateway non entra in gioco. Non tutto passa dal gateway (**A**): solo ciò che esce dalla rete. Il Wi-Fi non cambia la decisione (**C**): la stampante sul Wi-Fi della scatoletta è comunque nella stessa rete IP. E non c'è nessuna «strada imparata» (**D**): la decisione si rifà, uguale, per ogni pacchetto.
 
-<a id="F-L13-02"></a>
+<a id="f-l13-02"></a>
 **Figura 13.2**
 
 ![Diagramma: il computer confronta la rete della destinazione, calcolata con la propria maschera, con la propria rete. Se coincidono consegna direttamente al destinatario; se no consegna al gateway predefinito, che porta il pacchetto fuori dalla rete.](../figure/L13/F-L13-02.svg)
@@ -306,7 +306,7 @@ Nella rete dell'officina il gateway è la scatoletta del provider, `192.168.10.1
 
 > **Sotto il cofano · E il MAC del gateway, chi glielo dice?** Il computer conosce l'IP del gateway, ma per costruire il frame gli serve il suo MAC. Lo chiede con un broadcast: «chi ha 192.168.10.1?». È ARP, il protagonista di L20.
 
-<a id="Q-L13-03"></a>
+<a id="q-l13-03"></a>
 **Ferma e prova · Q-L13-03** · *scelta singola*
 
 Un PC ha `192.168.10.23/24`. Deve mandare un pacchetto al server del gestionale, `192.168.10.10`, e poi uno al sito del fornitore, `203.0.113.80`. A chi consegna i due pacchetti?
@@ -330,7 +330,7 @@ Un PC ha `192.168.10.23/24`. Deve mandare un pacchetto al server del gestionale,
 
 ---
 
-<a id="L13_6"></a>
+<a id="l13_6"></a>
 ## 13.6 Torniamo alla stazione di diagnosi
 
 Ora rileggiamo le impostazioni con occhi nuovi.
@@ -344,7 +344,7 @@ Ora rileggiamo le impostazioni con occhi nuovi.
 
 Ecco perché il sintomo «stampa ma non va su Internet» è così prezioso: dice che la parte **locale** funziona (cavo, scheda, indirizzo, maschera vanno bene per i vicini) e che il problema sta nella strada per **uscire**. Il primo indiziato è il gateway.
 
-<a id="CT-L13-01"></a>
+<a id="ct-l13-01"></a>
 **Caso tuo · CT-L13-01** · il terzo PC
 
 Un terzo dispositivo dell'ufficio, il PC in fondo all'ufficio, ha queste impostazioni: indirizzo `192.168.10.24`, maschera 255.255.255.0, **nessun gateway**. Che cosa funziona e che cosa no? Ragiona sui tre destinatari: la stampante (`192.168.10.31`), il server del gestionale (`192.168.10.10`) e il sito del fornitore (`203.0.113.80`).
@@ -362,10 +362,10 @@ Il sintomo è identico a quello della stazione di diagnosi: tutto il locale va, 
 
 ---
 
-<a id="L13_7"></a>
+<a id="l13_7"></a>
 ## 13.7 I tuoi tre numeri
 
-<a id="A-L13-01"></a>
+<a id="a-l13-01"></a>
 **Attività · A-L13-01** · indirizzo, maschera, gateway del tuo computer
 
 Trova i tre valori del tuo computer e annotali. Sono comandi che **osservano** soltanto.
@@ -393,10 +393,10 @@ Se l'indirizzo comincia per `169.254`, il computer non ha ricevuto una configura
 
 ---
 
-<a id="L13_8"></a>
+<a id="l13_8"></a>
 ## 13.8 Spiegalo con parole tue
 
-<a id="E-L13-01"></a>
+<a id="e-l13-01"></a>
 **Spiegalo con parole tue · E-L13-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, perché la stazione di diagnosi stampava ma non andava su Internet. Usa le parole rete, gateway e «direttamente».
@@ -416,7 +416,7 @@ Spiega a Marta, in 5–7 righe, perché la stazione di diagnosi stampava ma non 
 
 ---
 
-<a id="L13_R2"></a>
+<a id="l13_r2"></a>
 ## Riepilogo
 
 - Un indirizzo **IPv4** è un numero di **32 bit**, scritto come **4 ottetti** decimali da 0 a 255 separati da punti.
@@ -429,12 +429,12 @@ Spiega a Marta, in 5–7 righe, perché la stazione di diagnosi stampava ma non 
 
 ---
 
-<a id="L13_V"></a>
+<a id="l13_v"></a>
 ## 13.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L04, L07 e L12. Annota la sicurezza, poi controlla nel paragrafo 13.10.
 
-<a id="V-L13-01"></a>
+<a id="v-l13-01"></a>
 ### V-L13-01 · scelta singola
 
 Quale di queste è una maschera valida?
@@ -444,27 +444,27 @@ Quale di queste è una maschera valida?
 - **C.** 255.255.255.0
 - **D.** 0.255.255.255
 
-<a id="V-L13-02"></a>
+<a id="v-l13-02"></a>
 ### V-L13-02 · calcolo
 
 Scrivi in notazione con prefisso l'indirizzo `10.4.5.6` con maschera 255.255.0.0, e calcola il suo indirizzo di rete.
 
-<a id="V-L13-03"></a>
+<a id="v-l13-03"></a>
 ### V-L13-03 · scenario
 
 Un host ha `10.1.2.3/8`. Deve raggiungere `10.200.0.1`. Locale o remota? Motiva con l'AND.
 
-<a id="V-L13-04"></a>
+<a id="v-l13-04"></a>
 ### V-L13-04 · trova l'errore
 
 Un PC è configurato con indirizzo `192.168.10.50`, maschera 255.255.255.0, gateway `192.168.20.1`. Il PC raggiunge la stampante ma non Internet. Dov'è l'errore, e come lo correggi?
 
-<a id="V-L13-05"></a>
+<a id="v-l13-05"></a>
 ### V-L13-05 · vero o falso, con motivazione
 
 «Per mandare un documento alla stampante della stessa rete, il PC lo consegna al gateway, che lo gira alla stampante.»
 
-<a id="V-L13-06"></a>
+<a id="v-l13-06"></a>
 ### V-L13-06 · scelta singola
 
 Un host deve mandare un pacchetto a una destinazione remota. Nel frame che esce dalla sua scheda, quale MAC di destinazione mette?
@@ -474,22 +474,22 @@ Un host deve mandare un pacchetto a una destinazione remota. Nel frame che esce 
 - **C.** Il broadcast `ff:ff:ff:ff:ff:ff`.
 - **D.** Il proprio MAC.
 
-<a id="V-L13-07"></a>
+<a id="v-l13-07"></a>
 ### V-L13-07 · risposta aperta
 
 Il computer, per decidere se una destinazione è locale, usa la **propria** maschera anche sull'indirizzo del destinatario. Perché non usa quella del destinatario?
 
-<a id="V-L13-08"></a>
+<a id="v-l13-08"></a>
 ### V-L13-08 · ripasso L12 · scenario
 
 PC A (`192.168.10.5/24`) e PC B (`192.168.20.5/24`) sono collegati allo stesso switch, senza router. Il ping fra i due funziona? Che ruolo ha lo switch in questo risultato?
 
-<a id="V-L13-09"></a>
+<a id="v-l13-09"></a>
 ### V-L13-09 · ripasso L04 · calcolo
 
 Scrivi in binario a 8 bit i quattro ottetti dell'indirizzo `172.16.5.9`.
 
-<a id="V-L13-10"></a>
+<a id="v-l13-10"></a>
 ### V-L13-10 · ripasso L07 · scelta singola
 
 In quale PDU, e a quale livello, si trova l'indirizzo IP di destinazione?
@@ -501,10 +501,10 @@ In quale PDU, e a quale livello, si trova l'indirizzo IP di destinazione?
 
 ---
 
-<a id="L13_S"></a>
+<a id="l13_s"></a>
 ## 13.10 Soluzioni ragionate
 
-<a id="S-V-L13-01"></a>
+<a id="s-v-l13-01"></a>
 ### Soluzione V-L13-01
 
 **Risposta corretta: C.**
@@ -514,27 +514,27 @@ In quale PDU, e a quale livello, si trova l'indirizzo IP di destinazione?
 - **C.** Corretta: 24 bit a 1 seguiti da 8 bit a 0.
 - **D.** Gli 1 devono stare a **sinistra**, non a destra.
 
-<a id="S-V-L13-02"></a>
+<a id="s-v-l13-02"></a>
 ### Soluzione V-L13-02
 
 **`10.4.5.6/16`**; rete **`10.4.0.0`**: con 255.255.0.0 si copiano i primi due ottetti e si azzerano gli altri.
 
-<a id="S-V-L13-03"></a>
+<a id="s-v-l13-03"></a>
 ### Soluzione V-L13-03
 
 **Locale.** Con `/8` conta solo il primo ottetto: `10.1.2.3` AND 255.0.0.0 = `10.0.0.0`; `10.200.0.1` AND 255.0.0.0 = `10.0.0.0`. Stessa rete. Gli altri ottetti diversi non contano: sono parte di host.
 
-<a id="S-V-L13-04"></a>
+<a id="s-v-l13-04"></a>
 ### Soluzione V-L13-04
 
 Il **gateway**: `192.168.20.1` sta nella rete `192.168.20.0`, mentre il PC è in `192.168.10.0`. Il PC non può raggiungerlo direttamente, quindi non esce dalla rete. La stampante funziona perché è locale. Correzione: il gateway della rete, nell'officina **`192.168.10.1`**.
 
-<a id="S-V-L13-05"></a>
+<a id="s-v-l13-05"></a>
 ### Soluzione V-L13-05
 
 **Falso.** La stampante è nella stessa rete: il PC la raggiunge **direttamente**, mettendo nel frame il MAC della stampante. Il gateway serve solo per le destinazioni di **altre** reti.
 
-<a id="S-V-L13-06"></a>
+<a id="s-v-l13-06"></a>
 ### Soluzione V-L13-06
 
 **Risposta corretta: B.**
@@ -544,24 +544,24 @@ Il **gateway**: `192.168.20.1` sta nella rete `192.168.20.0`, mentre il PC è in
 - **C.** Il broadcast raggiunge **tutti** i dispositivi della rete locale: serve, per esempio, per chiedere un MAC con ARP. Un pacchetto per un solo host remoto va invece nel frame diretto al gateway.
 - **D.** Il proprio MAC è l'**origine**.
 
-<a id="S-V-L13-07"></a>
+<a id="s-v-l13-07"></a>
 ### Soluzione V-L13-07
 
 Perché **non la conosce**: nel pacchetto c'è solo l'indirizzo IP del destinatario, non la sua maschera. L'host sa soltanto com'è fatta la **sua** rete, e si chiede se il destinatario ci sta dentro. Per questo tutti gli host di una rete devono avere la **stessa** maschera: se uno ha la maschera sbagliata, si fa un'idea sbagliata dei suoi vicini (è il caso del tablet di L15).
 
-<a id="S-V-L13-08"></a>
+<a id="s-v-l13-08"></a>
 ### Soluzione V-L13-08
 
-**No.** PC A calcola la rete di B con la propria maschera: `192.168.20.0`, diversa dalla sua. Per lui B è **remoto**, e cercherebbe un gateway che non c'è. Lo switch non c'entra: consegnerebbe volentieri i frame, ma i PC non glieli mandano nemmeno, perché la decisione «locale o remota» la prende l'host. È ciò che hai visto in L02, CT-L02-01. Rileggi [12.6 in L12](L12_switch.md#L12_6).
+**No.** PC A calcola la rete di B con la propria maschera: `192.168.20.0`, diversa dalla sua. Per lui B è **remoto**, e cercherebbe un gateway che non c'è. Lo switch non c'entra: consegnerebbe volentieri i frame, ma i PC non glieli mandano nemmeno, perché la decisione «locale o remota» la prende l'host. È ciò che hai visto in L02, CT-L02-01. Rileggi [12.6 in L12](L12_switch.md#l12_6).
 
-<a id="S-V-L13-09"></a>
+<a id="s-v-l13-09"></a>
 ### Soluzione V-L13-09
 
 `10101100` . `00010000` . `00000101` . `00001001`
 
-172 = 128 + 32 + 8 + 4; 16 = 16; 5 = 4 + 1; 9 = 8 + 1. Rileggi [4.4 in L04](L04_bit_byte_binario.md#L04_4).
+172 = 128 + 32 + 8 + 4; 16 = 16; 5 = 4 + 1; 9 = 8 + 1. Rileggi [4.4 in L04](L04_bit_byte_binario.md#l04_4).
 
-<a id="S-V-L13-10"></a>
+<a id="s-v-l13-10"></a>
 ### Soluzione V-L13-10
 
 **Risposta corretta: B.**
@@ -571,11 +571,11 @@ Perché **non la conosce**: nel pacchetto c'è solo l'indirizzo IP del destinata
 - **C.** Nel segmento ci sono le porte (L22).
 - **D.** Al livello 1 ci sono solo segnali.
 
-Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#L07_6).
+Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#l07_6).
 
 ---
 
-<a id="L13_K"></a>
+<a id="l13_k"></a>
 ## 13.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -591,7 +591,7 @@ Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#L07_6).
 
 ---
 
-<a id="L13_F"></a>
+<a id="l13_f"></a>
 ## Fonti della lezione
 
 - J. Postel (a cura di), *Internet Protocol*, RFC 791, 1981: formato dell'indirizzo IPv4.

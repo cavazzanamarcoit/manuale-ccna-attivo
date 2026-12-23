@@ -1,4 +1,4 @@
-<a id="L57"></a>
+<a id="l57"></a>
 # Lezione 57 · Port security e storm control
 
 *Parte VIII · Difendere la rete*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti, laboratorio compreso. La pausa naturale è dopo il paragrafo 57.5. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio 57.8. |
-| **Prima di questa lezione** | [L27 VLAN e porte di accesso](L27_vlan.md#L27_4) (porte di accesso) e [L12 Come uno switch impara e inoltra](L12_switch.md#L12_2) (tabella MAC). Aiuta aver visto lo stato err-disabled in [31.6](L31_rapid_pvst.md#L31_6). |
+| **Prima di questa lezione** | [L27 VLAN e porte di accesso](L27_vlan.md#l27_4) (porte di accesso) e [L12 Come uno switch impara e inoltra](L12_switch.md#l12_2) (tabella MAC). Aiuta aver visto lo stato err-disabled in [31.6](L31_rapid_pvst.md#l31_6). |
 | **Esame CCNA v2.0** | 4.7.c: configurare lo storm control. 4.7.e: configurare la port security. (Qui impari anche a verificarli.) |
 
 **Alla fine di questa lezione saprai:**
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L57_1"></a>
+<a id="l57_1"></a>
 ## 57.1 Il problema di oggi: lo switch portato da casa
 
 Lasciamo l'officina per un caso inventato. Lo **Studio di architettura Sarti** ha dodici postazioni, ciascuna con una presa a muro che arriva a una porta dello switch `SW-STUDIO`, un Catalyst con IOS XE. Il sistemista dello studio ha attivato la port security su tutte le porte delle scrivanie: **un solo** indirizzo MAC per porta, imparato e ricordato (*sticky*).
@@ -30,10 +30,10 @@ Lunedì mattina Davide, l'ultimo arrivato, vuole usare il portatile **e** la pic
 
 Dopo un secondo, il portatile dice «Rete non identificata, nessun accesso a Internet»: il cavo verso lo switch di casa funziona, ma oltre non risponde nessuno. Il LED della porta, nell'armadio, è **spento**. Davide prova a ricollegare il PC fisso dello studio: niente nemmeno lì.
 
-<a id="L57_P"></a>
+<a id="l57_p"></a>
 ### Prova a indovinare
 
-<a id="P-L57-01"></a>
+<a id="p-l57-01"></a>
 **Prova a indovinare · P-L57-01** · *previsione*
 
 La porta di Davide ammette un solo MAC, già imparato (quello del PC fisso), con le impostazioni predefinite della violazione. Che cosa succede quando arriva il primo frame del portatile?
@@ -43,7 +43,7 @@ La porta di Davide ammette un solo MAC, già imparato (quello del PC fisso), con
 - **C.** Lo switch scrive un avviso, ma lascia passare tutto.
 - **D.** Lo switch dimentica il MAC del PC fisso e impara quello del portatile.
 
-<a id="P-L57-02"></a>
+<a id="p-l57-02"></a>
 **Prova a indovinare · P-L57-02** · *previsione*
 
 Il sistemista vorrebbe una modalità più gentile: il traffico estraneo scartato, la porta sempre accesa per il dispositivo giusto, ma un **messaggio nel log** e un **contatore** che sale, così se ne accorge. Quale modalità sceglie?
@@ -55,10 +55,10 @@ Il sistemista vorrebbe una modalità più gentile: il traffico estraneo scartato
 
 Le risposte arriveranno nei paragrafi 57.4 e 57.5.
 
-<a id="L57_R"></a>
+<a id="l57_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L57-01"></a>
+<a id="r-l57-01"></a>
 **Controllo lampo · R-L57-01**
 
 Da quale campo del frame uno switch impara un indirizzo MAC, e che cosa scrive nella tabella?
@@ -66,11 +66,11 @@ Da quale campo del frame uno switch impara un indirizzo MAC, e che cosa scrive n
 <details>
 <summary>Riscontro</summary>
 
-Dal **MAC di origine**: scrive la coppia MAC → porta (e la VLAN). Rileggi [12.2 in L12](L12_switch.md#L12_2).
+Dal **MAC di origine**: scrive la coppia MAC → porta (e la VLAN). Rileggi [12.2 in L12](L12_switch.md#l12_2).
 
 </details>
 
-<a id="R-L57-02"></a>
+<a id="r-l57-02"></a>
 **Controllo lampo · R-L57-02**
 
 Quali due comandi rendono la porta Gi1/0/7 una porta di accesso nella VLAN 10?
@@ -78,11 +78,11 @@ Quali due comandi rendono la porta Gi1/0/7 una porta di accesso nella VLAN 10?
 <details>
 <summary>Riscontro</summary>
 
-Nella configurazione dell'interfaccia: `switchport mode access` e `switchport access vlan 10`. Rileggi [27.4 in L27](L27_vlan.md#L27_4).
+Nella configurazione dell'interfaccia: `switchport mode access` e `switchport access vlan 10`. Rileggi [27.4 in L27](L27_vlan.md#l27_4).
 
 </details>
 
-<a id="R-L57-03"></a>
+<a id="r-l57-03"></a>
 **Controllo lampo · R-L57-03**
 
 Che cosa vuol dire che una porta è in stato **err-disabled**, e qual è il modo più semplice per riaccenderla?
@@ -90,13 +90,13 @@ Che cosa vuol dire che una porta è in stato **err-disabled**, e qual è il modo
 <details>
 <summary>Riscontro</summary>
 
-Lo switch l'ha **spenta da sé** perché ha rilevato un problema (con BPDU guard, per esempio, una BPDU su una porta PortFast). Resta spenta finché qualcuno non la riaccende con `shutdown` e poi `no shutdown`, dopo aver tolto la causa. Rileggi [31.6 in L31](L31_rapid_pvst.md#L31_6).
+Lo switch l'ha **spenta da sé** perché ha rilevato un problema (con BPDU guard, per esempio, una BPDU su una porta PortFast). Resta spenta finché qualcuno non la riaccende con `shutdown` e poi `no shutdown`, dopo aver tolto la causa. Rileggi [31.6 in L31](L31_rapid_pvst.md#l31_6).
 
 </details>
 
 ---
 
-<a id="L57_2"></a>
+<a id="l57_2"></a>
 ## 57.2 L'idea: contare i MAC su una porta
 
 Una presa a muro è una porta aperta sulla rete. Chiunque attacchi un cavo ottiene accesso alla VLAN di quella porta: un ospite con il portatile, un dispositivo non autorizzato, uno switch che moltiplica la presa.
@@ -105,7 +105,7 @@ La **port security** fa una cosa semplice: tiene, per ogni porta, un elenco di *
 
 Gli indirizzi sicuri si ottengono in tre modi.
 
-<a id="T-L57-01"></a>
+<a id="t-l57-01"></a>
 **Tabella 57.1 · T-L57-01** · i tre tipi di indirizzi sicuri
 
 | Tipo | Come nasce | Dove sta | Dopo un riavvio |
@@ -116,9 +116,9 @@ Gli indirizzi sicuri si ottengono in tre modi.
 
 Lo sticky unisce i vantaggi dei primi due: non devi trascrivere i MAC a mano, ma una volta imparati restano «incollati» (*sticky*) alla porta.
 
-> **Nel mondo reale · Un limite, non una serratura.** Un MAC si cambia via software in pochi secondi: chi conosce il MAC del PC fisso può copiarlo. La port security ferma gli errori e gli abusi più comuni (lo switch di casa, il portatile dell'ospite, il dispositivo spostato), non un attaccante preparato. Per autenticare davvero chi si collega serve **802.1X**, che hai incontrato per il Wi-Fi in [51.5](L51_sicurezza_wifi.md#L51_5) e che esiste anche per le porte cablate ([L73](L73_sicurezza_avanzata.md#L73)).
+> **Nel mondo reale · Un limite, non una serratura.** Un MAC si cambia via software in pochi secondi: chi conosce il MAC del PC fisso può copiarlo. La port security ferma gli errori e gli abusi più comuni (lo switch di casa, il portatile dell'ospite, il dispositivo spostato), non un attaccante preparato. Per autenticare davvero chi si collega serve **802.1X**, che hai incontrato per il Wi-Fi in [51.5](L51_sicurezza_wifi.md#l51_5) e che esiste anche per le porte cablate ([L73](L73_sicurezza_avanzata.md#l73)).
 
-<a id="Q-L57-01"></a>
+<a id="q-l57-01"></a>
 **Ferma e prova · Q-L57-01** · *scelta singola*
 
 Il sistemista configura la port security con indirizzi **dinamici**, massimo 1, e salva la configurazione. Il PC fisso si collega e lavora tutto il giorno. Di notte manca la corrente. Il giorno dopo, Davide collega per primo il suo portatile alla presa. Che cosa succede?
@@ -142,7 +142,7 @@ Il sistemista configura la port security con indirizzi **dinamici**, massimo 1, 
 
 ---
 
-<a id="L57_3"></a>
+<a id="l57_3"></a>
 ## 57.3 Configurare la port security
 
 Ecco la porta di Davide, `Gi1/0/7`, come l'ha configurata il sistemista:
@@ -197,7 +197,7 @@ Le righe da guardare: **Port Security** (accesa o no), **Port Status** (`Secure-
 
 > **Errore tipico · Tutto configurato, niente acceso.** Scrivi `maximum`, `sticky` e `violation`, ma dimentichi la riga `switchport port-security` da sola. La funzione resta spenta, e `show port-security interface` risponde `Port Security : Disabled`. Controlla sempre quella prima riga.
 
-<a id="Q-L57-02"></a>
+<a id="q-l57-02"></a>
 **Ferma e prova · Q-L57-02** · *trova l'errore*
 
 Su una porta nuova un collega scrive soltanto:
@@ -218,12 +218,12 @@ Manca `switchport mode access` (con la VLAN giusta, `switchport access vlan …`
 
 ---
 
-<a id="L57_4"></a>
+<a id="l57_4"></a>
 ## 57.4 Le tre violazioni: `protect`, `restrict`, `shutdown`
 
 Quando arriva un frame con un MAC nuovo e l'elenco è pieno, lo switch fa una di tre cose, a scelta con `switchport port-security violation`. Le differenze sono poche ma precise, e all'esame contano tutte.
 
-<a id="T-L57-02"></a>
+<a id="t-l57-02"></a>
 **Tabella 57.2 · T-L57-02** · le tre modalità a confronto
 
 | | `protect` | `restrict` | `shutdown` (predefinita) |
@@ -253,7 +253,7 @@ Ecco come appare nel log una porta in `restrict` (il messaggio può ripetersi, f
 %PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC address a0ce.c8d4.2e01 on port GigabitEthernet1/0/7.
 ```
 
-<a id="ES-L57-01"></a>
+<a id="es-l57-01"></a>
 **Esempio svolto · ES-L57-01** · dieci frame estranei, tre porte
 
 Tre porte uguali (massimo 1, MAC sicuro già imparato, contatore a 0) ricevono ciascuna, dallo stesso intruso, **dieci** frame. Poi il dispositivo autorizzato manda un frame.
@@ -270,14 +270,14 @@ Con `shutdown` il contatore si ferma a 1: dopo il primo frame la porta è spenta
 
 **Il ragionamento in breve:** chiediti tre cose: la porta resta accesa? Il contatore sale? C'è traccia nel log? `protect` risponde sì, no, no; `restrict` sì, sì, sì; `shutdown` no, una volta, sì.
 
-<a id="F-L57-01"></a>
+<a id="f-l57-01"></a>
 **Figura 57.1**
 
 ![Tre porte di switch ricevono lo stesso frame da un MAC non autorizzato. Con protect il frame viene scartato senza registrazioni; con restrict viene scartato, il contatore delle violazioni aumenta e compare un messaggio nel log; con shutdown la porta passa in err-disabled e non lascia passare più nulla.](../figure/L57/F-L57-01.svg)
 
 Lo stesso frame estraneo e tre reazioni diverse: `protect` lo scarta in silenzio, `restrict` lo scarta e lo registra, `shutdown` spegne la porta.
 
-<a id="Q-L57-03"></a>
+<a id="q-l57-03"></a>
 **Ferma e prova · Q-L57-03** · *abbinamento*
 
 Abbina l'osservazione alla modalità di violazione configurata sulla porta.
@@ -297,7 +297,7 @@ Abbina l'osservazione alla modalità di violazione configurata sulla porta.
 
 ---
 
-<a id="L57_5"></a>
+<a id="l57_5"></a>
 ## 57.5 Err-disabled e il ritorno in servizio
 
 Torniamo da Davide. La porta è in `shutdown`, e il primo frame del portatile è una violazione. Nel log dello switch:
@@ -372,7 +372,7 @@ Quando il tempo scade, nel log compare `%PM-4-ERR_RECOVER: Attempting to recover
 
 > **Nel mondo reale · Come finisce la storia di Davide.** Il sistemista toglie lo switch di casa e riaccende la porta: il PC fisso torna a funzionare. Per il portatile e la stampante ci sono due strade, entrambe decise da chi gestisce la rete, non da Davide: una seconda presa, oppure, al posto di quello di casa, uno switch fornito dallo studio, con `maximum` portato a 3 su quella porta: PC fisso, portatile e stampante. Uno switch non gestito portato da casa non manda BPDU, quindi BPDU guard non l'avrebbe fermato; la port security sì.
 
-<a id="CG-L57-01"></a>
+<a id="cg-l57-01"></a>
 **Caso guidato · CG-L57-01** · leggere il riepilogo
 
 Il giorno dopo, il sistemista lancia:
@@ -410,7 +410,7 @@ Il totale «escludendo un MAC per porta» è 2: i due MAC in più della Gi1/0/7.
 
 ---
 
-<a id="L57_6"></a>
+<a id="l57_6"></a>
 ## 57.6 Sticky, scadenza e telefoni
 
 Alcuni dettagli che fanno la differenza nella vita di tutti i giorni.
@@ -445,7 +445,7 @@ Max Addresses limit in System (excluding one mac per port) : 4096
 
 **Scadenza** (*aging*). Con `switchport port-security aging time 60` gli indirizzi sicuri **dinamici** scadono dopo 60 minuti: in modo `absolute` (predefinito) dopo 60 minuti comunque, in modo `inactivity` (`aging type inactivity`) dopo 60 minuti senza traffico. Serve, per esempio, per una presa in sala riunioni usata da persone diverse. Gli sticky non scadono.
 
-**Telefono e PC sulla stessa presa.** Sulle scrivanie dell'officina il PC sta dietro al telefono IP ([29.4](L29_bordo_rete.md#L29_4)): la porta vede **due** dispositivi legittimi, il PC nella VLAN 10 e il telefono nella VLAN voce 50. Con il massimo predefinito, 1, il secondo che parla è una violazione, e con `shutdown` si spengono tutti e due. Per questo, su una porta con la voice VLAN, il massimo va portato **almeno a 2**:
+**Telefono e PC sulla stessa presa.** Sulle scrivanie dell'officina il PC sta dietro al telefono IP ([29.4](L29_bordo_rete.md#l29_4)): la porta vede **due** dispositivi legittimi, il PC nella VLAN 10 e il telefono nella VLAN voce 50. Con il massimo predefinito, 1, il secondo che parla è una violazione, e con `shutdown` si spengono tutti e due. Per questo, su una porta con la voice VLAN, il massimo va portato **almeno a 2**:
 
 ```
 SW1-UFFICIO(config)# interface FastEthernet0/1
@@ -456,7 +456,7 @@ SW1-UFFICIO(config-if)# switchport port-security
 
 Su alcuni switch il MAC del telefono può essere imparato anche nella VLAN dei dati, oltre che nella VLAN voce. Viene allora contato due volte, una per VLAN, e il massimo giusto diventa **3**. Come lo scopri? Con `show port-security address`, che mostra la VLAN accanto a ogni MAC. Si può anche fissare un limite per ciascuna VLAN, con `maximum 1 vlan access` e `maximum 1 vlan voice`. Attenzione infine allo sticky: alcuni modelli non lo accettano nella VLAN voce.
 
-<a id="Q-L57-04"></a>
+<a id="q-l57-04"></a>
 **Ferma e prova · Q-L57-04** · *vero o falso, con motivazione*
 
 «Con `mac-address sticky`, gli indirizzi imparati sopravvivono a un riavvio dello switch anche senza salvare la configurazione.»
@@ -470,10 +470,10 @@ Su alcuni switch il MAC del telefono può essere imparato anche nella VLAN dei d
 
 ---
 
-<a id="L57_7"></a>
+<a id="l57_7"></a>
 ## 57.7 Storm control: un tetto al broadcast
 
-In [30.2](L30_stp.md#L30_2) hai visto che cos'è una **tempesta di broadcast** (*broadcast storm*): un anello di cavi, frame che girano senza fine, switch e PC sommersi. STP previene gli anelli fra switch, ma non tutto: una scheda di rete guasta che urla broadcast, un anello creato con uno switch non gestito sotto una scrivania, un software impazzito.
+In [30.2](L30_stp.md#l30_2) hai visto che cos'è una **tempesta di broadcast** (*broadcast storm*): un anello di cavi, frame che girano senza fine, switch e PC sommersi. STP previene gli anelli fra switch, ma non tutto: una scheda di rete guasta che urla broadcast, un anello creato con uno switch non gestito sotto una scrivania, un software impazzito.
 
 Lo **storm control** mette un tetto. Per ogni porta, e per ciascun tipo di traffico (broadcast, multicast, unicast), misura **ogni secondo** il traffico **in ingresso**. Se supera la soglia, reagisce. Attenzione: sui Catalyst 9300 `storm-control unicast` conta tutto l'unicast, anche quello normale; per limitare solo l'unicast sconosciuto (L12) c'è la parola chiave `unknown-unicast`.
 
@@ -485,7 +485,7 @@ SW-STUDIO(config-if)# storm-control action trap
 
 - `storm-control broadcast level 5.00 3.00`: soglia **alta** (*rising*) al **5%** della velocità della porta, soglia **bassa** (*falling*) al 3%. Se il broadcast raggiunge il 5%, lo switch **blocca il broadcast** che entra da quella porta, tutto, non solo la parte in eccesso; ricomincia a inoltrarlo quando scende sotto il 3%. Il resto del traffico passa. Se scrivi una sola soglia, la bassa è uguale all'alta.
 - In alternativa alla percentuale: `level pps 500 300` (pacchetti al secondo) o `level bps …` (bit al secondo), dove la piattaforma lo permette.
-- `storm-control action`: che cosa fare **in più**. Senza azioni configurate, lo switch si limita a **filtrare**, cioè a bloccare quel tipo di traffico come appena descritto. Con `trap` manda anche una notifica SNMP ([47.3](L47_snmp.md#L47_3)). Con `shutdown` mette la porta in **err-disabled**, come la port security (causa `storm-control`, recuperabile con `errdisable recovery cause storm-control`).
+- `storm-control action`: che cosa fare **in più**. Senza azioni configurate, lo switch si limita a **filtrare**, cioè a bloccare quel tipo di traffico come appena descritto. Con `trap` manda anche una notifica SNMP ([47.3](L47_snmp.md#l47_3)). Con `shutdown` mette la porta in **err-disabled**, come la port security (causa `storm-control`, recuperabile con `errdisable recovery cause storm-control`).
 
 Per verificare:
 
@@ -504,7 +504,7 @@ Gi1/0/7    Forwarding         5.00%        3.00%        0.12%
 
 **Che soglia scegliere?** Su una porta d'ufficio il broadcast normale (ARP, DHCP, qualche annuncio) è una frazione minima della velocità: lo vedi nella colonna *Current*. Una soglia troppo bassa scarta anche ARP e DHCP legittimi nei momenti di punta (tutti accendono il PC alle 8:30); una troppo alta non protegge niente. Si parte osservando *Current* per qualche giorno e si sceglie una soglia con un buon margine.
 
-<a id="T-L57-03"></a>
+<a id="t-l57-03"></a>
 **Tabella 57.3 · T-L57-03** · port security e storm control a confronto
 
 | | Port security | Storm control |
@@ -514,7 +514,7 @@ Gi1/0/7    Forwarding         5.00%        3.00%        0.12%
 | Reazione predefinita | `shutdown` (err-disabled) | bloccare quel tipo di traffico finché non cala |
 | Verifica | `show port-security interface` | `show storm-control` |
 
-<a id="Q-L57-05"></a>
+<a id="q-l57-05"></a>
 **Ferma e prova · Q-L57-05** · *scelta singola*
 
 Una porta ha `storm-control broadcast level 10.00` e nessuna `storm-control action`. Il broadcast in ingresso sale al 40% per un minuto. Che cosa succede?
@@ -536,7 +536,7 @@ Una porta ha `storm-control broadcast level 10.00` e nessuna `storm-control acti
 
 </details>
 
-<a id="CT-L57-01"></a>
+<a id="ct-l57-01"></a>
 **Caso tuo · CT-L57-01** · la sala riunioni
 
 Nello Studio Sarti la presa della sala riunioni (`Gi1/0/12`, VLAN 10) è usata ogni giorno da clienti diversi con il loro portatile, uno per volta, per proiettare. Il sistemista vuole: un solo dispositivo per volta; nessun lavoro manuale quando cambia il cliente; nessuna porta spenta per errore; una traccia nel log se qualcuno ci attacca uno switch; un tetto al broadcast al 10%. Scrivi la configurazione dell'interfaccia e motiva le scelte.
@@ -568,12 +568,12 @@ Varianti accettabili: `aging type absolute` con un tempo adatto alla durata dell
 
 ---
 
-<a id="L57_8"></a>
+<a id="l57_8"></a>
 ## 57.8 Laboratorio: le porte dell'area dei ponti
 
-Torniamo all'officina, al terzo passo del piano di Marta ([53.7](L53_sicurezza_concetti.md#L53_7)): le porte degli switch. `SW3-OFFICINA` sta nell'area dei ponti, dove passano clienti, fornitori e rappresentanti. Sulla sua porta Fa0/2 c'è la **stazione di diagnosi** (VLAN 30, `192.168.10.210`); i due trunk verso SW1 e SW2 sono sulle Gi0/1 e Gi0/2, tutte le altre porte sono libere. Il tecnico ti chiede di chiudere la stazione di diagnosi al suo solo MAC e di parcheggiare le porte libere, come previsto dal piano: VLAN 998 e porta spenta.
+Torniamo all'officina, al terzo passo del piano di Marta ([53.7](L53_sicurezza_concetti.md#l53_7)): le porte degli switch. `SW3-OFFICINA` sta nell'area dei ponti, dove passano clienti, fornitori e rappresentanti. Sulla sua porta Fa0/2 c'è la **stazione di diagnosi** (VLAN 30, `192.168.10.210`); i due trunk verso SW1 e SW2 sono sulle Gi0/1 e Gi0/2, tutte le altre porte sono libere. Il tecnico ti chiede di chiudere la stazione di diagnosi al suo solo MAC e di parcheggiare le porte libere, come previsto dal piano: VLAN 998 e porta spenta.
 
-<a id="A-L57-01"></a>
+<a id="a-l57-01"></a>
 **Attività · A-L57-01** · port security sulla stazione di diagnosi in Packet Tracer
 
 Usa il file `L57_port_security.pkt`. Se non ce l'hai: uno switch **2960-24TT** chiamato `SW3-OFFICINA`; sulla Fa0/2 un PC «Stazione-diagnosi» (`192.168.10.210/28`); sulla Fa0/3 un PC «PC-prova» (`192.168.10.212/28`); tutte e due le porte in VLAN 30. In Packet Tracer non serve il router: le prove sono fra i due PC.
@@ -599,7 +599,7 @@ Packet Tracer simula bene la port security; i messaggi possono essere un po' div
 
 </details>
 
-<a id="A-L57-02"></a>
+<a id="a-l57-02"></a>
 **Attività · A-L57-02** · variante senza istruzioni: `restrict` e `shutdown` a confronto
 
 Sulla Fa0/3 del PC-prova configura la port security con al massimo **2** indirizzi, sticky, violazione **`restrict`**. Mettici davanti un hub (*Hub-PT*) con tre PC: il PC-prova e altri due, `192.168.10.214/28` e `192.168.10.215/28`. Fai pingare tutti e tre verso la stazione di diagnosi e osserva chi passa, il contatore e lo stato della porta. Poi porta a `shutdown` la violazione della Fa0/3 e fai pingare di nuovo il terzo PC. Riaccendi la porta a mano due volte: la prima **senza** togliere il terzo PC, che poi farai pingare ancora, la seconda dopo averlo staccato. Infine, su carta: quali due comandi scriveresti su un apparato vero perché la porta si riaccenda da sola dopo 30 secondi?
@@ -617,10 +617,10 @@ A fine attività riporta la Fa0/3 alla configurazione del passo 1 di A-L57-01, c
 
 ---
 
-<a id="L57_9"></a>
+<a id="l57_9"></a>
 ## 57.9 Spiegalo con parole tue
 
-<a id="E-L57-01"></a>
+<a id="e-l57-01"></a>
 **Spiegalo con parole tue · E-L57-01** · *risposta aperta*
 
 Spiega a Davide, in 5–7 righe, perché la sua presa si è spenta e perché non è tornata a funzionare nemmeno con il PC fisso. Usa le parole indirizzo MAC, massimo e violazione.
@@ -640,7 +640,7 @@ Spiega a Davide, in 5–7 righe, perché la sua presa si è spenta e perché non
 
 ---
 
-<a id="L57_R2"></a>
+<a id="l57_r2"></a>
 ## Riepilogo
 
 - La **port security** limita il numero di **indirizzi MAC** sicuri per porta. Vuole una porta di **accesso** (o un trunk statico); su una porta dinamica il comando è rifiutato. Si accende con `switchport port-security`.
@@ -654,12 +654,12 @@ Spiega a Davide, in 5–7 righe, perché la sua presa si è spenta e perché non
 
 ---
 
-<a id="L57_V"></a>
+<a id="l57_v"></a>
 ## 57.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L12, L27, L30 e L56. Annota la sicurezza, poi controlla nel paragrafo 57.11.
 
-<a id="V-L57-01"></a>
+<a id="v-l57-01"></a>
 ### V-L57-01 · scelta singola
 
 Quali sono i valori predefiniti di massimo e violazione quando attivi la port security senza altre righe?
@@ -669,7 +669,7 @@ Quali sono i valori predefiniti di massimo e violazione quando attivi la port se
 - **C.** Massimo 1, `shutdown`
 - **D.** Massimo 132, `protect`
 
-<a id="V-L57-02"></a>
+<a id="v-l57-02"></a>
 ### V-L57-02 · lettura di un output
 
 ```
@@ -685,7 +685,7 @@ Security Violation Count   : 15
 
 Che cosa puoi dire della porta? Basta questo output per dire se `0c1d.4e7f.2290` è uno dei due dispositivi autorizzati? Come lo verifichi?
 
-<a id="V-L57-03"></a>
+<a id="v-l57-03"></a>
 ### V-L57-03 · scelta multipla
 
 Quali affermazioni sulla modalità `protect` sono vere? Seleziona tutte le risposte corrette.
@@ -696,7 +696,7 @@ Quali affermazioni sulla modalità `protect` sono vere? Seleziona tutte le rispo
 - **D.** Scrive un messaggio syslog a ogni violazione.
 - **E.** È la modalità predefinita.
 
-<a id="V-L57-04"></a>
+<a id="v-l57-04"></a>
 ### V-L57-04 · riordino
 
 Metti in ordine i passi per riportare in servizio una porta in err-disabled per port security, in modo che non ricada subito.
@@ -706,7 +706,7 @@ Metti in ordine i passi per riportare in servizio una porta in err-disabled per 
 - **C.** `shutdown` sull'interfaccia.
 - **D.** Togli il dispositivo non autorizzato, oppure aggiorni la configurazione se il dispositivo va ammesso.
 
-<a id="V-L57-05"></a>
+<a id="v-l57-05"></a>
 ### V-L57-05 · trova l'errore
 
 ```
@@ -720,12 +720,12 @@ interface GigabitEthernet1/0/4
 
 Un utente collega tre dispositivi alla porta e tutti funzionano. `show port-security interface Gi1/0/4` dice `Port Security : Disabled`. Che cosa manca?
 
-<a id="V-L57-06"></a>
+<a id="v-l57-06"></a>
 ### V-L57-06 · scenario
 
 Il PC di una postazione con MAC sticky viene sostituito. Il nuovo PC non naviga e la porta è in err-disabled. Descrivi i comandi per rimettere in servizio la postazione con il nuovo PC, senza togliere la port security.
 
-<a id="V-L57-07"></a>
+<a id="v-l57-07"></a>
 ### V-L57-07 · scelta singola
 
 `storm-control broadcast level 20.00 10.00` su una porta da 1 Gbit/s. Il broadcast sale a 300 Mbit/s, poi scende a 150 Mbit/s e resta lì. Che cosa fa lo switch quando il broadcast è sceso a 150 Mbit/s, se nessuna azione è configurata?
@@ -735,7 +735,7 @@ Il PC di una postazione con MAC sticky viene sostituito. Il nuovo PC non naviga 
 - **C.** Mette la porta in err-disabled.
 - **D.** Blocca tutto il traffico della porta, unicast compreso.
 
-<a id="V-L57-08"></a>
+<a id="v-l57-08"></a>
 ### V-L57-08 · abbinamento
 
 Abbina il comando a ciò che fa.
@@ -747,7 +747,7 @@ Abbina il comando a ciò che fa.
 | 3. `clear port-security sticky interface Gi1/0/7` | c. toglie gli indirizzi sticky della porta |
 | 4. `storm-control action shutdown` | d. mette la porta in err-disabled quando la soglia è superata |
 
-<a id="V-L57-09"></a>
+<a id="v-l57-09"></a>
 ### V-L57-09 · ripasso L12 · scelta singola
 
 Uno switch non gestito portato da casa collega un portatile e una stampante a una porta dello switch dello studio. Quanti MAC di origine vede, in condizioni normali, la porta dello switch dello studio?
@@ -757,7 +757,7 @@ Uno switch non gestito portato da casa collega un portatile e una stampante a un
 - **C.** Due: quelli del portatile e della stampante.
 - **D.** Nessuno: lo switch di casa nasconde i MAC.
 
-<a id="V-L57-10"></a>
+<a id="v-l57-10"></a>
 ### V-L57-10 · ripasso L27 · scelta singola
 
 Una porta in VLAN 998 «parcheggio», spenta, viene accesa per errore con `no shutdown` e qualcuno ci collega un PC. Che cosa raggiunge il PC?
@@ -767,7 +767,7 @@ Una porta in VLAN 998 «parcheggio», spenta, viene accesa per errore con `no sh
 - **C.** Tutte le VLAN, perché la porta è di accesso e non filtra niente.
 - **D.** Solo gli altri dispositivi della VLAN 998, cioè nessuno.
 
-<a id="V-L57-11"></a>
+<a id="v-l57-11"></a>
 ### V-L57-11 · ripasso L30 · scelta singola
 
 Perché una tempesta di broadcast, in un anello senza STP, non si esaurisce da sola?
@@ -777,7 +777,7 @@ Perché una tempesta di broadcast, in un anello senza STP, non si esaurisce da s
 - **C.** Perché i router della rete lo moltiplicano.
 - **D.** Perché il broadcast ha la priorità più alta.
 
-<a id="V-L57-12"></a>
+<a id="v-l57-12"></a>
 ### V-L57-12 · ripasso L56 · scelta singola
 
 Vuoi che i PC della VLAN 10 (`192.168.10.160/27`) non possano aprire sessioni Telnet verso lo switch di gestione `192.168.10.226`, mantenendo tutto il resto. Quale riga, seguita da `permit ip any any`, fa al caso tuo in un'ACL estesa?
@@ -789,10 +789,10 @@ Vuoi che i PC della VLAN 10 (`192.168.10.160/27`) non possano aprire sessioni Te
 
 ---
 
-<a id="L57_S"></a>
+<a id="l57_s"></a>
 ## 57.11 Soluzioni ragionate
 
-<a id="S-V-L57-01"></a>
+<a id="s-v-l57-01"></a>
 ### Soluzione V-L57-01
 
 **Risposta corretta: C.**
@@ -802,14 +802,14 @@ Vuoi che i PC della VLAN 10 (`192.168.10.160/27`) non possano aprire sessioni Te
 - **C.** Corretta: un indirizzo, violazione `shutdown`.
 - **D.** Nessuno dei due valori è predefinito.
 
-Rileggi [57.3](#L57_3).
+Rileggi [57.3](#l57_3).
 
-<a id="S-V-L57-02"></a>
+<a id="s-v-l57-02"></a>
 ### Soluzione V-L57-02
 
-La porta è attiva (`Secure-up`) in `restrict`, con due MAC sticky: l'elenco è pieno. Il contatore a **15** dice che ci sono state 15 violazioni: frame da MAC non autorizzati sono arrivati sulla porta e sono stati scartati, con traccia nel log. **No**, l'output non basta: «Last Source Address» è solo l'ultimo MAC di origine visto sulla porta, che può essere un dispositivo autorizzato come l'intruso. Per saperlo confronti con `show port-security address` (i due MAC sticky sono elencati lì) e con i messaggi `PSECURE_VIOLATION` del log, che riportano il MAC che ha causato ogni violazione. Rileggi [57.4](#L57_4).
+La porta è attiva (`Secure-up`) in `restrict`, con due MAC sticky: l'elenco è pieno. Il contatore a **15** dice che ci sono state 15 violazioni: frame da MAC non autorizzati sono arrivati sulla porta e sono stati scartati, con traccia nel log. **No**, l'output non basta: «Last Source Address» è solo l'ultimo MAC di origine visto sulla porta, che può essere un dispositivo autorizzato come l'intruso. Per saperlo confronti con `show port-security address` (i due MAC sticky sono elencati lì) e con i messaggi `PSECURE_VIOLATION` del log, che riportano il MAC che ha causato ogni violazione. Rileggi [57.4](#l57_4).
 
-<a id="S-V-L57-03"></a>
+<a id="s-v-l57-03"></a>
 ### Soluzione V-L57-03
 
 **Risposte corrette: A, C.**
@@ -820,17 +820,17 @@ La porta è attiva (`Secure-up`) in `restrict`, con due MAC sticky: l'elenco è 
 - **D.** `protect` non scrive nel log.
 - **E.** La predefinita è `shutdown`.
 
-<a id="S-V-L57-04"></a>
+<a id="s-v-l57-04"></a>
 ### Soluzione V-L57-04
 
 **Ordine corretto: B, D, C, A.** Prima capisci chi ha causato la violazione, poi togli la causa (o la rendi lecita), poi spegni e riaccendi la porta.
 
-<a id="S-V-L57-05"></a>
+<a id="s-v-l57-05"></a>
 ### Soluzione V-L57-05
 
-Manca la riga **`switchport port-security`**, che accende la funzione. Le altre righe regolano la funzione, ma non la accendono: per questo la porta lascia passare tre dispositivi. Rileggi l'errore tipico di [57.3](#L57_3).
+Manca la riga **`switchport port-security`**, che accende la funzione. Le altre righe regolano la funzione, ma non la accendono: per questo la porta lascia passare tre dispositivi. Rileggi l'errore tipico di [57.3](#l57_3).
 
-<a id="S-V-L57-06"></a>
+<a id="s-v-l57-06"></a>
 ### Soluzione V-L57-06
 
 ```
@@ -844,7 +844,7 @@ SW-STUDIO# copy running-config startup-config
 
 Togli il MAC sticky del vecchio PC (o usa `clear port-security sticky interface …`), riaccendi la porta; il nuovo PC viene imparato come sticky al primo frame. Infine **salvi**, perché il nuovo MAC sticky sopravviva a un riavvio. Il MAC del vecchio PC dell'esempio è quello di 57.3.
 
-<a id="S-V-L57-07"></a>
+<a id="s-v-l57-07"></a>
 ### Soluzione V-L57-07
 
 **Risposta corretta: B.**
@@ -854,12 +854,12 @@ Togli il MAC sticky del vecchio PC (o usa `clear port-security sticky interface 
 - **C.** Senza `action shutdown` la porta resta accesa.
 - **D.** Lo storm control filtra solo il tipo di traffico configurato, qui il broadcast.
 
-<a id="S-V-L57-08"></a>
+<a id="s-v-l57-08"></a>
 ### Soluzione V-L57-08
 
 **1–b, 2–a, 3–c, 4–d.**
 
-<a id="S-V-L57-09"></a>
+<a id="s-v-l57-09"></a>
 ### Soluzione V-L57-09
 
 **Risposta corretta: C.**
@@ -869,9 +869,9 @@ Togli il MAC sticky del vecchio PC (o usa `clear port-security sticky interface 
 - **C.** Corretta: la porta vede i MAC di origine del portatile e della stampante. Con `maximum 1` è una violazione.
 - **D.** Lo switch non tocca i MAC di origine.
 
-Rileggi [12.2 in L12](L12_switch.md#L12_2).
+Rileggi [12.2 in L12](L12_switch.md#l12_2).
 
-<a id="S-V-L57-10"></a>
+<a id="s-v-l57-10"></a>
 ### Soluzione V-L57-10
 
 **Risposta corretta: D.**
@@ -881,9 +881,9 @@ Rileggi [12.2 in L12](L12_switch.md#L12_2).
 - **C.** Una porta di accesso appartiene a **una** VLAN.
 - **D.** Corretta: la VLAN 998 non ha host né gateway; il PC resta isolato.
 
-Rileggi [27.4 in L27](L27_vlan.md#L27_4).
+Rileggi [27.4 in L27](L27_vlan.md#l27_4).
 
-<a id="S-V-L57-11"></a>
+<a id="s-v-l57-11"></a>
 ### Soluzione V-L57-11
 
 **Risposta corretta: A.**
@@ -893,9 +893,9 @@ Rileggi [27.4 in L27](L27_vlan.md#L27_4).
 - **C.** I router non inoltrano i broadcast.
 - **D.** Il broadcast non ha una priorità speciale.
 
-Rileggi [30.2 in L30](L30_stp.md#L30_2).
+Rileggi [30.2 in L30](L30_stp.md#l30_2).
 
-<a id="S-V-L57-12"></a>
+<a id="s-v-l57-12"></a>
 ### Soluzione V-L57-12
 
 **Risposta corretta: B.**
@@ -905,11 +905,11 @@ Rileggi [30.2 in L30](L30_stp.md#L30_2).
 - **C.** Telnet usa TCP, non UDP.
 - **D.** `eq 23` dopo l'origine indica la porta **di origine** dei PC.
 
-Rileggi [56.3 in L56](L56_acl_estese.md#L56_3).
+Rileggi [56.3 in L56](L56_acl_estese.md#l56_3).
 
 ---
 
-<a id="L57_K"></a>
+<a id="l57_k"></a>
 ## 57.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -927,7 +927,7 @@ Rileggi [56.3 in L56](L56_acl_estese.md#L56_3).
 
 ---
 
-<a id="L57_F"></a>
+<a id="l57_f"></a>
 ## Fonti della lezione
 
 - Cisco, *Security Configuration Guide*, Catalyst 9300, IOS XE Dublin 17.12.x, capitoli *Port Security* e *Port-Based Traffic Control* (modalità di violazione, voice VLAN, valori predefiniti, aging, sticky, soglie e azioni; consultati il 20/12/2026).

@@ -1,4 +1,4 @@
-<a id="L46"></a>
+<a id="l46"></a>
 # Lezione 46 · Syslog e orologi
 
 *Parte VI · Servizi che fanno funzionare tutto*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti. La pausa naturale è dopo il paragrafo 46.4. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio 46.8. |
-| **Prima di questa lezione** | [L26 Interfacce: stato, velocità, duplex ed errori](L26_interfacce.md#L26) (stato dell'interfaccia e del protocollo di linea) e [L22 TCP e UDP](L22_tcp_udp.md) (UDP e porte). |
+| **Prima di questa lezione** | [L26 Interfacce: stato, velocità, duplex ed errori](L26_interfacce.md#l26) (stato dell'interfaccia e del protocollo di linea) e [L22 TCP e UDP](L22_tcp_udp.md) (UDP e porte). |
 | **Esame CCNA v2.0** | 5.6: interpretare il contenuto dei messaggi syslog, i livelli di gravità e le *facility*. NTP non è un obiettivo esplicito della v2.0, ma senza un orologio giusto i messaggi non si possono interpretare. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L46_1"></a>
+<a id="l46_1"></a>
 ## 46.1 Il caso di oggi: ricostruire la notte del guasto
 
 Il tecnico arriva in officina con una cartellina. «Prima di installare il server di gestione voglio farti vedere perché serve. È successo il mese scorso da un altro cliente.»
@@ -60,10 +60,10 @@ SW-STAMPA# show logging
 
 > «Il router dice 3:18, uno switch dice 1:12, l'altro dice primo marzo. Chi ha ragione? E che cosa è successo, davvero?»
 
-<a id="L46_P"></a>
+<a id="l46_p"></a>
 ### Prova a indovinare
 
-<a id="P-L46-01"></a>
+<a id="p-l46-01"></a>
 **Prova a indovinare · P-L46-01** · *previsione*
 
 Quanti guasti diversi raccontano i tre log?
@@ -73,7 +73,7 @@ Quanti guasti diversi raccontano i tre log?
 - **C.** Due: uno del router e uno degli switch.
 - **D.** Nessuno: i log sono corrotti.
 
-<a id="P-L46-02"></a>
+<a id="p-l46-02"></a>
 **Prova a indovinare · P-L46-02** · *previsione*
 
 Nei messaggi compaiono un **3** (`%LINK-3-UPDOWN`) e un **5** (`%LINEPROTO-5-UPDOWN`). Sono livelli di gravità. Quale dei due messaggi è più grave?
@@ -85,10 +85,10 @@ Nei messaggi compaiono un **3** (`%LINK-3-UPDOWN`) e un **5** (`%LINEPROTO-5-UPD
 
 Le risposte arriveranno nei paragrafi 46.3 e 46.5.
 
-<a id="L46_R"></a>
+<a id="l46_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L46-01"></a>
+<a id="r-l46-01"></a>
 **Controllo lampo · R-L46-01**
 
 In `show interfaces`, che differenza c'è fra lo stato dell'interfaccia (*up/down*) e lo stato del protocollo di linea (*line protocol*)?
@@ -96,11 +96,11 @@ In `show interfaces`, che differenza c'è fra lo stato dell'interfaccia (*up/dow
 <details>
 <summary>Riscontro</summary>
 
-Il primo dice se c'è il **segnale fisico** (livello 1: cavo collegato, apparato acceso dall'altra parte); il secondo dice se il **livello 2** funziona e la linea è utilizzabile. Quando si stacca un cavo cadono tutti e due: senza il fisico il protocollo non può reggersi. Rileggi [26.3 in L26](L26_interfacce.md#L26_3).
+Il primo dice se c'è il **segnale fisico** (livello 1: cavo collegato, apparato acceso dall'altra parte); il secondo dice se il **livello 2** funziona e la linea è utilizzabile. Quando si stacca un cavo cadono tutti e due: senza il fisico il protocollo non può reggersi. Rileggi [26.3 in L26](L26_interfacce.md#l26_3).
 
 </details>
 
-<a id="R-L46-02"></a>
+<a id="r-l46-02"></a>
 **Controllo lampo · R-L46-02**
 
 Un protocollo che usa UDP che cosa sa, se un suo messaggio si perde per strada?
@@ -108,13 +108,13 @@ Un protocollo che usa UDP che cosa sa, se un suo messaggio si perde per strada?
 <details>
 <summary>Riscontro</summary>
 
-**Niente**: UDP non ha conferme né ritrasmissioni. Se all'applicazione serve sapere che il messaggio è arrivato, deve occuparsene da sola. Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+**Niente**: UDP non ha conferme né ritrasmissioni. Se all'applicazione serve sapere che il messaggio è arrivato, deve occuparsene da sola. Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
 </details>
 
 ---
 
-<a id="L46_2"></a>
+<a id="l46_2"></a>
 ## 46.2 Anatomia di un messaggio
 
 Ogni apparato Cisco racconta ciò che gli succede con brevi messaggi di testo: un'interfaccia che cade, un utente che entra, una configurazione cambiata, un vicino OSPF perso. Il formato e il modo di spedirli seguono uno standard, **syslog**, e per questo si chiamano **messaggi syslog**.
@@ -125,7 +125,7 @@ Prendi il primo messaggio del router della tipografia.
 May  7 03:18:52.005 CEST: %LINK-3-UPDOWN: Interface GigabitEthernet0/0/1, changed state to down
 ```
 
-<a id="T-L46-01"></a>
+<a id="t-l46-01"></a>
 **Tabella 46.1 · T-L46-01** · le parti di un messaggio syslog di IOS
 
 | Parte | Nell'esempio | Che cosa dice |
@@ -139,14 +139,14 @@ May  7 03:18:52.005 CEST: %LINK-3-UPDOWN: Interface GigabitEthernet0/0/1, change
 
 La parte centrale ha sempre la stessa forma: **`%FACILITY-GRAVITÀ-MNEMONICO`**. Il simbolo `%` la apre, i trattini separano i tre pezzi, i due punti chiudono.
 
-<a id="F-L46-01"></a>
+<a id="f-l46-01"></a>
 **Figura 46.1**
 
 ![Un messaggio syslog diviso in parti: numero di sequenza facoltativo, data e ora, poi fra il simbolo percentuale e i due punti la facility LINK, la gravità 3 e il mnemonico UPDOWN, infine la descrizione dell'evento.](../figure/L46/F-L46-01.svg)
 
 Anatomia di un messaggio syslog di IOS: marca temporale, facility, gravità, mnemonico e descrizione.
 
-<a id="T-L46-02"></a>
+<a id="t-l46-02"></a>
 **Tabella 46.2 · T-L46-02** · messaggi che incontrerai spesso
 
 | Messaggio | Che cosa vuol dire |
@@ -165,7 +165,7 @@ Anatomia di un messaggio syslog di IOS: marca temporale, facility, gravità, mne
 
 > **Sotto il cofano · Due «facility» diverse.** La parola *facility* nel messaggio Cisco (`LINK`, `SYS`, `OSPF`) indica il **componente** che ha generato il messaggio. Il protocollo syslog ha anche una sua *facility*, un numero nell'intestazione del pacchetto che il server usa per smistare i messaggi in file diversi: IOS usa per impostazione `local7` (si cambia con `logging facility`). Sul filo, un messaggio di gravità 5 parte con il prefisso `<189>`: 23 (il codice di `local7`) × 8 + 5. Per l'esame conta la prima: il pezzo prima della gravità.
 
-<a id="Q-L46-01"></a>
+<a id="q-l46-01"></a>
 **Ferma e prova · Q-L46-01** · *lettura di un output*
 
 ```
@@ -183,12 +183,12 @@ Facility **`SYS`**, gravità **5**, mnemonico **`CONFIG_I`**. Qualcuno, con l'ut
 
 ---
 
-<a id="L46_3"></a>
+<a id="l46_3"></a>
 ## 46.3 La scala delle gravità
 
 La gravità è un numero da **0** a **7**. Più il numero è **basso**, più il messaggio è **grave**. Ogni numero ha un nome, che è anche la parola chiave da usare nei comandi.
 
-<a id="T-L46-03"></a>
+<a id="t-l46-03"></a>
 **Tabella 46.3 · T-L46-03** · le otto gravità di syslog
 
 | Livello | Parola chiave IOS | Significato | Esempio |
@@ -208,14 +208,14 @@ Ecco la risposta a **P-L46-02**: è la **A**. `%LINK-3-UPDOWN` ha gravità 3, *e
 
 **Il livello come soglia.** Quando dici a un apparato di registrare a un certo livello, registra quel livello **e tutti quelli più gravi**, cioè con numero più basso. Con il livello `warnings` (4) passano i messaggi da 0 a 4; i 5, i 6 e i 7 restano fuori.
 
-<a id="F-L46-02"></a>
+<a id="f-l46-02"></a>
 **Figura 46.2**
 
 ![Scala di otto gradini da 0, emergencies, in alto, a 7, debugging, in basso. Scegliendo il livello 4 passano i messaggi dei livelli da 0 a 4; quelli di livello 5, 6 e 7 vengono scartati.](../figure/L46/F-L46-02.svg)
 
 La scala delle gravità come una scala a gradini: scegliere un livello fa passare quel gradino e tutti quelli sopra, più gravi.
 
-<a id="Q-L46-02"></a>
+<a id="q-l46-02"></a>
 **Ferma e prova · Q-L46-02** · *scelta singola*
 
 Configuri un server syslog con il livello `notifications`. Quale di questi messaggi **non** gli arriva?
@@ -241,12 +241,12 @@ Configuri un server syslog con il livello `notifications`. Quale di questi messa
 
 ---
 
-<a id="L46_4"></a>
+<a id="l46_4"></a>
 ## 46.4 Dove vanno i messaggi
 
 Un apparato Cisco può mandare ogni messaggio in quattro posti, ciascuno con la sua soglia.
 
-<a id="T-L46-04"></a>
+<a id="t-l46-04"></a>
 **Tabella 46.4 · T-L46-04** · le destinazioni dei messaggi
 
 | Destinazione | Comando (configurazione globale) | Soglia predefinita tipica | Note |
@@ -316,7 +316,7 @@ Si legge dall'alto: per ogni destinazione la soglia (`level …`) e quanti messa
 
 > **Nel mondo reale · Syslog su UDP.** Syslog usa UDP: se un messaggio si perde, nessuno se ne accorge, e nessuno può essere sicuro che il server abbia ricevuto tutto. Per questo è utile `service sequence-numbers` (un buco nella numerazione si vede subito, anche se può dipendere da un filtro), e per questo nelle reti grandi si usa syslog su **TCP** o cifrato con **TLS**, che IOS XE supporta con opzioni di `logging host`. In officina, su una rete interna e con un solo server, UDP basta.
 
-<a id="Q-L46-03"></a>
+<a id="q-l46-03"></a>
 **Ferma e prova · Q-L46-03** · *scelta singola*
 
 Configuri `logging trap warnings` e `logging buffered informational`. Si stacca un cavo e compaiono `%LINK-3-UPDOWN` e `%LINEPROTO-5-UPDOWN`. Dove li trovi?
@@ -342,7 +342,7 @@ Configuri `logging trap warnings` e `logging buffered informational`. Si stacca 
 
 ---
 
-<a id="L46_5"></a>
+<a id="l46_5"></a>
 ## 46.5 Un log vale quanto il suo orologio
 
 La marca temporale è l'ora **dell'orologio dell'apparato**, non l'ora vera. Se l'orologio è sbagliato, il log è sbagliato, anche se ogni messaggio è perfetto. Torniamo alla tipografia, e guardiamo i tre orologi.
@@ -368,7 +368,7 @@ R1-OFFICINA(config)# service timestamps debug datetime msec localtime show-timez
 
 Senza questi comandi, che cosa trovi davanti ai messaggi dipende dal modello e dalla versione: la data e l'ora in UTC, il tempo trascorso dall'accensione (nella forma `1w2d:` o `00:03:12:`), oppure niente. Scrivere i comandi per intero toglie ogni dubbio.
 
-<a id="Q-L46-04"></a>
+<a id="q-l46-04"></a>
 **Ferma e prova · Q-L46-04** · *scelta singola*
 
 Un messaggio di uno switch comincia con `*Mar  1 02:47:10.113:`. Che cosa ti dice l'asterisco?
@@ -392,7 +392,7 @@ Un messaggio di uno switch comincia con `*Mar  1 02:47:10.113:`. Che cosa ti dic
 
 ---
 
-<a id="L46_6"></a>
+<a id="l46_6"></a>
 ## 46.6 NTP: tutti con la stessa ora
 
 **NTP** (*Network Time Protocol*) permette a un apparato di chiedere l'ora a un altro, più affidabile, e di regolarsi di continuo, correggendo anche il ritardo con cui i messaggi viaggiano in rete. Usa **UDP**, porta **123** (L22), e su una rete normale tiene gli orologi allineati a pochi millisecondi.
@@ -406,7 +406,7 @@ Un messaggio di uno switch comincia con `*Mar  1 02:47:10.113:`. Che cosa ti dic
 
 Il numero non misura la precisione: dice solo **quanti passaggi** separano un apparato dall'orologio di riferimento. Un numero più basso vuol dire più vicino alla fonte.
 
-<a id="F-L46-03"></a>
+<a id="f-l46-03"></a>
 **Figura 46.3**
 
 ![Gerarchia NTP: orologi di riferimento allo stratum 0, due server pubblici allo stratum 1, il router dell'officina allo stratum 2, switch e server di gestione allo stratum 3. Ogni apparato chiede l'ora a quello sopra di lui.](../figure/L46/F-L46-03.svg)
@@ -470,7 +470,7 @@ La prima riga è quella che conta: **sincronizzato**, stratum **2** (uno in più
 
 > **Nel mondo reale · Un orologio di cui fidarsi.** Un falso server NTP può spostare l'ora di tutta la rete e rendere i log inutili, o far scadere certificati e chiavi. Per questo NTP permette l'**autenticazione** fra client e server, con chiavi condivise (`ntp authenticate`, `ntp authentication-key`, `ntp trusted-key`), e su IOS si può limitare chi può chiedere l'ora (`ntp access-group`). Il tecnico lo annota per la Parte VIII.
 
-<a id="Q-L46-05"></a>
+<a id="q-l46-05"></a>
 **Ferma e prova · Q-L46-05** · *vero o falso, con motivazione*
 
 «`SW3-OFFICINA` mostra `stratum 3`: quindi il suo orologio è meno preciso di quello di uno switch che mostrasse `stratum 2`.»
@@ -484,10 +484,10 @@ La prima riga è quella che conta: **sincronizzato**, stratum **2** (uno in più
 
 ---
 
-<a id="L46_7"></a>
+<a id="l46_7"></a>
 ## 46.7 Torniamo alla notte del guasto
 
-<a id="ES-L46-01"></a>
+<a id="es-l46-01"></a>
 **Esempio svolto · ES-L46-01** · tre log, una sola ora
 
 1. **Trova la correzione di ogni orologio.** `RT-BASSANI` è avanti di 6 min 22 s (dal `show clock` del mattino): si **tolgono**. `SW-UFFICI` è in UTC: con l'ora legale si **aggiungono** due ore. `SW-STAMPA` non ha un'ora: per ora lo lasciamo da parte.
@@ -506,7 +506,7 @@ La prima riga è quella che conta: **sincronizzato**, stratum **2** (uno in più
 
 **Il ragionamento in breve:** il router non ha colpe. `SW-STAMPA` si è riavviato da solo, senza nessun messaggio prima: tipico di un'interruzione della corrente. Il tecnico ha poi scoperto che `SW-STAMPA` era l'unico apparato collegato a una presa senza gruppo di continuità. Per arrivarci è servito agganciare gli orologi a un evento comune; con NTP e un server syslog sarebbe bastato leggere.
 
-<a id="CG-L46-01"></a>
+<a id="cg-l46-01"></a>
 **Caso guidato · CG-L46-01** · il controllo del mattino
 
 Alle 09:30:00 vere di quella mattina, il tecnico ha lanciato `show clock` sui tre apparati, uno dopo l'altro in pochi secondi. Completa, usando le correzioni dell'esempio.
@@ -526,7 +526,7 @@ Alle 09:30:00 vere di quella mattina, il tecnico ha lanciato `show clock` sui tr
 
 </details>
 
-<a id="CT-L46-01"></a>
+<a id="ct-l46-01"></a>
 **Caso tuo · CT-L46-01** · il primo guasto con l'orologio giusto
 
 Due settimane dopo, in officina, con NTP e il server syslog in funzione, `SRV-GESTIONE` raccoglie questi messaggi (il programma del server scrive il nome dell'apparato davanti al messaggio). Ricorda il triangolo degli switch (L30): `SW1-UFFICIO` Fa0/23 ↔ `SW3-OFFICINA` Gi0/1, `SW2-MAGAZZINO` Fa0/23 ↔ `SW3-OFFICINA` Gi0/2.
@@ -553,10 +553,10 @@ Jun 30 16:05:42.211 CEST  SW1-UFFICIO   %LINK-3-UPDOWN: Interface FastEthernet0/
 
 ---
 
-<a id="L46_8"></a>
+<a id="l46_8"></a>
 ## 46.8 Laboratorio: log e orologi in officina
 
-<a id="A-L46-01"></a>
+<a id="a-l46-01"></a>
 **Attività · A-L46-01** · NTP e syslog verso il server di gestione
 
 Costruisci questa rete e salvala come `L46_syslog_ntp.pkt`. La topologia è semplificata: `R1-OFFICINA` (ISR4331) ha su `G0/0/1` la sola rete di gestione, `192.168.10.237/28`; uno switch `SW1-UFFICIO` (2960) con l'indirizzo di gestione `192.168.10.226`; il server `SRV-GESTIONE` `192.168.10.234` e un computer, `PC-PROVA`, `192.168.10.233`, tutti con maschera /28. Su `G0/0/0`, verso il router `PROVIDER`, c'è il server `NTP-PUBBLICO` `203.0.113.123`, con il servizio NTP attivo; su `R1-OFFICINA` configura anche il PAT, come in L45.
@@ -580,7 +580,7 @@ Costruisci questa rete e salvala come `L46_syslog_ntp.pkt`. La topologia è semp
 
 </details>
 
-<a id="A-L46-02"></a>
+<a id="a-l46-02"></a>
 **Attività · A-L46-02** · variante senza istruzioni
 
 Questa variante si fa **su carta**: in Packet Tracer le soglie dipendono dalla versione, e non puoi contare sulla soglia della memoria né sui numeri di sequenza. Il tecnico ti chiede, per il vero `R1-OFFICINA`:
@@ -609,10 +609,10 @@ In memoria ogni riga è preceduta da un numero progressivo. Se ne manca uno, il 
 
 ---
 
-<a id="L46_9"></a>
+<a id="l46_9"></a>
 ## 46.9 Spiegalo con parole tue
 
-<a id="E-L46-01"></a>
+<a id="e-l46-01"></a>
 **Spiegalo con parole tue · E-L46-01** · *risposta aperta*
 
 Marta ha sentito la storia della tipografia e chiede: «A che cosa ci serve questo server dei log? E perché il tecnico insiste tanto con l'ora?». Rispondi in 5–7 righe, usando le parole messaggio, gravità, server e orologio.
@@ -632,7 +632,7 @@ Marta ha sentito la storia della tipografia e chiede: «A che cosa ci serve ques
 
 ---
 
-<a id="L46_R2"></a>
+<a id="l46_r2"></a>
 ## Riepilogo
 
 - Messaggio syslog di IOS: (numero di sequenza), **marca temporale**, **`%FACILITY-GRAVITÀ-MNEMONICO`**, descrizione. La facility è il componente che parla (`LINK`, `LINEPROTO`, `SYS`…).
@@ -644,12 +644,12 @@ Marta ha sentito la storia della tipografia e chiede: «A che cosa ci serve ques
 
 ---
 
-<a id="L46_V"></a>
+<a id="l46_v"></a>
 ## 46.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L26, L22, L45 e L24. Annota la sicurezza, poi controlla nel paragrafo 46.11.
 
-<a id="V-L46-01"></a>
+<a id="v-l46-01"></a>
 ### V-L46-01 · scelta singola
 
 Qual è la gravità di `%OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/0/2 from FULL to DOWN`?
@@ -659,7 +659,7 @@ Qual è la gravità di `%OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEtherne
 - **C.** 5, warnings
 - **D.** 5, notifications
 
-<a id="V-L46-02"></a>
+<a id="v-l46-02"></a>
 ### V-L46-02 · abbinamento
 
 Abbina il livello al suo nome.
@@ -671,7 +671,7 @@ Abbina il livello al suo nome.
 | 3. 4 | c. emergencies |
 | 4. 7 | d. errors |
 
-<a id="V-L46-03"></a>
+<a id="v-l46-03"></a>
 ### V-L46-03 · scelta singola
 
 Con `logging trap errors`, quali livelli arrivano al server syslog?
@@ -681,7 +681,7 @@ Con `logging trap errors`, quali livelli arrivano al server syslog?
 - **C.** Dallo 0 al 3.
 - **D.** Dallo 0 al 4.
 
-<a id="V-L46-04"></a>
+<a id="v-l46-04"></a>
 ### V-L46-04 · riordino
 
 Metti in ordine le parti di un messaggio syslog di IOS, da sinistra a destra.
@@ -692,7 +692,7 @@ Metti in ordine le parti di un messaggio syslog di IOS, da sinistra a destra.
 - **D.** Descrizione
 - **E.** Facility
 
-<a id="V-L46-05"></a>
+<a id="v-l46-05"></a>
 ### V-L46-05 · lettura di un output
 
 ```
@@ -705,7 +705,7 @@ SW2-MAGAZZINO# show ntp associations
 
 Da chi prende l'ora `SW2-MAGAZZINO`? Che stratum ha il suo server, e quale avrà lui? Da dove prende l'ora il suo server?
 
-<a id="V-L46-06"></a>
+<a id="v-l46-06"></a>
 ### V-L46-06 · trova l'errore
 
 Un collega vuole che al server arrivino anche i messaggi su chi cambia la configurazione (`%SYS-5-CONFIG_I`). Ha scritto:
@@ -717,12 +717,12 @@ logging trap warnings
 
 I messaggi delle interfacce cadute arrivano, quelli delle modifiche no. Perché, e come correggi?
 
-<a id="V-L46-07"></a>
+<a id="v-l46-07"></a>
 ### V-L46-07 · scenario
 
 Due switch hanno l'ora sincronizzata con NTP e lo stesso fuso configurato. I messaggi del primo mostrano `Jun 17 09:14:05.110 CEST`, quelli del secondo `Jun 17 07:14:05.110` per lo stesso evento. Qual è la differenza di configurazione più probabile?
 
-<a id="V-L46-08"></a>
+<a id="v-l46-08"></a>
 ### V-L46-08 · scelta singola
 
 In una rete di laboratorio isolata, senza accesso a Internet, vuoi che tutti gli apparati abbiano almeno la **stessa** ora. Quale comando usi sul router centrale?
@@ -732,7 +732,7 @@ In una rete di laboratorio isolata, senza accesso a Internet, vuoi che tutti gli
 - **C.** `clock timezone CET 1 0`
 - **D.** `service timestamps log datetime`
 
-<a id="V-L46-09"></a>
+<a id="v-l46-09"></a>
 ### V-L46-09 · ripasso L26 · scelta singola
 
 Colleghi un PC acceso a una porta attiva ma libera di uno switch. Quali messaggi compaiono, e in quale ordine?
@@ -742,7 +742,7 @@ Colleghi un PC acceso a una porta attiva ma libera di uno switch. Quali messaggi
 - **C.** Solo `%LINK-5-CHANGED … administratively down`.
 - **D.** Nessuno: collegare un cavo non genera messaggi.
 
-<a id="V-L46-10"></a>
+<a id="v-l46-10"></a>
 ### V-L46-10 · ripasso L22 · scelta singola
 
 Syslog verso il server usa UDP, porta 514. Quale conseguenza ha questa scelta?
@@ -752,12 +752,12 @@ Syslog verso il server usa UDP, porta 514. Quale conseguenza ha questa scelta?
 - **C.** Un messaggio perso per strada non viene né segnalato né ripetuto.
 - **D.** I messaggi arrivano sempre nell'ordine giusto.
 
-<a id="V-L46-11"></a>
+<a id="v-l46-11"></a>
 ### V-L46-11 · ripasso L45 · scenario
 
 `R1-OFFICINA` fa il PAT con `access-list 1 permit 192.168.10.0 0.0.0.255`. Le richieste NTP di `SW1-UFFICIO` verso `192.168.10.237` vengono tradotte? E quelle di `R1-OFFICINA` verso `203.0.113.123`?
 
-<a id="V-L46-12"></a>
+<a id="v-l46-12"></a>
 ### V-L46-12 · ripasso L24 · scelta singola
 
 Hai configurato NTP, fuso orario e syslog su `SW3-OFFICINA`. Che cosa devi fare perché la configurazione resti dopo un riavvio?
@@ -769,10 +769,10 @@ Hai configurato NTP, fuso orario e syslog su `SW3-OFFICINA`. Che cosa devi fare 
 
 ---
 
-<a id="L46_S"></a>
+<a id="l46_s"></a>
 ## 46.11 Soluzioni ragionate
 
-<a id="S-V-L46-01"></a>
+<a id="s-v-l46-01"></a>
 ### Soluzione V-L46-01
 
 **Risposta corretta: D.**
@@ -782,14 +782,14 @@ Hai configurato NTP, fuso orario e syslog su `SW3-OFFICINA`. Che cosa devi fare 
 - **C.** Il 5 è *notifications*; *warnings* è il 4.
 - **D.** Corretta: 5, *notifications*. Un vicino OSPF perso è un evento normale ma significativo.
 
-Rileggi [46.3](#L46_3).
+Rileggi [46.3](#l46_3).
 
-<a id="S-V-L46-02"></a>
+<a id="s-v-l46-02"></a>
 ### Soluzione V-L46-02
 
 **1–c, 2–d, 3–a, 4–b.**
 
-<a id="S-V-L46-03"></a>
+<a id="s-v-l46-03"></a>
 ### Soluzione V-L46-03
 
 **Risposta corretta: C.**
@@ -799,31 +799,31 @@ Rileggi [46.3](#L46_3).
 - **C.** Corretta: *errors* è il 3, passano 0, 1, 2 e 3.
 - **D.** Il 4 è *warnings*, meno grave di *errors*.
 
-Rileggi [46.3](#L46_3).
+Rileggi [46.3](#l46_3).
 
-<a id="S-V-L46-04"></a>
+<a id="s-v-l46-04"></a>
 ### Soluzione V-L46-04
 
 **Ordine corretto: B, E, C, A, D.**
 
-Marca temporale, poi `%FACILITY-GRAVITÀ-MNEMONICO`, poi la descrizione. Rileggi [46.2](#L46_2).
+Marca temporale, poi `%FACILITY-GRAVITÀ-MNEMONICO`, poi la descrizione. Rileggi [46.2](#l46_2).
 
-<a id="S-V-L46-05"></a>
+<a id="s-v-l46-05"></a>
 ### Soluzione V-L46-05
 
-`SW2-MAGAZZINO` prende l'ora da **`192.168.10.237`**, cioè `R1-OFFICINA` (l'asterisco lo indica come server scelto). Il server ha stratum **2** (colonna `st`), quindi lo switch avrà stratum **3**. `R1-OFFICINA` prende a sua volta l'ora da `203.0.113.123` (colonna `ref clock`). Rileggi [46.6](#L46_6).
+`SW2-MAGAZZINO` prende l'ora da **`192.168.10.237`**, cioè `R1-OFFICINA` (l'asterisco lo indica come server scelto). Il server ha stratum **2** (colonna `st`), quindi lo switch avrà stratum **3**. `R1-OFFICINA` prende a sua volta l'ora da `203.0.113.123` (colonna `ref clock`). Rileggi [46.6](#l46_6).
 
-<a id="S-V-L46-06"></a>
+<a id="s-v-l46-06"></a>
 ### Soluzione V-L46-06
 
-Con `logging trap warnings` passano i livelli da 0 a **4**. `%SYS-5-CONFIG_I` è di livello **5**, quindi resta fuori; le interfacce cadute (`%LINK-3`) passano. Correzione: `logging trap notifications` (o `informational`, il valore predefinito). Rileggi [46.4](#L46_4).
+Con `logging trap warnings` passano i livelli da 0 a **4**. `%SYS-5-CONFIG_I` è di livello **5**, quindi resta fuori; le interfacce cadute (`%LINK-3`) passano. Correzione: `logging trap notifications` (o `informational`, il valore predefinito). Rileggi [46.4](#l46_4).
 
-<a id="S-V-L46-07"></a>
+<a id="s-v-l46-07"></a>
 ### Soluzione V-L46-07
 
-Il secondo switch ha `service timestamps log datetime msec` **senza** `localtime` (e senza `show-timezone`): scrive le marche temporali in **UTC** anche se il fuso è configurato. L'effetto è lo stesso di `SW-UFFICI` nella tipografia, dove però mancava anche il fuso. Rileggi [46.5](#L46_5).
+Il secondo switch ha `service timestamps log datetime msec` **senza** `localtime` (e senza `show-timezone`): scrive le marche temporali in **UTC** anche se il fuso è configurato. L'effetto è lo stesso di `SW-UFFICI` nella tipografia, dove però mancava anche il fuso. Rileggi [46.5](#l46_5).
 
-<a id="S-V-L46-08"></a>
+<a id="s-v-l46-08"></a>
 ### Soluzione V-L46-08
 
 **Risposta corretta: A.**
@@ -833,9 +833,9 @@ Il secondo switch ha `service timestamps log datetime msec` **senza** `localtime
 - **C.** Il fuso orario non sincronizza niente.
 - **D.** Cambia solo il formato delle marche temporali.
 
-Rileggi [46.6](#L46_6).
+Rileggi [46.6](#l46_6).
 
-<a id="S-V-L46-09"></a>
+<a id="s-v-l46-09"></a>
 ### Soluzione V-L46-09
 
 **Risposta corretta: B.**
@@ -845,9 +845,9 @@ Rileggi [46.6](#L46_6).
 - **C.** `administratively down` compare quando qualcuno dà `shutdown`, non quando si collega un cavo.
 - **D.** Ogni cambio di stato di una porta genera un messaggio.
 
-Rileggi [26.3 in L26](L26_interfacce.md#L26_3).
+Rileggi [26.3 in L26](L26_interfacce.md#l26_3).
 
-<a id="S-V-L46-10"></a>
+<a id="s-v-l46-10"></a>
 ### Soluzione V-L46-10
 
 **Risposta corretta: C.**
@@ -857,14 +857,14 @@ Rileggi [26.3 in L26](L26_interfacce.md#L26_3).
 - **C.** Corretta: UDP non ha conferme. Per accorgersi dei buchi aiuta `service sequence-numbers`.
 - **D.** UDP non garantisce l'ordine; su una LAN di solito c'è, ma non è garantito.
 
-Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
-<a id="S-V-L46-11"></a>
+<a id="s-v-l46-11"></a>
 ### Soluzione V-L46-11
 
-**No, in tutti e due i casi.** Le richieste di `SW1-UFFICIO` non escono dall'interfaccia `ip nat outside`: vanno da una rete interna a un indirizzo del router, e il NAT non entra in gioco. Le richieste di `R1-OFFICINA` partono dal router stesso, già con il suo indirizzo pubblico `198.51.100.37` come origine: non c'è niente da tradurre (come il ping dal router in 45.1). Rileggi [45.5 in L45](L45_nat.md#L45_5).
+**No, in tutti e due i casi.** Le richieste di `SW1-UFFICIO` non escono dall'interfaccia `ip nat outside`: vanno da una rete interna a un indirizzo del router, e il NAT non entra in gioco. Le richieste di `R1-OFFICINA` partono dal router stesso, già con il suo indirizzo pubblico `198.51.100.37` come origine: non c'è niente da tradurre (come il ping dal router in 45.1). Rileggi [45.5 in L45](L45_nat.md#l45_5).
 
-<a id="S-V-L46-12"></a>
+<a id="s-v-l46-12"></a>
 ### Soluzione V-L46-12
 
 **Risposta corretta: D.**
@@ -874,11 +874,11 @@ Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
 - **C.** È la direzione opposta: carica la configurazione salvata in quella in uso.
 - **D.** Corretta: copia la configurazione in uso in quella di avvio.
 
-Rileggi [24.6 in L24](L24_ios.md#L24_6).
+Rileggi [24.6 in L24](L24_ios.md#l24_6).
 
 ---
 
-<a id="L46_K"></a>
+<a id="l46_k"></a>
 ## 46.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -896,7 +896,7 @@ Rileggi [24.6 in L24](L24_ios.md#L24_6).
 
 ---
 
-<a id="L46_F"></a>
+<a id="l46_f"></a>
 ## Fonti della lezione
 
 - R. Gerhards, *The Syslog Protocol*, RFC 5424, 2009 (gravità e facility del protocollo).

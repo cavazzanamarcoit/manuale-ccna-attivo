@@ -1,4 +1,4 @@
-<a id="L32"></a>
+<a id="l32"></a>
 # Lezione 32 · EtherChannel e LACP
 
 *Parte IV · Le mani sugli apparati*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti, laboratorio compreso. La pausa naturale è dopo il paragrafo 32.4. |
 | **Ti serve** | Quaderno. Per il paragrafo 32.8, Packet Tracer e il file `L31_rapid.pkt`. |
-| **Prima di questa lezione** | [L28 Trunk 802.1Q](L28_trunk.md) (trunk, VLAN nativa, VLAN ammesse) e [L31 Rapid PVST+ in pratica](L31_rapid_pvst.md) (ruoli delle porte, porte alternate). Ripassa anche gli spareggi di [L30](L30_stp.md#L30_5). |
+| **Prima di questa lezione** | [L28 Trunk 802.1Q](L28_trunk.md) (trunk, VLAN nativa, VLAN ammesse) e [L31 Rapid PVST+ in pratica](L31_rapid_pvst.md) (ruoli delle porte, porte alternate). Ripassa anche gli spareggi di [L30](L30_stp.md#l30_5). |
 | **Esame CCNA v2.0** | 2.1.c: port-channel/EtherChannel LACP di livello 2 e di livello 3. 2.2: port channel e LACP anche verso gli host (per esempio un server). |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L32_1"></a>
+<a id="l32_1"></a>
 ## 32.1 Il problema di oggi: il collegamento fra switch è saturo
 
 Marta vuole una copia di tutto fuori dall'ufficio: ogni sera, oltre al backup nel cloud (L06), il server del gestionale e il videoregistratore delle telecamere (L29) copieranno i dati su un disco di rete nel magazzino. Il disco starà lontano dall'ufficio, ma nella **stessa VLAN** del gestionale, la 10: una VLAN non dipende dal posto (L27). Due flussi pesanti, che nella rete nuova passeranno entrambi sul collegamento fra `SW1-UFFICIO` e `SW2-MAGAZZINO`.
@@ -42,10 +42,10 @@ GigabitEthernet0/1 is up, line protocol is up (connected)
 
 (Nella storia anche le porte verso i server sono a 1 Gbit/s; sul 2960 di Packet Tracer le `Fa` si fermano a 100 Mbit/s, e numeri così alti non li vedresti.)
 
-<a id="L32_P"></a>
+<a id="l32_p"></a>
 ### Prova a indovinare
 
-<a id="P-L32-01"></a>
+<a id="p-l32-01"></a>
 **Prova a indovinare · P-L32-01** · *previsione*
 
 Perché il secondo cavo non ha cambiato niente?
@@ -55,7 +55,7 @@ Perché il secondo cavo non ha cambiato niente?
 - **C.** Il traffico si divide già fra i due cavi, ma il server non va più veloce.
 - **D.** Lo switch usa sempre e solo la prima porta configurata.
 
-<a id="P-L32-02"></a>
+<a id="p-l32-02"></a>
 **Prova a indovinare · P-L32-02** · *previsione*
 
 Fra un attimo i due cavi diventeranno un canale unico da 2 Gbit/s. Una sola copia di un grande file, da un PC a un server, a che velocità potrà andare al massimo?
@@ -67,10 +67,10 @@ Fra un attimo i due cavi diventeranno un canale unico da 2 Gbit/s. Una sola copi
 
 Le risposte arriveranno nei paragrafi 32.2 e 32.6.
 
-<a id="L32_R"></a>
+<a id="l32_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L32-01"></a>
+<a id="r-l32-01"></a>
 **Controllo lampo · R-L32-01**
 
 Quali due impostazioni di un trunk devono coincidere ai due capi perché le VLAN arrivino giuste?
@@ -78,11 +78,11 @@ Quali due impostazioni di un trunk devono coincidere ai due capi perché le VLAN
 <details>
 <summary>Riscontro</summary>
 
-La **VLAN nativa** e l'elenco delle **VLAN ammesse** (oltre, ovviamente, al modo trunk su entrambi i lati). Rileggi [28.5 in L28](L28_trunk.md#L28_5).
+La **VLAN nativa** e l'elenco delle **VLAN ammesse** (oltre, ovviamente, al modo trunk su entrambi i lati). Rileggi [28.5 in L28](L28_trunk.md#l28_5).
 
 </details>
 
-<a id="R-L32-02"></a>
+<a id="r-l32-02"></a>
 **Controllo lampo · R-L32-02**
 
 Due cavi di pari velocità collegano SW2 alla root SW1. Costo uguale, vicino uguale. Che cosa decide quale porta di SW2 diventa root port?
@@ -90,11 +90,11 @@ Due cavi di pari velocità collegano SW2 alla root SW1. Costo uguale, vicino ugu
 <details>
 <summary>Riscontro</summary>
 
-Il port ID **della porta del vicino** da cui arriva la BPDU: priorità, poi numero più basso. Rileggi [30.5 in L30](L30_stp.md#L30_5).
+Il port ID **della porta del vicino** da cui arriva la BPDU: priorità, poi numero più basso. Rileggi [30.5 in L30](L30_stp.md#l30_5).
 
 </details>
 
-<a id="R-L32-03"></a>
+<a id="r-l32-03"></a>
 **Controllo lampo · R-L32-03**
 
 In Rapid PVST+, che cosa fa una porta `Altn BLK`?
@@ -102,13 +102,13 @@ In Rapid PVST+, che cosa fa una porta `Altn BLK`?
 <details>
 <summary>Riscontro</summary>
 
-È una strada di riserva verso la root: riceve le BPDU ma **non inoltra** i frame degli utenti finché non deve sostituire la root port. Rileggi [31.2 in L31](L31_rapid_pvst.md#L31_2).
+È una strada di riserva verso la root: riceve le BPDU ma **non inoltra** i frame degli utenti finché non deve sostituire la root port. Rileggi [31.2 in L31](L31_rapid_pvst.md#l31_2).
 
 </details>
 
 ---
 
-<a id="L32_2"></a>
+<a id="l32_2"></a>
 ## 32.2 Più cavi, un solo canale
 
 Guarda che cosa dice SW2 dopo il secondo cavo:
@@ -135,14 +135,14 @@ Che cosa cambia:
 
 Un canale può avere fino a **8 porte attive**. Tutti i membri collegano gli stessi due apparati (con un'eccezione per gli switch «impilati», di cui non ci occupiamo qui).
 
-<a id="F-L32-01"></a>
+<a id="f-l32-01"></a>
 **Figura 32.1**
 
 ![Due switch collegati da due cavi. Senza EtherChannel, lo spanning tree blocca uno dei due cavi. Con EtherChannel i due cavi formano un'unica interfaccia logica, Port-channel1, da 2 gigabit al secondo: lo spanning tree vede un solo collegamento e le conversazioni si distribuiscono sui due cavi. Se un cavo si interrompe, il traffico passa sull'altro senza fermare il canale.](../figure/L32/F-L32-01.svg)
 
 Due cavi fra SW1 e SW2: da soli, STP ne blocca uno; uniti in un EtherChannel diventano un unico collegamento logico, e lavorano tutti e due.
 
-<a id="Q-L32-01"></a>
+<a id="q-l32-01"></a>
 **Ferma e prova · Q-L32-01** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni su un EtherChannel di due cavi da 1 Gbit/s sono vere? Seleziona tutte le risposte corrette.
@@ -168,7 +168,7 @@ Quali affermazioni su un EtherChannel di due cavi da 1 Gbit/s sono vere? Selezio
 
 ---
 
-<a id="L32_3"></a>
+<a id="l32_3"></a>
 ## 32.3 Come si mettono d'accordo: LACP, PAgP e `on`
 
 I due switch devono essere d'accordo su quali porte formano il canale. Se uno raggruppa i cavi e l'altro no, si torna all'anello. Per questo di solito si usa un **protocollo di negoziazione**, che verifica che dall'altra parte ci sia davvero lo stesso canale.
@@ -177,7 +177,7 @@ I due switch devono essere d'accordo su quali porte formano il canale. Se uno ra
 - **PAgP** (*Port Aggregation Protocol*): il vecchio protocollo **proprietario** Cisco. Lo trovi ancora negli apparati datati.
 - **`on`**: **nessuna** negoziazione. La porta entra nel canale e basta, senza chiedere niente all'altro lato.
 
-<a id="T-L32-01"></a>
+<a id="t-l32-01"></a>
 **Tabella 32.1 · T-L32-01** · i modi di `channel-group`
 
 | Modo | Protocollo | Che cosa fa |
@@ -188,7 +188,7 @@ I due switch devono essere d'accordo su quali porte formano il canale. Se uno ra
 | `auto` | PAgP | risponde se l'altro propone |
 | `on` | nessuno | forma il canale senza negoziare |
 
-<a id="T-L32-02"></a>
+<a id="t-l32-02"></a>
 **Tabella 32.2 · T-L32-02** · quali combinazioni formano il canale
 
 | Lato A | Lato B | Canale? |
@@ -206,7 +206,7 @@ La regola da ricordare: **almeno uno dei due deve proporre**, e tutti e due devo
 
 > **Errore tipico · «`on` è più semplice».** Lo è, finché tutto è giusto. Ma se dall'altra parte il canale non c'è, o un cavo finisce sulla porta sbagliata, il lato `on` inoltra lo stesso come se il canale esistesse, e si possono creare anelli o traffico che sparisce. Con LACP, una porta che non trova il partner giusto **non entra** nel canale. Molti switch Cisco hanno una protezione contro questo errore (*EtherChannel misconfig guard*, che può mettere le porte in err-disabled), ma la scelta giusta è usare LACP.
 
-<a id="Q-L32-02"></a>
+<a id="q-l32-02"></a>
 **Ferma e prova · Q-L32-02** · *scelta singola*
 
 SW1 ha le porte del canale in `passive`. Che cosa devi configurare su SW2 perché il canale si formi con LACP?
@@ -232,12 +232,12 @@ SW1 ha le porte del canale in `passive`. Che cosa devi configurare su SW2 perch�
 
 ---
 
-<a id="L32_4"></a>
+<a id="l32_4"></a>
 ## 32.4 I requisiti: porte gemelle
 
 Le porte di un canale devono essere **identiche** nelle impostazioni che contano. Se una è diversa, lo switch la tiene **fuori** dal canale (la sospende) e lo scrive nel log.
 
-<a id="T-L32-03"></a>
+<a id="t-l32-03"></a>
 **Tabella 32.3 · T-L32-03** · che cosa deve coincidere fra le porte di un canale
 
 | Impostazione | Esempio di errore |
@@ -256,7 +256,7 @@ E, naturalmente, lo stesso protocollo e modi compatibili ai due capi (T-L32-02).
 
 Il consiglio pratico: **prima** rendi identiche le porte, **poi** le metti nel canale. E una volta formato il canale, cambia le impostazioni sull'interfaccia `Port-channel`, non sui singoli membri: IOS le copia su tutti.
 
-<a id="Q-L32-03"></a>
+<a id="q-l32-03"></a>
 **Ferma e prova · Q-L32-03** · *trova l'errore*
 
 Un collega prepara un canale su SW2 e si lamenta che la `Gi0/2` non entra. Trova il motivo.
@@ -283,7 +283,7 @@ Sulla `Gi0/2` manca `switchport trunk native vlan 999`: la sua VLAN nativa è la
 
 ---
 
-<a id="L32_5"></a>
+<a id="l32_5"></a>
 ## 32.5 Il Port-channel1 del banco di prova
 
 Il progetto deciso con il tecnico: le `Gi0/1` e `Gi0/2` di SW1 e SW2 formano **`Port-channel1`**, trunk, con **LACP** in modo `active` ai due capi. Su ciascun switch:
@@ -334,7 +334,7 @@ Group  Port-channel  Protocol    Ports
 
 Le lettere fra parentesi sono la parte importante. Le più usate:
 
-<a id="T-L32-04"></a>
+<a id="t-l32-04"></a>
 **Tabella 32.4 · T-L32-04** · le lettere di `show etherchannel summary`
 
 | Lettera | Significato | Dove la trovi |
@@ -358,7 +358,7 @@ Quindi `Po1(SU)` è un canale di livello 2 attivo, e `Gi0/1(P)` `Gi0/2(P)` dicon
 - `show lacp neighbor`: le porte del vicino con cui LACP si è accordato.
 - `show spanning-tree vlan 10`: al posto di `Gi0/1` e `Gi0/2` compare una sola riga, `Po1`, root port di SW2. Il suo **costo** con i costi corti è **3** (il valore che IOS assegna a un canale di 2 Gbit/s); con i costi lunghi sarebbe 10.000 (20 Tbit/s ÷ 2 Gbit/s). Per SW3 non cambia niente: la strada diretta (19) batte ancora quella da SW2 (19 + 3 = 22), e la `Gi0/2` di SW3 resta alternate.
 
-**Ora la root guard su SW2.** In [31.7](L31_rapid_pvst.md#L31_7) l'avevi rimandata: con un cavo solo fra SW1 e SW2, la rottura di quel cavo avrebbe isolato il magazzino. Adesso, se si rompe un cavo, `Po1` resta su, SW2 tiene la sua root port e la guardia non scatta. Il tecnico ti fa completare il lavoro, sulle due porte verso SW3:
+**Ora la root guard su SW2.** In [31.7](L31_rapid_pvst.md#l31_7) l'avevi rimandata: con un cavo solo fra SW1 e SW2, la rottura di quel cavo avrebbe isolato il magazzino. Adesso, se si rompe un cavo, `Po1` resta su, SW2 tiene la sua root port e la guardia non scatta. Il tecnico ti fa completare il lavoro, sulle due porte verso SW3:
 
 ```
 SW1-UFFICIO(config)# interface fastEthernet0/23
@@ -372,7 +372,7 @@ SW2-MAGAZZINO(config-if)# spanning-tree guard root
 
 Il rischio è diventato piccolo, non nullo: se si rompono **tutti e due** i cavi, o qualcuno sbaglia la configurazione del canale e `Po1` va giù, il magazzino resta isolato anche se il cavo verso SW3 è sano. Conviene far passare i due cavi per strade diverse, e ricordarsi della guardia quando si cerca quel guasto.
 
-<a id="ES-L32-01"></a>
+<a id="es-l32-01"></a>
 **Esempio svolto · ES-L32-01** · leggere un canale che non va
 
 Un'altra prova, con un errore voluto:
@@ -392,7 +392,7 @@ Group  Port-channel  Protocol    Ports
 
 ---
 
-<a id="L32_6"></a>
+<a id="l32_6"></a>
 ## 32.6 Bilanciamento del carico: per flusso, non per frame
 
 Come decide lo switch su quale cavo mandare un frame? Non li alterna uno per uno: i frame di una stessa conversazione arriverebbero in disordine. Calcola invece un piccolo numero (un *hash*) a partire da alcuni campi del frame, per esempio gli indirizzi, e da quel numero sceglie il cavo. Frame con gli stessi campi danno lo stesso numero, quindi vanno **sempre sullo stesso cavo**: l'ordine è salvo.
@@ -416,7 +416,7 @@ Non-IP: Source XOR Destination MAC address
   IPv6: Source XOR Destination IP address
 ```
 
-<a id="T-L32-05"></a>
+<a id="t-l32-05"></a>
 **Tabella 32.5 · T-L32-05** · criteri di bilanciamento comuni
 
 | Criterio | Usa | Si distribuisce bene quando… |
@@ -433,7 +433,7 @@ Perché importa? Pensa alle copie serali dell'officina. Il gestionale manda vers
 
 > **Nel mondo reale · Due, quattro, otto.** Molti switch Cisco distribuiscono l'hash su 8 «cassetti» assegnati ai membri del canale. Con 2, 4 o 8 cavi i cassetti si dividono in parti uguali; con 3, due cavi ne ricevono 3 e il terzo 2, e il carico è meno equilibrato. Per questo i canali si fanno di solito con 2, 4 o 8 porte.
 
-<a id="Q-L32-04"></a>
+<a id="q-l32-04"></a>
 **Ferma e prova · Q-L32-04** · *scelta singola*
 
 Canale di 2 cavi, criterio `src-dst-ip`. Dieci telecamere con indirizzi diversi mandano video allo stesso registratore. Che cosa ti aspetti?
@@ -457,14 +457,14 @@ Canale di 2 cavi, criterio `src-dst-ip`. Dieci telecamere con indirizzi diversi 
 
 ---
 
-<a id="L32_7"></a>
+<a id="l32_7"></a>
 ## 32.7 EtherChannel di livello 3
 
 Finora il canale era un **trunk**: un collegamento di livello 2. Ma esistono apparati che lavorano anche al livello 3, i router e gli **switch multilayer** (switch che sanno anche instradare, li vedrai in L36). Fra due di questi il canale può essere un collegamento **di livello 3**: il port-channel non è un trunk, ma un'interfaccia con un **indirizzo IP**, come la porta di un router.
 
 La differenza nei comandi è una sola parola: **`no switchport`**, che trasforma le porte di uno switch multilayer in porte di livello 3. Va data alle porte **prima** di `channel-group`.
 
-<a id="CG-L32-01"></a>
+<a id="cg-l32-01"></a>
 **Caso guidato · CG-L32-01** · il canale fra i due core del centro logistico
 
 *Caso inventato.* Un centro logistico ha due switch multilayer, `CORE-A` e `CORE-B`, collegati dalle porte `Gi1/0/1` e `Gi1/0/2`. Vogliono un canale di livello 3 con LACP, rete `10.20.0.0/30`, `CORE-A` con `.1`. Completa la configurazione di `CORE-A`.
@@ -500,10 +500,10 @@ CORE-A(config-if)# ip address 10.20.0.1 255.255.255.252
 
 ---
 
-<a id="L32_8"></a>
+<a id="l32_8"></a>
 ## 32.8 EtherChannel nel laboratorio
 
-<a id="A-L32-01"></a>
+<a id="a-l32-01"></a>
 **Attività · A-L32-01** · il Port-channel1 fra SW1 e SW2
 
 Apri `L31_rapid.pkt`.
@@ -528,7 +528,7 @@ Apri `L31_rapid.pkt`.
 
 </details>
 
-<a id="A-L32-02"></a>
+<a id="a-l32-02"></a>
 **Attività · A-L32-02** · variante senza istruzioni: tre guasti da riconoscere
 
 Su una copia del file (`L32_guasti.pkt`) produci, **uno alla volta**, questi tre errori, e per ciascuno annota la riga di `show etherchannel summary` su SW1 e su SW2 e gli eventuali messaggi. Poi rimetti a posto.
@@ -546,7 +546,7 @@ Su una copia del file (`L32_guasti.pkt`) produci, **uno alla volta**, questi tre
 
 </details>
 
-<a id="CT-L32-01"></a>
+<a id="ct-l32-01"></a>
 **Caso tuo · CT-L32-01** · la telefonata del venerdì
 
 *Caso inventato.* Un tecnico ti manda questo output da uno switch di una tipografia e ti dice: «Ho collegato quattro cavi verso l'altro switch, ma il backup va come prima».
@@ -579,10 +579,10 @@ Una buona risposta distingue ciò che il canale **può** fare (sommare molti flu
 
 ---
 
-<a id="L32_9"></a>
+<a id="l32_9"></a>
 ## 32.9 Spiegalo con parole tue
 
-<a id="E-L32-01"></a>
+<a id="e-l32-01"></a>
 **Spiegalo con parole tue · E-L32-01** · *risposta aperta*
 
 Marta chiede: «Perché il secondo cavo, da solo, non serviva a niente? E adesso il backup andrà il doppio più veloce?». Rispondi in 5–7 righe, usando le parole anello, canale e conversazione.
@@ -602,7 +602,7 @@ Marta chiede: «Perché il secondo cavo, da solo, non serviva a niente? E adesso
 
 ---
 
-<a id="L32_R2"></a>
+<a id="l32_r2"></a>
 ## Riepilogo
 
 - Due cavi paralleli fra switch sono un anello: **STP ne blocca uno**. L'**EtherChannel** li unisce in un'interfaccia logica, il **port-channel** (`Po1`): STP vede una porta sola, la banda si somma, un cavo guasto non ferma il canale. Fino a 8 porte attive.
@@ -615,12 +615,12 @@ Marta chiede: «Perché il secondo cavo, da solo, non serviva a niente? E adesso
 
 ---
 
-<a id="L32_V"></a>
+<a id="l32_v"></a>
 ## 32.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L30, L31, L28 e L06. Annota la sicurezza, poi controlla nel paragrafo 32.11.
 
-<a id="V-L32-01"></a>
+<a id="v-l32-01"></a>
 ### V-L32-01 · scelta singola
 
 Quale combinazione di modi **non** forma un EtherChannel?
@@ -630,7 +630,7 @@ Quale combinazione di modi **non** forma un EtherChannel?
 - **C.** `on` – `on`
 - **D.** `passive` – `passive`
 
-<a id="V-L32-02"></a>
+<a id="v-l32-02"></a>
 ### V-L32-02 · lettura di un output
 
 ```
@@ -641,7 +641,7 @@ Group  Port-channel  Protocol    Ports
 
 Il canale è di livello 2 o 3? Funziona? Quante porte lavorano?
 
-<a id="V-L32-03"></a>
+<a id="v-l32-03"></a>
 ### V-L32-03 · scelta multipla (più risposte giuste)
 
 Quali impostazioni devono coincidere fra le porte di un EtherChannel di livello 2 in trunk? Seleziona tutte le risposte corrette.
@@ -652,7 +652,7 @@ Quali impostazioni devono coincidere fra le porte di un EtherChannel di livello 
 - **D.** VLAN ammesse
 - **E.** Il numero della porta
 
-<a id="V-L32-04"></a>
+<a id="v-l32-04"></a>
 ### V-L32-04 · riordino
 
 Metti in ordine i passi per creare un EtherChannel di livello 3 su uno switch multilayer.
@@ -662,12 +662,12 @@ Metti in ordine i passi per creare un EtherChannel di livello 3 su uno switch mu
 - **C.** `channel-group 2 mode active`
 - **D.** `no switchport`
 
-<a id="V-L32-05"></a>
+<a id="v-l32-05"></a>
 ### V-L32-05 · vero o falso, con motivazione
 
 «Con un EtherChannel di 4 cavi da 1 Gbit/s, una copia di file fra due PC può raggiungere 4 Gbit/s.»
 
-<a id="V-L32-06"></a>
+<a id="v-l32-06"></a>
 ### V-L32-06 · scelta singola
 
 Che cosa significa `Gi0/2(I)` in `show etherchannel summary`?
@@ -677,22 +677,22 @@ Che cosa significa `Gi0/2(I)` in `show etherchannel summary`?
 - **C.** La porta è nel canale e lavora.
 - **D.** La porta lavora da sola, fuori dal canale.
 
-<a id="V-L32-07"></a>
+<a id="v-l32-07"></a>
 ### V-L32-07 · trova l'errore
 
 Su SW1 il canale è configurato con `channel-group 1 mode on`, su SW2 con `channel-group 1 mode active`. Il collega dice: «Su SW1 vedo `Po1(SU)`, quindi è tutto a posto». Che cosa non va?
 
-<a id="V-L32-08"></a>
+<a id="v-l32-08"></a>
 ### V-L32-08 · risposta aperta
 
 Perché lo switch non distribuisce i frame sui cavi del canale a turno, uno per cavo?
 
-<a id="V-L32-09"></a>
+<a id="v-l32-09"></a>
 ### V-L32-09 · ripasso L30 · scenario
 
 SW2 ha due cavi da 1 Gbit/s verso la root SW1, senza EtherChannel: la sua `Gi0/1` va alla `Gi0/1` di SW1, la sua `Gi0/2` alla `Gi0/2` di SW1. Quale porta di SW2 diventa root port, e perché?
 
-<a id="V-L32-10"></a>
+<a id="v-l32-10"></a>
 ### V-L32-10 · ripasso L31 · scelta singola
 
 Dopo il Port-channel1, quale porta di SW3 è `Altn BLK` nella VLAN 10, con SW1 root?
@@ -702,7 +702,7 @@ Dopo il Port-channel1, quale porta di SW3 è `Altn BLK` nella VLAN 10, con SW1 r
 - **C.** Nessuna: l'EtherChannel ha tolto l'anello del triangolo.
 - **D.** Tutte e due.
 
-<a id="V-L32-11"></a>
+<a id="v-l32-11"></a>
 ### V-L32-11 · ripasso L28 · scelta singola
 
 Dopo aver formato il canale, devi aggiungere una nuova VLAN 70 alle VLAN ammesse del trunk fra SW1 e SW2. Dove scrivi `switchport trunk allowed vlan add 70`?
@@ -712,17 +712,17 @@ Dopo aver formato il canale, devi aggiungere una nuova VLAN 70 alle VLAN ammesse
 - **C.** Sull'interfaccia `Port-channel1`.
 - **D.** Sulla sola `Gi0/2`.
 
-<a id="V-L32-12"></a>
+<a id="v-l32-12"></a>
 ### V-L32-12 · ripasso L06 · calcolo
 
 Il Port-channel1 ha 2 Gbit/s di capacità complessiva. Quanti megabyte al secondo sono, al massimo, se fosse tutto pieno? E per un singolo flusso?
 
 ---
 
-<a id="L32_S"></a>
+<a id="l32_s"></a>
 ## 32.11 Soluzioni ragionate
 
-<a id="S-V-L32-01"></a>
+<a id="s-v-l32-01"></a>
 ### Soluzione V-L32-01
 
 **Risposta corretta: D.**
@@ -732,12 +732,12 @@ Il Port-channel1 ha 2 Gbit/s di capacità complessiva. Quanti megabyte al second
 - **C.** Funziona, senza negoziazione.
 - **D.** Corretta: due `passive` aspettano entrambi una proposta che non arriva.
 
-<a id="S-V-L32-02"></a>
+<a id="s-v-l32-02"></a>
 ### Soluzione V-L32-02
 
-**R**: livello **3**. **U**: in uso, funziona. Due porte `(P)`: **due** porte lavorano nel canale. Rileggi [32.5](#L32_5).
+**R**: livello **3**. **U**: in uso, funziona. Due porte `(P)`: **due** porte lavorano nel canale. Rileggi [32.5](#l32_5).
 
-<a id="S-V-L32-03"></a>
+<a id="s-v-l32-03"></a>
 ### Soluzione V-L32-03
 
 **Risposte corrette: A, C, D.**
@@ -748,17 +748,17 @@ Il Port-channel1 ha 2 Gbit/s di capacità complessiva. Quanti megabyte al second
 - **D.** Corretta.
 - **E.** I numeri delle porte sono per forza diversi: non c'entrano.
 
-<a id="S-V-L32-04"></a>
+<a id="s-v-l32-04"></a>
 ### Soluzione V-L32-04
 
 **Ordine corretto: B, D, C, A.** Le porte diventano di livello 3 **prima** di entrare nel canale; l'indirizzo va sul port-channel.
 
-<a id="S-V-L32-05"></a>
+<a id="s-v-l32-05"></a>
 ### Soluzione V-L32-05
 
-**Falso.** Una copia di file fra due PC è **una** conversazione: tutti i suoi frame vanno sullo stesso cavo, quindi al massimo **1 Gbit/s**. I 4 Gbit/s sono la capacità complessiva per tante conversazioni. Rileggi [32.6](#L32_6).
+**Falso.** Una copia di file fra due PC è **una** conversazione: tutti i suoi frame vanno sullo stesso cavo, quindi al massimo **1 Gbit/s**. I 4 Gbit/s sono la capacità complessiva per tante conversazioni. Rileggi [32.6](#l32_6).
 
-<a id="S-V-L32-06"></a>
+<a id="s-v-l32-06"></a>
 ### Soluzione V-L32-06
 
 **Risposta corretta: D.**
@@ -768,22 +768,22 @@ Il Port-channel1 ha 2 Gbit/s di capacità complessiva. Quanti megabyte al second
 - **C.** Quella è la lettera **P**.
 - **D.** Corretta: *stand-alone*.
 
-<a id="S-V-L32-07"></a>
+<a id="s-v-l32-07"></a>
 ### Soluzione V-L32-07
 
-`on` e `active` **non** sono compatibili: il lato `on` non parla LACP. SW1 forma il canale senza chiedere niente, e infatti mostra `Po1(SU)`; ma SW2 non riceve proposte LACP che si accordino, e le sue porte restano fuori dal canale, `(I)` o `(s)` secondo il modello. I due lati vedono cose diverse: rischio di anelli o di traffico perso. Bisogna guardare **entrambi** gli switch, e usare LACP (`active`) anche su SW1. Rileggi [32.3](#L32_3).
+`on` e `active` **non** sono compatibili: il lato `on` non parla LACP. SW1 forma il canale senza chiedere niente, e infatti mostra `Po1(SU)`; ma SW2 non riceve proposte LACP che si accordino, e le sue porte restano fuori dal canale, `(I)` o `(s)` secondo il modello. I due lati vedono cose diverse: rischio di anelli o di traffico perso. Bisogna guardare **entrambi** gli switch, e usare LACP (`active`) anche su SW1. Rileggi [32.3](#l32_3).
 
-<a id="S-V-L32-08"></a>
+<a id="s-v-l32-08"></a>
 ### Soluzione V-L32-08
 
 Perché i frame di una stessa conversazione arriverebbero **fuori ordine** se seguissero cavi diversi. Lo switch calcola un hash su alcuni campi (MAC, IP) e tiene ogni flusso su un cavo: l'ordine è garantito, e i flussi diversi si distribuiscono fra i cavi.
 
-<a id="S-V-L32-09"></a>
+<a id="s-v-l32-09"></a>
 ### Soluzione V-L32-09
 
-La **`Gi0/1`**. Costo uguale (4), vicino uguale (SW1): decide il port ID **della porta di SW1** da cui arriva la BPDU. La `Gi0/1` di SW2 la riceve dalla `Gi0/1` di SW1 (`128.25`), la `Gi0/2` dalla `Gi0/2` di SW1 (`128.26`): vince `128.25`. La `Gi0/2` di SW2 diventa alternate. Rileggi [30.5 in L30](L30_stp.md#L30_5).
+La **`Gi0/1`**. Costo uguale (4), vicino uguale (SW1): decide il port ID **della porta di SW1** da cui arriva la BPDU. La `Gi0/1` di SW2 la riceve dalla `Gi0/1` di SW1 (`128.25`), la `Gi0/2` dalla `Gi0/2` di SW1 (`128.26`): vince `128.25`. La `Gi0/2` di SW2 diventa alternate. Rileggi [30.5 in L30](L30_stp.md#l30_5).
 
-<a id="S-V-L32-10"></a>
+<a id="s-v-l32-10"></a>
 ### Soluzione V-L32-10
 
 **Risposta corretta: B.**
@@ -793,9 +793,9 @@ La **`Gi0/1`**. Costo uguale (4), vicino uguale (SW1): decide il port ID **della
 - **C.** Il canale toglie solo l'anello fra i due cavi paralleli, non quello del triangolo.
 - **D.** SW3 ha bisogno di una root port che inoltri.
 
-Rileggi [31.4 in L31](L31_rapid_pvst.md#L31_4).
+Rileggi [31.4 in L31](L31_rapid_pvst.md#l31_4).
 
-<a id="S-V-L32-11"></a>
+<a id="s-v-l32-11"></a>
 ### Soluzione V-L32-11
 
 **Risposta corretta: C.**
@@ -805,16 +805,16 @@ Rileggi [31.4 in L31](L31_rapid_pvst.md#L31_4).
 - **C.** Corretta: le impostazioni del canale si danno al port-channel, che le copia sui membri.
 - **D.** Come la A.
 
-Rileggi [28.5 in L28](L28_trunk.md#L28_5).
+Rileggi [28.5 in L28](L28_trunk.md#l28_5).
 
-<a id="S-V-L32-12"></a>
+<a id="s-v-l32-12"></a>
 ### Soluzione V-L32-12
 
-2 Gbit/s = 2.000 Mbit/s ÷ 8 = **250 MB/s** al massimo, sommando tutto il traffico. Un singolo flusso, su un cavo da 1 Gbit/s: **125 MB/s**. Nella pratica un po' meno, per le intestazioni (L06). Rileggi [6.2 in L06](L06_velocita_e_misure.md#L06_2).
+2 Gbit/s = 2.000 Mbit/s ÷ 8 = **250 MB/s** al massimo, sommando tutto il traffico. Un singolo flusso, su un cavo da 1 Gbit/s: **125 MB/s**. Nella pratica un po' meno, per le intestazioni (L06). Rileggi [6.2 in L06](L06_velocita_e_misure.md#l06_2).
 
 ---
 
-<a id="L32_K"></a>
+<a id="l32_k"></a>
 ## 32.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -832,7 +832,7 @@ Rileggi [28.5 in L28](L28_trunk.md#L28_5).
 
 ---
 
-<a id="L32_F"></a>
+<a id="l32_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.1AX-2020, *Link Aggregation* (LACP; già IEEE 802.3ad).

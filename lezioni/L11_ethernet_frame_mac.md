@@ -1,4 +1,4 @@
-<a id="L11"></a>
+<a id="l11"></a>
 # Lezione 11 · Ethernet: il frame e il MAC
 
 *Parte II · Come viaggiano i messaggi*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L11_1"></a>
+<a id="l11_1"></a>
 ## 11.1 Il problema di oggi: chi è «ff:ff:ff:ff:ff:ff»?
 
 L'installatore che Marta aveva chiamato per il preventivo (L08), d'ora in poi «il tecnico», è tornato in officina, ed è un tipo curioso. Prima di andarsene ha lasciato in funzione per qualche minuto, sul portatile, un programma che **cattura** i frame che passano sulla rete dell'officina, e ha mostrato a Marta l'elenco.
@@ -33,10 +33,10 @@ Fra decine di righe con indirizzi che lei ormai sa leggere, come `a4:5e:60:0b:3c
 
 Non è un apparato. È un indirizzo speciale, e capirlo è il primo passo per capire come lavora uno switch.
 
-<a id="L11_P"></a>
+<a id="l11_p"></a>
 ### Prova a indovinare
 
-<a id="P-L11-01"></a>
+<a id="p-l11-01"></a>
 **Prova a indovinare · P-L11-01** · *previsione*
 
 Un frame ha come destinazione `ff:ff:ff:ff:ff:ff`. Chi lo riceve?
@@ -46,7 +46,7 @@ Un frame ha come destinazione `ff:ff:ff:ff:ff:ff`. Chi lo riceve?
 - **C.** Solo lo switch.
 - **D.** Tutti i dispositivi della rete locale.
 
-<a id="P-L11-02"></a>
+<a id="p-l11-02"></a>
 **Prova a indovinare · P-L11-02** · *previsione*
 
 Un frame arriva con alcuni bit alterati da un disturbo. Che cosa fa la scheda che lo riceve?
@@ -58,10 +58,10 @@ Un frame arriva con alcuni bit alterati da un disturbo. Che cosa fa la scheda ch
 
 Le risposte arriveranno nei paragrafi 11.3 e 11.5.
 
-<a id="L11_R"></a>
+<a id="l11_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L11-01"></a>
+<a id="r-l11-01"></a>
 **Controllo lampo · R-L11-01**
 
 Quanti bit ha un indirizzo MAC, e quante cifre esadecimali?
@@ -69,11 +69,11 @@ Quanti bit ha un indirizzo MAC, e quante cifre esadecimali?
 <details>
 <summary>Riscontro</summary>
 
-**48 bit**, cioè 6 byte, cioè **12 cifre esadecimali**. Rileggi [5.7 in L05](L05_esadecimale.md#L05_7).
+**48 bit**, cioè 6 byte, cioè **12 cifre esadecimali**. Rileggi [5.7 in L05](L05_esadecimale.md#l05_7).
 
 </details>
 
-<a id="R-L11-02"></a>
+<a id="r-l11-02"></a>
 **Controllo lampo · R-L11-02**
 
 Converti in binario a 8 bit il numero esadecimale `A4`.
@@ -81,11 +81,11 @@ Converti in binario a 8 bit il numero esadecimale `A4`.
 <details>
 <summary>Riscontro</summary>
 
-**`10100100`**: A = `1010`, 4 = `0100`. Oggi leggerai proprio gli ultimi due bit di questo byte. Rileggi [5.5 in L05](L05_esadecimale.md#L05_5).
+**`10100100`**: A = `1010`, 4 = `0100`. Oggi leggerai proprio gli ultimi due bit di questo byte. Rileggi [5.5 in L05](L05_esadecimale.md#l05_5).
 
 </details>
 
-<a id="R-L11-03"></a>
+<a id="r-l11-03"></a>
 **Controllo lampo · R-L11-03**
 
 Quale livello aggiunge, oltre all'intestazione, anche una coda in fondo alla PDU?
@@ -93,20 +93,20 @@ Quale livello aggiunge, oltre all'intestazione, anche una coda in fondo alla PDU
 <details>
 <summary>Riscontro</summary>
 
-Il **collegamento dati** (livello 2): il frame ha una coda di controllo. Oggi scopri come funziona. Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#L07_6).
+Il **collegamento dati** (livello 2): il frame ha una coda di controllo. Oggi scopri come funziona. Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#l07_6).
 
 </details>
 
 ---
 
-<a id="L11_2"></a>
+<a id="l11_2"></a>
 ## 11.2 Anatomia di un frame
 
 **Ethernet** è la famiglia di standard (IEEE 802.3) che governa le reti locali con il cavo: i livelli 1 e 2. Del livello fisico hai visto cavi e fibre; oggi guardiamo il livello 2, cioè il **frame**.
 
 Un frame Ethernet è fatto così, nell'ordine in cui viaggia sul cavo:
 
-<a id="T-L11-01"></a>
+<a id="t-l11-01"></a>
 **Tabella 11.1 · T-L11-01** · i campi del frame Ethernet
 
 | Campo | Lunghezza | A che cosa serve |
@@ -127,14 +127,14 @@ Tre osservazioni che contano.
 
 **Quanto è grande un frame?** Contando dal MAC di destinazione all'FCS: 6 + 6 + 2 + 4 = **18 byte** di intestazione e coda, più i dati. Il più piccolo, con 46 byte di dati, è di **64 byte**; il più grande, con 1.500 byte di dati, è di **1.518 byte**. Se i dati sono meno di 46 byte, la scheda aggiunge riempitivo (*padding*) fino a 46.
 
-<a id="F-L11-01"></a>
+<a id="f-l11-01"></a>
 **Figura 11.1**
 
 ![Frame Ethernet: preambolo di 7 byte, SFD di 1 byte, MAC di destinazione e di origine di 6 byte ciascuno, campo tipo di 2 byte, dati da 46 a 1.500 byte e FCS di 4 byte. Dalla destinazione all'FCS il frame misura da 64 a 1.518 byte.](../figure/L11/F-L11-01.svg)
 
 I campi del frame Ethernet in proporzione: la destinazione viene prima dell'origine, i dati occupano quasi tutto, l'FCS chiude.
 
-<a id="Q-L11-01"></a>
+<a id="q-l11-01"></a>
 **Ferma e prova · Q-L11-01** · *calcolo*
 
 Un frame trasporta **1.000 byte** di dati. Quanto è lungo, contando dal MAC di destinazione all'FCS? E un frame con **20 byte** di dati?
@@ -151,7 +151,7 @@ Se per il secondo hai risposto 38 (20 + 18), hai dimenticato il minimo: nessun f
 
 ---
 
-<a id="L11_3"></a>
+<a id="l11_3"></a>
 ## 11.3 Il campo Tipo: che cosa c'è dentro
 
 Quando una scheda riceve un frame e lo apre, deve sapere a quale «ufficio» del livello superiore consegnare il contenuto. Lo dice il campo **Tipo**, 2 byte scritti di solito in esadecimale:
@@ -167,7 +167,7 @@ Il `0x` davanti, come hai visto in L05, dice solo «questo è esadecimale».
 
 > **Sotto il cofano · Tipo o lunghezza?** L'Ethernet originale (oggi chiamato Ethernet II) usava già questi 2 byte per il tipo. Lo standard IEEE 802.3, arrivato dopo, li ha usati per indicare la **lunghezza** dei dati. Oggi sono ammessi tutti e due i significati, e i pacchetti IP viaggiano di norma nei frame con il Tipo. Come fa la scheda a capire quale dei due significati vale? Semplice: una lunghezza non può superare 1.500, mentre tutti i valori di Tipo sono 1.536 (`0x0600`) o più. Se il numero è piccolo è una lunghezza, se è grande è un tipo.
 
-<a id="Q-L11-02"></a>
+<a id="q-l11-02"></a>
 **Ferma e prova · Q-L11-02** · *scelta singola*
 
 In una cattura vedi un frame con Tipo `0x86DD`. Che cosa contiene?
@@ -193,7 +193,7 @@ Per ricordarli: IPv4 e ARP sono «vicini» (`08 00`, `08 06`); IPv6 è quello lu
 
 ---
 
-<a id="L11_4"></a>
+<a id="l11_4"></a>
 ## 11.4 Unicast, broadcast, multicast
 
 Il MAC di destinazione può indicare **una** scheda, **tutte** le schede o **un gruppo** di schede.
@@ -206,7 +206,7 @@ Ecco la risposta a **P-L11-01**: è la **D**. `ff:ff:ff:ff:ff:ff` è l'indirizzo
 
 A che cosa serve un messaggio a tutti? A **chiedere** qualcosa quando non sai a chi chiederlo. È il caso di ARP, il meccanismo che ha fatto «perdere» il primo ping in L02: «chi ha questo indirizzo IP? Mi dica il suo MAC». Le righe con `ff:ff:ff:ff:ff:ff` nella cattura del tecnico erano quasi certamente domande di questo tipo (lo vedrai in L20) o richieste di indirizzo IP a un server che il PC non conosce ancora (L43).
 
-<a id="F-L11-02"></a>
+<a id="f-l11-02"></a>
 **Figura 11.2**
 
 ![Tre scene nella stessa rete: un frame unicast raggiunge solo la stampante, un frame broadcast raggiunge tutti i dispositivi, un frame multicast viene accettato solo dai due dispositivi iscritti a un gruppo.](../figure/L11/F-L11-02.svg)
@@ -229,7 +229,7 @@ Questo bit si chiama **I/G** (*Individual/Group*). Per leggerlo basta la seconda
 | `33` | `00110011` | 1 | multicast (per esempio `33:33:…`, il multicast IPv6) |
 | `ff` | `11111111` | 1 | broadcast (tutto a 1) |
 
-<a id="Q-L11-03"></a>
+<a id="q-l11-03"></a>
 **Ferma e prova · Q-L11-03** · *scelta singola*
 
 Quale di questi è un indirizzo **multicast**?
@@ -255,7 +255,7 @@ Quale di questi è un indirizzo **multicast**?
 
 ---
 
-<a id="L11_5"></a>
+<a id="l11_5"></a>
 ## 11.5 L'FCS: il frame rovinato
 
 L'ultimo campo, l'**FCS**, contiene 4 byte calcolati dal mittente su **tutto** ciò che va dal MAC di destinazione alla fine dei dati (preambolo e SFD restano fuori), con una formula chiamata **CRC** (*Cyclic Redundancy Check*). È una specie di «impronta» del contenuto.
@@ -269,7 +269,7 @@ Ecco la risposta a **P-L11-02**: è la **B**. La scheda se ne accorge, grazie al
 
 Gli switch e i router **contano** i frame scartati per errore di FCS. Su un apparato Cisco li vedrai nel contatore «CRC» delle interfacce (L26): se crescono, c'è quasi sempre un problema fisico, come un cavo rovinato o un connettore sporco. Se il collegamento del cavo schiacciato di L09 fosse rimasto a 1 Gbit/s, avrebbe prodotto parecchi errori CRC.
 
-<a id="Q-L11-04"></a>
+<a id="q-l11-04"></a>
 **Ferma e prova · Q-L11-04** · *scenario*
 
 Sull'interfaccia di uno switch il contatore degli errori CRC aumenta di continuo. A quale livello OSI cerchi per primo la causa, e quale potrebbe essere?
@@ -283,7 +283,7 @@ Al **livello 1**, il fisico. Gli errori CRC dicono che i frame arrivano **rovina
 
 ---
 
-<a id="L11_6"></a>
+<a id="l11_6"></a>
 ## 11.6 Universali e locali: il secondo bit
 
 C'è un secondo bit speciale nel primo byte di un MAC: quello **subito a sinistra** del bit I/G, che pesa 2. Si chiama **U/L** (*Universal/Local*).
@@ -299,14 +299,14 @@ Ricordi il **MAC casuale** che i telefoni usano sul Wi-Fi per proteggere la priv
 | `a6` = `10100110` | 1, 0 | **locale**, unicast (tipico di un MAC casuale) |
 | `01` = `00000001` | 0, 1 | universale, multicast |
 
-<a id="F-L11-03"></a>
+<a id="f-l11-03"></a>
 **Figura 11.3**
 
 ![Il primo byte a6 del MAC scritto in binario, 10100110. Il bit di peso 2 vale 1 e indica un indirizzo amministrato localmente; il bit di peso 1 vale 0 e indica un indirizzo individuale.](../figure/L11/F-L11-03.svg)
 
 Nel primo byte di un MAC, il bit da 1 dice se l'indirizzo è individuale o di gruppo (I/G), il bit da 2 se è universale o locale (U/L).
 
-<a id="ES-L11-01"></a>
+<a id="es-l11-01"></a>
 **Esempio svolto · ES-L11-01** · leggere tre MAC della cattura
 
 Nella cattura del tecnico compaiono tre MAC di origine. Che cosa possiamo dire di ciascuno?
@@ -319,7 +319,7 @@ E se in una cattura trovassimo un MAC di **origine** con il bit I/G a 1? Sarebbe
 
 **Il ragionamento in breve:** guarda la seconda cifra del primo byte. Dispari → gruppo. Altrimenti 2, 6, A, E → locale; 0, 4, 8, C → universale.
 
-<a id="CG-L11-01"></a>
+<a id="cg-l11-01"></a>
 **Caso guidato · CG-L11-01** · che tipo di indirizzo?
 
 Completa la tabella.
@@ -343,7 +343,7 @@ Nota il secondo: anche il bit U/L vale 1, ma per gli indirizzi multicast quel bi
 
 </details>
 
-<a id="CT-L11-01"></a>
+<a id="ct-l11-01"></a>
 **Caso tuo · CT-L11-01** · il tuo MAC
 
 Riprendi il MAC della tua scheda di rete che hai trovato in L05 (A-L05-01), e quello del Wi-Fi del tuo telefono se riesci a leggerlo nei dettagli della rete Wi-Fi a cui è collegato («Indirizzo Wi-Fi» o simile). Per ciascuno, scrivi il primo byte in binario e decidi: unicast o multicast? Universale o locale?
@@ -359,10 +359,10 @@ In ogni caso **non** troverai un multicast: le schede hanno sempre indirizzi ind
 
 ---
 
-<a id="L11_7"></a>
+<a id="l11_7"></a>
 ## 11.7 Un frame in Packet Tracer
 
-<a id="A-L11-01"></a>
+<a id="a-l11-01"></a>
 **Attività · A-L11-01** · aprire un frame
 
 1. Apri `L02_primo_lab.pkt` e passa in **Simulation**. Questa volta, in *Edit Filters*, lascia visibili **ARP** e **ICMP**.
@@ -382,10 +382,10 @@ Se la busta ARP non compare, la rubrica di PC0 contiene già il MAC di PC1: svuo
 
 ---
 
-<a id="L11_8"></a>
+<a id="l11_8"></a>
 ## 11.8 Spiegalo con parole tue
 
-<a id="E-L11-01"></a>
+<a id="e-l11-01"></a>
 **Spiegalo con parole tue · E-L11-01** · *risposta aperta*
 
 Spiega a Marta, in 4–6 righe, che cos'è `ff:ff:ff:ff:ff:ff` e perché nella cattura compare così spesso. Usa le parole broadcast, frame e «tutti».
@@ -405,7 +405,7 @@ Spiega a Marta, in 4–6 righe, che cos'è `ff:ff:ff:ff:ff:ff` e perché nella c
 
 ---
 
-<a id="L11_R2"></a>
+<a id="l11_r2"></a>
 ## Riepilogo
 
 - Frame Ethernet: **preambolo** (7) e **SFD** (1), poi **destinazione** (6), **origine** (6), **Tipo** (2), **dati** (46–1.500), **FCS** (4).
@@ -418,12 +418,12 @@ Spiega a Marta, in 4–6 righe, che cos'è `ff:ff:ff:ff:ff:ff` e perché nella c
 
 ---
 
-<a id="L11_V"></a>
+<a id="l11_v"></a>
 ## 11.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L05, L07 e L09. Annota la sicurezza, poi controlla nel paragrafo 11.10.
 
-<a id="V-L11-01"></a>
+<a id="v-l11-01"></a>
 ### V-L11-01 · riordino
 
 Metti in ordine i campi del frame Ethernet, dal primo che viaggia sul cavo all'ultimo.
@@ -435,12 +435,12 @@ Metti in ordine i campi del frame Ethernet, dal primo che viaggia sul cavo all'u
 - **E.** MAC di destinazione
 - **F.** Dati
 
-<a id="V-L11-02"></a>
+<a id="v-l11-02"></a>
 ### V-L11-02 · calcolo
 
 Un frame porta **1.500 byte** di dati. Quanto è lungo, dalla destinazione all'FCS? E quanto lo è contando anche preambolo e SFD?
 
-<a id="V-L11-03"></a>
+<a id="v-l11-03"></a>
 ### V-L11-03 · scelta singola
 
 Che cosa succede a un frame il cui FCS non corrisponde al calcolo del ricevitore?
@@ -450,7 +450,7 @@ Che cosa succede a un frame il cui FCS non corrisponde al calcolo del ricevitore
 - **C.** Viene inoltrato con un avviso.
 - **D.** Viene rimandato automaticamente da Ethernet.
 
-<a id="V-L11-04"></a>
+<a id="v-l11-04"></a>
 ### V-L11-04 · scelta multipla (più risposte giuste)
 
 Quali di questi indirizzi sono **amministrati localmente** e **unicast**? Seleziona tutte le risposte corrette.
@@ -461,22 +461,22 @@ Quali di questi indirizzi sono **amministrati localmente** e **unicast**? Selezi
 - **D.** `fe:01:02:03:04:05`
 - **E.** `01:00:5e:7f:00:01`
 
-<a id="V-L11-05"></a>
+<a id="v-l11-05"></a>
 ### V-L11-05 · vero o falso, con motivazione
 
 «Il MAC di origine di un frame può essere `ff:ff:ff:ff:ff:ff`, quando un PC vuole presentarsi a tutti.»
 
-<a id="V-L11-06"></a>
+<a id="v-l11-06"></a>
 ### V-L11-06 · trova l'errore
 
 Uno studente scrive: «Il campo Tipo `0x0806` indica che il frame trasporta un pacchetto IPv4». Correggi.
 
-<a id="V-L11-07"></a>
+<a id="v-l11-07"></a>
 ### V-L11-07 · risposta aperta
 
 Perché, secondo te, nel frame Ethernet il MAC di destinazione viene **prima** del MAC di origine?
 
-<a id="V-L11-08"></a>
+<a id="v-l11-08"></a>
 ### V-L11-08 · ripasso L09 · scelta singola
 
 Errori CRC in aumento su una porta collegata con un cavo che passa accanto a un grosso motore elettrico. Quale soluzione affronta la causa più probabile?
@@ -486,7 +486,7 @@ Errori CRC in aumento su una porta collegata con un cavo che passa accanto a un 
 - **C.** Passare da T568B a T568A.
 - **D.** Aumentare la MTU.
 
-<a id="V-L11-09"></a>
+<a id="v-l11-09"></a>
 ### V-L11-09 · ripasso L07 · scelta singola
 
 In quale PDU si trovano gli indirizzi MAC?
@@ -496,28 +496,28 @@ In quale PDU si trovano gli indirizzi MAC?
 - **C.** Frame
 - **D.** Dati
 
-<a id="V-L11-10"></a>
+<a id="v-l11-10"></a>
 ### V-L11-10 · ripasso L05 · calcolo
 
 Converti in binario a 8 bit il primo byte del MAC `5c:26:0a:11:22:33`, poi dì se il MAC è unicast o multicast.
 
 ---
 
-<a id="L11_S"></a>
+<a id="l11_s"></a>
 ## 11.10 Soluzioni ragionate
 
-<a id="S-V-L11-01"></a>
+<a id="s-v-l11-01"></a>
 ### Soluzione V-L11-01
 
 **Ordine corretto: C, E, A, D, F, B**: preambolo e SFD, destinazione, origine, Tipo, dati, FCS.
 
-<a id="S-V-L11-02"></a>
+<a id="s-v-l11-02"></a>
 ### Soluzione V-L11-02
 
 - **1.518 byte** dalla destinazione all'FCS: 1.500 + 18.
 - **1.526 byte** con preambolo e SFD: 1.518 + 8. È il frame standard più grande, senza etichetta di VLAN.
 
-<a id="S-V-L11-03"></a>
+<a id="s-v-l11-03"></a>
 ### Soluzione V-L11-03
 
 **Risposta corretta: B.**
@@ -527,7 +527,7 @@ Converti in binario a 8 bit il primo byte del MAC `5c:26:0a:11:22:33`, poi dì s
 - **C.** Ethernet non prevede «avvisi»: chi controlla l'FCS e trova un errore scarta il frame. (Alcuni switch molto veloci cominciano a trasmettere prima di aver letto l'FCS: in quel caso il frame rovinato può passare, e lo scarta chi lo riceve dopo.)
 - **D.** Ethernet non rimanda i frame scartati per un FCS sbagliato: se serve, se ne occupa TCP, più in alto.
 
-<a id="S-V-L11-04"></a>
+<a id="s-v-l11-04"></a>
 ### Soluzione V-L11-04
 
 **Risposte corrette: A, B, D.**
@@ -538,22 +538,22 @@ Converti in binario a 8 bit il primo byte del MAC `5c:26:0a:11:22:33`, poi dì s
 - **D.** Corretta: seconda cifra **E** → `11111110`, U/L 1, I/G 0.
 - **E.** Seconda cifra **1**, dispari: multicast.
 
-<a id="S-V-L11-05"></a>
+<a id="s-v-l11-05"></a>
 ### Soluzione V-L11-05
 
 **Falso.** Il MAC di origine è **sempre unicast**: un frame parte da una sola scheda. `ff:ff:ff:ff:ff:ff` si usa solo come **destinazione**. Un PC che vuole parlare a tutti mette il broadcast come destinazione e il **suo** MAC come origine.
 
-<a id="S-V-L11-06"></a>
+<a id="s-v-l11-06"></a>
 ### Soluzione V-L11-06
 
 `0x0806` indica **ARP**. IPv4 è `0x0800`. I due valori sono molto simili: è facile confonderli.
 
-<a id="S-V-L11-07"></a>
+<a id="s-v-l11-07"></a>
 ### Soluzione V-L11-07
 
 Perché chi riceve deve sapere **il prima possibile** se il frame lo riguarda e, per uno switch, **dove** mandarlo. Con la destinazione in testa, una scheda può ignorare subito un frame non suo, e uno switch può cominciare a decidere dopo aver letto appena 6 byte. Una buona risposta cita la rapidità della decisione.
 
-<a id="S-V-L11-08"></a>
+<a id="s-v-l11-08"></a>
 ### Soluzione V-L11-08
 
 **Risposta corretta: A.**
@@ -563,9 +563,9 @@ Perché chi riceve deve sapere **il prima possibile** se il frame lo riguarda e,
 - **C.** Le due sequenze sono equivalenti; cambiarle non protegge dai disturbi.
 - **D.** La MTU riguarda la grandezza dei dati, non gli errori.
 
-Rileggi [9.2 in L09](L09_rame.md#L09_2).
+Rileggi [9.2 in L09](L09_rame.md#l09_2).
 
-<a id="S-V-L11-09"></a>
+<a id="s-v-l11-09"></a>
 ### Soluzione V-L11-09
 
 **Risposta corretta: C.**
@@ -575,16 +575,16 @@ Rileggi [9.2 in L09](L09_rame.md#L09_2).
 - **C.** Corretta.
 - **D.** I dati sono il contenuto applicativo.
 
-Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#L07_6).
+Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#l07_6).
 
-<a id="S-V-L11-10"></a>
+<a id="s-v-l11-10"></a>
 ### Soluzione V-L11-10
 
-`5c` = `0101` `1100` = **`01011100`**. Ultimo bit 0: **unicast** (e penultimo 0: universale). Rileggi [5.5 in L05](L05_esadecimale.md#L05_5).
+`5c` = `0101` `1100` = **`01011100`**. Ultimo bit 0: **unicast** (e penultimo 0: universale). Rileggi [5.5 in L05](L05_esadecimale.md#l05_5).
 
 ---
 
-<a id="L11_K"></a>
+<a id="l11_k"></a>
 ## 11.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -601,7 +601,7 @@ Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#L07_6).
 
 ---
 
-<a id="L11_F"></a>
+<a id="l11_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.3-2022, *IEEE Standard for Ethernet*, clausola 3: struttura del frame, lunghezze minima e massima, FCS.

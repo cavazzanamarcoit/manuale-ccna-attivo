@@ -1,4 +1,4 @@
-<a id="L21"></a>
+<a id="l21"></a>
 # Lezione 21 · ICMP, ping, traceroute e Neighbor Discovery
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L21_1"></a>
+<a id="l21_1"></a>
 ## 21.1 Il caso di oggi: «il ping non risponde, quindi è giù?»
 
 La **Cooperativa Agricola Valle Verde** ha un gestionale online ospitato da un fornitore. Un lunedì gli impiegati non riescono ad aprirlo. Il responsabile, che ha letto qualcosa in rete, apre il terminale:
@@ -38,10 +38,10 @@ Chiama il fornitore, arrabbiato: «Il vostro server è spento!». Il fornitore r
 
 Chi ha ragione? E se il server funziona, perché gli impiegati non riescono ad aprirlo? Alla fine della lezione saprai usare ping e traceroute come strumenti, invece che come oracoli.
 
-<a id="L21_P"></a>
+<a id="l21_p"></a>
 ### Prova a indovinare
 
-<a id="P-L21-01"></a>
+<a id="p-l21-01"></a>
 **Prova a indovinare · P-L21-01** · *previsione*
 
 Un server non risponde al ping. Che cosa puoi concludere con certezza?
@@ -51,7 +51,7 @@ Un server non risponde al ping. Che cosa puoi concludere con certezza?
 - **C.** Niente di certo: può essere spento, irraggiungibile, oppure configurato per non rispondere.
 - **D.** Che il DNS non funziona.
 
-<a id="P-L21-02"></a>
+<a id="p-l21-02"></a>
 **Prova a indovinare · P-L21-02** · *previsione*
 
 Traceroute riesce a scoprire, uno per uno, i router che un pacchetto attraversa. Come fa?
@@ -63,10 +63,10 @@ Traceroute riesce a scoprire, uno per uno, i router che un pacchetto attraversa.
 
 Le risposte arriveranno nei paragrafi 21.3 e 21.4.
 
-<a id="L21_R"></a>
+<a id="l21_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L21-01"></a>
+<a id="r-l21-01"></a>
 **Controllo lampo · R-L21-01**
 
 Durante il viaggio di un pacchetto attraverso più router, che cosa resta uguale: i MAC o gli IP?
@@ -74,11 +74,11 @@ Durante il viaggio di un pacchetto attraverso più router, che cosa resta uguale
 <details>
 <summary>Riscontro</summary>
 
-Gli **IP** (salvo il NAT). I MAC cambiano a ogni tratto. Rileggi [20.5 in L20](L20_arp.md#L20_5).
+Gli **IP** (salvo il NAT). I MAC cambiano a ogni tratto. Rileggi [20.5 in L20](L20_arp.md#l20_5).
 
 </details>
 
-<a id="R-L21-02"></a>
+<a id="r-l21-02"></a>
 **Controllo lampo · R-L21-02**
 
 In IPv6, che cosa sostituisce il broadcast? E da chi riceve il prefisso un PC con SLAAC?
@@ -86,18 +86,18 @@ In IPv6, che cosa sostituisce il broadcast? E da chi riceve il prefisso un PC co
 <details>
 <summary>Riscontro</summary>
 
-Il **multicast** (per esempio `ff02::1`). Il prefisso arriva dall'**annuncio del router** (RA). Rileggi [18.5 in L18](L18_ipv6.md#L18_5) e [19.4 in L19](L19_ipv6_prefissi.md#L19_4).
+Il **multicast** (per esempio `ff02::1`). Il prefisso arriva dall'**annuncio del router** (RA). Rileggi [18.5 in L18](L18_ipv6.md#l18_5) e [19.4 in L19](L19_ipv6_prefissi.md#l19_4).
 
 </details>
 
 ---
 
-<a id="L21_2"></a>
+<a id="l21_2"></a>
 ## 21.2 ICMP: i messaggi di servizio di IP
 
 IP consegna pacchetti, ma non ha un modo per dire «qualcosa è andato storto». Per questo esiste **ICMP** (*Internet Control Message Protocol*): un piccolo protocollo che viaggia **dentro** i pacchetti IP e serve a segnalare errori e a fare diagnosi. Non porta dati degli utenti: porta **notizie sulla rete**.
 
-<a id="T-L21-01"></a>
+<a id="t-l21-01"></a>
 **Tabella 21.1 · T-L21-01** · i messaggi ICMP (IPv4) da conoscere
 
 | Tipo | Nome | Chi lo manda e quando |
@@ -116,12 +116,12 @@ I valori iniziali tipici: **128** per Windows, **64** per Linux e macOS; molti a
 
 ---
 
-<a id="L21_3"></a>
+<a id="l21_3"></a>
 ## 21.3 Leggere un ping
 
 `ping` manda alcuni **Echo Request** e aspetta gli **Echo Reply**. Che cosa può succedere?
 
-<a id="T-L21-02"></a>
+<a id="t-l21-02"></a>
 **Tabella 21.2 · T-L21-02** · gli esiti di un ping
 
 | Esito (Windows) | Che cosa significa | Dove guardare |
@@ -153,7 +153,7 @@ Il punto all'inizio seguito da quattro `!` è il classico: il primo pacchetto è
 
 Ecco la risposta a **P-L21-01**: è la **C**. Un ping senza risposta **non** dimostra che il server sia spento (**A**): molti server e firewall **scartano** gli Echo Request per scelta, per non farsi scoprire o per ridurre il rumore. Non dice nemmeno dove sia il problema (**B**): potrebbe essere ovunque lungo la strada. E il DNS (**D**) non c'entra con la risposta al ping: il nome è stato tradotto in `203.0.113.120`, quindi il problema, se c'è, sta altrove.
 
-<a id="Q-L21-01"></a>
+<a id="q-l21-01"></a>
 **Ferma e prova · Q-L21-01** · *scelta singola*
 
 Da un router Cisco lanci un ping e ottieni `U.U.U`. Che cosa significa?
@@ -177,7 +177,7 @@ Da un router Cisco lanci un ping e ottieni `U.U.U`. Che cosa significa?
 
 ---
 
-<a id="L21_4"></a>
+<a id="l21_4"></a>
 ## 21.4 Traceroute: la strada, router per router
 
 Traceroute usa il TTL in modo furbo.
@@ -190,7 +190,7 @@ Per ogni passo manda di solito **tre** pacchetti, e mostra i tre tempi.
 
 Ecco la risposta a **P-L21-02**: è la **D**. Pacchetti con una «durata» (il TTL) crescente: ogni router che li vede scadere lo segnala con un Time Exceeded. I router non si scambiano elenchi di router successivi (**A**), nel pacchetto di risposta la strada non è scritta (**B**), e non esiste un elenco pubblico dei router (**C**).
 
-<a id="F-L21-01"></a>
+<a id="f-l21-01"></a>
 **Figura 21.1**
 
 ![Il PC invia pacchetti con TTL crescente. Il primo scade al primo router, che risponde con un messaggio Time Exceeded; il secondo scade al secondo router; e così via, finché un pacchetto arriva al destinatario, che risponde. La lista delle risposte è la strada.](../figure/L21/F-L21-01.svg)
@@ -227,10 +227,10 @@ Come si legge:
 
 ---
 
-<a id="L21_5"></a>
+<a id="l21_5"></a>
 ## 21.5 Torniamo alla cooperativa
 
-<a id="ES-L21-01"></a>
+<a id="es-l21-01"></a>
 **Esempio svolto · ES-L21-01** · usare gli strumenti nel modo giusto
 
 1. **Il nome funziona?** Il ping ha tradotto `gestionale.valleverde.example` in `203.0.113.120`. Attenzione però: il PC e il modem ricordano per un po' le traduzioni già fatte (la **cache** DNS, L44). Gli impiegati avevano usato il gestionale fino a poco prima, quindi la traduzione può venire dalla memoria e non prova che il DNS raggiunga Internet.
@@ -241,7 +241,7 @@ Come si legge:
 
 **Il ragionamento in breve:** prova **più strumenti** e **più destinazioni**. Un'assenza di risposta non è una prova; un confronto (dal telefono sì, dall'ufficio no; il gateway sì, Internet no) lo è.
 
-<a id="CG-L21-01"></a>
+<a id="cg-l21-01"></a>
 **Caso guidato · CG-L21-01** · quattro ping, un'ipotesi
 
 Dal PC di Marta, che non riesce ad aprire alcun sito, il tecnico prova quattro ping. Completa il ragionamento.
@@ -271,12 +271,12 @@ Problema più probabile: il **DNS**, cioè il server dei nomi configurato sul PC
 
 ---
 
-<a id="L21_6"></a>
+<a id="l21_6"></a>
 ## 21.6 Neighbor Discovery: ARP e molto altro, in IPv6
 
 In IPv6, ICMPv6 ha un compito che in IPv4 era di ARP e di altri meccanismi sparsi: il **Neighbor Discovery** (NDP). Usa cinque messaggi.
 
-<a id="T-L21-03"></a>
+<a id="t-l21-03"></a>
 **Tabella 21.3 · T-L21-03** · i messaggi del Neighbor Discovery
 
 | Messaggio | Tipo ICMPv6 | A che cosa serve | Equivalente IPv4 |
@@ -289,7 +289,7 @@ In IPv6, ICMPv6 ha un compito che in IPv4 era di ARP e di altri meccanismi spars
 
 **Niente broadcast: il multicast del nodo sollecitato.** Una richiesta ARP disturba **tutti**. Un NS invece va a un indirizzo multicast molto mirato, il **multicast del nodo sollecitato** (*solicited-node multicast*): `ff02::1:ff` seguito dalle **ultime 6 cifre** (24 bit) dell'indirizzo cercato. Ogni dispositivo si iscrive ai gruppi corrispondenti ai propri indirizzi, quindi il messaggio lo apre, in pratica, solo il destinatario.
 
-<a id="ES-L21-02"></a>
+<a id="es-l21-02"></a>
 **Esempio svolto · ES-L21-02** · a quale gruppo va il NS?
 
 Il PC di Marta cerca il MAC del server del gestionale, che in IPv6 ha `2001:db8:4f2a:1010::10`.
@@ -305,7 +305,7 @@ E per la stampante, con l'indirizzo EUI-64 `2001:db8:4f2a:1010:a65e:60ff:fe0b:3c
 
 **La tabella dei vicini.** Come la tabella ARP: `netsh interface ipv6 show neighbors` su Windows, `ndp -a` su macOS, `ip -6 neigh` su Linux; su Cisco IOS `show ipv6 neighbors`.
 
-<a id="Q-L21-02"></a>
+<a id="q-l21-02"></a>
 **Ferma e prova · Q-L21-02** · *abbinamento*
 
 Abbina il messaggio al suo scopo.
@@ -326,10 +326,10 @@ Abbina il messaggio al suo scopo.
 
 ---
 
-<a id="L21_7"></a>
+<a id="l21_7"></a>
 ## 21.7 Ping e traceroute dal tuo computer
 
-<a id="A-L21-01"></a>
+<a id="a-l21-01"></a>
 **Attività · A-L21-01** · dal vicino al lontano
 
 Esegui, nell'ordine, e annota esito e tempi. Su macOS e Linux aggiungi `-c 4` al ping.
@@ -351,7 +351,7 @@ Alcuni siti non rispondono al ping: non è un guasto.
 
 </details>
 
-<a id="CT-L21-01"></a>
+<a id="ct-l21-01"></a>
 **Caso tuo · CT-L21-01** · l'ufficio che va «a scatti»
 
 Un cliente lamenta che Internet va a scatti. Il ping al gateway mostra:
@@ -382,10 +382,10 @@ Primo passo: ripetere il ping da un PC **cablato**. Se è pulito, il colpevole �
 
 ---
 
-<a id="L21_8"></a>
+<a id="l21_8"></a>
 ## 21.8 Spiegalo con parole tue
 
-<a id="E-L21-01"></a>
+<a id="e-l21-01"></a>
 **Spiegalo con parole tue · E-L21-01** · *risposta aperta*
 
 Spiega al responsabile della cooperativa, in 5–7 righe, perché «il ping non risponde» non voleva dire «il server è spento», e come si è trovato il vero guasto. Usa le parole ping, firewall e confronto.
@@ -405,7 +405,7 @@ Spiega al responsabile della cooperativa, in 5–7 righe, perché «il ping non 
 
 ---
 
-<a id="L21_R2"></a>
+<a id="l21_r2"></a>
 ## Riepilogo
 
 - **ICMP** porta notizie sulla rete dentro i pacchetti IP: Echo Request (8) / Reply (0), Destination Unreachable (3), Time Exceeded (11), Redirect (5). In IPv6: **ICMPv6**.
@@ -417,12 +417,12 @@ Spiega al responsabile della cooperativa, in 5–7 righe, perché «il ping non 
 
 ---
 
-<a id="L21_V"></a>
+<a id="l21_v"></a>
 ## 21.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L14, L19 e L20. Annota la sicurezza, poi controlla nel paragrafo 21.10.
 
-<a id="V-L21-01"></a>
+<a id="v-l21-01"></a>
 ### V-L21-01 · scelta singola
 
 Un router riceve un pacchetto con TTL = 1 da inoltrare verso un'altra rete. Che cosa fa?
@@ -432,12 +432,12 @@ Un router riceve un pacchetto con TTL = 1 da inoltrare verso un'altra rete. Che 
 - **C.** Lo rimanda al mittente.
 - **D.** Lo scarta e manda al mittente un Time Exceeded.
 
-<a id="V-L21-02"></a>
+<a id="v-l21-02"></a>
 ### V-L21-02 · scenario
 
 Una risposta al ping arriva con `TTL=113`. Da che valore è partita probabilmente, e quanti router ha attraversato?
 
-<a id="V-L21-03"></a>
+<a id="v-l21-03"></a>
 ### V-L21-03 · scelta singola
 
 Su un router Cisco il ping mostra `!!!!!`. Che cosa significa?
@@ -447,7 +447,7 @@ Su un router Cisco il ping mostra `!!!!!`. Che cosa significa?
 - **C.** Cinque pacchetti senza risposta entro il tempo di attesa
 - **D.** Cinque destinazioni irraggiungibili
 
-<a id="V-L21-04"></a>
+<a id="v-l21-04"></a>
 ### V-L21-04 · lettura di un output
 
 ```
@@ -460,22 +460,22 @@ Su un router Cisco il ping mostra `!!!!!`. Che cosa significa?
 
 C'è un guasto al salto 3? Motiva.
 
-<a id="V-L21-05"></a>
+<a id="v-l21-05"></a>
 ### V-L21-05 · vero o falso, con motivazione
 
 «Il messaggio "Impossibile trovare l'host" di ping indica che il cavo di rete è scollegato.»
 
-<a id="V-L21-06"></a>
+<a id="v-l21-06"></a>
 ### V-L21-06 · calcolo
 
 Scrivi il multicast del nodo sollecitato per l'indirizzo `fe80::91c4:7e2:3b5a:c08d`.
 
-<a id="V-L21-07"></a>
+<a id="v-l21-07"></a>
 ### V-L21-07 · risposta aperta
 
 Perché il Neighbor Discovery usa il multicast del nodo sollecitato invece di un messaggio a tutti, come ARP?
 
-<a id="V-L21-08"></a>
+<a id="v-l21-08"></a>
 ### V-L21-08 · ripasso L20 · scelta singola
 
 Un router Cisco si è appena riavviato. Il ping verso un host della rete collegata, acceso da ore, mostra `.!!!!`. Qual è la causa più probabile del primo punto?
@@ -485,7 +485,7 @@ Un router Cisco si è appena riavviato. Il ping verso un host della rete collega
 - **C.** Il primo ping è sempre un test.
 - **D.** Il TTL del primo pacchetto era 0.
 
-<a id="V-L21-09"></a>
+<a id="v-l21-09"></a>
 ### V-L21-09 · ripasso L19 · scelta singola
 
 Quale messaggio ICMPv6 porta il prefisso usato da SLAAC?
@@ -495,17 +495,17 @@ Quale messaggio ICMPv6 porta il prefisso usato da SLAAC?
 - **C.** Router Advertisement
 - **D.** Echo Reply
 
-<a id="V-L21-10"></a>
+<a id="v-l21-10"></a>
 ### V-L21-10 · ripasso L14 · scenario
 
 Nel traceroute di un cliente, il secondo salto ha indirizzo `100.72.5.1`. Che cosa ti dice questo indirizzo sul suo provider?
 
 ---
 
-<a id="L21_S"></a>
+<a id="l21_s"></a>
 ## 21.10 Soluzioni ragionate
 
-<a id="S-V-L21-01"></a>
+<a id="s-v-l21-01"></a>
 ### Soluzione V-L21-01
 
 **Risposta corretta: D.**
@@ -515,12 +515,12 @@ Nel traceroute di un cliente, il secondo salto ha indirizzo `100.72.5.1`. Che co
 - **C.** Il pacchetto non viene rimandato: viene mandato un messaggio ICMP.
 - **D.** Corretta: il TTL scende a 0, il pacchetto è scartato e il mittente riceve un Time Exceeded. È su questo che si basa traceroute.
 
-<a id="S-V-L21-02"></a>
+<a id="s-v-l21-02"></a>
 ### Soluzione V-L21-02
 
 Probabilmente da **128** (un sistema Windows): 128 − 113 = **15** router. È una stima: il valore iniziale non viaggia nel pacchetto, si deduce dai valori tipici.
 
-<a id="S-V-L21-03"></a>
+<a id="s-v-l21-03"></a>
 ### Soluzione V-L21-03
 
 **Risposta corretta: A.**
@@ -530,27 +530,27 @@ Probabilmente da **128** (un sistema Windows): 128 − 113 = **15** router. È u
 - **C.** Sarebbero punti.
 - **D.** Sarebbero `U`.
 
-<a id="S-V-L21-04"></a>
+<a id="s-v-l21-04"></a>
 ### Soluzione V-L21-04
 
 **No.** Il router del salto 3 non risponde ai pacchetti di traceroute (per scelta o per limitazione), ma i salti 4 e 5 rispondono: i pacchetti **passano** da lui. Il destinatario `203.0.113.80` è stato raggiunto.
 
-<a id="S-V-L21-05"></a>
+<a id="s-v-l21-05"></a>
 ### Soluzione V-L21-05
 
 **Falso.** «Impossibile trovare l'host» vuol dire che il **nome** non è stato tradotto in un indirizzo IP: è un problema di **DNS**. Con il cavo scollegato il DNS non funzionerebbe, certo, ma il messaggio da solo non lo prova: bisogna provare un ping a un **indirizzo IP**, per esempio il gateway.
 
-<a id="S-V-L21-06"></a>
+<a id="s-v-l21-06"></a>
 ### Soluzione V-L21-06
 
 Ultime 6 cifre: dal penultimo gruppo `3b5a` le ultime due, `5a`; dall'ultimo `c08d` → `5a:c08d`. Multicast: **`ff02::1:ff5a:c08d`**.
 
-<a id="S-V-L21-07"></a>
+<a id="s-v-l21-07"></a>
 ### Soluzione V-L21-07
 
 Perché un messaggio a tutti costringe **ogni** dispositivo ad aprirlo e scartarlo, consumando lavoro. Il messaggio al multicast del nodo sollecitato, invece, lo apre in pratica solo il dispositivo che ha le ultime 24 cifre binarie uguali all'indirizzo cercato: di solito uno solo. Le schede di rete moderne scartano i multicast dei gruppi a cui non sono iscritte senza disturbare il sistema.
 
-<a id="S-V-L21-08"></a>
+<a id="s-v-l21-08"></a>
 ### Soluzione V-L21-08
 
 **Risposta corretta: B.**
@@ -560,9 +560,9 @@ Perché un messaggio a tutti costringe **ogni** dispositivo ad aprirlo e scartar
 - **C.** Non esiste un «ping di prova».
 - **D.** Il TTL non c'entra: l'host è nella rete collegata.
 
-Rileggi [20.4 in L20](L20_arp.md#L20_4).
+Rileggi [20.4 in L20](L20_arp.md#l20_4).
 
-<a id="S-V-L21-09"></a>
+<a id="s-v-l21-09"></a>
 ### Soluzione V-L21-09
 
 **Risposta corretta: C.**
@@ -572,16 +572,16 @@ Rileggi [20.4 in L20](L20_arp.md#L20_4).
 - **C.** Corretta.
 - **D.** Echo Reply è la risposta al ping.
 
-Rileggi [19.4 in L19](L19_ipv6_prefissi.md#L19_4).
+Rileggi [19.4 in L19](L19_ipv6_prefissi.md#l19_4).
 
-<a id="S-V-L21-10"></a>
+<a id="s-v-l21-10"></a>
 ### Soluzione V-L21-10
 
-`100.72.5.1` sta in `100.64.0.0/10` (da 100.64 a 100.127), lo **spazio condiviso dei provider**: è un **indizio** che il provider usi il **CGNAT**, cioè metta più clienti dietro un indirizzo pubblico. Per esserne sicuro, controlla l'indirizzo WAN del modem-router del cliente: se è anch'esso in `100.64.0.0/10` (o privato), il cliente non ha un indirizzo pubblico tutto suo. Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+`100.72.5.1` sta in `100.64.0.0/10` (da 100.64 a 100.127), lo **spazio condiviso dei provider**: è un **indizio** che il provider usi il **CGNAT**, cioè metta più clienti dietro un indirizzo pubblico. Per esserne sicuro, controlla l'indirizzo WAN del modem-router del cliente: se è anch'esso in `100.64.0.0/10` (o privato), il cliente non ha un indirizzo pubblico tutto suo. Rileggi [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
 ---
 
-<a id="L21_K"></a>
+<a id="l21_k"></a>
 ## 21.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -598,7 +598,7 @@ Rileggi [19.4 in L19](L19_ipv6_prefissi.md#L19_4).
 
 ---
 
-<a id="L21_F"></a>
+<a id="l21_f"></a>
 ## Fonti della lezione
 
 - J. Postel, *Internet Control Message Protocol*, RFC 792, 1981.

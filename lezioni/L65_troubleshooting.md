@@ -1,4 +1,4 @@
-<a id="L65"></a>
+<a id="l65"></a>
 # Lezione 65 · Metodo di troubleshooting e catture
 
 *Parte X · Mettere tutto insieme*
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L65_1"></a>
+<a id="l65_1"></a>
 ## 65.1 Il problema di oggi: il tecnico è in ferie
 
 Venerdì 14 gennaio 2028, ora di chiusura. Il tecnico posa sul banco un quaderno nuovo. Sulla copertina ha scritto: *Guasti*.
@@ -36,10 +36,10 @@ Apre il quaderno alla prima pagina. C'è una tabella vuota, sempre la stessa: si
 
 In questa lezione impari il metodo e gli ultimi due strumenti che mancano alla tua cassetta: il ping esteso e la cattura di pacchetti. Poi arriva la settimana: sei guasti, da lunedì a venerdì. Nel primo ti accompagno passo per passo. Nell'ultimo sei da solo.
 
-<a id="L65_P"></a>
+<a id="l65_p"></a>
 ### Prova a indovinare
 
-<a id="P-L65-01"></a>
+<a id="p-l65-01"></a>
 **Prova a indovinare · P-L65-01** · *previsione*
 
 Giorgio ti chiama: «Il gestionale non va». Qual è la prima cosa da fare?
@@ -49,7 +49,7 @@ Giorgio ti chiama: «Il gestionale non va». Qual è la prima cosa da fare?
 - **C.** Cambiare il cavo del suo PC.
 - **D.** Fare domande: che cosa non va, di preciso, a chi, da quando, che cosa è cambiato.
 
-<a id="P-L65-02"></a>
+<a id="p-l65-02"></a>
 **Prova a indovinare · P-L65-02** · *previsione*
 
 In una cattura vedi un PC che manda un SYN a un server, porta 443, e riceve subito un segmento con **RST**. Che cosa ne deduci?
@@ -61,10 +61,10 @@ In una cattura vedi un PC che manda un SYN a un server, porta 443, e riceve subi
 
 Le risposte arriveranno nei paragrafi 65.2 e 65.6.
 
-<a id="L65_R"></a>
+<a id="l65_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L65-01"></a>
+<a id="r-l65-01"></a>
 **Controllo lampo · R-L65-01**
 
 Da un router Cisco, `ping` mostra `.!!!!`. C'è un guasto?
@@ -72,11 +72,11 @@ Da un router Cisco, `ping` mostra `.!!!!`. C'è un guasto?
 <details>
 <summary>Riscontro</summary>
 
-**No**, di solito. Il primo pacchetto si è perso mentre il router faceva **ARP**, gli altri sono passati. Se ripeti il ping, ottieni `!!!!!`. Se non ti veniva, rileggi [21.3 in L21](L21_icmp_ping_traceroute.md#L21_3).
+**No**, di solito. Il primo pacchetto si è perso mentre il router faceva **ARP**, gli altri sono passati. Se ripeti il ping, ottieni `!!!!!`. Se non ti veniva, rileggi [21.3 in L21](L21_icmp_ping_traceroute.md#l21_3).
 
 </details>
 
-<a id="R-L65-02"></a>
+<a id="r-l65-02"></a>
 **Controllo lampo · R-L65-02**
 
 Su una porta crescono i CRC, con duplex full e nessuna *late collision*. Pensi prima al duplex o al cavo?
@@ -84,18 +84,18 @@ Su una porta crescono i CRC, con duplex full e nessuna *late collision*. Pensi p
 <details>
 <summary>Riscontro</summary>
 
-Al **cavo** (o alla presa, al connettore, a un disturbo). Con un duplex diverso, uno dei due capi lavora in half e conta le *late collision*: se puoi, controlla anche l'altro lato. Se non ti veniva, rileggi [26.5](L26_interfacce.md#L26_5) e [26.6 in L26](L26_interfacce.md#L26_6).
+Al **cavo** (o alla presa, al connettore, a un disturbo). Con un duplex diverso, uno dei due capi lavora in half e conta le *late collision*: se puoi, controlla anche l'altro lato. Se non ti veniva, rileggi [26.5](L26_interfacce.md#l26_5) e [26.6 in L26](L26_interfacce.md#l26_6).
 
 </details>
 
 ---
 
-<a id="L65_2"></a>
+<a id="l65_2"></a>
 ## 65.2 Il metodo, in sette passi
 
 *Troubleshooting* vuol dire ricerca e soluzione dei guasti. È un lavoro da detective, non da indovino, e segue sempre lo stesso ordine.
 
-<a id="T-L65-01"></a>
+<a id="t-l65-01"></a>
 **Tabella 65.1 · T-L65-01** · i sette passi
 
 | Passo | Domanda | Alla fine hai |
@@ -121,7 +121,7 @@ Ecco la risposta a **P-L65-01**: è la **D**. «Il gestionale non va» può vole
 
 > **Nel mondo reale · Prima il servizio o prima la causa?** Se l'azienda è ferma, a volte si ripristina subito il servizio con un rimedio provvisorio e si cerca la causa dopo. È una scelta legittima, e la fa chi ha la responsabilità: qui, Marta. Tu però, **prima**, salva le prove: copia il log, i contatori, l'output degli `show`. Ci vuole un minuto, e non perdi tutto.
 
-<a id="Q-L65-01"></a>
+<a id="q-l65-01"></a>
 **Ferma e prova · Q-L65-01** · *riordino*
 
 Metti in ordine queste azioni, prese da un guasto vero.
@@ -144,10 +144,10 @@ Definire (C), raccogliere (E), ipotizzare e provare (D): qui la prova è già de
 
 ---
 
-<a id="L65_3"></a>
+<a id="l65_3"></a>
 ## 65.3 Da dove comincio? Quattro strade
 
-In [7.7 in L07](L07_protocolli_e_livelli.md#L07_7) un tecnico esperto ragionava per livelli, dal basso verso l'alto. È una delle strade. Ce ne sono quattro, e chi ha esperienza passa dall'una all'altra.
+In [7.7 in L07](L07_protocolli_e_livelli.md#l07_7) un tecnico esperto ragionava per livelli, dal basso verso l'alto. È una delle strade. Ce ne sono quattro, e chi ha esperienza passa dall'una all'altra.
 
 **Dal basso** (*bottom-up*). Parti dal livello 1 e sali: cavo, porta, VLAN, indirizzo, gateway, servizio. È sicura, perché non salta niente. È lenta, se il problema sta in alto. *Quando:* apparato nuovo, lavori recenti, spia spenta.
 
@@ -157,7 +157,7 @@ In [7.7 in L07](L07_protocolli_e_livelli.md#L07_7) un tecnico esperto ragionava 
 
 **Confronto** (*comparison*, o *spot the differences*). Metti accanto ciò che funziona e ciò che non funziona, e cerchi la differenza. *Quando:* hai un gemello sano, cioè la scrivania accanto, la telecamera vicina, la configurazione di ieri.
 
-<a id="F-L65-01"></a>
+<a id="f-l65-01"></a>
 **Figura 65.1**
 
 ![Una scala con i livelli di rete dal fisico all'applicazione, con una domanda e un comando per gradino. Si può salire dal basso, scendere dall'alto, partire dal livello 3 con un ping per escludere metà della scala, oppure confrontare la scala con quella di un dispositivo che funziona.](../figure/L65/F-L65-01.svg)
@@ -166,7 +166,7 @@ Il metodo a livelli. Dal basso sali un gradino alla volta; con il divide et impe
 
 > **Errore tipico · Il ping come giudice supremo.** Il ping riesce: i livelli 1–3 funzionano **per ICMP, da quell'origine, con pacchetti piccoli**. Il ping fallisce: forse è un firewall che scarta ICMP. Prima di trarre una conclusione, chiediti che cosa hai provato davvero.
 
-<a id="Q-L65-02"></a>
+<a id="q-l65-02"></a>
 **Ferma e prova · Q-L65-02** · *risposta breve*
 
 Quattro telefoni uguali, sulla stessa fila di scrivanie. Tre funzionano, uno no. Quale delle quattro strade è la più rapida, e che cosa guardi?
@@ -180,12 +180,12 @@ Il **confronto**: hai tre gemelli sani. Metti accanto la porta di un telefono sa
 
 ---
 
-<a id="L65_4"></a>
+<a id="l65_4"></a>
 ## 65.4 Gli `show`, livello per livello
 
 I comandi li conosci già. Quello che cambia è il modo di usarli: non «li lancio tutti», ma «a quale domanda devo rispondere?».
 
-<a id="T-L65-02"></a>
+<a id="t-l65-02"></a>
 **Tabella 65.2 · T-L65-02** · la domanda, il comando, il segnale d'allarme
 
 | Livello | Domanda | Comando | Che cosa ti allarma |
@@ -213,9 +213,9 @@ I comandi li conosci già. Quello che cambia è il modo di usarli: non «li lanc
 R1-OFFICINA# show logging | include CONFIG_I|UPDOWN|ADJCHG
 ```
 
-Le barre verticali dentro il filtro vogliono dire «oppure»: ottieni le righe che contengono una delle tre parole. Con i log raccolti su `SRV-GESTIONE` ([46.4 in L46](L46_syslog_ntp.md#L46_4)) confronti **tutti** gli apparati insieme, anche quelli che nel frattempo si sono riavviati.
+Le barre verticali dentro il filtro vogliono dire «oppure»: ottieni le righe che contengono una delle tre parole. Con i log raccolti su `SRV-GESTIONE` ([46.4 in L46](L46_syslog_ntp.md#l46_4)) confronti **tutti** gli apparati insieme, anche quelli che nel frattempo si sono riavviati.
 
-<a id="Q-L65-03"></a>
+<a id="q-l65-03"></a>
 **Ferma e prova · Q-L65-03** · *vero o falso, con motivazione*
 
 «Su R1, `show ip arp` mostra `Incomplete` per la stampante `192.168.10.171`: a R1 manca la route verso di lei.»
@@ -229,10 +229,10 @@ Le barre verticali dentro il filtro vogliono dire «oppure»: ottieni le righe c
 
 ---
 
-<a id="L65_5"></a>
+<a id="l65_5"></a>
 ## 65.5 Il ping esteso e il traceroute
 
-Quando lanci `ping` da un router, il router sceglie da sé l'indirizzo di **origine**: quello dell'interfaccia da cui il pacchetto esce. Comodo, ma ingannevole. In [37.4](L37_statiche_ipv4.md#L37_4) hai visto che lo stesso ping può riuscire con un'origine e fallire con un'altra, perché la destinazione deve saper **tornare** proprio a quell'indirizzo.
+Quando lanci `ping` da un router, il router sceglie da sé l'indirizzo di **origine**: quello dell'interfaccia da cui il pacchetto esce. Comodo, ma ingannevole. In [37.4](L37_statiche_ipv4.md#l37_4) hai visto che lo stesso ping può riuscire con un'origine e fallire con un'altra, perché la destinazione deve saper **tornare** proprio a quell'indirizzo.
 
 Il **ping esteso** (*extended ping*) ti lascia scegliere. Scrivi `ping` e premi Invio: IOS ti fa le domande, e fra parentesi quadre c'è il valore predefinito.
 
@@ -261,7 +261,7 @@ Success rate is 100 percent (20/20), round-trip min/avg/max = 2/3/6 ms
 
 (Alcune versioni di IOS XE aggiungono una o due domande, per esempio sul DSCP.) Le quattro risposte che contano:
 
-<a id="T-L65-03"></a>
+<a id="t-l65-03"></a>
 **Tabella 65.3 · T-L65-03** · che cosa scopri cambiando una risposta
 
 | Domanda di IOS | Perché la cambi | Forma breve |
@@ -273,13 +273,13 @@ Success rate is 100 percent (20/20), round-trip min/avg/max = 2/3/6 ms
 
 Il modo con le domande si usa dalla modalità privilegiata (`#`). Per fermare un ping lungo premi **Ctrl+Shift+6**. Sul client gli equivalenti sono `ping -n 20 -l 1472 -f` su Windows, `ping -c 20 -s 1472 -M do` su Linux e `ping -c 20 -s 1472 -D` su macOS, seguiti dall'indirizzo. Il numero è 1472 e non 1500 perché lì indichi solo i dati: si aggiungono 8 byte di ICMP e 20 di IP, in tutto **1500**.
 
-**Traceroute** risponde a un'altra domanda: *fin dove arrivano?* In [21.4](L21_icmp_ping_traceroute.md#L21_4) l'hai visto da un PC. Su IOS è `traceroute 192.168.10.130`, e accetta anche lui `source`. Tre regole di lettura:
+**Traceroute** risponde a un'altra domanda: *fin dove arrivano?* In [21.4](L21_icmp_ping_traceroute.md#l21_4) l'hai visto da un PC. Su IOS è `traceroute 192.168.10.130`, e accetta anche lui `source`. Tre regole di lettura:
 
 1. ogni riga è un router che ha risposto, di solito con l'indirizzo dell'interfaccia **da cui il pacchetto è entrato**: è così che riconosci **quale strada** è stata presa;
 2. se dopo una riga ci sono solo asterischi, le risposte si fermano lì: il problema può essere **dopo** quel router oppure sul **ritorno**, o la destinazione non risponde a traceroute. Il ping con l'origine scelta ti aiuta a distinguere;
 3. un asterisco isolato, seguito da righe buone, non è un guasto.
 
-<a id="Q-L65-04"></a>
+<a id="q-l65-04"></a>
 **Ferma e prova · Q-L65-04** · *scelta singola*
 
 Da R1, `ping 192.168.10.130` riesce. Con `source 192.168.10.189` fallisce. I PC dell'ufficio non raggiungono `.130`. Qual è la spiegazione più probabile?
@@ -303,7 +303,7 @@ Da R1, `ping 192.168.10.130` riesce. Con `source 192.168.10.189` fallisce. I PC 
 
 ---
 
-<a id="L65_6"></a>
+<a id="l65_6"></a>
 ## 65.6 La cattura: guardare i pacchetti uno per uno
 
 A volte gli `show` sono tutti verdi e il programma non va. Allora si smette di chiedere agli apparati che cosa **credono** e si guarda che cosa **passa** davvero.
@@ -312,7 +312,7 @@ Una **cattura di pacchetti** (*packet capture*) è la copia dei frame che attrav
 
 ### Dove catturare
 
-Da dove guardi decide che cosa vedi. Uno switch manda a ogni porta solo il traffico che la riguarda ([12.3 in L12](L12_switch.md#L12_3)): se attacchi il portatile a una porta qualunque, vedi i **tuoi** pacchetti e i broadcast.
+Da dove guardi decide che cosa vedi. Uno switch manda a ogni porta solo il traffico che la riguarda ([12.3 in L12](L12_switch.md#l12_3)): se attacchi il portatile a una porta qualunque, vedi i **tuoi** pacchetti e i broadcast.
 
 1. **Sul client o sul server.** È il modo più semplice: installi Wireshark lì, o usi `tcpdump` su Linux e macOS.
 2. **Sullo switch, con SPAN** (*Switched Port Analyzer*, detto anche *port mirroring*). Lo switch **copia** il traffico di una porta su un'altra, dove sta il portatile con Wireshark.
@@ -343,7 +343,7 @@ Destination Ports      : Fa0/12
 - Se la sorgente porta più traffico di quanto la destinazione regga, le copie in eccesso si perdono. Una cattura con dei buchi non prova che la rete perda pacchetti.
 - Alla fine **togli tutto**: `no monitor session 1`, e la porta di nuovo spenta. Una sessione dimenticata è una spia dentro casa.
 
-> **Nel mondo reale · Una cattura contiene le persone.** Dentro ci sono siti visitati, nomi, a volte password in chiaro. Si cattura solo su reti di cui si ha la responsabilità, con l'accordo di chi decide, per il tempo necessario, e il file si conserva come un dato riservato. Incollarlo in un servizio di AI è come incollarci una configurazione ([63.4](L63_prompt_ai.md#L63_4)).
+> **Nel mondo reale · Una cattura contiene le persone.** Dentro ci sono siti visitati, nomi, a volte password in chiaro. Si cattura solo su reti di cui si ha la responsabilità, con l'accordo di chi decide, per il tempo necessario, e il file si conserva come un dato riservato. Incollarlo in un servizio di AI è come incollarci una configurazione ([63.4](L63_prompt_ai.md#l63_4)).
 
 ### Trovare l'ago: i filtri
 
@@ -352,7 +352,7 @@ Anche in una rete piccola, un minuto di cattura può contenere migliaia di righe
 - Il **filtro di cattura** (*capture filter*) decide che cosa **registrare**. Si imposta prima, per esempio `host 192.168.10.171 and tcp port 9100`. Quello che scarta è perso.
 - Il **filtro di visualizzazione** (*display filter*) decide che cosa **mostrare**. Si cambia quando vuoi, e non perde niente. Nel dubbio, usa questo.
 
-<a id="T-L65-04"></a>
+<a id="t-l65-04"></a>
 **Tabella 65.4 · T-L65-04** · i filtri di visualizzazione che userai di più
 
 | Filtro | Mostra |
@@ -387,7 +387,7 @@ N. Tempo    Origine           Destinazione      Prot.  Byte  Info
 9  0.003155 192.168.10.170    192.168.10.175    TCP      60  443 > 51846 [ACK] Seq=1 Ack=518 Len=0
 ```
 
-<a id="F-L65-02"></a>
+<a id="f-l65-02"></a>
 **Figura 65.2**
 
 ![Una cattura di nove pacchetti in quattro blocchi: domanda e risposta DNS per il nome gestionale; richiesta e risposta ARP per l'indirizzo 192.168.10.170; i tre segmenti di apertura TCP verso la porta 443; l'inizio della sessione cifrata TLS con la conferma del server.](../figure/L65/F-L65-02.svg)
@@ -397,7 +397,7 @@ Nove righe, quattro conversazioni: prima il nome, poi il MAC, poi l'apertura TCP
 Leggi per blocchi e fai a ogni blocco la stessa domanda: **c'è stata la risposta?**
 
 - **1–2, DNS.** Sì, in 0,8 millesimi di secondo.
-- **3–4, ARP.** Il PC cerca direttamente il MAC del **server**, perché `.170` è nella sua stessa `/27`. Se fosse in un'altra rete, gli servirebbe il MAC del gateway ([20.4 in L20](L20_arp.md#L20_4)).
+- **3–4, ARP.** Il PC cerca direttamente il MAC del **server**, perché `.170` è nella sua stessa `/27`. Se fosse in un'altra rete, gli servirebbe il MAC del gateway ([20.4 in L20](L20_arp.md#l20_4)).
 - **5–7, TCP.** SYN, SYN-ACK, ACK: porta 443 aperta. Wireshark mostra numeri di sequenza **relativi**, che partono da 0.
 - **8–9, TLS.** Il client manda 517 byte, il server conferma `Ack=518`: il prossimo byte atteso è il 518. Il *Client Hello* viaggia ancora in chiaro: serve a mettersi d'accordo su come cifrare. La cifratura comincia subito dopo il saluto del server (*Server Hello*); da lì vedi **che** parlano, non **che cosa** dicono.
 
@@ -405,7 +405,7 @@ Il tempo fra la 5 e la 6, circa mezzo millesimo di secondo, è il viaggio di and
 
 ### Tre modi di non riuscire
 
-<a id="T-L65-05"></a>
+<a id="t-l65-05"></a>
 **Tabella 65.5 · T-L65-05** · quando l'apertura TCP non basta
 
 | Che cosa vedi | Che cosa vuol dire | Dove guardi |
@@ -416,7 +416,7 @@ Il tempo fra la 5 e la 6, circa mezzo millesimo di secondo, è il viaggio di and
 
 Ecco la risposta a **P-L65-02**: è la **B**. Un RST è una risposta: il pacchetto è arrivato e qualcuno l'ha rifiutato. Un firewall che scarta **in silenzio** (**A**) non manda niente, e vedresti solo ritrasmissioni. Con un cavo difettoso (**C**) avresti perdite su tutto il traffico, non un rifiuto pulito e immediato. Se il DNS avesse dato un indirizzo inesistente (**D**), non risponderebbe nessuno.
 
-<a id="Q-L65-05"></a>
+<a id="q-l65-05"></a>
 **Ferma e prova · Q-L65-05** · *lettura di un output*
 
 Un tablet del magazzino (`192.168.10.196`) prova ad aprire una cartella condivisa sul server. Cattura sul tablet, solo le righe TCP:
@@ -441,7 +441,7 @@ Il gestionale, sullo stesso server, funziona. Che cosa controlli per primo?
 **Risposta corretta: B.**
 
 - **A.** Con un segnale cattivo anche il gestionale soffrirebbe.
-- **B.** Corretta: verso lo stesso server la 443 passa e la 445 resta nel silenzio. È il comportamento di un filtro, e la riga 20 dell'ACL fa esattamente questo. Non è un guasto: è la regola di [L56](L56_acl_estese.md#L56_5).
+- **B.** Corretta: verso lo stesso server la 443 passa e la 445 resta nel silenzio. È il comportamento di un filtro, e la riga 20 dell'ACL fa esattamente questo. Non è un guasto: è la regola di [L56](L56_acl_estese.md#l56_5).
 - **C.** Il tablet usa già l'indirizzo giusto.
 - **D.** Un rifiuto del server sarebbe un `RST`, non il silenzio.
 
@@ -453,12 +453,12 @@ TCP resta nel silenzio, ma un router Cisco che scarta per una ACL di solito avvi
 
 ---
 
-<a id="L65_7"></a>
+<a id="l65_7"></a>
 ## 65.7 La settimana, prima metà: i guasti 1, 2 e 3
 
 Tieni accanto la tabella degli indirizzi. Per ogni guasto copia sul quaderno le sette righe della pagina del tecnico e compilale **prima** di andare alla soluzione.
 
-<a id="T-L65-06"></a>
+<a id="t-l65-06"></a>
 **Tabella 65.6 · T-L65-06** · i sei guasti della settimana
 
 | Quando | Chi chiama | Che cosa dice | Aiuti |
@@ -472,7 +472,7 @@ Tieni accanto la tabella degli indirizzi. Per ogni guasto copia sul quaderno le 
 
 ### Guasto 1 · Lunedì: la telecamera a quadretti
 
-<a id="ES-L65-01"></a>
+<a id="es-l65-01"></a>
 **Esempio svolto · ES-L65-01** · un'immagine che si rompe
 
 **1. Definire.** Marta: «La seconda telecamera del parcheggio va a quadretti e ogni tanto si blocca». Solo quella? Sì, le altre tre sono pulite. Da quando? Da sabato. Che cosa è cambiato? Sabato hanno montato la nuova guida del cancello, dice, ma «non c'entra niente con i computer». Tu lo scrivi lo stesso.
@@ -499,7 +499,7 @@ SW1-UFFICIO# show interfaces FastEthernet0/18 | include packets input|CRC|collis
 
 **4. Provare, una cosa alla volta.** Parti dalla prova che costa meno. Cambi il cavo di permuta, azzeri, aspetti: gli errori crescono ancora. Rimetti il cavo di prima. Poi provi la porta: nell'armadio scambi fra loro i cavi delle telecamere 1 e 2. Le due porte hanno la stessa configurazione, quindi lo scambio è sicuro. Azzeri entrambe. Adesso gli errori sono sulla Fa0/**17**. Hanno **seguito il cavo**, non la porta: la Fa0/18 è innocente. Restano il cavo lungo e la telecamera.
 
-Esci a guardare. Dove passa la nuova guida del cancello, la guaina del cavo è schiacciata sotto una staffa. Ecco che cosa c'entrava il cancello ([9.6 in L09](L09_rame.md#L09_6)).
+Esci a guardare. Dove passa la nuova guida del cancello, la guaina del cavo è schiacciata sotto una staffa. Ecco che cosa c'entrava il cancello ([9.6 in L09](L09_rame.md#l09_6)).
 
 **5. Correggere.** L'elettricista passa un cavo nuovo in un tubo protetto. Tu rimetti le due telecamere sulle loro porte.
 
@@ -523,7 +523,7 @@ Esci a guardare. Dove passa la nuova guida del cancello, la guaina del cavo è s
 
 ### Guasto 2 · Martedì: il primo giorno di Paola
 
-<a id="CG-L65-01"></a>
+<a id="cg-l65-01"></a>
 **Caso guidato · CG-L65-01** · la quarta scrivania
 
 Paola è la nuova contabile. Venerdì sera, di fretta, hai attivato per lei la Fa0/4, che era parcheggiata e spenta. Stamattina: «Il mio computer non ha Internet». Alla scrivania accanto (Fa0/3) va tutto bene. Dal suo PC:
@@ -563,7 +563,7 @@ Completa.
 <details>
 <summary>Riscontro</summary>
 
-1. Il PC **ha chiesto un indirizzo al DHCP e nessuno ha risposto** ([14.4 in L14](L14_indirizzi_speciali.md#L14_4)). Livello 1: **sì**, la porta è `connected`, a 100 Mb/s full.
+1. Il PC **ha chiesto un indirizzo al DHCP e nessuno ha risposto** ([14.4 in L14](L14_indirizzi_speciali.md#l14_4)). Livello 1: **sì**, la porta è `connected`, a 100 Mb/s full.
 2. La **VLAN**: 10 contro **11**.
 3. Venerdì hai scritto `switchport access vlan 11` invece di `10`. Se la VLAN non esiste, lo switch la **crea da solo** e ti avvisa con una riga sola: `% Access VLAN does not exist. Creating vlan 11`. Il nome automatico dice che **nessuno l'ha battezzata**, quindi probabilmente nessuno l'ha voluta.
 4. Sul trunk verso R1 la VLAN 11 **non è fra quelle ammesse**, e R1 non ha una sottointerfaccia per lei. Il broadcast gira da solo in una VLAN con un solo abitante.
@@ -576,7 +576,7 @@ SW1-UFFICIO(config-if)# exit
 SW1-UFFICIO(config)# no vlan 11
 ```
 
-   Prima la porta, **poi** la VLAN: se la cancelli prima, la porta resta assegnata a una VLAN che non esiste e si ferma ([27.6 in L27](L27_vlan.md#L27_6)).
+   Prima la porta, **poi** la VLAN: se la cancelli prima, la porta resta assegnata a una VLAN che non esiste e si ferma ([27.6 in L27](L27_vlan.md#l27_6)).
 
 6. Sul PC `ipconfig /renew`: arriva `192.168.10.180`, gateway `.161`. Paola apre il gestionale **e** un sito. Poi salvi la configurazione.
 
@@ -586,7 +586,7 @@ SW1-UFFICIO(config)# no vlan 11
 
 ### Guasto 3 · Mercoledì: il gestionale visto dalla carrozzeria
 
-<a id="CG-L65-02"></a>
+<a id="cg-l65-02"></a>
 **Caso guidato · CG-L65-02** · dentro sì, fuori no
 
 Martedì sera il fornitore del software ha aggiornato la VM del gestionale. Mercoledì alle 8 Luca telefona: «Dalla carrozzeria il gestionale non si apre. Internet sì, e stampo anche sulla stampante dell'ufficio». In ufficio e in magazzino il gestionale va benissimo.
@@ -639,10 +639,10 @@ Rispondi nell'ordine.
 1. Escludi la linea fra le sedi, le route di R1 e di R-CARROZZERIA verso la VLAN 10 e il ritorno **in generale**: la stampante sa rispondere a Luca. Il problema è quasi certamente **del server**.
 2. Nel primo ping l'origine è `.189`, l'indirizzo di R1 nella VLAN 10: per il server è un vicino e risponde direttamente, senza gateway. Nel secondo l'origine è `.241`, un'altra rete: per rispondere il server deve usare il **gateway**. Il ping esteso ti ha messo nei panni di Luca.
 3. Il gateway è `192.168.10.190`, l'indirizzo **reale** di `R2-OFFICINA`. Doveva essere **`.161`**, quello virtuale. Il fornitore ha ricopiato i parametri da un foglio sbagliato.
-4. I PC dell'ufficio sono nella stessa rete del server: il gateway non serve. I tablet sono in un'altra rete, ma R2 ha un piede anche nella VLAN 20 e consegna lui la risposta. R2 però **non conosce la carrozzeria** e non ha una route di default ([42.6 in L42](L42_hsrp_vrrp.md#L42_6)): le risposte per Luca finiscono lì e vengono scartate. L'andata passa da R1, il ritorno muore su R2.
+4. I PC dell'ufficio sono nella stessa rete del server: il gateway non serve. I tablet sono in un'altra rete, ma R2 ha un piede anche nella VLAN 20 e consegna lui la risposta. R2 però **non conosce la carrozzeria** e non ha una route di default ([42.6 in L42](L42_hsrp_vrrp.md#l42_6)): le risposte per Luca finiscono lì e vengono scartate. L'andata passa da R1, il ritorno muore su R2.
 5. Sulla VM il gateway torna `192.168.10.161`. Verifiche: il ping esteso da `.241` dà `!!!!!`; Luca apre il gestionale; ufficio e magazzino funzionano ancora.
 
-**Un pensiero in più.** Anche se R2 avesse avuto tutte le route, il gateway reale sarebbe stato un errore: il giorno in cui R2 si spegne, il server resta senza uscita, e HSRP non può aiutarlo. **Come evitarlo:** i parametri dei server scritti in un solo documento, e una prova **dalla carrozzeria** nell'elenco dei controlli dopo ogni aggiornamento. Rileggi [37.4](L37_statiche_ipv4.md#L37_4).
+**Un pensiero in più.** Anche se R2 avesse avuto tutte le route, il gateway reale sarebbe stato un errore: il giorno in cui R2 si spegne, il server resta senza uscita, e HSRP non può aiutarlo. **Come evitarlo:** i parametri dei server scritti in un solo documento, e una prova **dalla carrozzeria** nell'elenco dei controlli dopo ogni aggiornamento. Rileggi [37.4](L37_statiche_ipv4.md#l37_4).
 
 </details>
 
@@ -650,12 +650,12 @@ Rispondi nell'ordine.
 
 ---
 
-<a id="L65_8"></a>
+<a id="l65_8"></a>
 ## 65.8 La settimana, seconda metà: i guasti 4, 5 e 6
 
 ### Guasto 4 · Giovedì mattina: il Mac del commercialista
 
-<a id="CT-L65-01"></a>
+<a id="ct-l65-01"></a>
 **Caso tuo · CT-L65-01** · collegato, ma non va niente
 
 Il commercialista ha un Mac, collegato a `Rossi-Clienti`. «Il Wi-Fi è collegato, tutte le tacche, ma non si apre una pagina.» Marta, sulla stessa rete con il telefono, naviga. Dal Mac:
@@ -687,7 +687,7 @@ Trova la causa, la correzione e la verifica. Poi scrivi perché il telefono di M
 <details>
 <summary>Soluzione</summary>
 
-**Prove.** Il primo ping riesce, e arriva fino a un indirizzo su Internet: segnale, autenticazione, indirizzo e linea vanno, e va anche il gateway `.1`, perché il pacchetto è passato di lì. (Il ping **verso** `.1`, invece, fallirebbe anche con la rete sana: lo scarta la riga 20 di `OSPITI-IN`, [56.9 in L56](L56_acl_estese.md#L56_9). In quella rete non è una prova utile.) Fallisce solo il **nome**. La cattura dice perché: le domande DNS vanno a `192.168.1.1` e non torna **nessuna risposta**. Nella VLAN degli ospiti il DHCP indica come DNS `192.168.10.125`, cioè R1.
+**Prove.** Il primo ping riesce, e arriva fino a un indirizzo su Internet: segnale, autenticazione, indirizzo e linea vanno, e va anche il gateway `.1`, perché il pacchetto è passato di lì. (Il ping **verso** `.1`, invece, fallirebbe anche con la rete sana: lo scarta la riga 20 di `OSPITI-IN`, [56.9 in L56](L56_acl_estese.md#l56_9). In quella rete non è una prova utile.) Fallisce solo il **nome**. La cattura dice perché: le domande DNS vanno a `192.168.1.1` e non torna **nessuna risposta**. Nella VLAN degli ospiti il DHCP indica come DNS `192.168.10.125`, cioè R1.
 
 **Causa.** Sul Mac il server DNS è scritto **a mano**: `192.168.1.1`, probabilmente il modem di casa o di un altro cliente. Un DNS manuale vince su quello del DHCP. All'officina `192.168.1.1` non è di nessuno: R1 manda la domanda verso Internet, dove un indirizzo privato non si raggiunge.
 
@@ -705,13 +705,13 @@ $ networksetup -setdnsservers Wi-Fi empty
 
 **Come evitarlo:** il Mac non è tuo, quindi spieghi al commercialista che cosa hai cambiato. Se in un altro posto quel DNS manuale gli serve, gli conviene creare su macOS una *posizione* di rete apposta.
 
-Rileggi [23.5 in L23](L23_client.md#L23_5) e [44.6 in L44](L44_dns.md#L44_6).
+Rileggi [23.5 in L23](L23_client.md#l23_5) e [44.6 in L44](L44_dns.md#l44_6).
 
 </details>
 
 ### Guasto 5 · Giovedì pomeriggio: il tablet nuovo dei meccanici
 
-<a id="CT-L65-02"></a>
+<a id="ct-l65-02"></a>
 **Caso tuo · CT-L65-02** · l'ultimo arrivato resta fuori
 
 I meccanici hanno un tablet di diagnosi nuovo, con Windows. Entra in `Rossi-Staff` con le credenziali giuste e finisce nella VLAN 30, ma poi: «Nessuna connessione Internet». Indirizzo: `169.254.30.8`. Gli altri dispositivi dell'officina funzionano, e lo stesso tablet, con le credenziali di Marta, va benissimo nella VLAN 10.
@@ -760,7 +760,7 @@ Trova la causa immediata e quella di fondo. Proponi un rimedio per oggi e uno ch
 
 **Causa immediata:** il **pool è esaurito**.
 
-**Causa di fondo.** Chi ha preso dieci indirizzi? Tre MAC cominciano con `3c52.82`: sono i dispositivi dell'officina. Gli altri sette cominciano con `da`, `82`, `f6`, `4e`, `ae`, `66`, `c2`. La seconda cifra è sempre **2, 6, a, e**: sono indirizzi **amministrati localmente**, quasi certamente i MAC **casuali** dei telefoni moderni ([11.6 in L11](L11_ethernet_frame_mac.md#L11_6)). Chiedi, e ti confermano: i meccanici hanno messo le credenziali `Rossi-Staff` anche nei **telefoni personali**. Quattro prestiti sono dell'una passata, la pausa pranzo.
+**Causa di fondo.** Chi ha preso dieci indirizzi? Tre MAC cominciano con `3c52.82`: sono i dispositivi dell'officina. Gli altri sette cominciano con `da`, `82`, `f6`, `4e`, `ae`, `66`, `c2`. La seconda cifra è sempre **2, 6, a, e**: sono indirizzi **amministrati localmente**, quasi certamente i MAC **casuali** dei telefoni moderni ([11.6 in L11](L11_ethernet_frame_mac.md#l11_6)). Chiedi, e ti confermano: i meccanici hanno messo le credenziali `Rossi-Staff` anche nei **telefoni personali**. Quattro prestiti sono dell'una passata, la pausa pranzo.
 
 **Rimedio per oggi.** Due meccanici passano i loro telefoni su `Rossi-Clienti`. I loro due prestiti, che trovi confrontando il MAC mostrato dal telefono, si liberano a mano:
 
@@ -775,13 +775,13 @@ Cancellare un prestito **senza** staccare il telefono è rischioso: il telefono 
 
 **Verifica:** `show ip dhcp pool OFFICINA` con meno di 10 prestiti, tablet con indirizzo e DNS, telefoni in `192.168.10.0/25`. **Come evitarlo:** un controllo mensile dei pool quasi pieni.
 
-Rileggi [43.6 in L43](L43_dhcpv4.md#L43_6) e [51.5 in L51](L51_sicurezza_wifi.md#L51_5).
+Rileggi [43.6 in L43](L43_dhcpv4.md#l43_6) e [51.5 in L51](L51_sicurezza_wifi.md#l51_5).
 
 </details>
 
 ### Guasto 6 · Venerdì: funziona tutto, ma è lento
 
-<a id="CT-L65-03"></a>
+<a id="ct-l65-03"></a>
 **Caso tuo · CT-L65-03** · la linea che nessuno usa
 
 Venerdì 21 gennaio, ore 9. Luca: «Non c'è niente di rotto, eh. Ma da ieri sera il gestionale è lento, e le foto delle auto ci mettono una vita». In ufficio tutto normale.
@@ -840,7 +840,7 @@ Nessun indizio. Compila la pagina del quaderno: sintomo, chi è colpito, prove, 
 
 **Prove.**
 
-- Il `tracert` ha un secondo passo inatteso: `.245`. È l'indirizzo di `Tunnel1` su R1, la **VPN di riserva** su Internet ([59.6 in L59](L59_vpn_ipsec.md#L59_6)). Di solito lì si legge `.241`, sulla linea punto-punto: mercoledì era così. Da 2–3 ms si è passati a circa 25.
+- Il `tracert` ha un secondo passo inatteso: `.245`. È l'indirizzo di `Tunnel1` su R1, la **VPN di riserva** su Internet ([59.6 in L59](L59_vpn_ipsec.md#l59_6)). Di solito lì si legge `.241`, sulla linea punto-punto: mercoledì era così. Da 2–3 ms si è passati a circa 25.
 - `show ip route` conferma: verso la LAN di Luca vale la statica con distanza 250. Può vincere solo se la route OSPF è **sparita**.
 - Su R1 l'elenco dei vicini OSPF è vuoto, eppure la G0/0/2 è `up/up`: non sembra un cavo.
 - R-CARROZZERIA vede R1 in **INIT**: riceve i suoi Hello, ma dentro non trova il proprio router ID. Quindi **R1 non sente** R-CARROZZERIA. La comunicazione va in un verso solo: qualcosa scarta ciò che **entra** in R1.
@@ -858,7 +858,7 @@ R1-OFFICINA(config-ext-nacl)# 6 permit icmp host 192.168.10.242 any
 R1-OFFICINA(config-ext-nacl)# 7 permit ip host 192.168.10.242 192.168.10.224 0.0.0.15
 ```
 
-La riga 5 ha destinazione `any` perché su un collegamento OSPF punto-punto come questo i pacchetti vanno al multicast `224.0.0.5`, non all'indirizzo di R1: con `host 192.168.10.241` gli Hello resterebbero fuori. Con `any` passerebbe anche un eventuale pacchetto OSPF mandato direttamente a R1. La riga 6 fa passare i ping di controllo fra i due router. La riga 7 riguarda il traffico **proprio** di R-CARROZZERIA verso la VLAN 99: è uno degli apparati che chiedono gli accessi a `SRV-GESTIONE` con TACACS+ ([54.6 in L54](L54_aaa.md#L54_6)), manda lì i log, prende l'ora da R1. Anche quei pacchetti partono da `.242`. Senza la riga 7 il vicino OSPF tornerebbe, la strada pure, e l'accesso al router della carrozzeria resterebbe senza server: un secondo guasto nascosto.
+La riga 5 ha destinazione `any` perché su un collegamento OSPF punto-punto come questo i pacchetti vanno al multicast `224.0.0.5`, non all'indirizzo di R1: con `host 192.168.10.241` gli Hello resterebbero fuori. Con `any` passerebbe anche un eventuale pacchetto OSPF mandato direttamente a R1. La riga 6 fa passare i ping di controllo fra i due router. La riga 7 riguarda il traffico **proprio** di R-CARROZZERIA verso la VLAN 99: è uno degli apparati che chiedono gli accessi a `SRV-GESTIONE` con TACACS+ ([54.6 in L54](L54_aaa.md#l54_6)), manda lì i log, prende l'ora da R1. Anche quei pacchetti partono da `.242`. Senza la riga 7 il vicino OSPF tornerebbe, la strada pure, e l'accesso al router della carrozzeria resterebbe senza server: un secondo guasto nascosto.
 
 **Verifica.**
 
@@ -873,7 +873,7 @@ Jan 21 09:38:14.655 CET: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthern
 
 **Come evitarlo.** Prima di applicare una ACL su un collegamento fra router, elenca i **protocolli di controllo** che lo attraversano. Dopo la modifica guarda `show ip ospf neighbor` e aspetta **più** del dead timer: qui il danno è arrivato quando avevi già chiuso la sessione. E fai in modo che il passaggio alla riserva **avvisi** qualcuno: il messaggio `%OSPF-5-ADJCHG` era su `SRV-GESTIONE` da più di quattordici ore.
 
-Rileggi [40.5 in L40](L40_ospf_reti.md#L40_5) e [56.7 in L56](L56_acl_estese.md#L56_7).
+Rileggi [40.5 in L40](L40_ospf_reti.md#l40_5) e [56.7 in L56](L56_acl_estese.md#l56_7).
 
 </details>
 
@@ -885,13 +885,13 @@ Marta, dalla porta: «E allora le prossime ferie le prendo io.»
 
 ---
 
-<a id="L65_9"></a>
+<a id="l65_9"></a>
 ## 65.9 Laboratorio: rompi e ripara
 
-<a id="A-L65-01"></a>
+<a id="a-l65-01"></a>
 **Attività · A-L65-01** · cinque guasti da seminare in Packet Tracer
 
-File proposto: `L65_officina_guasti.pkt`. È una versione ridotta della rete: `R1-OFFICINA` e `R-CARROZZERIA` (**ISR4331**), `SW1-UFFICIO` (**2960-24TT**), `PC-MARTA` su Fa0/1, `PC-PAOLA` su Fa0/4, un **Server-PT** `GESTIONALE` su Fa0/5, `PC-LUCA` in carrozzeria. Non ci sono R2, HSRP né la VPN. Il collegamento fra i router usa la G0/0/2 di R1, che è un alloggiamento SFP: a router spento inserisci un modulo **GLC-T**, come in [37.8 in L37](L37_statiche_ipv4.md#L37_8).
+File proposto: `L65_officina_guasti.pkt`. È una versione ridotta della rete: `R1-OFFICINA` e `R-CARROZZERIA` (**ISR4331**), `SW1-UFFICIO` (**2960-24TT**), `PC-MARTA` su Fa0/1, `PC-PAOLA` su Fa0/4, un **Server-PT** `GESTIONALE` su Fa0/5, `PC-LUCA` in carrozzeria. Non ci sono R2, HSRP né la VPN. Il collegamento fra i router usa la G0/0/2 di R1, che è un alloggiamento SFP: a router spento inserisci un modulo **GLC-T**, come in [37.8 in L37](L37_statiche_ipv4.md#l37_8).
 
 1. **La base.** `SW1-UFFICIO`: VLAN 10, porte Fa0/1, Fa0/4 e Fa0/5 in accesso nella VLAN 10; Fa0/24 trunk verso R1 G0/0/1, con la sola VLAN 10 ammessa.
 2. **R1:** `G0/0/1.10` con `encapsulation dot1Q 10` e `192.168.10.161 255.255.255.224`; G0/0/2 `192.168.10.241 255.255.255.252`; accendi G0/0/1 e G0/0/2. Pool DHCP `UFFICIO`: rete `192.168.10.160 255.255.255.224`, `default-router 192.168.10.161`, esclusi `.161`–`.174` e `.189`–`.190`.
@@ -918,7 +918,7 @@ File proposto: `L65_officina_guasti.pkt`. È una versione ridotta della rete: `R
 
 </details>
 
-<a id="A-L65-02"></a>
+<a id="a-l65-02"></a>
 **Attività · A-L65-02** · variante senza istruzioni: il guasto al buio
 
 Parti dal file «sano». Chiedi a qualcuno di scegliere a caso **uno** di questi interventi, farlo e non dirti quale. Se lavori da solo, prepara una copia del file per ogni guasto, mescola i nomi e aprine una il giorno dopo.
@@ -936,7 +936,7 @@ La firma di ciascun guasto: porta spenta → `disabled`; maschera sbagliata → 
 
 </details>
 
-<a id="A-L65-03"></a>
+<a id="a-l65-03"></a>
 **Attività · A-L65-03** · la tua prima cattura vera
 
 Sul **tuo** computer e sulla **tua** rete, con Wireshark (scaricalo dal sito ufficiale `wireshark.org`).
@@ -958,10 +958,10 @@ Nella cattura c'è il tuo traffico privato: alla fine cancella il file, e non ma
 
 ---
 
-<a id="L65_10"></a>
+<a id="l65_10"></a>
 ## 65.10 Spiegalo con parole tue
 
-<a id="E-L65-01"></a>
+<a id="e-l65-01"></a>
 **Spiegalo con parole tue · E-L65-01** · *risposta aperta*
 
 Marta ti chiede, e tu rispondi in 6–8 righe: «Quando qualcosa si rompe, perché non provi subito a riavviare tutto?». Usa le parole sintomo, prova, ipotesi e verifica.
@@ -982,7 +982,7 @@ Marta ti chiede, e tu rispondi in 6–8 righe: «Quando qualcosa si rompe, perch
 
 ---
 
-<a id="L65_R2"></a>
+<a id="l65_r2"></a>
 ## Riepilogo
 
 - **Sette passi:** definire, raccogliere, ipotizzare, provare, correggere, verificare, documentare. Una modifica alla volta.
@@ -998,15 +998,15 @@ Nella prossima lezione cambi mestiere: invece di riparare una rete, ne disegni u
 
 ---
 
-<a id="L65_V"></a>
+<a id="l65_v"></a>
 ## 65.11 Verifica della lezione
 
-<a id="V-L65-01"></a>
+<a id="v-l65-01"></a>
 ### V-L65-01 · scenario
 
 Tutti i PC di una VLAN non escono dalla loro rete; fra loro comunicano. Le altre VLAN funzionano. Da dove cominci, e che cosa escludi subito?
 
-<a id="V-L65-02"></a>
+<a id="v-l65-02"></a>
 ### V-L65-02 · abbinamento
 
 | Ciò che vedi nella cattura | Spiegazione |
@@ -1016,7 +1016,7 @@ Tutti i PC di una VLAN non escono dalla loro rete; fra loro comunicano. Le altre
 | 3. Quattro Discover, nessuna Offer | c. Un filtro scarta in silenzio, o manca il ritorno |
 | 4. «Who has 192.168.10.161?» ripetuto, nessuna risposta | d. Il gateway non è raggiungibile al livello 2 |
 
-<a id="V-L65-03"></a>
+<a id="v-l65-03"></a>
 ### V-L65-03 · lettura di un output
 
 ```
@@ -1039,37 +1039,37 @@ Che cosa ne deduci?
 - **C.** Un'ACL blocca ICMP.
 - **D.** Un tratto della strada accetta pacchetti più piccoli di 1500 byte: probabilmente si sta usando il tunnel.
 
-<a id="V-L65-04"></a>
+<a id="v-l65-04"></a>
 ### V-L65-04 · trova l'errore
 
 Un collega scrive nel quaderno: «Gestionale lento. Ho cambiato il cavo del server, riavviato R1, aggiornato il browser e allungato il prestito DHCP. Ora va. Causa: risolta». Indica almeno tre errori di metodo.
 
-<a id="V-L65-05"></a>
+<a id="v-l65-05"></a>
 ### V-L65-05 · risposta breve
 
 Scrivi il filtro di visualizzazione di Wireshark per vedere solo il traffico TCP verso o da `192.168.10.171` sulla porta 9100.
 
-<a id="V-L65-06"></a>
+<a id="v-l65-06"></a>
 ### V-L65-06 · ripasso L26 · vero o falso, con motivazione
 
 Dopo un cambio di cavo, una porta in fibra resta `notconnect` e `show interfaces transceiver` indica −40 dBm in ricezione. «La potenza è troppo alta e acceca il ricevitore.»
 
-<a id="V-L65-07"></a>
+<a id="v-l65-07"></a>
 ### V-L65-07 · ripasso L46 · vero o falso, con motivazione
 
 «`%SYS-5-CONFIG_I: Configured from console by allievo on vty0` dimostra che `allievo` era davanti all'apparato con il cavo console e ha salvato la configurazione.»
 
-<a id="V-L65-08"></a>
+<a id="v-l65-08"></a>
 ### V-L65-08 · ripasso L42 · risposta breve
 
 Quale gateway va scritto su un server nella VLAN 10 dell'officina: `.161`, `.189` o `.190`? Perché non gli altri due?
 
-<a id="V-L65-09"></a>
+<a id="v-l65-09"></a>
 ### V-L65-09 · ripasso L52 · scenario
 
 Un cliente dice: «Mi collego a `Rossi-Clienti`, il telefono ha la password salvata, ma non entra più». Il mese scorso era entrato. Gli altri clienti entrano. Qual è l'ipotesi più semplice, e come la provi?
 
-<a id="V-L65-10"></a>
+<a id="v-l65-10"></a>
 ### V-L65-10 · ripasso L64 · scelta singola
 
 Nel guasto 5 un assistente di AI ha letto il pool esaurito e propone: «Ridurre le esclusioni DHCP per liberare quattro indirizzi». Qual è il giudizio migliore?
@@ -1081,22 +1081,22 @@ Nel guasto 5 un assistente di AI ha letto il pool esaurito e propone: «Ridurre 
 
 ---
 
-<a id="L65_S"></a>
+<a id="l65_s"></a>
 ## 65.12 Soluzioni ragionate
 
-<a id="S-V-L65-01"></a>
+<a id="s-v-l65-01"></a>
 ### Soluzione V-L65-01
 
-Dal **gateway di quella VLAN**: l'interfaccia o la sottointerfaccia del router, e il trunk che ci porta. Escludi i cavi dei PC, perché fra loro comunicano, e la linea verso Internet, perché le altre VLAN la usano. Nemmeno il DNS spiega il sintomo: senza nomi uscirebbero lo stesso per indirizzo. Rileggi [65.2](#L65_2) e [36.7 in L36](L36_inter_vlan.md#L36_7).
+Dal **gateway di quella VLAN**: l'interfaccia o la sottointerfaccia del router, e il trunk che ci porta. Escludi i cavi dei PC, perché fra loro comunicano, e la linea verso Internet, perché le altre VLAN la usano. Nemmeno il DNS spiega il sintomo: senza nomi uscirebbero lo stesso per indirizzo. Rileggi [65.2](#l65_2) e [36.7 in L36](L36_inter_vlan.md#l36_7).
 
-<a id="S-V-L65-02"></a>
+<a id="s-v-l65-02"></a>
 ### Soluzione V-L65-02
 
 **1–b, 2–c, 3–a, 4–d.**
 
-Un RST è una risposta, il silenzio no. Discover senza Offer: il server non c'è, non è raggiungibile o non ha indirizzi. ARP senza risposta: il problema è al livello 2 o 1. Rileggi [65.6](#L65_6).
+Un RST è una risposta, il silenzio no. Discover senza Offer: il server non c'è, non è raggiungibile o non ha indirizzi. ARP senza risposta: il problema è al livello 2 o 1. Rileggi [65.6](#l65_6).
 
-<a id="S-V-L65-03"></a>
+<a id="s-v-l65-03"></a>
 ### Soluzione V-L65-03
 
 **Risposta corretta: D.**
@@ -1106,39 +1106,39 @@ Un RST è una risposta, il silenzio no. Discover senza Offer: il server non c'è
 - **C.** Un'ACL su ICMP li scarterebbe tutti, di qualunque misura.
 - **D.** Corretta: `M` vuol dire che il pacchetto andrebbe frammentato e il bit DF lo vieta. A dirlo allo switch è R1, che dovrebbe mandarlo in `Tunnel1`, dove c'è `ip mtu 1400`; i 25 ms sono quelli della strada su Internet del guasto 6.
 
-Rileggi [65.5](#L65_5) e [59.6 in L59](L59_vpn_ipsec.md#L59_6).
+Rileggi [65.5](#l65_5) e [59.6 in L59](L59_vpn_ipsec.md#l59_6).
 
-<a id="S-V-L65-04"></a>
+<a id="s-v-l65-04"></a>
 ### Soluzione V-L65-04
 
-Fra gli errori: **quattro modifiche insieme**, quindi non si sa quale sia servita; il **riavvio** ha cancellato le prove; non c'è la definizione del problema (a chi, da quando, quanto lento); «causa: risolta» **non è una causa**; manca la verifica con gli utenti; il prestito DHCP non c'entra con la lentezza ed è rimasto cambiato. Rileggi [65.2](#L65_2).
+Fra gli errori: **quattro modifiche insieme**, quindi non si sa quale sia servita; il **riavvio** ha cancellato le prove; non c'è la definizione del problema (a chi, da quando, quanto lento); «causa: risolta» **non è una causa**; manca la verifica con gli utenti; il prestito DHCP non c'entra con la lentezza ed è rimasto cambiato. Rileggi [65.2](#l65_2).
 
-<a id="S-V-L65-05"></a>
+<a id="s-v-l65-05"></a>
 ### Soluzione V-L65-05
 
-`ip.addr == 192.168.10.171 && tcp.port == 9100`. Con `ip.dst` vedresti solo un verso. `host 192.168.10.171 and tcp port 9100` sarebbe un filtro di **cattura**: ha un'altra sintassi e un altro posto. Rileggi [65.6](#L65_6).
+`ip.addr == 192.168.10.171 && tcp.port == 9100`. Con `ip.dst` vedresti solo un verso. `host 192.168.10.171 and tcp port 9100` sarebbe un filtro di **cattura**: ha un'altra sintassi e un altro posto. Rileggi [65.6](#l65_6).
 
-<a id="S-V-L65-06"></a>
+<a id="s-v-l65-06"></a>
 ### Soluzione V-L65-06
 
-**Falso**, è il contrario: più il numero è negativo, più la potenza è **bassa**, e −40 dBm è in pratica buio. Dopo un cambio di cavo il primo sospetto è lo scambio delle due fibre (TX con TX); poi un cavetto difettoso o l'altro capo spento. Rileggi [26.7 in L26](L26_interfacce.md#L26_7).
+**Falso**, è il contrario: più il numero è negativo, più la potenza è **bassa**, e −40 dBm è in pratica buio. Dopo un cambio di cavo il primo sospetto è lo scambio delle due fibre (TX con TX); poi un cavetto difettoso o l'altro capo spento. Rileggi [26.7 in L26](L26_interfacce.md#l26_7).
 
-<a id="S-V-L65-07"></a>
+<a id="s-v-l65-07"></a>
 ### Soluzione V-L65-07
 
-**Falso**, due volte. «from console» è una formula fissa: `vty0` dice che la sessione era **remota**. E il messaggio segnala l'uscita dalla modalità di configurazione, non il salvataggio. Non dice nemmeno che `allievo` abbia fatto danni: ti dà un'ora e un nome da confrontare con gli altri eventi. Rileggi [46.2 in L46](L46_syslog_ntp.md#L46_2).
+**Falso**, due volte. «from console» è una formula fissa: `vty0` dice che la sessione era **remota**. E il messaggio segnala l'uscita dalla modalità di configurazione, non il salvataggio. Non dice nemmeno che `allievo` abbia fatto danni: ti dà un'ora e un nome da confrontare con gli altri eventi. Rileggi [46.2 in L46](L46_syslog_ntp.md#l46_2).
 
-<a id="S-V-L65-08"></a>
+<a id="s-v-l65-08"></a>
 ### Soluzione V-L65-08
 
-**`192.168.10.161`**, l'indirizzo **virtuale** di HSRP: risponde sempre il router attivo, chiunque sia. `.189` è R1: se R1 si ferma, il server resta senza uscita. `.190` è R2, che non conosce la carrozzeria né Internet: è il guasto 3. Rileggi [42.3 in L42](L42_hsrp_vrrp.md#L42_3).
+**`192.168.10.161`**, l'indirizzo **virtuale** di HSRP: risponde sempre il router attivo, chiunque sia. `.189` è R1: se R1 si ferma, il server resta senza uscita. `.190` è R2, che non conosce la carrozzeria né Internet: è il guasto 3. Rileggi [42.3 in L42](L42_hsrp_vrrp.md#l42_3).
 
-<a id="S-V-L65-09"></a>
+<a id="s-v-l65-09"></a>
 ### Soluzione V-L65-09
 
-La password di `Rossi-Clienti` **cambia ogni mese**, e il telefono usa ancora quella vecchia. Prova: far **dimenticare** la rete e inserire la password del cartello di oggi. Se entra, l'ipotesi è confermata. Se non entra, si guarda il tipo di sicurezza che il dispositivo supporta. Rileggi [52.5 in L52](L52_client_non_connessi.md#L52_5).
+La password di `Rossi-Clienti` **cambia ogni mese**, e il telefono usa ancora quella vecchia. Prova: far **dimenticare** la rete e inserire la password del cartello di oggi. Se entra, l'ipotesi è confermata. Se non entra, si guarda il tipo di sicurezza che il dispositivo supporta. Rileggi [52.5 in L52](L52_client_non_connessi.md#l52_5).
 
-<a id="S-V-L65-10"></a>
+<a id="s-v-l65-10"></a>
 ### Soluzione V-L65-10
 
 **Risposta corretta: C.**
@@ -1148,11 +1148,11 @@ La password di `Rossi-Clienti` **cambia ogni mese**, e il telefono usa ancora qu
 - **C.** Corretta: diagnosi giusta, rimedio dannoso. È lo schema visto in L64.
 - **D.** Lo snooping non c'entra, e spegnerlo toglierebbe una protezione.
 
-Rileggi [64.6 in L64](L64_ai_agentica.md#L64_6).
+Rileggi [64.6 in L64](L64_ai_agentica.md#l64_6).
 
 ---
 
-<a id="L65_K"></a>
+<a id="l65_k"></a>
 ## 65.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1170,7 +1170,7 @@ Rileggi [64.6 in L64](L64_ai_agentica.md#L64_6).
 
 ---
 
-<a id="L65_F"></a>
+<a id="l65_f"></a>
 ## Fonti della lezione
 
 - Cisco, programma ufficiale dell'esame 200-301 v2.0, obiettivi 1.1, 1.6, 2.4.

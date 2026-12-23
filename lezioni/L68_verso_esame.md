@@ -1,4 +1,4 @@
-<a id="L68"></a>
+<a id="l68"></a>
 # Lezione 68 · Verso l'esame: simulazioni
 
 *Parte X · Mettere tutto insieme*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa otto ore, in almeno quattro giornate diverse: un'ora per i paragrafi 68.1–68.5, due ore per ciascuna prova, il resto per le correzioni. Non fare tutto di seguito. |
 | **Ti serve** | Quaderno, penna, un foglio bianco per i calcoli, un orologio e due mezze giornate tranquille. Niente calcolatrice durante le prove. |
-| **Prima di questa lezione** | Tutte le lezioni fino alla [L67](L67_documentazione.md#L67), in particolare il metodo di troubleshooting di [L65](L65_troubleshooting.md#L65). Se una parte è ancora debole, ripassala prima: la simulazione misura, non insegna da zero. |
+| **Prima di questa lezione** | Tutte le lezioni fino alla [L67](L67_documentazione.md#l67), in particolare il metodo di troubleshooting di [L65](L65_troubleshooting.md#l65). Se una parte è ancora debole, ripassala prima: la simulazione misura, non insegna da zero. |
 | **Esame CCNA v2.0** | Tutti i cinque domini e tutti i 29 obiettivi del programma ufficiale. |
 
 **Alla fine di questa lezione saprai:**
@@ -19,17 +19,17 @@
 
 ---
 
-<a id="L68_1"></a>
+<a id="l68_1"></a>
 ## 68.1 Il problema di oggi: sapere e saperlo dimostrare
 
 Hai configurato VLAN, instradato fra sedi, letto log, progettato una rete. Se Marta ti chiede perché un PC non naviga, sai da dove cominciare, e se non ricordi un comando lo cerchi.
 
 All'esame cambiano tre cose. Il **tempo** è limitato. Il **libro** non c'è. E le domande arrivano **mescolate**: una sulla fibra, una su OSPF, una su un record DNS, senza il titolo di un capitolo a suggerirti l'argomento. Sono tre abilità diverse dal sapere le cose, e si allenano a parte. Questa lezione serve a quello: due prove complete, **A** e **B**, con le soluzioni ragionate e un metodo per usare bene gli errori.
 
-<a id="L68_P"></a>
+<a id="l68_p"></a>
 ### Prova a indovinare
 
-<a id="P-L68-01"></a>
+<a id="p-l68-01"></a>
 **Prova a indovinare · P-L68-01** · *previsione*
 
 Finita una simulazione, hai poco tempo per ripassare. Da quali domande ti conviene cominciare?
@@ -41,10 +41,10 @@ Finita una simulazione, hai poco tempo per ripassare. Da quali domande ti convie
 
 La risposta arriva nel paragrafo 68.4.
 
-<a id="L68_R"></a>
+<a id="l68_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L68-01"></a>
+<a id="r-l68-01"></a>
 **Controllo lampo · R-L68-01**
 
 Perché rispondere a una domanda prima di guardare la soluzione vale più che rileggere il capitolo?
@@ -52,11 +52,11 @@ Perché rispondere a una domanda prima di guardare la soluzione vale più che ri
 <details>
 <summary>Riscontro</summary>
 
-Perché **richiamare** un'informazione dalla memoria la rinforza e ti dice se c'è davvero; rileggendo, il testo sembra familiare anche quando non sapresti ripeterlo. Rileggi [1.5 in L01](L01_come_usare_il_libro.md#L01_5).
+Perché **richiamare** un'informazione dalla memoria la rinforza e ti dice se c'è davvero; rileggendo, il testo sembra familiare anche quando non sapresti ripeterlo. Rileggi [1.5 in L01](L01_come_usare_il_libro.md#l01_5).
 
 </details>
 
-<a id="R-L68-02"></a>
+<a id="r-l68-02"></a>
 **Controllo lampo · R-L68-02**
 
 Sul quaderno di bordo, oltre alla risposta, che cosa annoti accanto a ogni domanda, e quando?
@@ -64,18 +64,18 @@ Sul quaderno di bordo, oltre alla risposta, che cosa annoti accanto a ogni doman
 <details>
 <summary>Riscontro</summary>
 
-La **sicurezza**: «sicuro», «incerto» o «a caso». La scrivi **prima** di conoscere la soluzione: dopo, ti sembrerà sempre di averlo saputo. Rileggi [1.7 in L01](L01_come_usare_il_libro.md#L01_7).
+La **sicurezza**: «sicuro», «incerto» o «a caso». La scrivi **prima** di conoscere la soluzione: dopo, ti sembrerà sempre di averlo saputo. Rileggi [1.7 in L01](L01_come_usare_il_libro.md#l01_7).
 
 </details>
 
 ---
 
-<a id="L68_2"></a>
+<a id="l68_2"></a>
 ## 68.2 Che cosa si sa dell'esame
 
 Sull'esame girano molti numeri: quante domande, quale punteggio per passare, quante simulazioni. Qui trovi solo ciò che risulta da fonti di Cisco, lette il **20 dicembre 2026**. Il resto è segnato come da controllare: le regole cambiano, e prima di iscriverti devi comunque passare dal sito ufficiale.
 
-<a id="T-L68-01"></a>
+<a id="t-l68-01"></a>
 **Tabella 68.1 · T-L68-01** · i fatti ufficiali
 
 | Voce | Che cosa dice Cisco | Dove |
@@ -106,7 +106,7 @@ Sull'esame girano molti numeri: quante domande, quale punteggio per passare, qua
 
 L'esame non è previsto in italiano. Per questo, in tutto il libro, accanto ai termini italiani hai trovato quelli inglesi. Ecco le formule che si incontrano più spesso nelle domande in inglese.
 
-<a id="T-L68-02"></a>
+<a id="t-l68-02"></a>
 **Tabella 68.2 · T-L68-02** · le parole delle domande
 
 | In inglese | Vuol dire | Che cosa fare |
@@ -119,7 +119,7 @@ L'esame non è previsto in italiano. Per questo, in tutto il libro, accanto ai t
 | *without* / *least* | con una rinuncia o il minimo | la soluzione che funziona ma fa di più è sbagliata |
 | *drag and drop* | abbina o metti in ordine | comincia dalle coppie sicure |
 
-<a id="Q-L68-01"></a>
+<a id="q-l68-01"></a>
 **Ferma e prova · Q-L68-01** · *scelta singola*
 
 Su un forum leggi: «Il CCNA si passa con 825 punti». Come tratti questa informazione?
@@ -145,7 +145,7 @@ Rileggi la tabella 68.1.
 
 ---
 
-<a id="L68_3"></a>
+<a id="l68_3"></a>
 ## 68.3 Come leggere una domanda
 
 Molti errori non nascono da ciò che non sai, ma da una domanda letta a metà. Ecco un metodo in cinque passi. All'inizio rallenta; dopo una ventina di domande diventa automatico.
@@ -165,7 +165,7 @@ Molti errori non nascono da ciò che non sai, ma da una domanda letta a metà. E
 - **Output.** Cerca la riga che **non** ti aspettavi. Se tutto è normale, anche «è normale» può essere la risposta.
 - **Configurazione da completare.** Guarda il **prompt**: dice in che modo sei, e quindi quali comandi sono possibili.
 
-<a id="ES-L68-01"></a>
+<a id="es-l68-01"></a>
 **Esempio svolto · ES-L68-01** · una domanda, cinque passi
 
 > Un PC ha indirizzo `10.9.4.140/26` e gateway `10.9.4.129`. Raggiunge il server `10.9.4.190`, ma non `10.9.4.200`, che è acceso, risponde agli altri PC della **propria** rete ed è in un'altra rete dello stesso router. Dal PC, il ping al gateway funziona. Qual è la causa più probabile?
@@ -180,7 +180,7 @@ Molti errori non nascono da ciò che non sai, ma da una domanda letta a metà. E
 
 **Il ragionamento in breve:** chiedersi prima **chi** comunica e chi no, poi cercare l'alternativa che spiega tutta la lista.
 
-<a id="Q-L68-02"></a>
+<a id="q-l68-02"></a>
 **Ferma e prova · Q-L68-02** · *scelta singola*
 
 Una domanda dice: «Devi impedire lo spionaggio delle password **senza** sostituire gli apparati e **senza** fermare il servizio». Due alternative funzionano, ma una richiede un riavvio di tutti gli switch. Che cosa fai?
@@ -206,14 +206,14 @@ Rileggi il passo 2 di questo paragrafo.
 
 ---
 
-<a id="L68_4"></a>
+<a id="l68_4"></a>
 ## 68.4 Esercitarsi con la simulazione
 
 Una simulazione fatta a pezzi, con il telefono accanto e le soluzioni aperte, misura poco. Queste sono le condizioni che ti consigliamo.
 
 **Il tempo.** Dai alla prova **120 minuti**, la durata dell'esame. Con le nostre 60 domande fanno due minuti ciascuna, in media. Le domande di teoria ne chiedono meno di uno; calcoli, output e configurazioni tre o quattro. Non guardare l'orologio a ogni domanda: bastano tre controlli.
 
-<a id="T-L68-04"></a>
+<a id="t-l68-04"></a>
 **Tabella 68.4 · T-L68-04** · i tre controlli dell'orologio
 
 | Dopo la domanda… | Dovresti essere entro… | Se sei in ritardo |
@@ -230,7 +230,7 @@ Una simulazione fatta a pezzi, con il telefono accanto e le soluzioni aperte, mi
 
 **La sicurezza.** Accanto a ogni risposta scrivi **S** (sicuro), **I** (incerto), **C** (a caso), prima di guardare le soluzioni. Alla correzione, sicurezza ed esito insieme dicono che cosa fare.
 
-<a id="F-L68-01"></a>
+<a id="f-l68-01"></a>
 **Figura 68.1**
 
 ![Griglia con l'esito della risposta sulle righe e la sicurezza sulle colonne. Il ripasso comincia dalle risposte sbagliate date con sicurezza, poi da quelle sbagliate e incerte, poi da quelle giuste ma incerte.](../figure/L68/F-L68-01.svg)
@@ -241,7 +241,7 @@ Ecco la risposta a **P-L68-01**: è la **B**. Una risposta sbagliata data con si
 
 **Il quaderno degli errori.** Per ogni domanda sbagliata o incerta scrivi una riga, non un riassunto.
 
-<a id="T-L68-05"></a>
+<a id="t-l68-05"></a>
 **Tabella 68.5 · T-L68-05** · una pagina del quaderno degli errori (esempio inventato: i numeri non corrispondono alle domande delle nostre prove)
 
 | Domanda | Esito e sicurezza | Che cosa ho pensato | Che cosa mi è sfuggito | Tipo | Riletto | Rifatto il |
@@ -252,7 +252,7 @@ Ecco la risposta a **P-L68-01**: è la **B**. Una risposta sbagliata data con si
 
 La colonna **Tipo** è la più utile. Usa quattro parole: **concetto** (non lo sapevo, o lo sapevo male), **calcolo**, **lettura** (ho letto male la domanda o l'output), **tempo** (non ci sono arrivato). Gli errori di concetto si curano studiando; quelli di lettura e di tempo si curano solo facendo altre prove.
 
-<a id="CG-L68-01"></a>
+<a id="cg-l68-01"></a>
 **Caso guidato · CG-L68-01** · a metà della prova
 
 Sei alla domanda 30 e sono passati 72 minuti. Completa.
@@ -270,7 +270,7 @@ Sei alla domanda 30 e sono passati 72 minuti. Completa.
 
 </details>
 
-<a id="CT-L68-01"></a>
+<a id="ct-l68-01"></a>
 **Caso tuo · CT-L68-01** · tre errori, tre cure
 
 *Caso inventato.* Dopo una prova, tre persone hanno 38 risposte giuste su 60. Il quaderno degli errori dice:
@@ -292,7 +292,7 @@ Che cosa consigli a ciascuno per la settimana dopo?
 
 </details>
 
-<a id="A-L68-01"></a>
+<a id="a-l68-01"></a>
 **Attività · A-L68-01** · organizza le due prove
 
 1. Scegli **due date** per le prove, a una o due settimane di distanza. Nel mezzo metti la correzione e il ripasso della prova A.
@@ -312,12 +312,12 @@ La prima volta è normale arrivare stanchi alle ultime quindici domande e scopri
 
 ---
 
-<a id="L68_5"></a>
+<a id="l68_5"></a>
 ## 68.5 Come sono fatte le due prove
 
 Le due prove hanno la stessa struttura. Le domande sono distribuite fra i domini secondo i **pesi ufficiali** del programma, e ogni prova tocca tutti i **29 obiettivi**, ciascuno almeno una volta.
 
-<a id="T-L68-03"></a>
+<a id="t-l68-03"></a>
 **Tabella 68.3 · T-L68-03** · la distribuzione delle 60 domande di ciascuna prova
 
 | Dominio | Peso ufficiale | Calcolo | Domande | Obiettivi toccati |
@@ -331,7 +331,7 @@ Le due prove hanno la stessa struttura. Le domande sono distribuite fra i domini
 
 Le domande dei vari domini sono **mescolate**, come in un esame: il titolo dice solo il tipo di domanda, non l'argomento. A quale obiettivo appartiene ciascuna lo scopri nelle soluzioni e nella tabella 68.8.
 
-<a id="T-L68-06"></a>
+<a id="t-l68-06"></a>
 **Tabella 68.6 · T-L68-06** · i tipi di domanda
 
 | Tipo | Prova A | Prova B |
@@ -355,13 +355,13 @@ Le domande dei vari domini sono **mescolate**, come in un esame: il titolo dice 
 
 ---
 
-<a id="L68_V"></a>
-<a id="L68_6"></a>
+<a id="l68_v"></a>
+<a id="l68_6"></a>
 ## 68.6 Simulazione A
 
 **60 domande, 120 minuti.** Prima di cominciare: quaderno pronto, telefono lontano, orologio in vista. Per ogni domanda scrivi risposta e sicurezza (S, I, C). Le soluzioni sono nel paragrafo 68.8: non aprirlo prima di aver finito.
 
-<a id="V-L68-01"></a>
+<a id="v-l68-01"></a>
 ### V-L68-01 · scelta singola
 
 *Cantiere Brezza.* Quattro router OSPF sono collegati allo stesso switch, con il tipo di rete predefinito. In questo momento:
@@ -380,12 +380,12 @@ R2 si spegne. Quando tutto si è assestato, chi sono DR e BDR?
 - **C.** DR R4, BDR R1
 - **D.** DR R5, BDR R1
 
-<a id="V-L68-02"></a>
+<a id="v-l68-02"></a>
 ### V-L68-02 · calcolo
 
 *Birrificio Tramontana.* Uno switch ha 370 W di budget PoE e riserva la potenza per classe: 7 W per la classe 2, 15,4 W per la classe 3, 30 W per la classe 4. Sono già collegati 24 telefoni di classe 2 e 5 access point di classe 4. Quante telecamere di classe 3 puoi aggiungere, al massimo? Quanti watt restano?
 
-<a id="V-L68-03"></a>
+<a id="v-l68-03"></a>
 ### V-L68-03 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* La tabella di `R-BREZZA` contiene, fra le altre, queste righe:
@@ -405,7 +405,7 @@ A quale next hop va un pacchetto per `10.60.18.77`?
 - **C.** `10.44.255.14`
 - **D.** `10.44.255.18`
 
-<a id="V-L68-04"></a>
+<a id="v-l68-04"></a>
 ### V-L68-04 · lettura di un output, scelta singola
 
 *Birrificio Tramontana.* Hai appena configurato un router-on-a-stick. Nessun PC raggiunge il proprio gateway. Lo switch è a posto.
@@ -426,7 +426,7 @@ Qual è la correzione minima?
 - **C.** `no shutdown` su ciascuna sottointerfaccia
 - **D.** `no shutdown` su `GigabitEthernet0/0/1`
 
-<a id="V-L68-05"></a>
+<a id="v-l68-05"></a>
 ### V-L68-05 · configurazione da completare
 
 *Cantiere Brezza.* Gli accessi a `SW-GRU` vanno verificati dal server RADIUS `10.44.99.30`; se il server **non risponde**, devono valere gli utenti locali, che già esistono. Completa.
@@ -443,7 +443,7 @@ SW-GRU(config-sg-radius)# exit
 SW-GRU(config)# aaa authentication login default group [2] [3]
 ```
 
-<a id="V-L68-06"></a>
+<a id="v-l68-06"></a>
 ### V-L68-06 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* Il server web `10.44.60.15` deve rispondere da Internet all'indirizzo `203.0.113.18`, che il provider porta al router. Da fuori non risponde; dalla rete interna, al suo indirizzo privato, sì.
@@ -471,7 +471,7 @@ Che cosa correggi?
 - **C.** La regola statica: gli indirizzi sono in ordine inverso.
 - **D.** L'interfaccia verso il server: dev'essere `ip nat outside`.
 
-<a id="V-L68-07"></a>
+<a id="v-l68-07"></a>
 ### V-L68-07 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* Due router collegati con un cavo non diventano vicini. Il ping fra i due funziona.
@@ -499,7 +499,7 @@ Quale differenza blocca l'adiacenza?
 - **C.** Il costo, 1 e 10
 - **D.** Il process ID, 1 e 7
 
-<a id="V-L68-08"></a>
+<a id="v-l68-08"></a>
 ### V-L68-08 · lettura di un output, scegli tre
 
 *Teatro Meridiana.* Su uno switch leggi:
@@ -532,7 +532,7 @@ Quali tre affermazioni sono vere?
 - **D.** La Gi1/0/2 è in errore e va riattivata a mano.
 - **E.** `SW-FOYER` è la root della VLAN 20.
 
-<a id="V-L68-09"></a>
+<a id="v-l68-09"></a>
 ### V-L68-09 · configurazione da completare
 
 *Cantiere Brezza.* Alle linee remote di `R-BREZZA` si deve arrivare solo dalla rete di gestione `10.44.99.0/27`. Completa.
@@ -545,7 +545,7 @@ R-BREZZA(config)# line vty 0 4
 R-BREZZA(config-line)# [3] SOLO-GESTIONE in
 ```
 
-<a id="V-L68-10"></a>
+<a id="v-l68-10"></a>
 ### V-L68-10 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* Lanci un playbook che aggiunge il server syslog a tre switch:
@@ -564,7 +564,7 @@ Il playbook ha un solo task, con `cisco.ios.ios_config`. Quale lettura è giusta
 - **C.** `SW-HANGAR` ha ricevuto la riga, ma non l'ha salvata.
 - **D.** `SW-GRU` ha rifiutato il comando.
 
-<a id="V-L68-11"></a>
+<a id="v-l68-11"></a>
 ### V-L68-11 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* Da stamattina il Wi-Fi `Brezza-Uffici` accetta solo **WPA3-Personal**, con la stessa password di prima. Tutti i portatili, aggiornati e compatibili, si sono ricollegati tranne uno. Su quello leggi:
@@ -587,7 +587,7 @@ Il portatile vede la rete, con un segnale ottimo, ma non si collega. Che cosa fa
 - **C.** Riporti la rete a WPA2-Personal.
 - **D.** Lanci `ipconfig /renew`.
 
-<a id="V-L68-12"></a>
+<a id="v-l68-12"></a>
 ### V-L68-12 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* I PC della banchina (`10.44.20.0/24`) non raggiungono il server `10.50.1.10` della sede di montagna. Il loro gateway è `R-BREZZA`: `10.44.20.1` su G0/0/1 verso la banchina, `10.44.255.9/30` verso la montagna.
@@ -611,7 +611,7 @@ Nel percorso non ci sono ACL. Qual è la causa più probabile?
 - **C.** L'interfaccia G0/0/1 è spenta.
 - **D.** Il server ha un gateway sbagliato.
 
-<a id="V-L68-13"></a>
+<a id="v-l68-13"></a>
 ### V-L68-13 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* Lo schema del teatro dice:
@@ -640,7 +640,7 @@ Che cosa correggi nello schema?
 - **C.** Niente: ordine delle righe a parte, coincide tutto.
 - **D.** Le porte `Gi1/0/24` dei due vicini, che non possono essere uguali.
 
-<a id="V-L68-14"></a>
+<a id="v-l68-14"></a>
 ### V-L68-14 · abbinamento
 
 *Casi vari.* Abbina ogni descrizione all'approccio di gestione.
@@ -653,7 +653,7 @@ Che cosa correggi nello schema?
 | 4. Lo stato voluto della rete sta in file versionati, e ogni modifica passa da una revisione | d. per dispositivo |
 | 5. Un sistema nella sede applica le stesse regole a tutti gli switch attraverso le API | e. con automazione |
 
-<a id="V-L68-15"></a>
+<a id="v-l68-15"></a>
 ### V-L68-15 · scelta multipla, scegli tre
 
 *Teatro Meridiana.* Un host di virtualizzazione con un solo cavo ospita VM nelle VLAN 20 e 60; la sua gestione è nella VLAN 99. Il vSwitch aggiunge le etichette a tutte e tre le VLAN. Quali tre comandi servono sulla porta dello switch, perché porti solo quelle VLAN e inoltri subito all'accensione dell'host?
@@ -664,7 +664,7 @@ Che cosa correggi nello schema?
 - **D.** `switchport trunk allowed vlan 20,60,99`
 - **E.** `spanning-tree portfast trunk`
 
-<a id="V-L68-16"></a>
+<a id="v-l68-16"></a>
 ### V-L68-16 · configurazione da completare
 
 *Cantiere Brezza.* Completa la configurazione OSPF di `R-HANGAR`. Requisiti: router ID `3.3.3.3`; la riga `network` deve comprendere **esattamente** la rete della LAN, `10.44.16.1/22` su G0/0/1; la LAN si annuncia, ma su G0/0/1 non devono uscire Hello.
@@ -676,7 +676,7 @@ R-HANGAR(config-router)# network 10.44.16.0 [2] area 0
 R-HANGAR(config-router)# [3]
 ```
 
-<a id="V-L68-17"></a>
+<a id="v-l68-17"></a>
 ### V-L68-17 · riordino
 
 *Teatro Meridiana.* Il server DHCP sta in un'altra rete e il router fa da relay. Metti in ordine ciò che accade quando si accende un PC della cassa, fino alla prima offerta.
@@ -688,7 +688,7 @@ R-HANGAR(config-router)# [3]
 - **E.** Il PC manda un Discover in broadcast.
 - **F.** Il router spedisce il messaggio in unicast al server.
 
-<a id="V-L68-18"></a>
+<a id="v-l68-18"></a>
 ### V-L68-18 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* La LAN della montagna va da `10.61.0.0` a `10.61.3.255`. Un collega prova a scriverne la route:
@@ -705,7 +705,7 @@ Quale comando è giusto?
 - **C.** `ip route 10.61.0.0 255.255.255.0 10.44.255.10`
 - **D.** `ip route 10.61.0.0 255.255.252.0 10.44.255.10`
 
-<a id="V-L68-19"></a>
+<a id="v-l68-19"></a>
 ### V-L68-19 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* Da oggi i tablet che si collegano per la prima volta al Wi-Fi della banchina, una rete a parte, ricevono `169.254.x.x`; quelli già in uso lavorano. Il server DHCP è il router, e la configurazione non è cambiata.
@@ -732,7 +732,7 @@ Qual è la causa?
 - **C.** Il gateway del pool è fra gli indirizzi esclusi.
 - **D.** Manca `ip helper-address` sull'interfaccia.
 
-<a id="V-L68-20"></a>
+<a id="v-l68-20"></a>
 ### V-L68-20 · scelta singola
 
 *Birrificio Tramontana.* L'access point della sala usa il canale 6 a 2,4 GHz, largo 20 MHz. Nel punto in cui siedono i clienti misuri le altre reti:
@@ -750,7 +750,7 @@ La navigazione è lenta nelle ore di punta. Qual è la mossa migliore, restando 
 - **C.** Passare al canale 11.
 - **D.** Passare al canale 8, come il caffè.
 
-<a id="V-L68-21"></a>
+<a id="v-l68-21"></a>
 ### V-L68-21 · scelta singola
 
 *Osservatorio Valdorsa.* `R-VALDORSA` conosce la rete `172.28.8.0/22` da tre fonti: RIP con metrica 3; OSPF con metrica 30; una route statica scritta con distanza 115. Quale riga compare nella tabella di routing?
@@ -760,7 +760,7 @@ La navigazione è lenta nelle ore di punta. Qual è la mossa migliore, restando 
 - **C.** Tutte e tre, con il traffico diviso
 - **D.** `O 172.28.8.0 [110/30]`
 
-<a id="V-L68-22"></a>
+<a id="v-l68-22"></a>
 ### V-L68-22 · scelta multipla, scegli tre
 
 *Birrificio Tramontana.* Da un vecchio elenco devi tenere solo gli indirizzi **privati secondo la RFC 1918**, da usare nella nuova LAN. Quali tre tieni?
@@ -771,7 +771,7 @@ La navigazione è lenta nelle ore di punta. Qual è la mossa migliore, restando 
 - **D.** `10.255.0.1`
 - **E.** `100.64.10.2`
 
-<a id="V-L68-23"></a>
+<a id="v-l68-23"></a>
 ### V-L68-23 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* Nel server syslog trovi un messaggio, qui diviso su due righe:
@@ -788,7 +788,7 @@ Quale lettura è corretta?
 - **C.** Facility `SEC_LOGIN`, gravità 4 (*errors*): il servizio SSH non funziona.
 - **D.** Facility `SEC_LOGIN`, gravità 22: un accesso dalla porta 22 dello switch.
 
-<a id="V-L68-24"></a>
+<a id="v-l68-24"></a>
 ### V-L68-24 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* Dal portatile Linux della regia il sito interno non si apre. Raccogli:
@@ -816,7 +816,7 @@ anna@regia:~$ dig www.meridiana.example @10.44.9.53
 - **C.** Al gateway: il portatile non esce dalla sua rete.
 - **D.** All'indirizzo: il DHCP non ha risposto.
 
-<a id="V-L68-25"></a>
+<a id="v-l68-25"></a>
 ### V-L68-25 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* Due capannoni sono uniti da 6 km di fibra monomodale con due moduli 10GBASE-LR uguali. Il collegamento cade più volte al giorno. Il modulo del capo lontano trasmette a −2,3 dBm. La scheda tecnica indica, in ricezione, un minimo di −14,4 dBm e un massimo di +0,5 dBm. Su `SW-BANCHINA` leggi:
@@ -838,7 +838,7 @@ Che cosa ne concludi?
 - **C.** I due moduli usano lunghezze d'onda diverse.
 - **D.** La luce ricevuta è troppo forte e acceca il modulo.
 
-<a id="V-L68-26"></a>
+<a id="v-l68-26"></a>
 ### V-L68-26 · scelta singola
 
 *Cantiere Brezza.* Quando cade l'uplink di uno switch, il sistema di monitoraggio deve saperlo subito, senza aspettare la prossima interrogazione, e l'agent deve avere una **conferma** che l'avviso è arrivato. Quale operazione SNMP usi?
@@ -848,7 +848,7 @@ Che cosa ne concludi?
 - **C.** Inform
 - **D.** Trap
 
-<a id="V-L68-27"></a>
+<a id="v-l68-27"></a>
 ### V-L68-27 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* Hai attivato il DHCP snooping su `SW-FOYER`. Il server sta oltre l'uplink `Gi1/0/24`, e da quel momento nessun PC della VLAN 20 riceve un indirizzo.
@@ -874,12 +874,12 @@ Sulla `Gi1/0/5` c'è un PC. Che cosa correggi?
 - **C.** Sposti la fiducia dalla `Gi1/0/5` alla `Gi1/0/24`.
 - **D.** Aggiungi la VLAN 1 allo snooping.
 
-<a id="V-L68-28"></a>
+<a id="v-l68-28"></a>
 ### V-L68-28 · calcolo
 
 *Teatro Meridiana.* Un server della regia ha l'indirizzo `172.20.93.201/21`. Scrivi: (a) l'indirizzo di rete; (b) il broadcast; (c) quanti host può contenere la rete.
 
-<a id="V-L68-29"></a>
+<a id="v-l68-29"></a>
 ### V-L68-29 · lettura di un output, scegli tre
 
 *Birrificio Tramontana.* Su uno dei due router della sede leggi:
@@ -898,7 +898,7 @@ Quali tre affermazioni sono vere?
 - **D.** Il MAC virtuale del gruppo è `0000.5e00.010c`.
 - **E.** I PC della rete usano `172.28.20.1` come gateway.
 
-<a id="V-L68-30"></a>
+<a id="v-l68-30"></a>
 ### V-L68-30 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* Vuoi usare una porta dello switch multilayer `SW-TORRE` come collegamento diretto, di livello 3, verso il router. Scrivi:
@@ -916,7 +916,7 @@ Quale comando mancava prima di `ip address`?
 - **C.** `ip routing`, in configurazione globale
 - **D.** `interface vlan 24`, in configurazione globale
 
-<a id="V-L68-31"></a>
+<a id="v-l68-31"></a>
 ### V-L68-31 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* Da un PC della banchina un sito esterno non si apre:
@@ -939,7 +939,7 @@ C:\>tracert -d 203.0.113.80
 - **C.** Il server `203.0.113.80` filtra ICMP.
 - **D.** Il PC ha il gateway sbagliato.
 
-<a id="V-L68-32"></a>
+<a id="v-l68-32"></a>
 ### V-L68-32 · lettura di un output, scegli due
 
 *Osservatorio Valdorsa.* Leggi:
@@ -961,7 +961,7 @@ Quali due affermazioni sono vere?
 - **D.** I due router hanno sincronizzato i loro database.
 - **E.** `R-CUPOLA` è un DROTHER.
 
-<a id="V-L68-33"></a>
+<a id="v-l68-33"></a>
 ### V-L68-33 · scelta singola
 
 *Teatro Meridiana.* In biglietteria, alla porta `Gi1/0/8` si collega un telefono IP con un PC in cascata. Il PC sta nella VLAN 20, il telefono nella VLAN 70 con i frame etichettati. Quale configurazione è giusta?
@@ -971,7 +971,7 @@ Quali due affermazioni sono vere?
 - **C.** `switchport mode access` · `switchport access vlan 20` · `switchport voice vlan 70`
 - **D.** `switchport mode access` · `switchport access vlan 70` · `switchport voice vlan 20`
 
-<a id="V-L68-34"></a>
+<a id="v-l68-34"></a>
 ### V-L68-34 · scelta singola
 
 *Teatro Meridiana.* Un'ACL estesa blocca troppo traffico. Vuoi farti aiutare da un servizio di AI **pubblico**. Quale prompt scegli?
@@ -981,7 +981,7 @@ Quali due affermazioni sono vere?
 - **C.** «Agisci come un esperto di reti. Ti incollo tutta la running-config di R-MERIDIANA, con utenti e chiavi: trova l'errore nell'ACL e rispondi con un elenco.»
 - **D.** «Agisci come un esperto di ACL Cisco IOS. Queste 6 righe hanno indirizzi sostituiti. I client devono usare solo HTTPS e DNS: dimmi quale riga li blocca e perché, in una tabella riga–effetto. Se manca un dato, chiedilo.»
 
-<a id="V-L68-35"></a>
+<a id="v-l68-35"></a>
 ### V-L68-35 · configurazione da completare
 
 *Teatro Meridiana.* Fra gli switch multilayer `SW-TORRE` e `SW-PALCO` serve un EtherChannel di livello 3. `SW-PALCO` è già pronto, con le porte in modo `passive`. Completa i tre spazi su `SW-TORRE`.
@@ -995,7 +995,7 @@ SW-TORRE(config)# interface [3]
 SW-TORRE(config-if)# ip address 10.44.255.5 255.255.255.252
 ```
 
-<a id="V-L68-36"></a>
+<a id="v-l68-36"></a>
 ### V-L68-36 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* La rete ospiti `10.44.30.0/24` non deve aprire sessioni SSH verso il server `10.44.60.15`; tutto il resto è permesso. L'ACL è applicata in ingresso sull'interfaccia degli ospiti, ma SSH passa ancora:
@@ -1014,7 +1014,7 @@ Qual è la correzione giusta?
 - **C.** Mettere il divieto prima del permesso.
 - **D.** Spostare `eq 22` dopo la rete di origine.
 
-<a id="V-L68-37"></a>
+<a id="v-l68-37"></a>
 ### V-L68-37 · abbinamento
 
 *Cantiere Brezza.* Abbina ogni collegamento al mezzo adatto. Per il rame scegli la categoria **minima** sufficiente. Una voce a destra resta inutilizzata.
@@ -1027,7 +1027,7 @@ Qual è la correzione giusta?
 | 4. Due sedi a 10 Gbit/s, 8 km, fibra monomodale | d. UTP Cat5e |
 |  | e. modulo 1000BASE-SX |
 
-<a id="V-L68-38"></a>
+<a id="v-l68-38"></a>
 ### V-L68-38 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* L'applicazione della biglietteria non si collega al server. Sul PC catturi:
@@ -1046,7 +1046,7 @@ Né nel percorso né sul server ci sono filtri. Da dove cominci?
 - **C.** Dal servizio sulla porta 8443 del server.
 - **D.** Dalla perdita di pacchetti sulla linea.
 
-<a id="V-L68-39"></a>
+<a id="v-l68-39"></a>
 ### V-L68-39 · scelta singola
 
 *Teatro Meridiana.* Il PC della cassa ha indirizzo `10.44.6.70`, maschera `255.255.255.192`, gateway `10.44.6.62`. Parla con gli altri PC della cassa, ma non esce dalla sua rete. Il router ha `10.44.6.65/26` sull'interfaccia della cassa. Che cosa correggi?
@@ -1056,7 +1056,7 @@ Né nel percorso né sul server ci sono filtri. Da dove cominci?
 - **C.** La maschera del PC: dev'essere `255.255.255.0`.
 - **D.** Il gateway del PC: dev'essere `10.44.6.65`.
 
-<a id="V-L68-40"></a>
+<a id="v-l68-40"></a>
 ### V-L68-40 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* Su un router interno leggi:
@@ -1081,7 +1081,7 @@ Nelle righe omesse ci sono solo la connessa e la locale del collegamento `10.44.
 - **C.** Lo manda a `10.44.255.21` con la route /19.
 - **D.** Lo manda a `10.44.255.21` con la route /21.
 
-<a id="V-L68-41"></a>
+<a id="v-l68-41"></a>
 ### V-L68-41 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* Da quando hai sistemato il DNS, nessuno riceve più posta all'indirizzo `info@meridiana.example`. Da fuori interroghi i record:
@@ -1101,7 +1101,7 @@ Che cosa manca?
 - **C.** Il record MX del dominio.
 - **D.** Il record A di `posta.meridiana.example`.
 
-<a id="V-L68-42"></a>
+<a id="v-l68-42"></a>
 ### V-L68-42 · scelta singola
 
 *Teatro Meridiana.* Il server della biglietteria è un host KVM con una VM Windows Server. Servono dodici copie di un piccolo servizio web per Linux: devono partire in pochi secondi, ognuna con le proprie librerie, e occupare il minimo di memoria. Quale soluzione scegli?
@@ -1111,7 +1111,7 @@ Che cosa manca?
 - **C.** Una VM Linux con dodici container.
 - **D.** Dodici container Linux avviati direttamente sul kernel della VM Windows.
 
-<a id="V-L68-43"></a>
+<a id="v-l68-43"></a>
 ### V-L68-43 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* `SW-FOYER` ha due strade verso la root. Su una leggi:
@@ -1139,7 +1139,7 @@ Nella rete non si usa il pruning. Perché la VLAN 70 manca dall'ultimo elenco?
 - **C.** In quella VLAN, STP tiene la porta bloccata.
 - **D.** Non è stata creata su `SW-FOYER`.
 
-<a id="V-L68-44"></a>
+<a id="v-l68-44"></a>
 ### V-L68-44 · abbinamento
 
 *Teatro Meridiana.* Abbina ogni episodio alla funzione dello switch fatta per impedirlo.
@@ -1152,7 +1152,7 @@ Nella rete non si usa il pruning. Perché la VLAN 70 manca dall'ultimo elenco?
 | 4. Un PC risponde agli ARP dicendo di essere il gateway | d. DHCP snooping |
 | 5. A una presa vengono collegati otto dispositivi invece di uno | e. storm control |
 
-<a id="V-L68-45"></a>
+<a id="v-l68-45"></a>
 ### V-L68-45 · lettura di un output, scelta singola
 
 *Teatro Meridiana.* Dopo un riavvio serale di `R-MER1`, la mattina leggi:
@@ -1172,7 +1172,7 @@ Gi0/0/1.20  20   150   Standby 10.44.20.3      local           10.44.20.1
 - **C.** Non conosce l'indirizzo virtuale.
 - **D.** Non ha il preempt configurato.
 
-<a id="V-L68-46"></a>
+<a id="v-l68-46"></a>
 ### V-L68-46 · scelta singola
 
 *Osservatorio Valdorsa.* Un sensore con MAC `3c:a8:2a:0f:71:5e` si configura con SLAAC nella rete `2001:db8:7c10:25::/64` e usa l'EUI-64 modificato. Quale indirizzo globale si assegna?
@@ -1182,7 +1182,7 @@ Gi0/0/1.20  20   150   Standby 10.44.20.3      local           10.44.20.1
 - **C.** `2001:db8:7c10:25:3ca8:2aff:fe0f:715e`
 - **D.** `2001:db8:7c10:25:3da8:2aff:fe0f:715e`
 
-<a id="V-L68-47"></a>
+<a id="v-l68-47"></a>
 ### V-L68-47 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* Ieri il collegamento con la montagna è passato dalla vecchia linea alla nuova. Tutta la rete `10.61.8.0/24` si raggiunge, tranne il server `10.61.8.25`, che da un PC della sua stessa rete risponde.
@@ -1201,7 +1201,7 @@ ip route 10.61.8.25 255.255.255.255 10.44.255.6
 - **C.** Cambi il gateway del server.
 - **D.** Togli la route host verso `10.44.255.6`.
 
-<a id="V-L68-48"></a>
+<a id="v-l68-48"></a>
 ### V-L68-48 · scelta singola
 
 *Teatro Meridiana.* Devi salvare la configurazione **attiva** di `R-MERIDIANA` sul server `10.44.99.40`, con autenticazione e cifratura. Quale comando scegli?
@@ -1211,7 +1211,7 @@ ip route 10.61.8.25 255.255.255.255 10.44.255.6
 - **C.** `copy running-config tftp://10.44.99.40/r-meridiana.cfg`
 - **D.** `copy running-config scp://backup@10.44.99.40/r-meridiana.cfg`
 
-<a id="V-L68-49"></a>
+<a id="v-l68-49"></a>
 ### V-L68-49 · scelta multipla, scegli due
 
 *Osservatorio Valdorsa.* Un fornitore propone un sistema di **AI agentica** per le operazioni di rete. Quali due affermazioni descrivono ciò che lo distingue da un semplice assistente che risponde a domande?
@@ -1222,7 +1222,7 @@ ip route 10.61.8.25 255.255.255.255 10.44.255.6
 - **D.** Le sue conclusioni non hanno bisogno di verifica, perché legge dati veri.
 - **E.** Sostituisce il piano di controllo degli apparati, calcolando le route al posto di OSPF.
 
-<a id="V-L68-50"></a>
+<a id="v-l68-50"></a>
 ### V-L68-50 · scelta singola
 
 *Teatro Meridiana.* Vuoi che `SW-TORRE` sia la root della VLAN 20 e la riserva per la VLAN 30. Gli altri switch hanno la priorità predefinita, tranne `SW-PALCO`, root della VLAN 30 con priorità 24576. Quali comandi dai su `SW-TORRE`?
@@ -1232,7 +1232,7 @@ ip route 10.61.8.25 255.255.255.255 10.44.255.6
 - **C.** `spanning-tree vlan 20 root primary` · `spanning-tree vlan 30 root secondary`
 - **D.** `spanning-tree vlan 20 priority 100` · `spanning-tree vlan 30 priority 200`
 
-<a id="V-L68-51"></a>
+<a id="v-l68-51"></a>
 ### V-L68-51 · scelta singola
 
 *Osservatorio Valdorsa.* `R-VALDORSA` impara la default IPv6 da OSPFv3. Vuoi una route di riserva verso `2001:db8:7c10:ff::2`, che entri in tabella **solo** se quella di OSPFv3 sparisce. Quale comando scegli?
@@ -1242,7 +1242,7 @@ ip route 10.61.8.25 255.255.255.255 10.44.255.6
 - **C.** `ipv6 route ::/128 2001:db8:7c10:ff::2 200`
 - **D.** `ipv6 route ::/0 2001:db8:7c10:ff::2`
 
-<a id="V-L68-52"></a>
+<a id="v-l68-52"></a>
 ### V-L68-52 · scelta singola
 
 *Birrificio Tramontana.* Il nuovo SSID per i tablet trasmette **solo a 6 GHz**. Il titolare vuole una password condivisa, senza server, e vuole che chi registra il traffico non possa provare le password con calma, fuori dalla rete. Che cosa configuri?
@@ -1252,7 +1252,7 @@ ip route 10.61.8.25 255.255.255.255 10.44.255.6
 - **C.** WPA2-Personal con AES-CCMP
 - **D.** Enhanced Open (OWE)
 
-<a id="V-L68-53"></a>
+<a id="v-l68-53"></a>
 ### V-L68-53 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* Gli uffici sono passati da `10.44.26.0/24` a `10.44.26.0/23`. I PC `10.44.26.x` navigano, i PC `10.44.27.x` no, pur raggiungendo il gateway e le altre reti interne.
@@ -1272,7 +1272,7 @@ Che cosa correggi?
 - **C.** La wildcard dell'ACL 10: `0.0.1.255`.
 - **D.** La regola, da riscrivere come `ip nat outside source`.
 
-<a id="V-L68-54"></a>
+<a id="v-l68-54"></a>
 ### V-L68-54 · scelta multipla, scegli tre
 
 *Cantiere Brezza.* Su Internet, fra le due sedi, qualcuno cattura questo pacchetto:
@@ -1292,7 +1292,7 @@ La VPN è configurata in modalità **tunnel**. Quali tre affermazioni sono vere?
 - **D.** Il traffico usa la porta TCP 50.
 - **E.** Gli indirizzi dei PC che si parlano non sono visibili.
 
-<a id="V-L68-55"></a>
+<a id="v-l68-55"></a>
 ### V-L68-55 · lettura di un output, scelta singola
 
 *Cantiere Brezza.* La telecamera della banchina è collegata con 92 m di UTP non schermato, che corre accanto ai cavi delle saldatrici. Le immagini si bloccano solo nelle ore di lavoro. Entrambi i capi negoziano da soli velocità e duplex. Hai già provato un'altra porta dello switch e un'altra telecamera, senza cambiamenti. Dopo `clear counters` e un'ora di lavoro leggi:
@@ -1318,7 +1318,7 @@ Qual è la causa più probabile?
 - **C.** Un duplex mismatch fra switch e telecamera.
 - **D.** Un cavo più lungo del limite di Ethernet.
 
-<a id="V-L68-56"></a>
+<a id="v-l68-56"></a>
 ### V-L68-56 · scelta singola
 
 *Teatro Meridiana.* Una compagnia ospite collega il proprio switch alla porta `Gi1/0/20` di `SW-TORRE`, che è root. Il collegamento **deve restare in servizio**, ma lo switch della compagnia non deve mai poter diventare la root della rete del teatro. Che cosa configuri sulla porta?
@@ -1328,7 +1328,7 @@ Qual è la causa più probabile?
 - **C.** Root guard
 - **D.** PortFast
 
-<a id="V-L68-57"></a>
+<a id="v-l68-57"></a>
 ### V-L68-57 · lettura di un output, scegli due
 
 *Birrificio Tramontana.* Su uno switch senza AAA, con le chiavi RSA e SSH versione 2 già a posto e l'utente `carla` creato con `username`, le linee remote sono così:
@@ -1348,7 +1348,7 @@ Vuoi che si entri **solo** in SSH e **solo** con un utente personale. Quali due 
 - **D.** `login`
 - **E.** `transport input ssh`
 
-<a id="V-L68-58"></a>
+<a id="v-l68-58"></a>
 ### V-L68-58 · calcolo
 
 *Cantiere Brezza.* Tutti gli switch usano i costi **lunghi**: 200.000 per 100 Mbit/s, 20.000 per 1 Gbit/s, 2.000 per 10 Gbit/s. `SW-GRU` ha tre strade verso la root `SW-BANCHINA`:
@@ -1361,7 +1361,7 @@ Vuoi che si entri **solo** in SSH e **solo** con un utente personale. Quali due 
 
 Qual è la root port di `SW-GRU`, e quanto costa la sua strada?
 
-<a id="V-L68-59"></a>
+<a id="v-l68-59"></a>
 ### V-L68-59 · lettura di un output, scelta singola
 
 *Osservatorio Valdorsa.* I PC della cupola ricevono gli annunci del router, ma hanno soltanto un indirizzo `fe80::`. Devono ottenere l'indirizzo globale con SLAAC. Sul router leggi:
@@ -1386,7 +1386,7 @@ Che cosa correggi?
 - **C.** Sostituisci il link-local `FE80::1` con un indirizzo EUI-64.
 - **D.** Configuri a mano il gateway sui PC.
 
-<a id="V-L68-60"></a>
+<a id="v-l68-60"></a>
 ### V-L68-60 · lettura di un output, scelta singola
 
 *Osservatorio Valdorsa.* Il sito si è spostato su un nuovo server. Solo i client con IPv6 vedono ancora la pagina vecchia, anche dopo aver svuotato la cache e molte ore dopo il cambio.
@@ -1405,16 +1405,16 @@ Il nuovo server ha `203.0.113.61` e `2001:db8:7c10:5::61`. Che cosa correggi?
 - **C.** Il record A
 - **D.** Il record PTR del vecchio server
 
-> **Fine della prova A.** Segna l'ora e il numero di domande senza risposta. Per la correzione vai al [paragrafo 68.8](#L68_8), poi al [68.10](#L68_10). La prova B è per un altro giorno.
+> **Fine della prova A.** Segna l'ora e il numero di domande senza risposta. Per la correzione vai al [paragrafo 68.8](#l68_8), poi al [68.10](#l68_10). La prova B è per un altro giorno.
 
 ---
 
-<a id="L68_7"></a>
+<a id="l68_7"></a>
 ## 68.7 Simulazione B
 
 **60 domande, 120 minuti.** Comincia solo dopo aver corretto la prova A e ripassato, a una o due settimane di distanza. Stesse condizioni: risposta e sicurezza per ogni domanda, nessun aiuto. Le soluzioni sono nel paragrafo 68.9.
 
-<a id="V-L68-61"></a>
+<a id="v-l68-61"></a>
 ### V-L68-61 · lettura di un output, scelta singola
 
 *Vivai Collinverde.* Il canale fra due switch non si forma. Le porte sono uguali in tutto.
@@ -1439,7 +1439,7 @@ Qual è la correzione minima?
 - **C.** `channel-group 3 mode on` su `SW-NEGOZIO`
 - **D.** `channel-group 3 mode desirable` su tutti e due
 
-<a id="V-L68-62"></a>
+<a id="v-l68-62"></a>
 ### V-L68-62 · scelta singola
 
 *Funivie Altacresta.* Un'ACL **standard** deve impedire alla rete dei maestri di sci, `10.75.40.0/24`, di raggiungere la rete della contabilità, `10.75.80.0/24`, e **solo** quella. Le due reti sono su interfacce diverse dello stesso router: maestri su G0/0/1, contabilità su G0/0/2, Internet su G0/0/0. Quale scelta è giusta?
@@ -1449,7 +1449,7 @@ Qual è la correzione minima?
 - **C.** `deny 10.75.40.0 0.0.0.255` e `permit any`, in ingresso su G0/0/1
 - **D.** `deny 10.75.40.0 0.0.0.255` e `permit any`, in uscita su G0/0/2
 
-<a id="V-L68-63"></a>
+<a id="v-l68-63"></a>
 ### V-L68-63 · scelta singola
 
 *Funivie Altacresta.* La configurazione voluta di 60 switch sta in file YAML in un archivio con le versioni. Ogni modifica passa dalla revisione di un collega; poi uno strumento la applica, e la notte riporta gli switch che si sono discostati allo stato scritto nei file. Come si chiama questo approccio?
@@ -1459,7 +1459,7 @@ Qual è la correzione minima?
 - **C.** Gestione per dispositivo
 - **D.** Gestione dal cloud
 
-<a id="V-L68-64"></a>
+<a id="v-l68-64"></a>
 ### V-L68-64 · scelta multipla, scegli tre
 
 *Funivie Altacresta.* Un firewall si collega a `SW-VALLE` con **due cavi in LACP** e porta le VLAN 20 e 60, con etichetta. Quali tre comandi servono sulle due porte dello switch?
@@ -1471,7 +1471,7 @@ Qual è la correzione minima?
 - **E.** `channel-group 4 mode active`
 - **F.** `switchport voice vlan 60`
 
-<a id="V-L68-65"></a>
+<a id="v-l68-65"></a>
 ### V-L68-65 · calcolo
 
 *Funivie Altacresta.* Su **tutti** i router c'è `auto-cost reference-bandwidth 10000`. Da `R-VALLE` si arriva alla LAN di `R-MONTE` per due strade (le velocità sono quelle delle interfacce di uscita, LAN finale compresa):
@@ -1483,7 +1483,7 @@ Qual è la correzione minima?
 
 Calcola il costo delle due strade. Quale finisce nella tabella di routing?
 
-<a id="V-L68-66"></a>
+<a id="v-l68-66"></a>
 ### V-L68-66 · lettura di un output, scelta singola
 
 *Funivie Altacresta.* `R-VALLE` ha due uscite, tutte e due attraverso uno switch del provider:
@@ -1500,12 +1500,12 @@ Il router `198.51.100.5` del provider si blocca, ma la G0/0/0 di `R-VALLE` resta
 - **C.** Una default non può avere una riserva.
 - **D.** La distanza 10 è troppo bassa per una riserva.
 
-<a id="V-L68-67"></a>
+<a id="v-l68-67"></a>
 ### V-L68-67 · calcolo
 
 *Funivie Altacresta.* Il provider assegna `2001:db8:b20e:4c00::/56`. Scrivi: (a) quante reti /64 puoi ricavarne; (b) la prima; (c) l'ultima.
 
-<a id="V-L68-68"></a>
+<a id="v-l68-68"></a>
 ### V-L68-68 · configurazione da completare
 
 *Vivai Collinverde.* La porta della cassa deve accettare **al massimo due** indirizzi MAC, impararli e scriverli nella configurazione; in caso di violazione deve scartare i frame, contarli e mandare un messaggio di log, **senza spegnersi**. Completa.
@@ -1519,7 +1519,7 @@ SW-NEGOZIO(config-if)# switchport port-security violation [3]
 SW-NEGOZIO(config-if)# switchport port-security
 ```
 
-<a id="V-L68-69"></a>
+<a id="v-l68-69"></a>
 ### V-L68-69 · abbinamento
 
 *Museo Ardesia.* Questa ACL è applicata **in ingresso** sull'interfaccia dei visitatori, `10.75.30.0/24`:
@@ -1541,7 +1541,7 @@ Abbina ogni pacchetto di `10.75.30.40` alla riga che decide.
 | 3. TCP verso `10.75.60.15`, porta 443 | c. riga 30 |
 | 4. UDP verso `10.75.99.53`, porta 53 | d. riga 20 |
 
-<a id="V-L68-70"></a>
+<a id="v-l68-70"></a>
 ### V-L68-70 · scelta singola
 
 *Museo Ardesia.* Due soli router sono collegati con un cavo Ethernet. Vuoi che OSPF non perda tempo a eleggere DR e BDR su quel collegamento. Quale configurazione scegli?
@@ -1551,7 +1551,7 @@ Abbina ogni pacchetto di `10.75.30.40` alla riga che decide.
 - **C.** `ip ospf priority 0` su un solo lato
 - **D.** `ip ospf network point-to-point` sulle due interfacce
 
-<a id="V-L68-71"></a>
+<a id="v-l68-71"></a>
 ### V-L68-71 · scelta singola
 
 *Stamperia Quarzo.* Due server, tutti e due con un indirizzo pubblico, devono cifrare le comunicazioni **fra loro**, senza passare da un gateway VPN e aggiungendo meno byte possibile. Non è un problema se gli indirizzi dei due server si vedono. Quale combinazione scegli?
@@ -1561,7 +1561,7 @@ Abbina ogni pacchetto di `10.75.30.40` alla riga che decide.
 - **C.** ESP in modalità tunnel
 - **D.** AH in modalità tunnel
 
-<a id="V-L68-72"></a>
+<a id="v-l68-72"></a>
 ### V-L68-72 · lettura di un output, scelta singola
 
 *Museo Ardesia.* Colleghi il terzo access point alla `Gi1/0/7`, ma resta spento.
@@ -1590,7 +1590,7 @@ Il terzo access point è uguale ai primi due. Perché non si accende?
 - **C.** L'access point è di una classe che lo switch non conosce.
 - **D.** La porta non può dare più di 15,4 W.
 
-<a id="V-L68-73"></a>
+<a id="v-l68-73"></a>
 ### V-L68-73 · scelta multipla, scegli due
 
 *Funivie Altacresta.* La stazione a valle e quella a monte distano 2 km, unite da una coppia di fibre **monomodali** in buono stato. A valle c'è un modulo 1000BASE-LX, a monte un 1000BASE-SX. Scopri anche che le due fibre collegano trasmettitore con trasmettitore e ricevitore con ricevitore. La porta è `notconnect`. Quali due interventi servono?
@@ -1601,7 +1601,7 @@ Il terzo access point è uguale ai primi due. Perché non si accende?
 - **D.** Scambiare le due fibre a **entrambi** i capi.
 - **E.** Scambiare le due fibre a **uno** dei capi.
 
-<a id="V-L68-74"></a>
+<a id="v-l68-74"></a>
 ### V-L68-74 · lettura di un output, scelta singola
 
 *Vivai Collinverde.* Gli utenti del negozio segnalano interruzioni brevi. Nel log del 9 marzo 2027 (qui senza data, millesimi e fuso):
@@ -1624,7 +1624,7 @@ La sequenza si ripete ogni pochi minuti, per tutta la mattina. Da dove cominci?
 - **C.** Dalla VLAN della porta.
 - **D.** Da chi ha scritto `shutdown` sulla porta.
 
-<a id="V-L68-75"></a>
+<a id="v-l68-75"></a>
 ### V-L68-75 · lettura di un output, scelta singola
 
 *Museo Ardesia.* La rete ha apparati di più marche, quindi usi LLDP. Lo schema dice: Gi1/0/1 switch `SW-DEPOSITO`; Gi1/0/10 access point; Gi1/0/11 telefono della portineria; Gi1/0/15 PC del custode. Tutti i telefoni e gli access point annunciano con LLDP.
@@ -1650,7 +1650,7 @@ Quale voce dello schema è smentita?
 - **C.** Il PC del custode sulla Gi1/0/15: non compare, quindi non c'è.
 - **D.** Il telefono della portineria sulla Gi1/0/11.
 
-<a id="V-L68-76"></a>
+<a id="v-l68-76"></a>
 ### V-L68-76 · configurazione da completare
 
 *Vivai Collinverde.* Il router deve distribuire gli indirizzi della rete `10.75.30.0/24`. Il gateway è `10.75.30.1`; gli indirizzi da `.1` a `.20` non vanno **mai** assegnati. Completa.
@@ -1663,7 +1663,7 @@ R-VIVAI(dhcp-config)# [3]
 R-VIVAI(dhcp-config)# dns-server 10.75.99.53
 ```
 
-<a id="V-L68-77"></a>
+<a id="v-l68-77"></a>
 ### V-L68-77 · scelta multipla, scegli tre
 
 *Funivie Altacresta.* Uno switch ha `logging host 10.75.99.20` e `logging trap warnings`. Quali tre messaggi arrivano al server?
@@ -1674,7 +1674,7 @@ R-VIVAI(dhcp-config)# dns-server 10.75.99.53
 - **D.** `%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/1 (1), with SW-MONTE GigabitEthernet1/0/24 (999).`
 - **E.** `%LINK-3-UPDOWN: Interface GigabitEthernet1/0/9, changed state to down`
 
-<a id="V-L68-78"></a>
+<a id="v-l68-78"></a>
 ### V-L68-78 · scelta multipla, scegli tre
 
 *Funivie Altacresta.* Lo switch multilayer `SW-VALLE` ha le VLAN 20 e 30, già create e con porte di accesso attive. Deve **instradare** fra le due, senza altri router. Quali tre configurazioni servono?
@@ -1685,7 +1685,7 @@ R-VIVAI(dhcp-config)# dns-server 10.75.99.53
 - **D.** `encapsulation dot1Q 20` sulla porta dei PC
 - **E.** `ip routing` in configurazione globale
 
-<a id="V-L68-79"></a>
+<a id="v-l68-79"></a>
 ### V-L68-79 · riordino
 
 *Vivai Collinverde.* Un PC cablato «non va su Internet». Metti i controlli in ordine, dal vicino al lontano, così che ogni passo riuscito escluda i precedenti.
@@ -1697,7 +1697,7 @@ R-VIVAI(dhcp-config)# dns-server 10.75.99.53
 - **E.** Spia della porta e stato del collegamento
 - **F.** Indirizzo e maschera del PC
 
-<a id="V-L68-80"></a>
+<a id="v-l68-80"></a>
 ### V-L68-80 · configurazione da completare
 
 *Museo Ardesia.* Il router vicino, su G0/0/1, ha solo l'indirizzo link-local `fe80::2`. Attraverso di lui si arriva al server `2001:db8:b20e:60::15`. Completa la route **host** verso quel server.
@@ -1706,12 +1706,12 @@ R-VIVAI(dhcp-config)# dns-server 10.75.99.53
 R-ARDESIA(config)# ipv6 route 2001:db8:b20e:60::15/[1] [2] [3]
 ```
 
-<a id="V-L68-81"></a>
+<a id="v-l68-81"></a>
 ### V-L68-81 · calcolo
 
 *Vivai Collinverde.* Nella VLAN 40 la root attuale mostra `Priority 20520`. Vuoi che `SW-SERRE` diventi root **qualunque sia il suo MAC**, con `spanning-tree vlan 40 priority …`. Qual è il valore **più alto** che puoi scrivere?
 
-<a id="V-L68-82"></a>
+<a id="v-l68-82"></a>
 ### V-L68-82 · scelta singola
 
 *Museo Ardesia.* Con il tester controlli un cavo trovato in un cassetto. I fili collegano questi pin:
@@ -1727,7 +1727,7 @@ Che cavo è, e a che cosa serve per tradizione?
 - **C.** È un cavo dritto, per collegare un PC a uno switch.
 - **D.** È un cavo incrociato, per collegare due switch senza Auto-MDIX.
 
-<a id="V-L68-83"></a>
+<a id="v-l68-83"></a>
 ### V-L68-83 · lettura di un output, scelta singola
 
 *Museo Ardesia.* Su `SW-ATRIO` leggi:
@@ -1748,7 +1748,7 @@ Che cosa è successo alla `Gi1/0/3`?
 - **C.** È la porta di riserva verso la root.
 - **D.** BPDU guard l'ha spenta: serve `shutdown` e poi `no shutdown`.
 
-<a id="V-L68-84"></a>
+<a id="v-l68-84"></a>
 ### V-L68-84 · lettura di un output, scelta singola
 
 *Vivai Collinverde.* Leggi due righe della tabella di `R-VIVAI`:
@@ -1765,7 +1765,7 @@ Dove va un pacchetto per `10.75.20.200`?
 - **C.** Metà da una parte e metà dall'altra.
 - **D.** Viene scartato, perché le due righe si contraddicono.
 
-<a id="V-L68-85"></a>
+<a id="v-l68-85"></a>
 ### V-L68-85 · scelta singola
 
 *Funivie Altacresta.* Tre ditte esterne gestiscono gli stessi switch. Serve decidere, **comando per comando**, che cosa può fare ciascuna, e tenere il registro dei comandi. Quale soluzione scegli?
@@ -1775,7 +1775,7 @@ Dove va un pacchetto per `10.75.20.200`?
 - **C.** 802.1X sulle porte degli switch
 - **D.** RADIUS, perché cifra l'intero messaggio
 
-<a id="V-L68-86"></a>
+<a id="v-l68-86"></a>
 ### V-L68-86 · lettura di un output, scelta singola
 
 *Museo Ardesia.* Tre PC della biblioteca interna navigano a singhiozzo; gli altri vanno bene. Il server DHCP ufficiale è `10.75.99.10` e il gateway vero è `10.75.20.1`. Su uno dei tre:
@@ -1798,7 +1798,7 @@ Qual è la lettura più plausibile?
 - **C.** Il server ufficiale ha finito gli indirizzi.
 - **D.** Un dispositivo non autorizzato, `10.75.20.66`, fa da server DHCP.
 
-<a id="V-L68-87"></a>
+<a id="v-l68-87"></a>
 ### V-L68-87 · configurazione da completare
 
 *Stamperia Quarzo.* Il gruppo dell'inventario si chiama `switch_quarzo`. Il playbook deve **leggere** la tabella delle VLAN da tutti gli switch, senza cambiare niente. Completa.
@@ -1815,7 +1815,7 @@ Qual è la lettura più plausibile?
       register: risultato
 ```
 
-<a id="V-L68-88"></a>
+<a id="v-l68-88"></a>
 ### V-L68-88 · lettura di un output, scelta singola
 
 *Stamperia Quarzo.* Un PC con indirizzo fisso, appena spostato in un altro ufficio, non raggiunge niente. Sul PC catturi:
@@ -1833,7 +1833,7 @@ Qual è la lettura più plausibile?
 - **C.** La VLAN della porta a cui è collegato ora il PC.
 - **D.** Il server DNS scritto sul PC.
 
-<a id="V-L68-89"></a>
+<a id="v-l68-89"></a>
 ### V-L68-89 · abbinamento
 
 *Museo Ardesia.* Abbina ogni sintomo al record da controllare **per primo**.
@@ -1846,12 +1846,12 @@ Qual è la lettura più plausibile?
 | 4. `shop.ardesia.example` è un alias del negozio online, che ha cambiato nome | d. NS |
 | 5. La posta diretta al dominio non arriva più; il sito funziona | e. PTR |
 
-<a id="V-L68-90"></a>
+<a id="v-l68-90"></a>
 ### V-L68-90 · calcolo
 
 *Vivai Collinverde.* Devi dividere `10.75.12.0/24` in tre reti: serre (50 host), negozio (25 host), ufficio (10 host). Usi il prefisso più piccolo che basta per ciascuna e le metti una dopo l'altra, dalla più grande alla più piccola, partendo da `10.75.12.0`. Scrivi le tre reti e il primo indirizzo che resta libero.
 
-<a id="V-L68-91"></a>
+<a id="v-l68-91"></a>
 ### V-L68-91 · lettura di un output, scelta singola
 
 *Museo Ardesia.* Sul PC della biglietteria, che naviga senza problemi anche in IPv6, leggi:
@@ -1871,7 +1871,7 @@ Un collega dice: «Il gateway IPv6 è sbagliato: dovrebbe cominciare con `2001:d
 - **C.** Ha ragione: il gateway dev'essere nella stessa rete globale del PC.
 - **D.** Ha torto: il gateway IPv6 non serve, basta quello IPv4.
 
-<a id="V-L68-92"></a>
+<a id="v-l68-92"></a>
 ### V-L68-92 · scelta singola
 
 *Museo Ardesia.* Alcuni PC della sala studio hanno **due** gateway IPv6, `fe80::1` (il router vero) e `fe80::a4c2:17ff:fe33:5b01`. Il secondo è il portatile di un visitatore. Quale funzione, sulle porte della sala, avrebbe scartato i suoi annunci?
@@ -1881,7 +1881,7 @@ Un collega dice: «Il gateway IPv6 è sbagliato: dovrebbe cominciare con `2001:d
 - **C.** DHCP snooping
 - **D.** Dynamic ARP Inspection
 
-<a id="V-L68-93"></a>
+<a id="v-l68-93"></a>
 ### V-L68-93 · scelta multipla, scegli tre
 
 *Museo Ardesia.* Nella sala grande entrano fino a 200 visitatori, quasi tutti con telefoni recenti a doppia banda. Quali tre scelte aiutano a servire **molti** client insieme?
@@ -1893,7 +1893,7 @@ Un collega dice: «Il gateway IPv6 è sbagliato: dovrebbe cominciare con `2001:d
 - **E.** Portare i client sui 5 GHz, dove i canali non sovrapposti sono molti di più.
 - **F.** Lasciare i 2,4 GHz a 20 MHz, sui canali 1, 6 e 11.
 
-<a id="V-L68-94"></a>
+<a id="v-l68-94"></a>
 ### V-L68-94 · lettura di un output, scelta singola
 
 *Stamperia Quarzo.* La nuova stampante di etichette ha l'indirizzo fisso `10.75.40.9/24` e il gateway `10.75.40.1`, quelli della VLAN 40. Nessuno la raggiunge.
@@ -1914,7 +1914,7 @@ Che cosa fai sulla `Gi1/0/12`?
 - **C.** `switchport access vlan 40`
 - **D.** `switchport mode trunk`
 
-<a id="V-L68-95"></a>
+<a id="v-l68-95"></a>
 ### V-L68-95 · scelta singola
 
 *Stamperia Quarzo.* Il provider assegna la rete pubblica `203.0.113.40/29` e usa per sé il primo host, che sarà il tuo gateway. Quale indirizzo puoi dare al tuo router?
@@ -1924,7 +1924,7 @@ Che cosa fai sulla `Gi1/0/12`?
 - **C.** `203.0.113.47`
 - **D.** `203.0.113.41`
 
-<a id="V-L68-96"></a>
+<a id="v-l68-96"></a>
 ### V-L68-96 · lettura di un output, scelta singola
 
 *Vivai Collinverde.* Una vecchia centralina lavora solo a 100 Mbit/s in half duplex, e i due capi sono impostati apposta così. Da quando è stata spostata nella serra più lontana, la rete è lenta.
@@ -1948,7 +1948,7 @@ Qual è la causa più probabile?
 - **C.** La velocità diversa ai due capi.
 - **D.** Un cavo più lungo di 100 m.
 
-<a id="V-L68-97"></a>
+<a id="v-l68-97"></a>
 ### V-L68-97 · lettura di un output, scelta singola
 
 *Funivie Altacresta.* Un assistente di rete con AI ha letto l'output che segue e scrive: «La porta perde il 2% dei frame in ingresso per colpa del cavo: va sostituito subito».
@@ -1973,7 +1973,7 @@ Come valuti la raccomandazione?
 - **C.** È giusta nella sostanza: conviene cambiare il cavo, non costa niente.
 - **D.** È sbagliata: i contatori non sono mai stati azzerati, quindi l'output non dice nulla.
 
-<a id="V-L68-98"></a>
+<a id="v-l68-98"></a>
 ### V-L68-98 · scelta multipla, scegli tre
 
 *Stamperia Quarzo.* Dal tuo PC vuoi copiare un file **verso** il router con un client SCP: è il router a fare da server. Quali tre condizioni servono sul router?
@@ -1984,7 +1984,7 @@ Come valuti la raccomandazione?
 - **D.** SSH funzionante
 - **E.** La porta UDP 69 aperta nel firewall
 
-<a id="V-L68-99"></a>
+<a id="v-l68-99"></a>
 ### V-L68-99 · lettura di un output, scelta singola
 
 *Museo Ardesia.* Dopo la sostituzione di uno switch, nel log di `SW-ATRIO` compare ogni minuto questo messaggio, qui diviso su due righe:
@@ -2001,12 +2001,12 @@ Su `SW-ATRIO`, `show interfaces trunk` indica 1 come VLAN nativa della Gi1/0/1. 
 - **C.** `switchport trunk native vlan 999` su `SW-ATRIO`, Gi1/0/1
 - **D.** `switchport trunk native vlan 999` su `SW-DEPOSITO`, Gi1/0/24
 
-<a id="V-L68-100"></a>
+<a id="v-l68-100"></a>
 ### V-L68-100 · calcolo
 
 *Vivai Collinverde.* Il sistema di monitoraggio legge con SNMP il contatore dei byte in uscita (64 bit) di un'interfaccia: alle 10:00:00 vale 1.200.000.000, alle 10:05:00 vale 1.950.000.000. Qual è la velocità media in uscita, in Mbit/s? Se l'interfaccia è da 100 Mbit/s, quanto è occupata?
 
-<a id="V-L68-101"></a>
+<a id="v-l68-101"></a>
 ### V-L68-101 · configurazione da completare
 
 *Museo Ardesia.* Il trunk `Gi1/0/2` porta già le VLAN 10, 20 e 999. Devi **aggiungere** la VLAN 40 senza toccare le altre, fissare la nativa a 999 e spegnere DTP. Completa.
@@ -2019,7 +2019,7 @@ SW-ATRIO(config-if)# switchport trunk native vlan [2]
 SW-ATRIO(config-if)# switchport [3]
 ```
 
-<a id="V-L68-102"></a>
+<a id="v-l68-102"></a>
 ### V-L68-102 · scelta singola
 
 *Funivie Altacresta.* Un agente AI sorveglia la rete e ha il permesso di **proporre** modifiche. Scrive: «Sulla Gi1/0/24 di `SW-VALLE` vedo 41 cambiamenti di topologia STP in un'ora. Consiglio di disattivare Spanning Tree sulla VLAN 20: il problema sparirà. Confermi?». Fra gli switch ci sono collegamenti ridondanti. Che cosa fai?
@@ -2029,7 +2029,7 @@ SW-ATRIO(config-if)# switchport [3]
 - **C.** Rifiuti e cerchi la causa dei cambiamenti di topologia.
 - **D.** Rifiuti e spegni l'agente: in una rete l'AI non serve.
 
-<a id="V-L68-103"></a>
+<a id="v-l68-103"></a>
 ### V-L68-103 · lettura di un output, scelta singola
 
 *Vivai Collinverde.* Su `R-VIVAI` leggi:
@@ -2049,7 +2049,7 @@ Arriva un segmento TCP da `203.0.113.9:443` a `198.51.100.30:5064`. A chi lo con
 - **C.** A `10.75.20.41`, porta 5064
 - **D.** A `10.75.20.41`, porta 51204
 
-<a id="V-L68-104"></a>
+<a id="v-l68-104"></a>
 ### V-L68-104 · scelta singola
 
 *Stamperia Quarzo.* Nel reparto di confezione i telefoni Wi-Fi hanno l'audio a scatti. Con l'app di misura leggi: segnale −74 dBm, rumore −95 dBm. Come riferimenti per la voce usi almeno −67 dBm di segnale e almeno 25 dB di SNR. Che cosa concludi?
@@ -2059,7 +2059,7 @@ Arriva un segmento TCP da `203.0.113.9:443` a `198.51.100.30:5064`. A chi lo con
 - **C.** Tutti e due i valori vanno bene.
 - **D.** Nessuno dei due basta.
 
-<a id="V-L68-105"></a>
+<a id="v-l68-105"></a>
 ### V-L68-105 · configurazione da completare
 
 *Funivie Altacresta.* Tutta la rete `10.75.16.0/20` deve uscire su Internet con l'**unico** indirizzo dell'interfaccia G0/0/0. Le interfacce sono già `inside` e `outside`. Completa.
@@ -2069,7 +2069,7 @@ R-VALLE(config)# access-list 5 permit 10.75.16.0 [1]
 R-VALLE(config)# ip nat inside source list [2] interface GigabitEthernet0/0/0 [3]
 ```
 
-<a id="V-L68-106"></a>
+<a id="v-l68-106"></a>
 ### V-L68-106 · riordino
 
 *Funivie Altacresta.* Due router usano HSRP. Quello attivo si spegne di colpo. Metti in ordine ciò che accade.
@@ -2081,7 +2081,7 @@ R-VALLE(config)# ip nat inside source list [2] interface GigabitEthernet0/0/0 [3
 - **E.** Il nuovo attivo manda un ARP gratuito con il MAC virtuale.
 - **F.** Il router di riserva non sente più gli hello.
 
-<a id="V-L68-107"></a>
+<a id="v-l68-107"></a>
 ### V-L68-107 · lettura di un output, scelta singola
 
 *Vivai Collinverde.* I PC non raggiungono la LAN del deposito, `2001:db8:b20e:60::/64`, dietro il router `2001:db8:b20e:f0::2`. Il collegamento fra i router funziona e il deposito ha la route di ritorno.
@@ -2100,7 +2100,7 @@ Non ci sono altre route statiche né una default. Che cosa correggi?
 - **C.** Il prefisso della route: `2001:db8:b20e:60::/64`.
 - **D.** Niente: `6` è l'abbreviazione di `60`.
 
-<a id="V-L68-108"></a>
+<a id="v-l68-108"></a>
 ### V-L68-108 · scelta singola
 
 *Funivie Altacresta.* Fra due switch ci sono due collegamenti in fibra, uno dei quali in riserva; tutti e due passano da convertitori rame-fibra. Si guasta **una sola** delle due fibre della riserva: grazie al convertitore la porta dello switch resta accesa, ma non riceve più BPDU. Dopo circa mezzo minuto STP la mette in inoltro e nasce un anello. Quale funzione lo avrebbe evitato?
@@ -2110,7 +2110,7 @@ Non ci sono altre route statiche né una default. Che cosa correggi?
 - **C.** Loop guard
 - **D.** Root guard
 
-<a id="V-L68-109"></a>
+<a id="v-l68-109"></a>
 ### V-L68-109 · lettura di un output, scegli tre
 
 *Museo Ardesia.* Leggi:
@@ -2132,7 +2132,7 @@ Quali tre affermazioni sono vere?
 - **D.** La rete `10.75.64.0/20` finisce a `10.75.64.255`.
 - **E.** Il costo OSPF verso `10.75.64.0/20` è 12.
 
-<a id="V-L68-110"></a>
+<a id="v-l68-110"></a>
 ### V-L68-110 · scelta singola
 
 *Vivai Collinverde.* Nella VLAN 20 la root è `SW-NEGOZIO`. `SW-SERRE` e `SW-UFFICI` sono collegati alla root con un cavo da 1 Gbit/s ciascuno, e sono collegati anche **fra loro** con un cavo da 100 Mbit/s. I costi sono quelli corti: 4 per 1 Gbit/s, 19 per 100 Mbit/s.
@@ -2149,7 +2149,7 @@ Sul cavo fra `SW-SERRE` e `SW-UFFICI`, quale porta è designated?
 - **C.** Quella di `SW-SERRE`, perché ha il MAC più alto.
 - **D.** Tutte e due, perché il costo verso la root è uguale.
 
-<a id="V-L68-111"></a>
+<a id="v-l68-111"></a>
 ### V-L68-111 · lettura di un output, scelta singola
 
 *Museo Ardesia.* Su uno switch, su **tutte** le linee, vale questa sola lista:
@@ -2166,7 +2166,7 @@ Nella configurazione c'è anche l'utente locale `custode`. Il server TACACS+ si 
 - **C.** Entra chiunque, senza password.
 - **D.** Entra chi conosce l'utente `custode`.
 
-<a id="V-L68-112"></a>
+<a id="v-l68-112"></a>
 ### V-L68-112 · scelta multipla, scegli tre
 
 *Stamperia Quarzo.* Su un host di virtualizzazione lavorano tre VM: `ARCHIVIO` e `CODE` nella VLAN 20, `WEB` nella VLAN 60. Tutte e tre usano lo stesso vSwitch, che è solo di livello 2; i gateway delle VLAN sono su uno switch multilayer esterno. Quali tre comunicazioni passano dal cavo fisico dell'host?
@@ -2177,7 +2177,7 @@ Nella configurazione c'è anche l'utente locale `custode`. Il server TACACS+ si 
 - **D.** `ARCHIVIO` verso `CODE`
 - **E.** La risposta ARP, in unicast, di `CODE` ad `ARCHIVIO`
 
-<a id="V-L68-113"></a>
+<a id="v-l68-113"></a>
 ### V-L68-113 · scelta multipla, scegli tre
 
 *Vivai Collinverde.* Vuoi mandare a un servizio di AI **pubblico** un pezzo di configurazione, per capire perché il NAT non traduce. Quali tre elementi togli o sostituisci **prima** dell'invio?
@@ -2188,7 +2188,7 @@ Nella configurazione c'è anche l'utente locale `custode`. Il server TACACS+ si 
 - **D.** La riga `snmp-server community …`
 - **E.** La parola `overload` nella regola NAT
 
-<a id="V-L68-114"></a>
+<a id="v-l68-114"></a>
 ### V-L68-114 · lettura di un output, scelta singola
 
 *Museo Ardesia.* Sul router, G0/0/1 è già attiva con `10.75.12.1 255.255.255.128`. Configuri la sala nuova su G0/0/2:
@@ -2205,7 +2205,7 @@ Per la sala nuova vuoi ancora una /27. Quale indirizzo puoi usare?
 - **C.** `10.75.12.65 255.255.255.224`
 - **D.** `10.75.12.97 255.255.255.240`
 
-<a id="V-L68-115"></a>
+<a id="v-l68-115"></a>
 ### V-L68-115 · scelta multipla, scegli tre
 
 *Stamperia Quarzo.* Un router nuovo ha **solo** indirizzi IPv6 e deve partecipare a OSPFv3 in area 0. Quali tre configurazioni sono necessarie?
@@ -2216,7 +2216,7 @@ Per la sala nuova vuoi ancora una /27. Quale indirizzo puoi usare?
 - **D.** `ipv6 ospf 1 area 0` sulle interfacce da includere
 - **E.** `network 2001:db8:b20e:70::/64 area 0` in `ipv6 router ospf 1`
 
-<a id="V-L68-116"></a>
+<a id="v-l68-116"></a>
 ### V-L68-116 · lettura di un output, scelta singola
 
 *Stamperia Quarzo.* La posta in arrivo funziona. Quella in uscita viene rifiutata da molti destinatari, con un messaggio che parla di nome inverso. Il server spedisce da `198.51.100.77` e si presenta come `mail.quarzo.example`.
@@ -2235,7 +2235,7 @@ Che cosa va corretto?
 - **C.** Il record PTR dell'indirizzo `198.51.100.77`
 - **D.** Il record A di `mail.quarzo.example`
 
-<a id="V-L68-117"></a>
+<a id="v-l68-117"></a>
 ### V-L68-117 · lettura di un output, scelta singola
 
 *Vivai Collinverde.* `R-VIVAI` non trova il vicino `R-DEPOSITO` su G0/0/0. Dall'altra parte la configurazione è corretta e il ping fra i due funziona.
@@ -2263,7 +2263,7 @@ G0/0/0 ha l'indirizzo `10.75.255.5/30`; G0/0/1 è la LAN `10.75.20.0/24`. Che co
 - **C.** Togli G0/0/0 dalle interfacce passive.
 - **D.** L'area: dev'essere diversa sui due router.
 
-<a id="V-L68-118"></a>
+<a id="v-l68-118"></a>
 ### V-L68-118 · lettura di un output, scelta singola
 
 *Stamperia Quarzo.* I PC della rete `10.75.50.0/24`, collegata a G0/0/1, non ricevono indirizzi. Il server DHCP `10.75.99.10` sta dietro G0/0/0 e ha il pool giusto.
@@ -2284,7 +2284,7 @@ Che cosa correggi?
 - **C.** Il pool: va aggiunto anche sul router.
 - **D.** Il server: va spostato nella rete dei PC.
 
-<a id="V-L68-119"></a>
+<a id="v-l68-119"></a>
 ### V-L68-119 · abbinamento
 
 *Funivie Altacresta.* Nella tabella di `R-VALLE` ci sono queste route:
@@ -2305,7 +2305,7 @@ Abbina ogni destinazione al next hop. Ogni next hop si usa una volta sola.
 | 3. `10.84.4.7` | c. `10.75.255.14` |
 | 4. `10.80.120.7` | d. `10.75.255.6` |
 
-<a id="V-L68-120"></a>
+<a id="v-l68-120"></a>
 ### V-L68-120 · lettura di un output, scelta singola
 
 *Museo Ardesia.* Su un PC leggi:
@@ -2324,19 +2324,19 @@ Che cosa deduci sul gateway `10.75.20.1`?
 - **C.** È un router VRRP, gruppo 14.
 - **D.** È il MAC reale di un'interfaccia Cisco.
 
-> **Fine della prova B.** Per la correzione vai al [paragrafo 68.9](#L68_9), poi confronta le due prove con la griglia del [68.10](#L68_10).
+> **Fine della prova B.** Per la correzione vai al [paragrafo 68.9](#l68_9), poi confronta le due prove con la griglia del [68.10](#l68_10).
 
 ---
 
-<a id="L68_S"></a>
-<a id="L68_8"></a>
+<a id="l68_s"></a>
+<a id="l68_8"></a>
 ## 68.8 Soluzioni ragionate della simulazione A
 
 > **Fermati, se non hai finito la prova A.** Da qui in poi ci sono le risposte.
 
 Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione delle alternative sbagliate vale quanto quella della risposta corretta.
 
-<a id="S-V-L68-01"></a>
+<a id="s-v-l68-01"></a>
 ### Soluzione V-L68-01
 
 **Risposta corretta: B.**
@@ -2346,9 +2346,9 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 - **C.** Per il nuovo BDR conta prima la priorità: 100 contro 1.
 - **D.** R4 era BDR ed è ancora acceso: non perde il posto.
 
-*Obiettivo 3.3.* Rileggi [40.4 in L40](L40_ospf_reti.md#L40_4).
+*Obiettivo 3.3.* Rileggi [40.4 in L40](L40_ospf_reti.md#l40_4).
 
-<a id="S-V-L68-02"></a>
+<a id="s-v-l68-02"></a>
 ### Soluzione V-L68-02
 
 **Risposta: 3 telecamere; restano 5,8 W.**
@@ -2359,9 +2359,9 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 
 **Errore tipico:** 4 telecamere. Lo ottieni se arrotondi per eccesso (servirebbero 61,6 W), o se conti i 12,95 W che arrivano al dispositivo invece dei 15,4 W **riservati** dallo switch (52 ÷ 12,95 ≈ 4,02).
 
-*Obiettivo 2.2.* Rileggi [29.5 in L29](L29_bordo_rete.md#L29_5).
+*Obiettivo 2.2.* Rileggi [29.5 in L29](L29_bordo_rete.md#l29_5).
 
-<a id="S-V-L68-03"></a>
+<a id="s-v-l68-03"></a>
 ### Soluzione V-L68-03
 
 **Risposta corretta: D.**
@@ -2371,9 +2371,9 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 - **C.** La /26 va da .0 a .63: il .77 resta fuori.
 - **D.** Corretta. La /28 va da .64 a .79, contiene il .77 ed è il prefisso più lungo fra quelli che vanno bene. La metrica più alta non conta.
 
-*Obiettivo 3.1.* Rileggi [34.4 in L34](L34_router_decide.md#L34_4).
+*Obiettivo 3.1.* Rileggi [34.4 in L34](L34_router_decide.md#l34_4).
 
-<a id="S-V-L68-04"></a>
+<a id="s-v-l68-04"></a>
 ### Soluzione V-L68-04
 
 **Risposta corretta: D.**
@@ -2383,9 +2383,9 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 - **C.** Non erano spente a mano: il loro stato dipende dalla porta fisica, che resterebbe giù.
 - **D.** Corretta. Le sottointerfacce seguono la porta fisica: finché è spenta, sono spente anche loro. Riaccesa quella, salgono tutte.
 
-*Obiettivo 2.1.* Rileggi [36.3 in L36](L36_inter_vlan.md#L36_3) e [36.7 in L36](L36_inter_vlan.md#L36_7).
+*Obiettivo 2.1.* Rileggi [36.3 in L36](L36_inter_vlan.md#l36_3) e [36.7 in L36](L36_inter_vlan.md#l36_7).
 
-<a id="S-V-L68-05"></a>
+<a id="s-v-l68-05"></a>
 ### Soluzione V-L68-05
 
 **Risposta: [1] `radius server`; [2] `GR-GESTIONE`; [3] `local`.**
@@ -2396,9 +2396,9 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 
 **Errori tipici:** mettere `none` al posto di `local`: con il server spento entrerebbe chiunque, senza password. Scrivere `local` **prima** del gruppo: il server verrebbe interpellato solo in casi particolari, e non per gli utenti locali.
 
-*Obiettivo 4.1.* Rileggi [54.6 in L54](L54_aaa.md#L54_6).
+*Obiettivo 4.1.* Rileggi [54.6 in L54](L54_aaa.md#l54_6).
 
-<a id="S-V-L68-06"></a>
+<a id="s-v-l68-06"></a>
 ### Soluzione V-L68-06
 
 **Risposta corretta: B.**
@@ -2408,9 +2408,9 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 - **C.** L'ordine è giusto: prima l'indirizzo interno, poi quello pubblico.
 - **D.** Il server sta **dentro**: `inside` è giusto.
 
-*Obiettivo 4.3.* Rileggi [45.5 in L45](L45_nat.md#L45_5), [45.7 in L45](L45_nat.md#L45_7) e [45.8 in L45](L45_nat.md#L45_8).
+*Obiettivo 4.3.* Rileggi [45.5 in L45](L45_nat.md#l45_5), [45.7 in L45](L45_nat.md#l45_7) e [45.8 in L45](L45_nat.md#l45_8).
 
-<a id="S-V-L68-07"></a>
+<a id="s-v-l68-07"></a>
 ### Soluzione V-L68-07
 
 **Risposta corretta: A.**
@@ -2420,9 +2420,9 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 - **C.** Costi diversi ai due capi sono permessi: cambiano la scelta delle strade, non l'adiacenza.
 - **D.** Il process ID ha valore solo dentro ciascun router: può essere diverso.
 
-*Obiettivo 3.3.* Rileggi [40.6 in L40](L40_ospf_reti.md#L40_6).
+*Obiettivo 3.3.* Rileggi [40.6 in L40](L40_ospf_reti.md#l40_6).
 
-<a id="S-V-L68-08"></a>
+<a id="s-v-l68-08"></a>
 ### Soluzione V-L68-08
 
 **Risposte corrette: A, B, C.**
@@ -2433,9 +2433,9 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 - **D.** `BLK` con ruolo *Altn* è il funzionamento normale: STP evita l'anello.
 - **E.** La root non ha root port, e qui la Gi1/0/1 lo è; inoltre *Root ID* e *Bridge ID* sono diversi.
 
-*Obiettivo 2.5.* Rileggi [31.4 in L31](L31_rapid_pvst.md#L31_4), [30.4 in L30](L30_stp.md#L30_4) e [30.5 in L30](L30_stp.md#L30_5).
+*Obiettivo 2.5.* Rileggi [31.4 in L31](L31_rapid_pvst.md#l31_4), [30.4 in L30](L30_stp.md#l30_4) e [30.5 in L30](L30_stp.md#l30_5).
 
-<a id="S-V-L68-09"></a>
+<a id="s-v-l68-09"></a>
 ### Soluzione V-L68-09
 
 **Risposta: [1] `standard`; [2] `0.0.0.31`; [3] `access-class`.**
@@ -2446,9 +2446,9 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 
 Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **Errori tipici:** scrivere la maschera al posto della wildcard, o `0.0.0.32`, confondendo la grandezza del blocco con la wildcard.
 
-*Obiettivo 4.6.* Rileggi [55.8 in L55](L55_acl_standard.md#L55_8) e [55.3 in L55](L55_acl_standard.md#L55_3).
+*Obiettivo 4.6.* Rileggi [55.8 in L55](L55_acl_standard.md#l55_8) e [55.3 in L55](L55_acl_standard.md#l55_3).
 
-<a id="S-V-L68-10"></a>
+<a id="s-v-l68-10"></a>
 ### Soluzione V-L68-10
 
 **Risposta corretta: B.**
@@ -2458,9 +2458,9 @@ Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **E
 - **C.** Con `unreachable=1` Ansible non si è nemmeno collegato.
 - **D.** Un comando rifiutato darebbe `failed=1`.
 
-*Obiettivo 5.5.* Rileggi [62.7 in L62](L62_ansible.md#L62_7) e [62.8 in L62](L62_ansible.md#L62_8).
+*Obiettivo 5.5.* Rileggi [62.7 in L62](L62_ansible.md#l62_7) e [62.8 in L62](L62_ansible.md#l62_8).
 
-<a id="S-V-L68-11"></a>
+<a id="s-v-l68-11"></a>
 ### Soluzione V-L68-11
 
 **Risposta corretta: A.**
@@ -2470,9 +2470,9 @@ Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **E
 - **C.** Abbasseresti la sicurezza di tutti per il profilo vecchio di un solo portatile.
 - **D.** Il DHCP viene **dopo** l'autenticazione: finché il client non si collega, non c'è nessuno a cui chiedere un indirizzo.
 
-*Obiettivo 1.6.* Rileggi [52.3 in L52](L52_client_non_connessi.md#L52_3) e [52.5 in L52](L52_client_non_connessi.md#L52_5).
+*Obiettivo 1.6.* Rileggi [52.3 in L52](L52_client_non_connessi.md#l52_3) e [52.5 in L52](L52_client_non_connessi.md#l52_5).
 
-<a id="S-V-L68-12"></a>
+<a id="s-v-l68-12"></a>
 ### Soluzione V-L68-12
 
 **Risposta corretta: B.**
@@ -2482,9 +2482,9 @@ Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **E
 - **C.** Un'interfaccia spenta non potrebbe fare da origine del ping, e i PC non raggiungerebbero il gateway.
 - **D.** Il server ha risposto al primo ping, che arriva da un'altra rete: il suo gateway funziona.
 
-*Obiettivo 2.4.* Rileggi [37.4 in L37](L37_statiche_ipv4.md#L37_4) e [65.5 in L65](L65_troubleshooting.md#L65_5).
+*Obiettivo 2.4.* Rileggi [37.4 in L37](L37_statiche_ipv4.md#l37_4) e [65.5 in L65](L65_troubleshooting.md#l65_5).
 
-<a id="S-V-L68-13"></a>
+<a id="s-v-l68-13"></a>
 ### Soluzione V-L68-13
 
 **Risposta corretta: A.**
@@ -2494,9 +2494,9 @@ Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **E
 - **C.** L'ordine non conta, ma le porte locali dei due switch sì, e sono diverse.
 - **D.** Sono su due switch diversi: possono avere lo stesso nome.
 
-*Obiettivo 2.3.* Rileggi [33.3 in L33](L33_cdp_lldp.md#L33_3) e [33.4 in L33](L33_cdp_lldp.md#L33_4).
+*Obiettivo 2.3.* Rileggi [33.3 in L33](L33_cdp_lldp.md#l33_3) e [33.4 in L33](L33_cdp_lldp.md#l33_4).
 
-<a id="S-V-L68-14"></a>
+<a id="s-v-l68-14"></a>
 ### Soluzione V-L68-14
 
 **1–d, 2–e, 3–b, 4–c, 5–a.**
@@ -2511,9 +2511,9 @@ Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **E
 
 **Come non confonderli:** controller e cloud hanno entrambi un punto centrale; cambia **dove** sta e chi lo mantiene. Automazione e infrastruttura come codice usano spesso gli stessi strumenti; nella seconda i file versionati sono la **fonte di verità** della rete, non solo un programma che fa un compito.
 
-*Obiettivo 5.3.* Rileggi [61.2 in L61](L61_gestione_rete.md#L61_2), [61.4 in L61](L61_gestione_rete.md#L61_4), [61.5 in L61](L61_gestione_rete.md#L61_5), [61.6 in L61](L61_gestione_rete.md#L61_6) e [61.7 in L61](L61_gestione_rete.md#L61_7).
+*Obiettivo 5.3.* Rileggi [61.2 in L61](L61_gestione_rete.md#l61_2), [61.4 in L61](L61_gestione_rete.md#l61_4), [61.5 in L61](L61_gestione_rete.md#l61_5), [61.6 in L61](L61_gestione_rete.md#l61_6) e [61.7 in L61](L61_gestione_rete.md#l61_7).
 
-<a id="S-V-L68-15"></a>
+<a id="s-v-l68-15"></a>
 ### Soluzione V-L68-15
 
 **Risposte corrette: C, D, E.**
@@ -2524,9 +2524,9 @@ Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **E
 - **D.** Corretta. Limita il trunk alle VLAN che l'host usa davvero.
 - **E.** Corretta. Dall'altra parte c'è un host, non uno switch: la porta può passare subito in inoltro. Sulle versioni recenti si trova anche come `spanning-tree portfast edge trunk`.
 
-*Obiettivo 2.2.* Rileggi [29.7 in L29](L29_bordo_rete.md#L29_7) e [60.5 in L60](L60_virtualizzazione.md#L60_5).
+*Obiettivo 2.2.* Rileggi [29.7 in L29](L29_bordo_rete.md#l29_7) e [60.5 in L60](L60_virtualizzazione.md#l60_5).
 
-<a id="S-V-L68-16"></a>
+<a id="s-v-l68-16"></a>
 ### Soluzione V-L68-16
 
 **Risposta: [1] `router-id 3.3.3.3`; [2] `0.0.3.255`; [3] `passive-interface GigabitEthernet0/0/1`.**
@@ -2537,9 +2537,9 @@ Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **E
 
 **Errori tipici:** scrivere la maschera al posto della wildcard; usare `0.0.0.255`, che corrisponde solo a una /24; togliere la riga `network` per zittire gli Hello, perdendo così anche l'annuncio della LAN.
 
-*Obiettivo 3.3.* Rileggi [39.6 in L39](L39_ospf.md#L39_6) e [39.7 in L39](L39_ospf.md#L39_7).
+*Obiettivo 3.3.* Rileggi [39.6 in L39](L39_ospf.md#l39_6) e [39.7 in L39](L39_ospf.md#l39_7).
 
-<a id="S-V-L68-17"></a>
+<a id="s-v-l68-17"></a>
 ### Soluzione V-L68-17
 
 **Ordine corretto: E, B, F, C, D, A.**
@@ -2553,9 +2553,9 @@ Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **E
 
 Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, e serve al server per capire da quale rete arriva la domanda. Senza, il server non saprebbe quale pool usare. L'Offer non torna direttamente al PC, che non ha ancora un indirizzo: passa dal router.
 
-*Obiettivo 1.7.* Rileggi [43.7 in L43](L43_dhcpv4.md#L43_7).
+*Obiettivo 1.7.* Rileggi [43.7 in L43](L43_dhcpv4.md#l43_7).
 
-<a id="S-V-L68-18"></a>
+<a id="s-v-l68-18"></a>
 ### Soluzione V-L68-18
 
 **Risposta corretta: D.**
@@ -2565,9 +2565,9 @@ Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, 
 - **C.** Copre soltanto da 10.61.0.0 a 10.61.0.255.
 - **D.** Corretta. Con la maschera /22 i blocchi vanno di 4 in 4: la rete comincia a `10.61.0.0`. Il 10.61.2.0 è un indirizzo interno al blocco, e per questo IOS protesta.
 
-*Obiettivo 3.2.* Rileggi [37.5 in L37](L37_statiche_ipv4.md#L37_5) e [15.7 in L15](L15_subnetting_1.md#L15_7).
+*Obiettivo 3.2.* Rileggi [37.5 in L37](L37_statiche_ipv4.md#l37_5) e [15.7 in L15](L15_subnetting_1.md#l15_7).
 
-<a id="S-V-L68-19"></a>
+<a id="s-v-l68-19"></a>
 ### Soluzione V-L68-19
 
 **Risposta corretta: A.**
@@ -2577,9 +2577,9 @@ Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, 
 - **C.** È giusto così: il gateway si esclude proprio perché nessun client lo riceva.
 - **D.** Il server è il router stesso, collegato alla stessa rete: non serve nessun relay, e fino a ieri funzionava.
 
-*Obiettivo 1.7.* Rileggi [43.5 in L43](L43_dhcpv4.md#L43_5) e [43.6 in L43](L43_dhcpv4.md#L43_6).
+*Obiettivo 1.7.* Rileggi [43.5 in L43](L43_dhcpv4.md#l43_5) e [43.6 in L43](L43_dhcpv4.md#l43_6).
 
-<a id="S-V-L68-20"></a>
+<a id="s-v-l68-20"></a>
 ### Soluzione V-L68-20
 
 **Risposta corretta: A.**
@@ -2589,9 +2589,9 @@ Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, 
 - **C.** L'11 dista solo 3 canali dall'8: i due si sovrappongono e il disturbo resta.
 - **D.** Useresti lo stesso canale di una rete fortissima: vi dividereste il tempo di trasmissione.
 
-*Obiettivo 1.5.* Rileggi [49.9 in L49](L49_wifi_radio.md#L49_9) e [49.5 in L49](L49_wifi_radio.md#L49_5).
+*Obiettivo 1.5.* Rileggi [49.9 in L49](L49_wifi_radio.md#l49_9) e [49.5 in L49](L49_wifi_radio.md#l49_5).
 
-<a id="S-V-L68-21"></a>
+<a id="s-v-l68-21"></a>
 ### Soluzione V-L68-21
 
 **Risposta corretta: D.**
@@ -2601,9 +2601,9 @@ Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, 
 - **C.** Il traffico si divide fra strade della **stessa** fonte, con la stessa distanza e la stessa metrica.
 - **D.** Corretta. A parità di prefisso vince la distanza amministrativa più bassa: 110, contro 115 e 120.
 
-*Obiettivo 3.1.* Rileggi [34.5 in L34](L34_router_decide.md#L34_5).
+*Obiettivo 3.1.* Rileggi [34.5 in L34](L34_router_decide.md#l34_5).
 
-<a id="S-V-L68-22"></a>
+<a id="s-v-l68-22"></a>
 ### Soluzione V-L68-22
 
 **Risposte corrette: A, B, D.**
@@ -2614,9 +2614,9 @@ Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, 
 - **D.** Corretta. Tutto `10.0.0.0/8` è privato.
 - **E.** È lo spazio condiviso dei provider per il CGNAT (`100.64.0.0/10`): non è instradato su Internet, ma non è uno dei tre blocchi della RFC 1918.
 
-*Obiettivo 1.3.* Rileggi [14.3 in L14](L14_indirizzi_speciali.md#L14_3) e [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+*Obiettivo 1.3.* Rileggi [14.3 in L14](L14_indirizzi_speciali.md#l14_3) e [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
-<a id="S-V-L68-23"></a>
+<a id="s-v-l68-23"></a>
 ### Soluzione V-L68-23
 
 **Risposta corretta: B.**
@@ -2626,9 +2626,9 @@ Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, 
 - **C.** Il livello 4 è *warnings*; *errors* è il 3. SSH funziona: ha ricevuto il tentativo e lo ha rifiutato.
 - **D.** 22 è la porta TCP del servizio, non la gravità, che va solo da 0 a 7.
 
-*Obiettivo 5.6.* Rileggi [46.2 in L46](L46_syslog_ntp.md#L46_2) e [46.3 in L46](L46_syslog_ntp.md#L46_3).
+*Obiettivo 5.6.* Rileggi [46.2 in L46](L46_syslog_ntp.md#l46_2) e [46.3 in L46](L46_syslog_ntp.md#l46_3).
 
-<a id="S-V-L68-24"></a>
+<a id="s-v-l68-24"></a>
 ### Soluzione V-L68-24
 
 **Risposta corretta: A.**
@@ -2638,9 +2638,9 @@ Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, 
 - **C.** `10.44.60.15` è in un'altra rete e risponde: il gateway lavora.
 - **D.** La route `proto dhcp` e l'indirizzo `10.44.8.37` dicono che il DHCP ha funzionato.
 
-*Obiettivo 1.6.* Rileggi [52.2 in L52](L52_client_non_connessi.md#L52_2) e [23.6 in L23](L23_client.md#L23_6).
+*Obiettivo 1.6.* Rileggi [52.2 in L52](L52_client_non_connessi.md#l52_2) e [23.6 in L23](L23_client.md#l23_6).
 
-<a id="S-V-L68-25"></a>
+<a id="s-v-l68-25"></a>
 ### Soluzione V-L68-25
 
 **Risposta corretta: A.**
@@ -2652,9 +2652,9 @@ Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, 
 
 Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al minimo del ricevitore.
 
-*Obiettivo 1.1.* Rileggi [10.6 in L10](L10_fibra_e_moduli.md#L10_6) e [26.7 in L26](L26_interfacce.md#L26_7).
+*Obiettivo 1.1.* Rileggi [10.6 in L10](L10_fibra_e_moduli.md#l10_6) e [26.7 in L26](L26_interfacce.md#l26_7).
 
-<a id="S-V-L68-26"></a>
+<a id="s-v-l68-26"></a>
 ### Soluzione V-L68-26
 
 **Risposta corretta: C.**
@@ -2664,9 +2664,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **C.** Corretta. Parte dall'agent quando accade l'evento, verso la porta UDP 162 del manager, e vuole una conferma.
 - **D.** Parte anch'essa dall'agent, ma senza conferma: se si perde, nessuno lo sa.
 
-*Obiettivo 5.4.* Rileggi [47.3 in L47](L47_snmp.md#L47_3).
+*Obiettivo 5.4.* Rileggi [47.3 in L47](L47_snmp.md#l47_3).
 
-<a id="S-V-L68-27"></a>
+<a id="s-v-l68-27"></a>
 ### Soluzione V-L68-27
 
 **Risposta corretta: C.**
@@ -2676,9 +2676,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **C.** Corretta. Offer e Ack arrivano dall'uplink, che non è fidato: lo switch li scarta. In più, la porta di un PC non dev'essere mai fidata.
 - **D.** I client sono nella VLAN 20, dove lo snooping è già operativo.
 
-*Obiettivo 4.7.* Rileggi [58.3 in L58](L58_snooping_dai.md#L58_3).
+*Obiettivo 4.7.* Rileggi [58.3 in L58](L58_snooping_dai.md#l58_3).
 
-<a id="S-V-L68-28"></a>
+<a id="s-v-l68-28"></a>
 ### Soluzione V-L68-28
 
 **Risposta: (a) `172.20.88.0`; (b) `172.20.95.255`; (c) 2.046 host.**
@@ -2689,9 +2689,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 
 **Errori tipici:** `172.20.93.0`, se tratti la rete come una `/24`; `172.20.93.255` come broadcast, se dimentichi che il blocco occupa otto valori del terzo ottetto; 2.048, se non togli rete e broadcast.
 
-*Obiettivo 1.3.* Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6) e [15.7 in L15](L15_subnetting_1.md#L15_7).
+*Obiettivo 1.3.* Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6) e [15.7 in L15](L15_subnetting_1.md#l15_7).
 
-<a id="S-V-L68-29"></a>
+<a id="s-v-l68-29"></a>
 ### Soluzione V-L68-29
 
 **Risposte corrette: B, D, E.**
@@ -2702,9 +2702,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **D.** Corretta. Il prefisso di VRRP è `0000.5e00.01`, seguito dal gruppo in esadecimale: 12 = `0c`.
 - **E.** Corretta. È il *Group addr*, l'indirizzo virtuale.
 
-*Obiettivo 3.4.* Rileggi [42.7 in L42](L42_hsrp_vrrp.md#L42_7).
+*Obiettivo 3.4.* Rileggi [42.7 in L42](L42_hsrp_vrrp.md#l42_7).
 
-<a id="S-V-L68-30"></a>
+<a id="s-v-l68-30"></a>
 ### Soluzione V-L68-30
 
 **Risposta corretta: B.**
@@ -2714,9 +2714,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **C.** Serve perché lo switch instradi fra le reti, ma non cambia la natura della porta: il comando verrebbe ancora rifiutato.
 - **D.** Crea una SVI, cioè un'interfaccia logica della VLAN 24. La porta fisica resterebbe di livello 2.
 
-*Obiettivo 2.1.* Rileggi [35.2 in L35](L35_primo_router.md#L35_2) e [36.5 in L36](L36_inter_vlan.md#L36_5).
+*Obiettivo 2.1.* Rileggi [35.2 in L35](L35_primo_router.md#l35_2) e [36.5 in L36](L36_inter_vlan.md#l36_5).
 
-<a id="S-V-L68-31"></a>
+<a id="s-v-l68-31"></a>
 ### Soluzione V-L68-31
 
 **Risposta corretta: B.**
@@ -2726,9 +2726,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **C.** Vedresti asterischi **dopo** gli ultimi router del percorso, non due indirizzi che si ripetono.
 - **D.** Il primo salto, `10.44.20.1`, risponde e inoltra: il gateway è giusto.
 
-*Obiettivo 2.4.* Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#L21_4) e [37.4 in L37](L37_statiche_ipv4.md#L37_4).
+*Obiettivo 2.4.* Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#l21_4) e [37.4 in L37](L37_statiche_ipv4.md#l37_4).
 
-<a id="S-V-L68-32"></a>
+<a id="s-v-l68-32"></a>
 ### Soluzione V-L68-32
 
 **Risposte corrette: B, D.**
@@ -2739,9 +2739,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **D.** Corretta. Lo stato `FULL` indica l'adiacenza completa.
 - **E.** I ruoli DR, BDR e DROTHER esistono sulle reti broadcast; e comunque la colonna parla del **vicino**, non di chi lancia il comando.
 
-*Obiettivo 3.3.* Rileggi [41.4 in L41](L41_ospfv3.md#L41_4) e [40.2 in L40](L40_ospf_reti.md#L40_2).
+*Obiettivo 3.3.* Rileggi [41.4 in L41](L41_ospfv3.md#l41_4) e [40.2 in L40](L40_ospf_reti.md#l40_2).
 
-<a id="S-V-L68-33"></a>
+<a id="s-v-l68-33"></a>
 ### Soluzione V-L68-33
 
 **Risposta corretta: C.**
@@ -2751,9 +2751,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **C.** Corretta. I frame del PC, senza etichetta, vanno nella VLAN 20; il telefono impara dallo switch la VLAN 70 e la usa con l'etichetta.
 - **D.** I numeri sono scambiati: il PC finirebbe nella VLAN della voce e il telefono in quella dei dati.
 
-*Obiettivo 2.2.* Rileggi [29.4 in L29](L29_bordo_rete.md#L29_4) e [27.4 in L27](L27_vlan.md#L27_4).
+*Obiettivo 2.2.* Rileggi [29.4 in L29](L29_bordo_rete.md#l29_4) e [27.4 in L27](L27_vlan.md#l27_4).
 
-<a id="S-V-L68-34"></a>
+<a id="s-v-l68-34"></a>
 ### Soluzione V-L68-34
 
 **Risposta corretta: D.**
@@ -2763,9 +2763,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **C.** Ha persona, compito e formato, ma porta fuori i **segreti** dell'apparato.
 - **D.** Corretta. Persona, contesto minimo e anonimizzato, obiettivo, istruzioni e formato: c'è tutto, e nessun segreto.
 
-*Obiettivo 5.2.* Rileggi [63.3 in L63](L63_prompt_ai.md#L63_3) e [63.4 in L63](L63_prompt_ai.md#L63_4).
+*Obiettivo 5.2.* Rileggi [63.3 in L63](L63_prompt_ai.md#l63_3) e [63.4 in L63](L63_prompt_ai.md#l63_4).
 
-<a id="S-V-L68-35"></a>
+<a id="s-v-l68-35"></a>
 ### Soluzione V-L68-35
 
 **Risposta: [1] `no switchport`; [2] `active`; [3] `port-channel 5`.**
@@ -2774,9 +2774,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **[2]** Dall'altra parte c'è `passive`, che risponde e non propone: da questa parte serve `active`. Con `passive` nessuno comincerebbe; `on` non parla LACP; `desirable` e `auto` sono di PAgP.
 - **[3]** L'indirizzo va sull'interfaccia logica, non sulle porte fisiche, e il numero è quello del `channel-group`.
 
-*Obiettivo 2.1.* Rileggi [32.7 in L32](L32_etherchannel.md#L32_7).
+*Obiettivo 2.1.* Rileggi [32.7 in L32](L32_etherchannel.md#l32_7).
 
-<a id="S-V-L68-36"></a>
+<a id="s-v-l68-36"></a>
 ### Soluzione V-L68-36
 
 **Risposta corretta: C.**
@@ -2786,9 +2786,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **C.** Corretta. Per esempio con il numero di sequenza 5. Decide la **prima corrispondenza**: oggi la riga 10 fa passare tutto, e la 20 ha zero corrispondenze.
 - **D.** Controllerebbe la porta di **origine**, che nel client è temporanea. Quella di destinazione è già al posto giusto.
 
-*Obiettivo 4.6.* Rileggi [56.2 in L56](L56_acl_estese.md#L56_2) e [55.7 in L55](L55_acl_standard.md#L55_7).
+*Obiettivo 4.6.* Rileggi [56.2 in L56](L56_acl_estese.md#l56_2) e [55.7 in L55](L55_acl_standard.md#l55_7).
 
-<a id="S-V-L68-37"></a>
+<a id="s-v-l68-37"></a>
 ### Soluzione V-L68-37
 
 **1–d, 2–a, 3–e, 4–c.**
@@ -2802,9 +2802,9 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 
 Cat5e regge 1 Gbit/s fino a 100 m. Per 10 Gbit/s su 90 m di rame la Cat6 non basta (arriva a circa 55 m): serve la **Cat6a**. La lettera **S** indica la multimodale a corto raggio, la **L** la monomodale. Avanza 10GBASE-SR: è a 10 Gbit/s, ma solo per poche centinaia di metri di multimodale, quindi non va né per il collegamento a 1 Gbit/s né per gli 8 km.
 
-*Obiettivo 1.1.* Rileggi [9.3 in L09](L09_rame.md#L09_3), [10.4 in L10](L10_fibra_e_moduli.md#L10_4) e [10.6 in L10](L10_fibra_e_moduli.md#L10_6).
+*Obiettivo 1.1.* Rileggi [9.3 in L09](L09_rame.md#l09_3), [10.4 in L10](L10_fibra_e_moduli.md#l10_4) e [10.6 in L10](L10_fibra_e_moduli.md#l10_6).
 
-<a id="S-V-L68-38"></a>
+<a id="s-v-l68-38"></a>
 ### Soluzione V-L68-38
 
 **Risposta corretta: C.**
@@ -2816,9 +2816,9 @@ Cat5e regge 1 Gbit/s fino a 100 m. Per 10 Gbit/s su 90 m di rame la Cat6 non bas
 
 Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta c'è, ed è un rifiuto.
 
-*Obiettivo 2.4.* Rileggi [22.4 in L22](L22_tcp_udp.md#L22_4) e [65.6 in L65](L65_troubleshooting.md#L65_6).
+*Obiettivo 2.4.* Rileggi [22.4 in L22](L22_tcp_udp.md#l22_4) e [65.6 in L65](L65_troubleshooting.md#l65_6).
 
-<a id="S-V-L68-39"></a>
+<a id="s-v-l68-39"></a>
 ### Soluzione V-L68-39
 
 **Risposta corretta: D.**
@@ -2828,9 +2828,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** La /26 coincide con quella del router. Allargandola, il PC crederebbe locali anche indirizzi che stanno dietro il router.
 - **D.** Corretta. Con la /26 il PC sta nella rete `10.44.6.64`, che va da .64 a .127. L'indirizzo .62 è nel blocco precedente: il PC non può usarlo come vicino.
 
-*Obiettivo 1.3.* Rileggi [23.6 in L23](L23_client.md#L23_6) e [13.5 in L13](L13_ipv4.md#L13_5).
+*Obiettivo 1.3.* Rileggi [23.6 in L23](L23_client.md#l23_6) e [13.5 in L13](L13_ipv4.md#l13_5).
 
-<a id="S-V-L68-40"></a>
+<a id="s-v-l68-40"></a>
 ### Soluzione V-L68-40
 
 **Risposta corretta: A.**
@@ -2840,9 +2840,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** La /19 finisce a `10.60.31.255`.
 - **D.** La /21 copre otto valori del terzo ottetto, da 32 a 39: il 40 è il primo fuori.
 
-*Obiettivo 3.1.* Rileggi [34.4 in L34](L34_router_decide.md#L34_4) e [34.6 in L34](L34_router_decide.md#L34_6).
+*Obiettivo 3.1.* Rileggi [34.4 in L34](L34_router_decide.md#l34_4) e [34.6 in L34](L34_router_decide.md#l34_6).
 
-<a id="S-V-L68-41"></a>
+<a id="s-v-l68-41"></a>
 ### Soluzione V-L68-41
 
 **Risposta corretta: D.**
@@ -2852,9 +2852,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** C'è, e indica `posta.meridiana.example`.
 - **D.** Corretta. L'MX dà un **nome**, non un indirizzo. Se quel nome non esiste (`NXDOMAIN`), chi spedisce non sa a quale server collegarsi.
 
-*Obiettivo 4.4.* Rileggi [44.5 in L44](L44_dns.md#L44_5).
+*Obiettivo 4.4.* Rileggi [44.5 in L44](L44_dns.md#l44_5).
 
-<a id="S-V-L68-42"></a>
+<a id="s-v-l68-42"></a>
 ### Soluzione V-L68-42
 
 **Risposta corretta: C.**
@@ -2864,9 +2864,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** Corretta. Un solo kernel Linux, condiviso da dodici processi isolati, ciascuno con la propria immagine e le proprie librerie.
 - **D.** Un container **condivide il kernel** del sistema che lo ospita: un'applicazione Linux ha bisogno di un kernel Linux.
 
-*Obiettivo 1.2.* Rileggi [60.6 in L60](L60_virtualizzazione.md#L60_6) e [60.7 in L60](L60_virtualizzazione.md#L60_7).
+*Obiettivo 1.2.* Rileggi [60.6 in L60](L60_virtualizzazione.md#l60_6) e [60.7 in L60](L60_virtualizzazione.md#l60_7).
 
-<a id="S-V-L68-43"></a>
+<a id="s-v-l68-43"></a>
 ### Soluzione V-L68-43
 
 **Risposta corretta: C.**
@@ -2876,9 +2876,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** Corretta. La VLAN esiste ed è ammessa, ma la porta non inoltra: con Rapid PVST+ ogni VLAN ha il suo albero, e per la 70 questa è la strada di riserva. Di per sé non è un guasto.
 - **D.** Se non esistesse mancherebbe già dal terzo elenco, quello delle VLAN *active*.
 
-*Obiettivo 2.1.* Rileggi [28.7 in L28](L28_trunk.md#L28_7) e [31.2 in L31](L31_rapid_pvst.md#L31_2).
+*Obiettivo 2.1.* Rileggi [28.7 in L28](L28_trunk.md#l28_7) e [31.2 in L31](L31_rapid_pvst.md#l31_2).
 
-<a id="S-V-L68-44"></a>
+<a id="s-v-l68-44"></a>
 ### Soluzione V-L68-44
 
 **1–e, 2–c, 3–d, 4–b, 5–a.**
@@ -2893,9 +2893,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 
 **Come non confonderle:** lo **snooping** guarda i messaggi DHCP; la **DAI** guarda gli ARP, confrontandoli con il registro creato dallo snooping; **RA guard** è la difesa per IPv6; **storm control** misura *quanto* traffico arriva, non chi lo manda; la **port security** conta i MAC di una porta.
 
-*Obiettivo 4.7.* Rileggi [57.2 in L57](L57_port_security.md#L57_2), [57.7 in L57](L57_port_security.md#L57_7), [58.3 in L58](L58_snooping_dai.md#L58_3), [58.6 in L58](L58_snooping_dai.md#L58_6) e [58.7 in L58](L58_snooping_dai.md#L58_7).
+*Obiettivo 4.7.* Rileggi [57.2 in L57](L57_port_security.md#l57_2), [57.7 in L57](L57_port_security.md#l57_7), [58.3 in L58](L58_snooping_dai.md#l58_3), [58.6 in L58](L58_snooping_dai.md#l58_6) e [58.7 in L58](L58_snooping_dai.md#l58_7).
 
-<a id="S-V-L68-45"></a>
+<a id="s-v-l68-45"></a>
 ### Soluzione V-L68-45
 
 **Risposta corretta: D.**
@@ -2905,9 +2905,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** La colonna *Virtual IP* lo mostra: `10.44.20.1`.
 - **D.** Corretta. La colonna **P** è vuota. Al rientro ha trovato un router già attivo e, senza preempt, non si riprende il ruolo, anche se ha la priorità più alta.
 
-*Obiettivo 3.4.* Rileggi [42.5 in L42](L42_hsrp_vrrp.md#L42_5) e [42.3 in L42](L42_hsrp_vrrp.md#L42_3).
+*Obiettivo 3.4.* Rileggi [42.5 in L42](L42_hsrp_vrrp.md#l42_5) e [42.3 in L42](L42_hsrp_vrrp.md#l42_3).
 
-<a id="S-V-L68-46"></a>
+<a id="s-v-l68-46"></a>
 ### Soluzione V-L68-46
 
 **Risposta corretta: B.**
@@ -2917,9 +2917,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** Manca l'ultimo passo: il bit U/L del primo byte va **invertito**.
 - **D.** Hai invertito il bit che vale 1 (unicast/multicast); quello giusto vale **2**.
 
-*Obiettivo 1.4.* Rileggi [19.3 in L19](L19_ipv6_prefissi.md#L19_3).
+*Obiettivo 1.4.* Rileggi [19.3 in L19](L19_ipv6_prefissi.md#l19_3).
 
-<a id="S-V-L68-47"></a>
+<a id="s-v-l68-47"></a>
 ### Soluzione V-L68-47
 
 **Risposta corretta: D.**
@@ -2929,9 +2929,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** Il server risponde a chi gli parla, e gli altri host della sua rete funzionano con lo stesso percorso.
 - **D.** Corretta. La `/32` vince sulla `/24` perché è più precisa, e manda quel solo indirizzo sulla linea vecchia. Tolta quella, il server segue la stessa strada degli altri.
 
-*Obiettivo 3.2.* Rileggi [37.7 in L37](L37_statiche_ipv4.md#L37_7) e [34.4 in L34](L34_router_decide.md#L34_4).
+*Obiettivo 3.2.* Rileggi [37.7 in L37](L37_statiche_ipv4.md#l37_7) e [34.4 in L34](L34_router_decide.md#l34_4).
 
-<a id="S-V-L68-48"></a>
+<a id="s-v-l68-48"></a>
 ### Soluzione V-L68-48
 
 **Risposta corretta: D.**
@@ -2941,9 +2941,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** TFTP non ha utenti e non cifra niente.
 - **D.** Corretta. Origine: la configurazione attiva. Destinazione: il server, dentro SSH, con un utente e tutto cifrato.
 
-*Obiettivo 4.2.* Rileggi [48.4 in L48](L48_configurazioni_software.md#L48_4) e [48.3 in L48](L48_configurazioni_software.md#L48_3).
+*Obiettivo 4.2.* Rileggi [48.4 in L48](L48_configurazioni_software.md#l48_4) e [48.3 in L48](L48_configurazioni_software.md#l48_3).
 
-<a id="S-V-L68-49"></a>
+<a id="s-v-l68-49"></a>
 ### Soluzione V-L68-49
 
 **Risposte corrette: A, C.**
@@ -2954,9 +2954,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **D.** Anche con dati veri può interpretarli male. La verifica e l'approvazione umana restano.
 - **E.** Lavora sopra la rete, come strumento di gestione: le tabelle continuano a riempirle i protocolli.
 
-*Obiettivo 5.1.* Rileggi [64.3 in L64](L64_ai_agentica.md#L64_3) e [64.5 in L64](L64_ai_agentica.md#L64_5).
+*Obiettivo 5.1.* Rileggi [64.3 in L64](L64_ai_agentica.md#l64_3) e [64.5 in L64](L64_ai_agentica.md#l64_5).
 
-<a id="S-V-L68-50"></a>
+<a id="s-v-l68-50"></a>
 ### Soluzione V-L68-50
 
 **Risposta corretta: C.**
@@ -2966,9 +2966,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** Corretta. Il primo porta la priorità a 24576 nella VLAN 20; il secondo a 28672 nella VLAN 30, fra la root (24576) e gli altri (32768).
 - **D.** La priorità accetta solo multipli di 4096: i due comandi vengono rifiutati.
 
-*Obiettivo 2.5.* Rileggi [31.4 in L31](L31_rapid_pvst.md#L31_4).
+*Obiettivo 2.5.* Rileggi [31.4 in L31](L31_rapid_pvst.md#l31_4).
 
-<a id="S-V-L68-51"></a>
+<a id="s-v-l68-51"></a>
 ### Soluzione V-L68-51
 
 **Risposta corretta: A.**
@@ -2978,9 +2978,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** Una /128 è una route **host** verso il solo indirizzo `::`. La default è `::/0`.
 - **D.** Ha distanza 1: prenderebbe subito il posto di quella di OSPFv3.
 
-*Obiettivo 3.2.* Rileggi [38.5 in L38](L38_statiche_ipv6.md#L38_5) e [37.7 in L37](L37_statiche_ipv4.md#L37_7).
+*Obiettivo 3.2.* Rileggi [38.5 in L38](L38_statiche_ipv6.md#l38_5) e [37.7 in L37](L37_statiche_ipv4.md#l37_7).
 
-<a id="S-V-L68-52"></a>
+<a id="s-v-l68-52"></a>
 ### Soluzione V-L68-52
 
 **Risposta corretta: A.**
@@ -2990,9 +2990,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** L'handshake registrato si può attaccare offline con un dizionario, e a 6 GHz WPA2 non è ammesso.
 - **D.** Cifra, ma non chiede nessuna password.
 
-*Obiettivo 1.5.* Rileggi [51.6 in L51](L51_sicurezza_wifi.md#L51_6).
+*Obiettivo 1.5.* Rileggi [51.6 in L51](L51_sicurezza_wifi.md#l51_6).
 
-<a id="S-V-L68-53"></a>
+<a id="s-v-l68-53"></a>
 ### Soluzione V-L68-53
 
 **Risposta corretta: C.**
@@ -3002,9 +3002,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** Corretta. L'ACL sceglie chi tradurre, e oggi sceglie solo `10.44.26.x`. I pacchetti di `10.44.27.x` escono con l'indirizzo privato e nessuno può rispondere.
 - **D.** Gli indirizzi da tradurre sono **interni**: `ip nat inside source` è la forma giusta.
 
-*Obiettivo 4.3.* Rileggi [45.5 in L45](L45_nat.md#L45_5) e [45.8 in L45](L45_nat.md#L45_8).
+*Obiettivo 4.3.* Rileggi [45.5 in L45](L45_nat.md#l45_5) e [45.8 in L45](L45_nat.md#l45_8).
 
-<a id="S-V-L68-54"></a>
+<a id="s-v-l68-54"></a>
 ### Soluzione V-L68-54
 
 **Risposte corrette: A, C, E.**
@@ -3015,9 +3015,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **D.** 50 è un numero di **protocollo IP**, come 6 per TCP: non è una porta.
 - **E.** Corretta. In modalità tunnel l'intestazione IP originale è dentro la parte cifrata.
 
-*Obiettivo 4.5.* Rileggi [59.4 in L59](L59_vpn_ipsec.md#L59_4) e [59.5 in L59](L59_vpn_ipsec.md#L59_5).
+*Obiettivo 4.5.* Rileggi [59.4 in L59](L59_vpn_ipsec.md#l59_4) e [59.5 in L59](L59_vpn_ipsec.md#l59_5).
 
-<a id="S-V-L68-55"></a>
+<a id="s-v-l68-55"></a>
 ### Soluzione V-L68-55
 
 **Risposta corretta: B.**
@@ -3029,9 +3029,9 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 
 Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC dice che i bit sono cambiati per strada.
 
-*Obiettivo 1.1.* Rileggi [26.5 in L26](L26_interfacce.md#L26_5) e [26.7 in L26](L26_interfacce.md#L26_7).
+*Obiettivo 1.1.* Rileggi [26.5 in L26](L26_interfacce.md#l26_5) e [26.7 in L26](L26_interfacce.md#l26_7).
 
-<a id="S-V-L68-56"></a>
+<a id="s-v-l68-56"></a>
 ### Soluzione V-L68-56
 
 **Risposta corretta: C.**
@@ -3041,9 +3041,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **C.** Corretta. La porta lavora normalmente e si blocca, in *root-inconsistent*, solo finché riceve BPDU migliori di quelle della root attuale.
 - **D.** Accelera l'accensione della porta, ma non impedisce a nessuno di diventare root.
 
-*Obiettivo 2.5.* Rileggi [31.7 in L31](L31_rapid_pvst.md#L31_7).
+*Obiettivo 2.5.* Rileggi [31.7 in L31](L31_rapid_pvst.md#l31_7).
 
-<a id="S-V-L68-57"></a>
+<a id="s-v-l68-57"></a>
 ### Soluzione V-L68-57
 
 **Risposte corrette: A, E.**
@@ -3054,9 +3054,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **D.** È già attivo, e chiede solo la password della linea, uguale per tutti.
 - **E.** Corretta. Chiude Telnet e lascia entrare soltanto SSH.
 
-*Obiettivo 4.1.* Rileggi [25.6 in L25](L25_configurazione_base_ssh.md#L25_6) e [25.4 in L25](L25_configurazione_base_ssh.md#L25_4).
+*Obiettivo 4.1.* Rileggi [25.6 in L25](L25_configurazione_base_ssh.md#l25_6) e [25.4 in L25](L25_configurazione_base_ssh.md#l25_4).
 
-<a id="S-V-L68-58"></a>
+<a id="s-v-l68-58"></a>
 ### Soluzione V-L68-58
 
 **Risposta: la root port è Gi1/0/3, con costo 22.000.**
@@ -3067,9 +3067,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 
 **Errori tipici:** scegliere Fa1/0/1 perché è diretta: STP somma i **costi**, non conta i salti. Scrivere 20.000, se guardi solo il costo della porta locale e dimentichi il tratto successivo.
 
-*Obiettivo 2.5.* Rileggi [30.5 in L30](L30_stp.md#L30_5).
+*Obiettivo 2.5.* Rileggi [30.5 in L30](L30_stp.md#l30_5).
 
-<a id="S-V-L68-59"></a>
+<a id="s-v-l68-59"></a>
 ### Soluzione V-L68-59
 
 **Risposta corretta: A.**
@@ -3079,9 +3079,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **C.** Un link-local scritto a mano è valido, e `FE80::1` è una scelta comune per il gateway.
 - **D.** Il gateway arriva dagli annunci ed è il link-local del router; quello che manca è l'indirizzo globale.
 
-*Obiettivo 1.4.* Rileggi [19.4 in L19](L19_ipv6_prefissi.md#L19_4).
+*Obiettivo 1.4.* Rileggi [19.4 in L19](L19_ipv6_prefissi.md#l19_4).
 
-<a id="S-V-L68-60"></a>
+<a id="s-v-l68-60"></a>
 ### Soluzione V-L68-60
 
 **Risposta corretta: B.**
@@ -3091,16 +3091,16 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **C.** Porta già al nuovo indirizzo IPv4.
 - **D.** Serve alla risoluzione inversa; il browser non lo usa per trovare il sito.
 
-*Obiettivo 4.4.* Rileggi [44.5 in L44](L44_dns.md#L44_5) e [44.6 in L44](L44_dns.md#L44_6).
+*Obiettivo 4.4.* Rileggi [44.5 in L44](L44_dns.md#l44_5) e [44.6 in L44](L44_dns.md#l44_6).
 
 ---
 
-<a id="L68_9"></a>
+<a id="l68_9"></a>
 ## 68.9 Soluzioni ragionate della simulazione B
 
 > **Fermati, se non hai finito la prova B.** Da qui in poi ci sono le risposte.
 
-<a id="S-V-L68-61"></a>
+<a id="s-v-l68-61"></a>
 ### Soluzione V-L68-61
 
 **Risposta corretta: A.**
@@ -3110,9 +3110,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **C.** `on` non parla LACP: con `passive` dall'altra parte non si accordano.
 - **D.** `desirable` è di PAgP: cambierebbe protocollo su entrambi, molto più della correzione minima.
 
-*Obiettivo 2.1.* Rileggi [32.3 in L32](L32_etherchannel.md#L32_3) e [32.5 in L32](L32_etherchannel.md#L32_5).
+*Obiettivo 2.1.* Rileggi [32.3 in L32](L32_etherchannel.md#l32_3) e [32.5 in L32](L32_etherchannel.md#l32_5).
 
-<a id="S-V-L68-62"></a>
+<a id="s-v-l68-62"></a>
 ### Soluzione V-L68-62
 
 **Risposta corretta: D.**
@@ -3122,9 +3122,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **C.** Una standard guarda solo l'origine: i maestri resterebbero isolati da **tutto**, Internet compreso.
 - **D.** Corretta. Una standard si mette vicino alla **destinazione**: lì ferma solo ciò che va alla contabilità, e lascia passare le altre origini.
 
-*Obiettivo 4.6.* Rileggi [55.5 in L55](L55_acl_standard.md#L55_5) e [55.3 in L55](L55_acl_standard.md#L55_3).
+*Obiettivo 4.6.* Rileggi [55.5 in L55](L55_acl_standard.md#l55_5) e [55.3 in L55](L55_acl_standard.md#l55_3).
 
-<a id="S-V-L68-63"></a>
+<a id="s-v-l68-63"></a>
 ### Soluzione V-L68-63
 
 **Risposta corretta: B.**
@@ -3134,9 +3134,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **C.** Nessuno entra nei 60 switch uno per uno.
 - **D.** Nessun fornitore esterno gestisce gli apparati: i file e lo strumento sono dell'azienda.
 
-*Obiettivo 5.3.* Rileggi [61.7 in L61](L61_gestione_rete.md#L61_7) e [61.6 in L61](L61_gestione_rete.md#L61_6).
+*Obiettivo 5.3.* Rileggi [61.7 in L61](L61_gestione_rete.md#l61_7) e [61.6 in L61](L61_gestione_rete.md#l61_6).
 
-<a id="S-V-L68-64"></a>
+<a id="s-v-l68-64"></a>
 ### Soluzione V-L68-64
 
 **Risposte corrette: C, D, E.**
@@ -3148,9 +3148,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **E.** Corretta. Unisce le due porte in un canale e comincia la trattativa LACP.
 - **F.** È per i telefoni su una porta di accesso.
 
-*Obiettivo 2.2.* Rileggi [29.7 in L29](L29_bordo_rete.md#L29_7) e [32.5 in L32](L32_etherchannel.md#L32_5).
+*Obiettivo 2.2.* Rileggi [29.7 in L29](L29_bordo_rete.md#l29_7) e [32.5 in L32](L32_etherchannel.md#l32_5).
 
-<a id="S-V-L68-65"></a>
+<a id="s-v-l68-65"></a>
 ### Soluzione V-L68-65
 
 **Risposta: strada 1, costo 30; strada 2, costo 110. In tabella va la strada 1.**
@@ -3161,9 +3161,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 
 **Errori tipici:** scegliere la strada 2 perché ha meno router: OSPF non conta i salti. Usare il riferimento predefinito di 100 Mbit/s: i costi sarebbero 3 e 2, e vincerebbe proprio la strada più lenta. È il motivo per cui il riferimento si alza, e su tutti i router.
 
-*Obiettivo 3.3.* Rileggi [39.5 in L39](L39_ospf.md#L39_5).
+*Obiettivo 3.3.* Rileggi [39.5 in L39](L39_ospf.md#l39_5).
 
-<a id="S-V-L68-66"></a>
+<a id="s-v-l68-66"></a>
 ### Soluzione V-L68-66
 
 **Risposta corretta: B.**
@@ -3173,9 +3173,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **C.** Può averla: è l'uso più comune delle route floating.
 - **D.** 10 è più alta di 1, la distanza predefinita: basta per restare di riserva.
 
-*Obiettivo 3.2.* Rileggi [37.7 in L37](L37_statiche_ipv4.md#L37_7).
+*Obiettivo 3.2.* Rileggi [37.7 in L37](L37_statiche_ipv4.md#l37_7).
 
-<a id="S-V-L68-67"></a>
+<a id="s-v-l68-67"></a>
 ### Soluzione V-L68-67
 
 **Risposta: (a) 256; (b) `2001:db8:b20e:4c00::/64`; (c) `2001:db8:b20e:4cff::/64`.**
@@ -3185,9 +3185,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 
 **Errori tipici:** contare fino a `4c99` invece che fino a `4cff`, come se le cifre fossero decimali; cambiare tutto il quarto gruppo, come si farebbe con una /48.
 
-*Obiettivo 1.4.* Rileggi [19.2 in L19](L19_ipv6_prefissi.md#L19_2).
+*Obiettivo 1.4.* Rileggi [19.2 in L19](L19_ipv6_prefissi.md#l19_2).
 
-<a id="S-V-L68-68"></a>
+<a id="s-v-l68-68"></a>
 ### Soluzione V-L68-68
 
 **Risposta: [1] `2`; [2] `sticky`; [3] `restrict`.**
@@ -3198,9 +3198,9 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 
 L'ultima riga è quella che **accende** la port security: senza, le altre restano scritte ma non fanno niente.
 
-*Obiettivo 4.7.* Rileggi [57.3 in L57](L57_port_security.md#L57_3), [57.4 in L57](L57_port_security.md#L57_4) e [57.6 in L57](L57_port_security.md#L57_6).
+*Obiettivo 4.7.* Rileggi [57.3 in L57](L57_port_security.md#l57_3), [57.4 in L57](L57_port_security.md#l57_4) e [57.6 in L57](L57_port_security.md#l57_6).
 
-<a id="S-V-L68-69"></a>
+<a id="s-v-l68-69"></a>
 ### Soluzione V-L68-69
 
 **1–b, 2–c, 3–d, 4–a.**
@@ -3219,9 +3219,9 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 
 **Errore tipico:** fermarsi alla riga che sembra parlare del servizio, senza leggere quelle prima.
 
-*Obiettivo 4.6.* Rileggi [56.2 in L56](L56_acl_estese.md#L56_2) e [56.3 in L56](L56_acl_estese.md#L56_3).
+*Obiettivo 4.6.* Rileggi [56.2 in L56](L56_acl_estese.md#l56_2) e [56.3 in L56](L56_acl_estese.md#l56_3).
 
-<a id="S-V-L68-70"></a>
+<a id="s-v-l68-70"></a>
 ### Soluzione V-L68-70
 
 **Risposta corretta: D.**
@@ -3231,9 +3231,9 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 - **C.** L'elezione si fa lo stesso: diventa DR l'altro router.
 - **D.** Corretta. Su una rete punto-punto l'elezione non esiste. Il tipo si cambia su **entrambi** i lati, perché resti coerente.
 
-*Obiettivo 3.3.* Rileggi [40.2 in L40](L40_ospf_reti.md#L40_2) e [40.8 in L40](L40_ospf_reti.md#L40_8).
+*Obiettivo 3.3.* Rileggi [40.2 in L40](L40_ospf_reti.md#l40_2) e [40.8 in L40](L40_ospf_reti.md#l40_8).
 
-<a id="S-V-L68-71"></a>
+<a id="s-v-l68-71"></a>
 ### Soluzione V-L68-71
 
 **Risposta corretta: B.**
@@ -3243,9 +3243,9 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 - **C.** Cifra, ma aggiunge una seconda intestazione IP che qui non serve: più byte del necessario.
 - **D.** Non cifra, e in più aggiunge l'intestazione nuova.
 
-*Obiettivo 4.5.* Rileggi [59.4 in L59](L59_vpn_ipsec.md#L59_4).
+*Obiettivo 4.5.* Rileggi [59.4 in L59](L59_vpn_ipsec.md#l59_4).
 
-<a id="S-V-L68-72"></a>
+<a id="s-v-l68-72"></a>
 ### Soluzione V-L68-72
 
 **Risposta corretta: A.**
@@ -3255,9 +3255,9 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 - **C.** È uguale ai primi due, di classe 4, che funzionano.
 - **D.** *Max* è 30 W, come sulle porte dei primi due.
 
-*Obiettivo 2.2.* Rileggi [29.5 in L29](L29_bordo_rete.md#L29_5).
+*Obiettivo 2.2.* Rileggi [29.5 in L29](L29_bordo_rete.md#l29_5).
 
-<a id="S-V-L68-73"></a>
+<a id="s-v-l68-73"></a>
 ### Soluzione V-L68-73
 
 **Risposte corrette: B, E.**
@@ -3268,9 +3268,9 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 - **D.** Due scambi si annullano: si torna a TX con TX.
 - **E.** Corretta. Il trasmettitore di un lato deve arrivare al ricevitore dell'altro.
 
-*Obiettivo 1.1.* Rileggi [10.3 in L10](L10_fibra_e_moduli.md#L10_3) e [10.6 in L10](L10_fibra_e_moduli.md#L10_6).
+*Obiettivo 1.1.* Rileggi [10.3 in L10](L10_fibra_e_moduli.md#l10_3) e [10.6 in L10](L10_fibra_e_moduli.md#l10_6).
 
-<a id="S-V-L68-74"></a>
+<a id="s-v-l68-74"></a>
 ### Soluzione V-L68-74
 
 **Risposta corretta: B.**
@@ -3280,9 +3280,9 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 - **C.** Una VLAN sbagliata non fa cadere il collegamento: la porta resterebbe `up/up`.
 - **D.** Uno `shutdown` lascerebbe `administratively down` e un messaggio `%LINK-5-CHANGED`, e la porta non risalirebbe da sola dopo pochi secondi.
 
-*Obiettivo 2.4.* Rileggi [46.2 in L46](L46_syslog_ntp.md#L46_2) e [26.7 in L26](L26_interfacce.md#L26_7).
+*Obiettivo 2.4.* Rileggi [46.2 in L46](L46_syslog_ntp.md#l46_2) e [26.7 in L26](L26_interfacce.md#l26_7).
 
-<a id="S-V-L68-75"></a>
+<a id="s-v-l68-75"></a>
 ### Soluzione V-L68-75
 
 **Risposta corretta: D.**
@@ -3292,9 +3292,9 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 - **C.** Un PC spesso non annuncia niente con LLDP: l'assenza non prova nulla.
 - **D.** Corretta. La capability è **B** (*bridge*), non **T**: lì c'è uno switch non documentato. Il telefono può stare dietro, ma non è collegato direttamente.
 
-*Obiettivo 2.3.* Rileggi [33.3 in L33](L33_cdp_lldp.md#L33_3) e [33.4 in L33](L33_cdp_lldp.md#L33_4).
+*Obiettivo 2.3.* Rileggi [33.3 in L33](L33_cdp_lldp.md#l33_3) e [33.4 in L33](L33_cdp_lldp.md#l33_4).
 
-<a id="S-V-L68-76"></a>
+<a id="s-v-l68-76"></a>
 ### Soluzione V-L68-76
 
 **Risposta: [1] `ip dhcp excluded-address 10.75.30.1 10.75.30.20`; [2] `10.75.30.0 255.255.255.0` (va bene anche `10.75.30.0 /24`); [3] `default-router 10.75.30.1`.**
@@ -3305,9 +3305,9 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 
 **Errori tipici:** usare la wildcard `0.0.0.255` in `network`, come in OSPF; scrivere `ip default-gateway`, che serve a uno switch di livello 2 e non al pool; dimenticare l'esclusione, così il router può offrire un indirizzo già usato da una stampante.
 
-*Obiettivo 1.7.* Rileggi [43.5 in L43](L43_dhcpv4.md#L43_5).
+*Obiettivo 1.7.* Rileggi [43.5 in L43](L43_dhcpv4.md#l43_5).
 
-<a id="S-V-L68-77"></a>
+<a id="s-v-l68-77"></a>
 ### Soluzione V-L68-77
 
 **Risposte corrette: A, D, E.**
@@ -3320,9 +3320,9 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 
 Una soglia lascia passare il proprio livello e tutti quelli più gravi, cioè con un numero **più basso**.
 
-*Obiettivo 5.6.* Rileggi [46.3 in L46](L46_syslog_ntp.md#L46_3) e [46.4 in L46](L46_syslog_ntp.md#L46_4).
+*Obiettivo 5.6.* Rileggi [46.3 in L46](L46_syslog_ntp.md#l46_3) e [46.4 in L46](L46_syslog_ntp.md#l46_4).
 
-<a id="S-V-L68-78"></a>
+<a id="s-v-l68-78"></a>
 ### Soluzione V-L68-78
 
 **Risposte corrette: B, C, E.**
@@ -3333,9 +3333,9 @@ Una soglia lascia passare il proprio livello e tutti quelli più gravi, cioè co
 - **D.** Si usa sulle sottointerfacce di un **router**, non sulle porte di accesso.
 - **E.** Corretta. Senza, lo switch ha gli indirizzi ma non inoltra pacchetti fra le reti.
 
-*Obiettivo 2.1.* Rileggi [36.5 in L36](L36_inter_vlan.md#L36_5).
+*Obiettivo 2.1.* Rileggi [36.5 in L36](L36_inter_vlan.md#l36_5).
 
-<a id="S-V-L68-79"></a>
+<a id="s-v-l68-79"></a>
 ### Soluzione V-L68-79
 
 **Ordine corretto: E, F, A, D, C, B.**
@@ -3349,9 +3349,9 @@ Una soglia lascia passare il proprio livello e tutti quelli più gravi, cioè co
 
 Ogni passo si appoggia al precedente: senza collegamento non c'è indirizzo, senza indirizzo non si raggiunge il gateway, e così via fino all'applicazione. L'**ultimo passo riuscito** dice dove cercare: se il ping all'IP esterno va e `nslookup` no, il problema è il DNS. Un'eccezione da ricordare: un ping che fallisce può anche essere **filtrato**.
 
-*Obiettivo 1.6.* Rileggi [23.6 in L23](L23_client.md#L23_6) e [52.2 in L52](L52_client_non_connessi.md#L52_2).
+*Obiettivo 1.6.* Rileggi [23.6 in L23](L23_client.md#l23_6) e [52.2 in L52](L52_client_non_connessi.md#l52_2).
 
-<a id="S-V-L68-80"></a>
+<a id="s-v-l68-80"></a>
 ### Soluzione V-L68-80
 
 **Risposta: [1] `128`; [2] `GigabitEthernet0/0/1` (o l'abbreviazione `g0/0/1`); [3] `fe80::2`.**
@@ -3362,9 +3362,9 @@ Ogni passo si appoggia al precedente: senza collegamento non c'è indirizzo, sen
 
 **Errori tipici:** `/64`, che è la rete intera; scrivere solo `fe80::2`, che IOS rifiuta chiedendo l'interfaccia; invertire i due parametri.
 
-*Obiettivo 3.2.* Rileggi [38.5 in L38](L38_statiche_ipv6.md#L38_5) e [38.4 in L38](L38_statiche_ipv6.md#L38_4).
+*Obiettivo 3.2.* Rileggi [38.5 in L38](L38_statiche_ipv6.md#l38_5) e [38.4 in L38](L38_statiche_ipv6.md#l38_4).
 
-<a id="S-V-L68-81"></a>
+<a id="s-v-l68-81"></a>
 ### Soluzione V-L68-81
 
 **Risposta: 16384.**
@@ -3375,9 +3375,9 @@ Ogni passo si appoggia al precedente: senza collegamento non c'è indirizzo, sen
 
 **Errori tipici:** 20480, che pareggia e fa decidere il MAC più basso; 20519 o 20479, che IOS rifiuta perché non sono multipli di 4096; 24576, il valore che si ricorda da `root primary`, ma che qui è più alto di quello della root.
 
-*Obiettivo 2.5.* Rileggi [31.4 in L31](L31_rapid_pvst.md#L31_4) e [30.4 in L30](L30_stp.md#L30_4).
+*Obiettivo 2.5.* Rileggi [31.4 in L31](L31_rapid_pvst.md#l31_4) e [30.4 in L30](L30_stp.md#l30_4).
 
-<a id="S-V-L68-82"></a>
+<a id="s-v-l68-82"></a>
 ### Soluzione V-L68-82
 
 **Risposta corretta: D.**
@@ -3387,9 +3387,9 @@ Ogni passo si appoggia al precedente: senza collegamento non c'è indirizzo, sen
 - **C.** Nel cavo dritto ogni pin arriva allo stesso numero: 1 con 1, 2 con 2.
 - **D.** Corretta. Le coppie 1-2 e 3-6 sono scambiate: un capo è T568A, l'altro T568B. Trasmissione di un lato e ricezione dell'altro si incontrano.
 
-*Obiettivo 1.1.* Rileggi [9.4 in L09](L09_rame.md#L09_4) e [9.5 in L09](L09_rame.md#L09_5).
+*Obiettivo 1.1.* Rileggi [9.4 in L09](L09_rame.md#l09_4) e [9.5 in L09](L09_rame.md#l09_5).
 
-<a id="S-V-L68-83"></a>
+<a id="s-v-l68-83"></a>
 ### Soluzione V-L68-83
 
 **Risposta corretta: A.**
@@ -3399,9 +3399,9 @@ Ogni passo si appoggia al precedente: senza collegamento non c'è indirizzo, sen
 - **C.** La riserva ha ruolo *Altn* e stato `BLK`, senza asterisco né segnalazioni.
 - **D.** BPDU guard mette la porta in **err-disabled**, e non la vedresti qui con il ruolo *Desg*.
 
-*Obiettivo 2.5.* Rileggi [31.7 in L31](L31_rapid_pvst.md#L31_7).
+*Obiettivo 2.5.* Rileggi [31.7 in L31](L31_rapid_pvst.md#l31_7).
 
-<a id="S-V-L68-84"></a>
+<a id="s-v-l68-84"></a>
 ### Soluzione V-L68-84
 
 **Risposta corretta: B.**
@@ -3413,9 +3413,9 @@ Ogni passo si appoggia al precedente: senza collegamento non c'è indirizzo, sen
 
 Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un altro router annuncia mezza rete che tu hai in casa.
 
-*Obiettivo 3.1.* Rileggi [34.4 in L34](L34_router_decide.md#L34_4) e [34.5 in L34](L34_router_decide.md#L34_5).
+*Obiettivo 3.1.* Rileggi [34.4 in L34](L34_router_decide.md#l34_4) e [34.5 in L34](L34_router_decide.md#l34_5).
 
-<a id="S-V-L68-85"></a>
+<a id="s-v-l68-85"></a>
 ### Soluzione V-L68-85
 
 **Risposta corretta: B.**
@@ -3425,9 +3425,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Decide chi entra **nella rete**, non che cosa può scrivere un amministratore sulla CLI.
 - **D.** RADIUS cifra solo la password; e unisce autenticazione e autorizzazione, senza il controllo dei singoli comandi.
 
-*Obiettivo 4.1.* Rileggi [54.4 in L54](L54_aaa.md#L54_4).
+*Obiettivo 4.1.* Rileggi [54.4 in L54](L54_aaa.md#l54_4).
 
-<a id="S-V-L68-86"></a>
+<a id="s-v-l68-86"></a>
 ### Soluzione V-L68-86
 
 **Risposta corretta: D.**
@@ -3437,9 +3437,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Il PC ha ricevuto un indirizzo, ma non dal server ufficiale.
 - **D.** Corretta. La riga *Server DHCP* non indica `10.75.99.10`, e gateway e DNS puntano allo stesso intruso. Lo rintracci dal MAC nella tabella dello switch.
 
-*Obiettivo 1.6.* Rileggi [23.3 in L23](L23_client.md#L23_3) e [58.2 in L58](L58_snooping_dai.md#L58_2).
+*Obiettivo 1.6.* Rileggi [23.3 in L23](L23_client.md#l23_3) e [58.2 in L58](L58_snooping_dai.md#l58_2).
 
-<a id="S-V-L68-87"></a>
+<a id="s-v-l68-87"></a>
 ### Soluzione V-L68-87
 
 **Risposta: [1] `switch_quarzo`; [2] `ios_command`; [3] `commands`.**
@@ -3450,9 +3450,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 
 **Errori tipici:** `ios_config` con `lines`, la coppia usata per **cambiare** la configurazione: `show vlan brief` non è una riga di configurazione. Mescolare le due coppie, per esempio `ios_command` con `lines`.
 
-*Obiettivo 5.5.* Rileggi [62.7 in L62](L62_ansible.md#L62_7) e [62.6 in L62](L62_ansible.md#L62_6).
+*Obiettivo 5.5.* Rileggi [62.7 in L62](L62_ansible.md#l62_7) e [62.6 in L62](L62_ansible.md#l62_6).
 
-<a id="S-V-L68-88"></a>
+<a id="s-v-l68-88"></a>
 ### Soluzione V-L68-88
 
 **Risposta corretta: C.**
@@ -3462,9 +3462,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Corretta. La domanda ARP è un broadcast e resta nella VLAN della porta. Se la presa nuova è in un'altra VLAN, il gateway della 40 non la sente.
 - **D.** Il PC non è ancora arrivato a chiedere un nome: non ha nemmeno il MAC del gateway.
 
-*Obiettivo 2.4.* Rileggi [20.3 in L20](L20_arp.md#L20_3) e [65.6 in L65](L65_troubleshooting.md#L65_6).
+*Obiettivo 2.4.* Rileggi [20.3 in L20](L20_arp.md#l20_3) e [65.6 in L65](L65_troubleshooting.md#l65_6).
 
-<a id="S-V-L68-89"></a>
+<a id="s-v-l68-89"></a>
 ### Soluzione V-L68-89
 
 **1–a, 2–e, 3–d, 4–c, 5–b.**
@@ -3479,9 +3479,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 
 **Come non confonderli:** **MX** porta la posta del dominio a un nome; **CNAME** porta un nome a un altro nome; **AAAA** porta un nome a un indirizzo IPv6; **NS** dice quali server rispondono per la zona; **PTR** fa il percorso inverso, da indirizzo a nome.
 
-*Obiettivo 4.4.* Rileggi [44.5 in L44](L44_dns.md#L44_5).
+*Obiettivo 4.4.* Rileggi [44.5 in L44](L44_dns.md#l44_5).
 
-<a id="S-V-L68-90"></a>
+<a id="s-v-l68-90"></a>
 ### Soluzione V-L68-90
 
 **Risposta: serre `10.75.12.0/26`; negozio `10.75.12.64/27`; ufficio `10.75.12.96/28`; primo indirizzo libero `10.75.12.112`.**
@@ -3493,9 +3493,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 
 **Errori tipici:** dare una /27 all'ufficio, contando 16 − 2 come troppo pochi per 10 host: 14 bastano. Partire dalla più piccola, e ritrovarsi con blocchi non allineati.
 
-*Obiettivo 1.3.* Rileggi [17.2 in L17](L17_subnetting_3.md#L17_2) e [17.3 in L17](L17_subnetting_3.md#L17_3).
+*Obiettivo 1.3.* Rileggi [17.2 in L17](L17_subnetting_3.md#l17_2) e [17.3 in L17](L17_subnetting_3.md#l17_3).
 
-<a id="S-V-L68-91"></a>
+<a id="s-v-l68-91"></a>
 ### Soluzione V-L68-91
 
 **Risposta corretta: B.**
@@ -3505,9 +3505,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** È la regola che conosci da IPv4. In IPv6 il gateway è di norma un link-local, valido su quel collegamento.
 - **D.** I due protocolli sono indipendenti: senza gateway IPv6 il PC non uscirebbe in IPv6.
 
-*Obiettivo 1.4.* Rileggi [23.7 in L23](L23_client.md#L23_7) e [19.4 in L19](L19_ipv6_prefissi.md#L19_4).
+*Obiettivo 1.4.* Rileggi [23.7 in L23](L23_client.md#l23_7) e [19.4 in L19](L19_ipv6_prefissi.md#l19_4).
 
-<a id="S-V-L68-92"></a>
+<a id="s-v-l68-92"></a>
 ### Soluzione V-L68-92
 
 **Risposta corretta: A.**
@@ -3517,9 +3517,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Controlla i messaggi DHCP**v4**. Qui il gateway arriva da un annuncio IPv6.
 - **D.** Controlla gli ARP, che in IPv6 non esistono.
 
-*Obiettivo 4.7.* Rileggi [58.7 in L58](L58_snooping_dai.md#L58_7).
+*Obiettivo 4.7.* Rileggi [58.7 in L58](L58_snooping_dai.md#l58_7).
 
-<a id="S-V-L68-93"></a>
+<a id="s-v-l68-93"></a>
 ### Soluzione V-L68-93
 
 **Risposte corrette: B, E, F.**
@@ -3531,9 +3531,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **E.** Corretta. Più canali liberi significano più conversazioni contemporanee.
 - **F.** Corretta. È il modo di avere il massimo di celle senza sovrapposizioni in quella banda.
 
-*Obiettivo 1.5.* Rileggi [49.9 in L49](L49_wifi_radio.md#L49_9) e [49.5 in L49](L49_wifi_radio.md#L49_5).
+*Obiettivo 1.5.* Rileggi [49.9 in L49](L49_wifi_radio.md#l49_9) e [49.5 in L49](L49_wifi_radio.md#l49_5).
 
-<a id="S-V-L68-94"></a>
+<a id="s-v-l68-94"></a>
 ### Soluzione V-L68-94
 
 **Risposta corretta: C.**
@@ -3543,9 +3543,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Corretta. La colonna *Vlan* segna 1, quella predefinita: la stampante ha l'indirizzo della VLAN 40 ma sta in un'altra rete.
 - **D.** Una stampante usa una sola VLAN, senza etichetta: le serve una porta di accesso.
 
-*Obiettivo 2.2.* Rileggi [27.5 in L27](L27_vlan.md#L27_5) e [29.3 in L29](L29_bordo_rete.md#L29_3).
+*Obiettivo 2.2.* Rileggi [27.5 in L27](L27_vlan.md#l27_5) e [29.3 in L29](L29_bordo_rete.md#l29_3).
 
-<a id="S-V-L68-95"></a>
+<a id="s-v-l68-95"></a>
 ### Soluzione V-L68-95
 
 **Risposta corretta: A.**
@@ -3555,9 +3555,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** È il broadcast del blocco.
 - **D.** È il primo host: lo usa già il provider.
 
-*Obiettivo 1.3.* Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6) e [14.3 in L14](L14_indirizzi_speciali.md#L14_3).
+*Obiettivo 1.3.* Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6) e [14.3 in L14](L14_indirizzi_speciali.md#l14_3).
 
-<a id="S-V-L68-96"></a>
+<a id="s-v-l68-96"></a>
 ### Soluzione V-L68-96
 
 **Risposta corretta: D.**
@@ -3567,9 +3567,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Con velocità diverse il collegamento resterebbe giù, e qui è `up/up`.
 - **D.** Corretta. Con duplex uguale ai due capi, le late collision indicano che il segnale impiega troppo a percorrere il cavo; gli errori CRC e lo spostamento della centralina lo confermano.
 
-*Obiettivo 1.1.* Rileggi [26.5 in L26](L26_interfacce.md#L26_5) e [9.3 in L09](L09_rame.md#L09_3).
+*Obiettivo 1.1.* Rileggi [26.5 in L26](L26_interfacce.md#l26_5) e [9.3 in L09](L09_rame.md#l09_3).
 
-<a id="S-V-L68-97"></a>
+<a id="s-v-l68-97"></a>
 ### Soluzione V-L68-97
 
 **Risposta corretta: A.**
@@ -3579,9 +3579,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Un intervento su una diagnosi falsa costa un'interruzione e lascia il problema vero dov'è.
 - **D.** Contatori vecchi vanno letti con prudenza, ma «zero errori da sempre» qualcosa dice: il cavo non corrompe frame.
 
-*Obiettivo 2.4.* Rileggi [26.5 in L26](L26_interfacce.md#L26_5) e [64.6 in L64](L64_ai_agentica.md#L64_6).
+*Obiettivo 2.4.* Rileggi [26.5 in L26](L26_interfacce.md#l26_5) e [64.6 in L64](L64_ai_agentica.md#l64_6).
 
-<a id="S-V-L68-98"></a>
+<a id="s-v-l68-98"></a>
 ### Soluzione V-L68-98
 
 **Risposte corrette: B, C, D.**
@@ -3592,9 +3592,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **D.** Corretta. SCP viaggia dentro SSH, sulla porta TCP 22.
 - **E.** È la porta di TFTP.
 
-*Obiettivo 4.2.* Rileggi [48.3 in L48](L48_configurazioni_software.md#L48_3) e [48.4 in L48](L48_configurazioni_software.md#L48_4).
+*Obiettivo 4.2.* Rileggi [48.3 in L48](L48_configurazioni_software.md#l48_3) e [48.4 in L48](L48_configurazioni_software.md#l48_4).
 
-<a id="S-V-L68-99"></a>
+<a id="s-v-l68-99"></a>
 ### Soluzione V-L68-99
 
 **Risposta corretta: C.**
@@ -3604,9 +3604,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Corretta. La nativa della porta locale è la 1, quella predefinita: lo dice `show interfaces trunk`, e nel messaggio è il numero fra parentesi accanto alla porta. È questo lato che va riportato alla regola.
 - **D.** Quel lato ha già la 999: è l'altro numero fra parentesi.
 
-*Obiettivo 2.1.* Rileggi [28.4 in L28](L28_trunk.md#L28_4) e [28.5 in L28](L28_trunk.md#L28_5).
+*Obiettivo 2.1.* Rileggi [28.4 in L28](L28_trunk.md#l28_4) e [28.5 in L28](L28_trunk.md#l28_5).
 
-<a id="S-V-L68-100"></a>
+<a id="s-v-l68-100"></a>
 ### Soluzione V-L68-100
 
 **Risposta: 20 Mbit/s, cioè il 20%.**
@@ -3617,9 +3617,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 
 **Errori tipici:** 2,5, se dimentichi di moltiplicare per 8 (sono megabyte al secondo); usare il valore del contatore invece della **differenza** fra due letture.
 
-*Obiettivo 5.4.* Rileggi [47.3 in L47](L47_snmp.md#L47_3).
+*Obiettivo 5.4.* Rileggi [47.3 in L47](L47_snmp.md#l47_3).
 
-<a id="S-V-L68-101"></a>
+<a id="s-v-l68-101"></a>
 ### Soluzione V-L68-101
 
 **Risposta: [1] `add 40`; [2] `999`; [3] `nonegotiate`.**
@@ -3628,9 +3628,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **[2]** La nativa deve essere uguale ai due capi.
 - **[3]** `nonegotiate` ferma i messaggi DTP. `mode trunk` da solo rende la porta un trunk, ma continua a mandarli.
 
-*Obiettivo 2.1.* Rileggi [28.5 in L28](L28_trunk.md#L28_5) e [28.6 in L28](L28_trunk.md#L28_6).
+*Obiettivo 2.1.* Rileggi [28.5 in L28](L28_trunk.md#l28_5) e [28.6 in L28](L28_trunk.md#l28_6).
 
-<a id="S-V-L68-102"></a>
+<a id="s-v-l68-102"></a>
 ### Soluzione V-L68-102
 
 **Risposta corretta: C.**
@@ -3640,9 +3640,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Corretta. Parti dalla porta da cui arrivano. Togliere STP nasconde il sintomo e apre la strada a una tempesta di broadcast. I cambiamenti possono venire da una porta che cade e risale, o da una porta verso un PC senza PortFast.
 - **D.** La segnalazione dei 41 cambiamenti è utile. Va tenuta la segnalazione e respinta l'azione.
 
-*Obiettivo 5.1.* Rileggi [64.6 in L64](L64_ai_agentica.md#L64_6) e [30.2 in L30](L30_stp.md#L30_2).
+*Obiettivo 5.1.* Rileggi [64.6 in L64](L64_ai_agentica.md#l64_6) e [30.2 in L30](L30_stp.md#l30_2).
 
-<a id="S-V-L68-103"></a>
+<a id="s-v-l68-103"></a>
 ### Soluzione V-L68-103
 
 **Risposta corretta: D.**
@@ -3652,9 +3652,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Il router rimette anche la **porta** originale del PC: 51204.
 - **D.** Corretta. La porta 5064 indica la seconda riga: il router riscrive destinazione e porta con i valori della colonna *Inside local*.
 
-*Obiettivo 4.3.* Rileggi [45.6 in L45](L45_nat.md#L45_6).
+*Obiettivo 4.3.* Rileggi [45.6 in L45](L45_nat.md#l45_6).
 
-<a id="S-V-L68-104"></a>
+<a id="s-v-l68-104"></a>
 ### Soluzione V-L68-104
 
 **Risposta corretta: D.**
@@ -3664,9 +3664,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** −74 dBm è **più debole** di −67, e l'SNR è di 21 dB.
 - **D.** Corretta. Segnale −74 dBm (servono −67) e SNR 21 dB (ne servono 25): occorre un access point più vicino, o messo meglio rispetto agli ostacoli.
 
-*Obiettivo 1.5.* Rileggi [49.4 in L49](L49_wifi_radio.md#L49_4) e [49.3 in L49](L49_wifi_radio.md#L49_3).
+*Obiettivo 1.5.* Rileggi [49.4 in L49](L49_wifi_radio.md#l49_4) e [49.3 in L49](L49_wifi_radio.md#l49_3).
 
-<a id="S-V-L68-105"></a>
+<a id="s-v-l68-105"></a>
 ### Soluzione V-L68-105
 
 **Risposta: [1] `0.0.15.255`; [2] `5`; [3] `overload`.**
@@ -3677,9 +3677,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 
 **Errori tipici:** scrivere la maschera nell'ACL; usare `0.0.0.255`, che sceglie solo `10.75.16.x`; dimenticare `overload`, la parola che permette a tutti di condividere l'indirizzo. In questa forma qualche versione può aggiungerla da sola (L45), ma tu scrivila sempre.
 
-*Obiettivo 4.3.* Rileggi [45.5 in L45](L45_nat.md#L45_5).
+*Obiettivo 4.3.* Rileggi [45.5 in L45](L45_nat.md#l45_5).
 
-<a id="S-V-L68-106"></a>
+<a id="s-v-l68-106"></a>
 ### Soluzione V-L68-106
 
 **Ordine corretto: F, B, A, E, D, C.**
@@ -3693,9 +3693,9 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 
 Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di secondi. I PC non cambiano **niente**: stesso gateway e stesso MAC virtuale. L'ARP gratuito serve soprattutto agli switch, che devono imparare la nuova posizione di quel MAC.
 
-*Obiettivo 3.4.* Rileggi [42.3 in L42](L42_hsrp_vrrp.md#L42_3) e [42.6 in L42](L42_hsrp_vrrp.md#L42_6).
+*Obiettivo 3.4.* Rileggi [42.3 in L42](L42_hsrp_vrrp.md#l42_3) e [42.6 in L42](L42_hsrp_vrrp.md#l42_6).
 
-<a id="S-V-L68-107"></a>
+<a id="s-v-l68-107"></a>
 ### Soluzione V-L68-107
 
 **Risposta corretta: C.**
@@ -3705,9 +3705,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **C.** Corretta. `6` e `60` sono gruppi diversi: `0006` e `0060`. Si possono omettere solo gli zeri a **sinistra**.
 - **D.** Gli zeri finali di un gruppo non si omettono mai.
 
-*Obiettivo 3.2.* Rileggi [38.6 in L38](L38_statiche_ipv6.md#L38_6) e [18.3 in L18](L18_ipv6.md#L18_3).
+*Obiettivo 3.2.* Rileggi [38.6 in L38](L38_statiche_ipv6.md#l38_6) e [18.3 in L18](L18_ipv6.md#l18_3).
 
-<a id="S-V-L68-108"></a>
+<a id="s-v-l68-108"></a>
 ### Soluzione V-L68-108
 
 **Risposta corretta: C.**
@@ -3717,9 +3717,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **C.** Corretta. Se su una porta root o alternate le BPDU spariscono, la mette in *loop-inconsistent* invece di lasciarla inoltrare.
 - **D.** Reagisce a BPDU **migliori** della root, su porte designated.
 
-*Obiettivo 2.5.* Rileggi [31.7 in L31](L31_rapid_pvst.md#L31_7) e [31.6 in L31](L31_rapid_pvst.md#L31_6).
+*Obiettivo 2.5.* Rileggi [31.7 in L31](L31_rapid_pvst.md#l31_7) e [31.6 in L31](L31_rapid_pvst.md#l31_6).
 
-<a id="S-V-L68-109"></a>
+<a id="s-v-l68-109"></a>
 ### Soluzione V-L68-109
 
 **Risposte corrette: A, C, E.**
@@ -3730,9 +3730,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **D.** Una /20 occupa 16 valori del terzo ottetto: finisce a `10.75.79.255`.
 - **E.** Corretta. Fra parentesi ci sono distanza amministrativa, 110, e metrica, 12.
 
-*Obiettivo 3.1.* Rileggi [34.3 in L34](L34_router_decide.md#L34_3) e [39.5 in L39](L39_ospf.md#L39_5).
+*Obiettivo 3.1.* Rileggi [34.3 in L34](L34_router_decide.md#l34_3) e [39.5 in L39](L39_ospf.md#l39_5).
 
-<a id="S-V-L68-110"></a>
+<a id="s-v-l68-110"></a>
 ### Soluzione V-L68-110
 
 **Risposta corretta: B.**
@@ -3742,9 +3742,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **C.** Nello spareggio vince il bridge ID più **basso**.
 - **D.** Su ogni collegamento c'è **una sola** designated: due riaprirebbero l'anello.
 
-*Obiettivo 2.5.* Rileggi [30.6 in L30](L30_stp.md#L30_6) e [30.4 in L30](L30_stp.md#L30_4).
+*Obiettivo 2.5.* Rileggi [30.6 in L30](L30_stp.md#l30_6) e [30.4 in L30](L30_stp.md#l30_4).
 
-<a id="S-V-L68-111"></a>
+<a id="s-v-l68-111"></a>
 ### Soluzione V-L68-111
 
 **Risposta corretta: A.**
@@ -3754,9 +3754,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **C.** Succederebbe con il metodo `none` in fondo alla lista.
 - **D.** L'utente esiste, ma la lista non dice mai di usarlo: manca `local`.
 
-*Obiettivo 4.1.* Rileggi [54.5 in L54](L54_aaa.md#L54_5) e [54.7 in L54](L54_aaa.md#L54_7).
+*Obiettivo 4.1.* Rileggi [54.5 in L54](L54_aaa.md#l54_5) e [54.7 in L54](L54_aaa.md#l54_7).
 
-<a id="S-V-L68-112"></a>
+<a id="s-v-l68-112"></a>
 ### Soluzione V-L68-112
 
 **Risposte corrette: A, B, C.**
@@ -3767,9 +3767,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **D.** Stessa VLAN e stesso vSwitch: il frame resta dentro l'host.
 - **E.** È un frame unicast fra due VM della stessa VLAN: lo consegna il vSwitch, dentro l'host. Una richiesta ARP in broadcast, invece, uscirebbe anche sul cavo.
 
-*Obiettivo 1.2.* Rileggi [60.4 in L60](L60_virtualizzazione.md#L60_4).
+*Obiettivo 1.2.* Rileggi [60.4 in L60](L60_virtualizzazione.md#l60_4).
 
-<a id="S-V-L68-113"></a>
+<a id="s-v-l68-113"></a>
 ### Soluzione V-L68-113
 
 **Risposte corrette: A, B, D.**
@@ -3780,9 +3780,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **D.** Corretta. La community è una credenziale: non esce mai.
 - **E.** È un comando pubblico e serve alla diagnosi.
 
-*Obiettivo 5.2.* Rileggi [63.4 in L63](L63_prompt_ai.md#L63_4) e [63.5 in L63](L63_prompt_ai.md#L63_5).
+*Obiettivo 5.2.* Rileggi [63.4 in L63](L63_prompt_ai.md#l63_4) e [63.5 in L63](L63_prompt_ai.md#l63_5).
 
-<a id="S-V-L68-114"></a>
+<a id="s-v-l68-114"></a>
 ### Soluzione V-L68-114
 
 **Risposta corretta: B.**
@@ -3792,9 +3792,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **C.** .65 sta ancora nella rete di G0/0/1, che va da .0 a .127.
 - **D.** Cambiare la maschera non basta: .97 resta dentro la /25 di G0/0/1.
 
-*Obiettivo 1.3.* Rileggi [35.3 in L35](L35_primo_router.md#L35_3) e [15.6 in L15](L15_subnetting_1.md#L15_6).
+*Obiettivo 1.3.* Rileggi [35.3 in L35](L35_primo_router.md#l35_3) e [15.6 in L15](L15_subnetting_1.md#l15_6).
 
-<a id="S-V-L68-115"></a>
+<a id="s-v-l68-115"></a>
 ### Soluzione V-L68-115
 
 **Risposte corrette: A, C, D.**
@@ -3805,9 +3805,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **D.** Corretta. È il comando che accende OSPFv3 su ciascuna interfaccia, LAN comprese.
 - **E.** In questa configurazione di OSPFv3 il comando `network` non esiste: si attiva interfaccia per interfaccia.
 
-*Obiettivo 3.3.* Rileggi [41.3 in L41](L41_ospfv3.md#L41_3), [41.5 in L41](L41_ospfv3.md#L41_5) e [41.4 in L41](L41_ospfv3.md#L41_4).
+*Obiettivo 3.3.* Rileggi [41.3 in L41](L41_ospfv3.md#l41_3), [41.5 in L41](L41_ospfv3.md#l41_5) e [41.4 in L41](L41_ospfv3.md#l41_4).
 
-<a id="S-V-L68-116"></a>
+<a id="s-v-l68-116"></a>
 ### Soluzione V-L68-116
 
 **Risposta corretta: C.**
@@ -3817,9 +3817,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **C.** Corretta. Deve restituire `mail.quarzo.example`, coerente con il nome con cui il server si presenta. Di solito lo cambia chi gestisce il blocco di indirizzi, cioè il provider.
 - **D.** Porta già all'indirizzo giusto.
 
-*Obiettivo 4.4.* Rileggi [44.5 in L44](L44_dns.md#L44_5).
+*Obiettivo 4.4.* Rileggi [44.5 in L44](L44_dns.md#l44_5).
 
-<a id="S-V-L68-117"></a>
+<a id="s-v-l68-117"></a>
 ### Soluzione V-L68-117
 
 **Risposta corretta: C.**
@@ -3829,9 +3829,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **C.** Corretta. Con `no passive-interface GigabitEthernet0/0/0`. Un'interfaccia passiva non manda e non considera Hello: senza Hello non c'è vicino. Sulla LAN, G0/0/1, va invece bene così.
 - **D.** L'area deve **coincidere** ai due capi del collegamento.
 
-*Obiettivo 3.3.* Rileggi [39.7 in L39](L39_ospf.md#L39_7) e [40.6 in L40](L40_ospf_reti.md#L40_6).
+*Obiettivo 3.3.* Rileggi [39.7 in L39](L39_ospf.md#l39_7) e [40.6 in L40](L40_ospf_reti.md#l40_6).
 
-<a id="S-V-L68-118"></a>
+<a id="s-v-l68-118"></a>
 ### Soluzione V-L68-118
 
 **Risposta corretta: A.**
@@ -3841,9 +3841,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **C.** Creeresti un secondo server con lo stesso intervallo di indirizzi. Il pool giusto esiste già.
 - **D.** Funzionerebbe, ma non serve: il relay esiste proprio per evitarlo.
 
-*Obiettivo 1.7.* Rileggi [43.7 in L43](L43_dhcpv4.md#L43_7).
+*Obiettivo 1.7.* Rileggi [43.7 in L43](L43_dhcpv4.md#l43_7).
 
-<a id="S-V-L68-119"></a>
+<a id="s-v-l68-119"></a>
 ### Soluzione V-L68-119
 
 **1–c, 2–d, 3–a, 4–b.**
@@ -3862,9 +3862,9 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 
 **Errore tipico:** scegliere la statica o la metrica più bassa. Fra prefissi diversi decide **prima** la lunghezza del prefisso.
 
-*Obiettivo 3.1.* Rileggi [34.4 in L34](L34_router_decide.md#L34_4).
+*Obiettivo 3.1.* Rileggi [34.4 in L34](L34_router_decide.md#l34_4).
 
-<a id="S-V-L68-120"></a>
+<a id="s-v-l68-120"></a>
 ### Soluzione V-L68-120
 
 **Risposta corretta: A.**
@@ -3874,21 +3874,21 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **C.** Il MAC virtuale di VRRP comincia con `0000.5e00.01`.
 - **D.** Il formato `0000.0c9f.f` è riservato ai MAC **virtuali** di HSRP.
 
-*Obiettivo 3.4.* Rileggi [42.3 in L42](L42_hsrp_vrrp.md#L42_3) e [42.7 in L42](L42_hsrp_vrrp.md#L42_7).
+*Obiettivo 3.4.* Rileggi [42.3 in L42](L42_hsrp_vrrp.md#l42_3) e [42.7 in L42](L42_hsrp_vrrp.md#l42_7).
 
 ---
 
-<a id="L68_10"></a>
+<a id="l68_10"></a>
 ## 68.10 Dopo la prova
 
 Hai un foglio con 60 esiti. Da solo, il totale ti dice poco. I quattro passi che seguono lo trasformano in un programma di studio.
 
-<a id="L68_10_1"></a>
+<a id="l68_10_1"></a>
 ### 1. La griglia per dominio
 
 Riporta le risposte giuste nella griglia, una per prova. I numeri fra parentesi sono i massimi. Per trovare il dominio di ogni domanda usa la tabella 68.8.
 
-<a id="T-L68-07"></a>
+<a id="t-l68-07"></a>
 **Tabella 68.7 · T-L68-07** · la griglia di correzione (da copiare sul quaderno)
 
 | Dominio | Prova A: giuste | % | Prova B: giuste | % | Sbagliate e «sicuro» (A + B) |
@@ -3900,49 +3900,49 @@ Riporta le risposte giuste nella griglia, una per prova. I numeri fra parentesi 
 | 5 · AI, operazioni e gestione | ___ (6) | | ___ (6) | | |
 | **Totale** | ___ (60) | | ___ (60) | | |
 
-<a id="T-L68-08"></a>
+<a id="t-l68-08"></a>
 **Tabella 68.8 · T-L68-08** · dagli obiettivi alle domande e alle lezioni (il numero è la parte finale dell'ID)
 
 | Obiettivo | Prova A | Prova B | Lezioni |
 | --- | --- | --- | --- |
-| **1.1** Interfacce e cavi | [25](#V-L68-25), [37](#V-L68-37), [55](#V-L68-55) | [73](#V-L68-73), [82](#V-L68-82), [96](#V-L68-96) | L09, L10, L26 |
-| **1.2** Hypervisor, VM, container | [42](#V-L68-42) | [112](#V-L68-112) | L60 |
-| **1.3** IPv4 e subnetting | [22](#V-L68-22), [28](#V-L68-28), [39](#V-L68-39) | [90](#V-L68-90), [95](#V-L68-95), [114](#V-L68-114) | L13–L17 |
-| **1.4** IPv6 ed EUI-64 | [46](#V-L68-46), [59](#V-L68-59) | [67](#V-L68-67), [91](#V-L68-91) | L18, L19 |
-| **1.5** Principi wireless | [20](#V-L68-20), [52](#V-L68-52) | [93](#V-L68-93), [104](#V-L68-104) | L49, L51 |
-| **1.6** Connettività dei client | [11](#V-L68-11), [24](#V-L68-24) | [79](#V-L68-79), [86](#V-L68-86) | L23, L52 |
-| **1.7** DHCPv4 | [17](#V-L68-17), [19](#V-L68-19) | [76](#V-L68-76), [118](#V-L68-118) | L43 |
-| **2.1** Interfacce L2/L3, trunk, port-channel, SVI | [04](#V-L68-04), [30](#V-L68-30), [35](#V-L68-35), [43](#V-L68-43) | [61](#V-L68-61), [78](#V-L68-78), [99](#V-L68-99), [101](#V-L68-101) | L25, L26, L28, L32, L35, L36 |
-| **2.2** Porte verso i dispositivi, PoE | [02](#V-L68-02), [15](#V-L68-15), [33](#V-L68-33) | [64](#V-L68-64), [72](#V-L68-72), [94](#V-L68-94) | L27, L29, L50 |
-| **2.3** CDP e LLDP | [13](#V-L68-13) | [75](#V-L68-75) | L33 |
-| **2.4** Diagnosi con `show`, ping, traceroute, catture | [12](#V-L68-12), [31](#V-L68-31), [38](#V-L68-38) | [74](#V-L68-74), [88](#V-L68-88), [97](#V-L68-97) | L20–L22, L26, L65 |
-| **2.5** Rapid PVST+ | [08](#V-L68-08), [50](#V-L68-50), [56](#V-L68-56), [58](#V-L68-58) | [81](#V-L68-81), [83](#V-L68-83), [108](#V-L68-108), [110](#V-L68-110) | L30, L31 |
-| **3.1** Tabella di routing | [03](#V-L68-03), [21](#V-L68-21), [40](#V-L68-40) | [84](#V-L68-84), [109](#V-L68-109), [119](#V-L68-119) | L34 |
-| **3.2** Route statiche IPv4 e IPv6 | [18](#V-L68-18), [47](#V-L68-47), [51](#V-L68-51) | [66](#V-L68-66), [80](#V-L68-80), [107](#V-L68-107) | L37, L38 |
-| **3.3** OSPFv2 e OSPFv3 | [01](#V-L68-01), [07](#V-L68-07), [16](#V-L68-16), [32](#V-L68-32) | [65](#V-L68-65), [70](#V-L68-70), [115](#V-L68-115), [117](#V-L68-117) | L39–L41 |
-| **3.4** HSRP e VRRP | [29](#V-L68-29), [45](#V-L68-45) | [106](#V-L68-106), [120](#V-L68-120) | L42 |
-| **4.1** Utenti locali e AAA | [05](#V-L68-05), [57](#V-L68-57) | [85](#V-L68-85), [111](#V-L68-111) | L25, L54 |
-| **4.2** SCP e SFTP | [48](#V-L68-48) | [98](#V-L68-98) | L48 |
-| **4.3** NAT e PAT | [06](#V-L68-06), [53](#V-L68-53) | [103](#V-L68-103), [105](#V-L68-105) | L45 |
-| **4.4** Record DNS | [41](#V-L68-41), [60](#V-L68-60) | [89](#V-L68-89), [116](#V-L68-116) | L44 |
-| **4.5** VPN IPsec | [54](#V-L68-54) | [71](#V-L68-71) | L59 |
-| **4.6** ACL IPv4 | [09](#V-L68-09), [36](#V-L68-36) | [62](#V-L68-62), [69](#V-L68-69) | L55, L56 |
-| **4.7** Sicurezza di livello 2 | [27](#V-L68-27), [44](#V-L68-44) | [68](#V-L68-68), [92](#V-L68-92) | L57, L58 |
-| **5.1** AI agentica | [49](#V-L68-49) | [102](#V-L68-102) | L64 |
-| **5.2** Prompt per l'AI generativa | [34](#V-L68-34) | [113](#V-L68-113) | L63 |
-| **5.3** Approcci alla gestione | [14](#V-L68-14) | [63](#V-L68-63) | L61 |
-| **5.4** SNMP | [26](#V-L68-26) | [100](#V-L68-100) | L47 |
-| **5.5** Ansible | [10](#V-L68-10) | [87](#V-L68-87) | L62 |
-| **5.6** Syslog | [23](#V-L68-23) | [77](#V-L68-77) | L46 |
+| **1.1** Interfacce e cavi | [25](#v-l68-25), [37](#v-l68-37), [55](#v-l68-55) | [73](#v-l68-73), [82](#v-l68-82), [96](#v-l68-96) | L09, L10, L26 |
+| **1.2** Hypervisor, VM, container | [42](#v-l68-42) | [112](#v-l68-112) | L60 |
+| **1.3** IPv4 e subnetting | [22](#v-l68-22), [28](#v-l68-28), [39](#v-l68-39) | [90](#v-l68-90), [95](#v-l68-95), [114](#v-l68-114) | L13–L17 |
+| **1.4** IPv6 ed EUI-64 | [46](#v-l68-46), [59](#v-l68-59) | [67](#v-l68-67), [91](#v-l68-91) | L18, L19 |
+| **1.5** Principi wireless | [20](#v-l68-20), [52](#v-l68-52) | [93](#v-l68-93), [104](#v-l68-104) | L49, L51 |
+| **1.6** Connettività dei client | [11](#v-l68-11), [24](#v-l68-24) | [79](#v-l68-79), [86](#v-l68-86) | L23, L52 |
+| **1.7** DHCPv4 | [17](#v-l68-17), [19](#v-l68-19) | [76](#v-l68-76), [118](#v-l68-118) | L43 |
+| **2.1** Interfacce L2/L3, trunk, port-channel, SVI | [04](#v-l68-04), [30](#v-l68-30), [35](#v-l68-35), [43](#v-l68-43) | [61](#v-l68-61), [78](#v-l68-78), [99](#v-l68-99), [101](#v-l68-101) | L25, L26, L28, L32, L35, L36 |
+| **2.2** Porte verso i dispositivi, PoE | [02](#v-l68-02), [15](#v-l68-15), [33](#v-l68-33) | [64](#v-l68-64), [72](#v-l68-72), [94](#v-l68-94) | L27, L29, L50 |
+| **2.3** CDP e LLDP | [13](#v-l68-13) | [75](#v-l68-75) | L33 |
+| **2.4** Diagnosi con `show`, ping, traceroute, catture | [12](#v-l68-12), [31](#v-l68-31), [38](#v-l68-38) | [74](#v-l68-74), [88](#v-l68-88), [97](#v-l68-97) | L20–L22, L26, L65 |
+| **2.5** Rapid PVST+ | [08](#v-l68-08), [50](#v-l68-50), [56](#v-l68-56), [58](#v-l68-58) | [81](#v-l68-81), [83](#v-l68-83), [108](#v-l68-108), [110](#v-l68-110) | L30, L31 |
+| **3.1** Tabella di routing | [03](#v-l68-03), [21](#v-l68-21), [40](#v-l68-40) | [84](#v-l68-84), [109](#v-l68-109), [119](#v-l68-119) | L34 |
+| **3.2** Route statiche IPv4 e IPv6 | [18](#v-l68-18), [47](#v-l68-47), [51](#v-l68-51) | [66](#v-l68-66), [80](#v-l68-80), [107](#v-l68-107) | L37, L38 |
+| **3.3** OSPFv2 e OSPFv3 | [01](#v-l68-01), [07](#v-l68-07), [16](#v-l68-16), [32](#v-l68-32) | [65](#v-l68-65), [70](#v-l68-70), [115](#v-l68-115), [117](#v-l68-117) | L39–L41 |
+| **3.4** HSRP e VRRP | [29](#v-l68-29), [45](#v-l68-45) | [106](#v-l68-106), [120](#v-l68-120) | L42 |
+| **4.1** Utenti locali e AAA | [05](#v-l68-05), [57](#v-l68-57) | [85](#v-l68-85), [111](#v-l68-111) | L25, L54 |
+| **4.2** SCP e SFTP | [48](#v-l68-48) | [98](#v-l68-98) | L48 |
+| **4.3** NAT e PAT | [06](#v-l68-06), [53](#v-l68-53) | [103](#v-l68-103), [105](#v-l68-105) | L45 |
+| **4.4** Record DNS | [41](#v-l68-41), [60](#v-l68-60) | [89](#v-l68-89), [116](#v-l68-116) | L44 |
+| **4.5** VPN IPsec | [54](#v-l68-54) | [71](#v-l68-71) | L59 |
+| **4.6** ACL IPv4 | [09](#v-l68-09), [36](#v-l68-36) | [62](#v-l68-62), [69](#v-l68-69) | L55, L56 |
+| **4.7** Sicurezza di livello 2 | [27](#v-l68-27), [44](#v-l68-44) | [68](#v-l68-68), [92](#v-l68-92) | L57, L58 |
+| **5.1** AI agentica | [49](#v-l68-49) | [102](#v-l68-102) | L64 |
+| **5.2** Prompt per l'AI generativa | [34](#v-l68-34) | [113](#v-l68-113) | L63 |
+| **5.3** Approcci alla gestione | [14](#v-l68-14) | [63](#v-l68-63) | L61 |
+| **5.4** SNMP | [26](#v-l68-26) | [100](#v-l68-100) | L47 |
+| **5.5** Ansible | [10](#v-l68-10) | [87](#v-l68-87) | L62 |
+| **5.6** Syslog | [23](#v-l68-23) | [77](#v-l68-77) | L46 |
 
-<a id="L68_10_2"></a>
+<a id="l68_10_2"></a>
 ### 2. Leggere il risultato
 
 **Guarda i domini prima del totale.** Il 70% fatto di cinque domini al 70% e il 70% fatto di quattro domini buoni e uno al 30% sono due situazioni diverse, e chiedono due piani diversi.
 
 **Usa soglie di lavoro, non promozioni.** Le percentuali della tabella 68.9 le abbiamo scelte noi per decidere **che cosa studiare**. Non sono il punteggio dell'esame, che Cisco non pubblica, e non prevedono l'esito dell'esame vero.
 
-<a id="T-L68-09"></a>
+<a id="t-l68-09"></a>
 **Tabella 68.9 · T-L68-09** · che cosa fare, dominio per dominio
 
 | Nel dominio hai… | Vuol dire che… | Che cosa fai |
@@ -3955,7 +3955,7 @@ Riporta le risposte giuste nella griglia, una per prova. I numeri fra parentesi 
 
 **Guarda l'ultima colonna.** Le risposte sbagliate date con sicurezza contano più della percentuale: un dominio all'80% con tre errori «sicuri» merita una rilettura.
 
-<a id="Q-L68-03"></a>
+<a id="q-l68-03"></a>
 **Ferma e prova · Q-L68-03** · *scelta singola*
 
 Nel dominio 5 hai 4 risposte giuste su 6 nella prova A e 5 su 6 nella prova B. Nel dominio 3 hai 6 su 12 e poi 7 su 12. Dove metti la prossima settimana di studio?
@@ -3979,39 +3979,39 @@ Rileggi la tabella 68.9.
 
 </details>
 
-<a id="L68_10_3"></a>
+<a id="l68_10_3"></a>
 ### 3. Il piano di ripasso per dominio
 
 Parti dal dominio con la percentuale più bassa. A parità, scegli quello che pesa di più. In ogni riga le lezioni sono nell'ordine in cui conviene riprenderle.
 
-<a id="T-L68-10"></a>
+<a id="t-l68-10"></a>
 **Tabella 68.10 · T-L68-10** · le lezioni da riprendere
 
 | Dominio | Se hai sbagliato soprattutto… | Riprendi |
 | --- | --- | --- |
-| 1 | cavi, fibre, contatori | [L09](L09_rame.md#L09), [L10](L10_fibra_e_moduli.md#L10), [L26](L26_interfacce.md#L26) |
-| 1 | subnetting | [L15](L15_subnetting_1.md#L15), [L16](L16_subnetting_2.md#L16), [L17](L17_subnetting_3.md#L17); poi 10 reti a caso al giorno, a mano |
-| 1 | IPv6 ed EUI-64 | [L18](L18_ipv6.md#L18), [L19](L19_ipv6_prefissi.md#L19) |
-| 1 | Wi-Fi | [L49](L49_wifi_radio.md#L49), [L51](L51_sicurezza_wifi.md#L51) |
-| 1 | client e DHCP | [L23](L23_client.md#L23), [L43](L43_dhcpv4.md#L43), [L52](L52_client_non_connessi.md#L52) |
-| 1 | virtualizzazione | [L60](L60_virtualizzazione.md#L60) |
-| 2 | trunk, port-channel, SVI | [L28](L28_trunk.md#L28), [L32](L32_etherchannel.md#L32), [L36](L36_inter_vlan.md#L36) |
-| 2 | porte verso i dispositivi | [L27](L27_vlan.md#L27), [L29](L29_bordo_rete.md#L29), [L50](L50_architetture_wireless.md#L50) |
-| 2 | schema della rete, vicini | [L33](L33_cdp_lldp.md#L33) |
-| 2 | `show`, ping, traceroute, catture | [L20](L20_arp.md#L20), [L21](L21_icmp_ping_traceroute.md#L21), [L22](L22_tcp_udp.md#L22), [L65](L65_troubleshooting.md#L65) |
-| 2 | Spanning Tree | [L30](L30_stp.md#L30), [L31](L31_rapid_pvst.md#L31) |
-| 3 | leggere la tabella di routing | [L34](L34_router_decide.md#L34) |
-| 3 | route statiche | [L37](L37_statiche_ipv4.md#L37), [L38](L38_statiche_ipv6.md#L38) |
-| 3 | OSPF | [L39](L39_ospf.md#L39), [L40](L40_ospf_reti.md#L40), [L41](L41_ospfv3.md#L41) |
-| 3 | HSRP e VRRP | [L42](L42_hsrp_vrrp.md#L42) |
-| 4 | accesso agli apparati, copie dei file | [L25](L25_configurazione_base_ssh.md#L25), [L54](L54_aaa.md#L54), [L48](L48_configurazioni_software.md#L48) |
-| 4 | NAT e DNS | [L45](L45_nat.md#L45), [L44](L44_dns.md#L44) |
-| 4 | VPN | [L59](L59_vpn_ipsec.md#L59) |
-| 4 | ACL | [L55](L55_acl_standard.md#L55), [L56](L56_acl_estese.md#L56) |
-| 4 | sicurezza delle porte | [L57](L57_port_security.md#L57), [L58](L58_snooping_dai.md#L58) |
-| 5 | AI e prompt | [L63](L63_prompt_ai.md#L63), [L64](L64_ai_agentica.md#L64) |
-| 5 | gestione, Ansible | [L61](L61_gestione_rete.md#L61), [L62](L62_ansible.md#L62) |
-| 5 | SNMP e syslog | [L47](L47_snmp.md#L47), [L46](L46_syslog_ntp.md#L46) |
+| 1 | cavi, fibre, contatori | [L09](L09_rame.md#l09), [L10](L10_fibra_e_moduli.md#l10), [L26](L26_interfacce.md#l26) |
+| 1 | subnetting | [L15](L15_subnetting_1.md#l15), [L16](L16_subnetting_2.md#l16), [L17](L17_subnetting_3.md#l17); poi 10 reti a caso al giorno, a mano |
+| 1 | IPv6 ed EUI-64 | [L18](L18_ipv6.md#l18), [L19](L19_ipv6_prefissi.md#l19) |
+| 1 | Wi-Fi | [L49](L49_wifi_radio.md#l49), [L51](L51_sicurezza_wifi.md#l51) |
+| 1 | client e DHCP | [L23](L23_client.md#l23), [L43](L43_dhcpv4.md#l43), [L52](L52_client_non_connessi.md#l52) |
+| 1 | virtualizzazione | [L60](L60_virtualizzazione.md#l60) |
+| 2 | trunk, port-channel, SVI | [L28](L28_trunk.md#l28), [L32](L32_etherchannel.md#l32), [L36](L36_inter_vlan.md#l36) |
+| 2 | porte verso i dispositivi | [L27](L27_vlan.md#l27), [L29](L29_bordo_rete.md#l29), [L50](L50_architetture_wireless.md#l50) |
+| 2 | schema della rete, vicini | [L33](L33_cdp_lldp.md#l33) |
+| 2 | `show`, ping, traceroute, catture | [L20](L20_arp.md#l20), [L21](L21_icmp_ping_traceroute.md#l21), [L22](L22_tcp_udp.md#l22), [L65](L65_troubleshooting.md#l65) |
+| 2 | Spanning Tree | [L30](L30_stp.md#l30), [L31](L31_rapid_pvst.md#l31) |
+| 3 | leggere la tabella di routing | [L34](L34_router_decide.md#l34) |
+| 3 | route statiche | [L37](L37_statiche_ipv4.md#l37), [L38](L38_statiche_ipv6.md#l38) |
+| 3 | OSPF | [L39](L39_ospf.md#l39), [L40](L40_ospf_reti.md#l40), [L41](L41_ospfv3.md#l41) |
+| 3 | HSRP e VRRP | [L42](L42_hsrp_vrrp.md#l42) |
+| 4 | accesso agli apparati, copie dei file | [L25](L25_configurazione_base_ssh.md#l25), [L54](L54_aaa.md#l54), [L48](L48_configurazioni_software.md#l48) |
+| 4 | NAT e DNS | [L45](L45_nat.md#l45), [L44](L44_dns.md#l44) |
+| 4 | VPN | [L59](L59_vpn_ipsec.md#l59) |
+| 4 | ACL | [L55](L55_acl_standard.md#l55), [L56](L56_acl_estese.md#l56) |
+| 4 | sicurezza delle porte | [L57](L57_port_security.md#l57), [L58](L58_snooping_dai.md#l58) |
+| 5 | AI e prompt | [L63](L63_prompt_ai.md#l63), [L64](L64_ai_agentica.md#l64) |
+| 5 | gestione, Ansible | [L61](L61_gestione_rete.md#l61), [L62](L62_ansible.md#l62) |
+| 5 | SNMP e syslog | [L47](L47_snmp.md#l47), [L46](L46_syslog_ntp.md#l46) |
 
 Una settimana di ripasso può essere così:
 
@@ -4021,7 +4021,7 @@ Una settimana di ripasso può essere così:
 4. **Giorno 6:** rifai a libro chiuso tutte le domande sbagliate. Quelle che sbagli di nuovo vanno nelle carte.
 5. **Giorno 7:** riposo, oppure solo le carte.
 
-<a id="L68_10_4"></a>
+<a id="l68_10_4"></a>
 ### 4. Quando iscriversi
 
 Nessun libro può dirti con certezza «sei pronto», e una buona prova qui non garantisce l'esame. Puoi però cercare segnali onesti:
@@ -4035,10 +4035,10 @@ Se i segnali ci sono, scegli una data: avere un giorno sul calendario aiuta a st
 
 ---
 
-<a id="L68_11"></a>
+<a id="l68_11"></a>
 ## 68.11 Spiegalo con parole tue
 
-<a id="E-L68-01"></a>
+<a id="e-l68-01"></a>
 **Spiegalo con parole tue · E-L68-01** · *risposta aperta*
 
 Un amico ha fatto la prova A, ha ottenuto 45 su 60 e ti dice: «Il 75%: sono pronto, e la prova B non mi serve». Rispondigli in 5–7 righe.
@@ -4059,7 +4059,7 @@ Un amico ha fatto la prova A, ha ottenuto 45 su 60 e ti dice: «Il 75%: sono pro
 
 ---
 
-<a id="L68_R2"></a>
+<a id="l68_r2"></a>
 ## Riepilogo
 
 - **Ufficiale:** esame 200-301 CCNA v2.0, **120 minuti**, cinque domini (25, 25, 20, 20, 10%), domande pratiche, a scelta multipla e a trascinamento. **Non pubblicato:** il punteggio per passare. **Da controllare:** numero di domande, possibilità di tornare indietro, punteggio parziale.
@@ -4070,7 +4070,7 @@ Un amico ha fatto la prova A, ha ottenuto 45 su 60 e ti dice: «Il 75%: sono pro
 
 ---
 
-<a id="L68_K"></a>
+<a id="l68_k"></a>
 ## 68.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -4088,7 +4088,7 @@ Un amico ha fatto la prova A, ha ottenuto 45 su 60 e ti dice: «Il 75%: sono pro
 
 ---
 
-<a id="L68_F"></a>
+<a id="l68_f"></a>
 ## Fonti della lezione
 
 - Cisco, *Implementing and Administering Cisco Solutions (200-301 CCNA) v2.0, Exam Topics*, 2026: durata, descrizione, domini, pesi e i 29 obiettivi.

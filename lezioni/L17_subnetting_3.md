@@ -1,4 +1,4 @@
-<a id="L17"></a>
+<a id="l17"></a>
 # Lezione 17 · Subnetting 3: VLSM e piano di indirizzi
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L17_1"></a>
+<a id="l17_1"></a>
 ## 17.1 Il problema di oggi: il piano che non regge
 
 Il tecnico ha mostrato a Marta il piano di L16: quattro `/26` da 62 host. Marta lo ha letto con attenzione e ha fatto tre osservazioni.
@@ -29,10 +29,10 @@ Il tecnico ha mostrato a Marta il piano di L16: quattro `/26` da 62 host. Marta 
 
 Tre osservazioni giuste, e tutte e tre mettono in crisi il piano: gli ospiti non stanno in 62 host; l'officina ne spreca cinquanta; la seconda sede non c'è. Con reti tutte uguali (L16, V-L16-05) non si esce dal problema. Serve un'idea in più.
 
-<a id="L17_P"></a>
+<a id="l17_p"></a>
 ### Prova a indovinare
 
-<a id="P-L17-01"></a>
+<a id="p-l17-01"></a>
 **Prova a indovinare · P-L17-01** · *previsione*
 
 Da un unico `/24` servono una rete da 80 host, una da 30 e alcune da 10. Con quale strategia?
@@ -42,7 +42,7 @@ Da un unico `/24` servono una rete da 80 host, una da 30 e alcune da 10. Con qua
 - **C.** Si usano prefissi diversi per reti diverse, cominciando ad assegnare la più grande.
 - **D.** Si mettono tutti nella rete da 80, che è la più grande.
 
-<a id="P-L17-02"></a>
+<a id="p-l17-02"></a>
 **Prova a indovinare · P-L17-02** · *previsione*
 
 Un collega propone la sottorete `192.168.10.72/28`. È una sottorete valida?
@@ -54,10 +54,10 @@ Un collega propone la sottorete `192.168.10.72/28`. È una sottorete valida?
 
 Le risposte arriveranno nei paragrafi 17.2 e 17.3.
 
-<a id="L17_R"></a>
+<a id="l17_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L17-01"></a>
+<a id="r-l17-01"></a>
 **Controllo lampo · R-L17-01**
 
 Qual è il prefisso più lungo che offre almeno 30 host?
@@ -65,11 +65,11 @@ Qual è il prefisso più lungo che offre almeno 30 host?
 <details>
 <summary>Riscontro</summary>
 
-**`/27`**: 2⁵ − 2 = 30. Il `/28` ne dà solo 14. Rileggi [16.4 in L16](L16_subnetting_2.md#L16_4).
+**`/27`**: 2⁵ − 2 = 30. Il `/28` ne dà solo 14. Rileggi [16.4 in L16](L16_subnetting_2.md#l16_4).
 
 </details>
 
-<a id="R-L17-02"></a>
+<a id="r-l17-02"></a>
 **Controllo lampo · R-L17-02**
 
 Le sottoreti `/27` di un `/24` cominciano a…?
@@ -77,13 +77,13 @@ Le sottoreti `/27` di un `/24` cominciano a…?
 <details>
 <summary>Riscontro</summary>
 
-Multipli di **32**: 0, 32, 64, 96, 128, 160, 192, 224. Rileggi [16.3 in L16](L16_subnetting_2.md#L16_3).
+Multipli di **32**: 0, 32, 64, 96, 128, 160, 192, 224. Rileggi [16.3 in L16](L16_subnetting_2.md#l16_3).
 
 </details>
 
 ---
 
-<a id="L17_2"></a>
+<a id="l17_2"></a>
 ## 17.2 VLSM: ogni rete con il suo prefisso
 
 **VLSM** (*Variable Length Subnet Mask*, maschera di lunghezza variabile) vuol dire semplicemente: **dentro lo stesso blocco, sottoreti diverse possono avere prefissi diversi**. Una rete grande dove servono molti host, reti piccole dove ne servono pochi.
@@ -99,7 +99,7 @@ Perché dalla più grande? Perché un blocco grande ha bisogno di un inizio «ro
 
 Ecco la risposta a **P-L17-01**: è la **C**. Prefissi diversi, cominciando dalla più grande. Un `/23` (**A**) non è necessario, come vedrai fra poco; e gli indirizzi privati, comunque, non si chiedono al provider (L14). Cominciare dalle piccole (**B**) sembra risparmioso, ma è proprio ciò che crea i buchi. Mettere tutto nella rete grande (**D**) annulla la separazione che volevamo.
 
-<a id="F-L17-01"></a>
+<a id="f-l17-01"></a>
 **Figura 17.1**
 
 ![Una barra di 256 indirizzi riempita in ordine: un blocco da 128 per gli ospiti, due da 32, tre da 16 e uno da 4, uno dopo l'altro senza spazi, con l'ultima parte libera. Se i blocchi piccoli si sistemano sparsi, quello grande non trova più posto allineato.](../figure/L17/F-L17-01.svg)
@@ -108,7 +108,7 @@ Il blocco `/24` si riempie dalla rete più grande alla più piccola: ogni pezzo 
 
 ---
 
-<a id="L17_3"></a>
+<a id="l17_3"></a>
 ## 17.3 L'allineamento
 
 Una sottorete di dimensione **D** (2ʰ indirizzi) può cominciare **solo a un multiplo di D**. È una conseguenza diretta di come funziona la maschera: l'indirizzo di rete ha tutti i bit di host a 0, e i numeri con gli ultimi h bit a 0 sono esattamente i multipli di 2ʰ.
@@ -126,7 +126,7 @@ Ecco la risposta a **P-L17-02**: è la **A**. 72 non è un multiplo di 16 (16 ×
 
 > **Errore tipico · Scrivere sul piano «`.72/28`».** Con la maschera `/28` quell'indirizzo non è una rete, e il piano descrive una sottorete che non esiste. Alcuni sistemi se ne accorgono: su Windows, per esempio, `route add` rifiuta con un errore una destinazione che non si accorda con la maschera. Il controllo è uno solo: **inizio ÷ dimensione deve dare un numero intero**.
 
-<a id="Q-L17-01"></a>
+<a id="q-l17-01"></a>
 **Ferma e prova · Q-L17-01** · *scelta multipla (più risposte giuste)*
 
 Quali sono indirizzi di rete **validi**? Seleziona tutte le risposte corrette.
@@ -152,10 +152,10 @@ Quali sono indirizzi di rete **validi**? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L17_4"></a>
+<a id="l17_4"></a>
 ## 17.4 Il piano dell'officina
 
-<a id="ES-L17-01"></a>
+<a id="es-l17-01"></a>
 **Esempio svolto · ES-L17-01** · VLSM dentro `192.168.10.0/24`
 
 **Passo 1. Requisiti e prefissi.** Il tecnico e Marta elencano le reti, con un po' di margine sugli host richiesti oggi.
@@ -176,7 +176,7 @@ Quali sono indirizzi di rete **validi**? Seleziona tutte le risposte corrette.
 
 **Passo 3. Assegnazione.**
 
-<a id="T-L17-01"></a>
+<a id="t-l17-01"></a>
 **Tabella 17.1 · T-L17-01** · il piano di indirizzi dell'officina (bozza)
 
 | Rete | Sottorete | Primo host | Ultimo host | Broadcast | Gateway |
@@ -200,7 +200,7 @@ Come si è arrivati a ogni inizio: gli ospiti a .0 (multiplo di 128); il primo l
 
 Rispetto al piano di L16, tutti stanno nel `/24`: gli ospiti hanno 126 host invece di 62, l'officina 14 invece di 62, e ci sono anche la seconda sede, la gestione e il collegamento. È la forza del VLSM.
 
-<a id="CG-L17-01"></a>
+<a id="cg-l17-01"></a>
 **Caso guidato · CG-L17-01** · la ditta di traslochi
 
 Da `172.16.40.0/24` servono: **Magazzino 50 host**, **Uffici 25 host**, **Autisti (tablet) 12 host**, **due collegamenti** fra router da 2 host ciascuno. Completa.
@@ -240,7 +240,7 @@ Da `172.16.40.0/24` servono: **Magazzino 50 host**, **Uffici 25 host**, **Autist
 
 ---
 
-<a id="L17_5"></a>
+<a id="l17_5"></a>
 ## 17.5 Trovare gli errori in un piano
 
 Un piano sbagliato produce guasti che sembrano misteriosi: due reti che si «rubano» indirizzi, un gateway che non risponde, dispositivi che non ci stanno. Prima di configurare, si controllano quattro cose:
@@ -250,7 +250,7 @@ Un piano sbagliato produce guasti che sembrano misteriosi: due reti che si «rub
 3. **Capienza:** gli host disponibili bastano per gli host richiesti, gateway compreso?
 4. **Confini:** ogni rete sta dentro il blocco di partenza?
 
-<a id="ES-L17-02"></a>
+<a id="es-l17-02"></a>
 **Esempio svolto · ES-L17-02** · il piano con l'errore
 
 Un'agenzia viaggi ha ricevuto da un consulente questo piano per `10.50.0.0/24`:
@@ -273,7 +273,7 @@ Controlliamo riga per riga, scrivendo gli intervalli.
 
 **Il ragionamento in breve:** scrivi per ogni rete l'intervallo da rete a broadcast; gli errori saltano all'occhio sulla retta dei numeri.
 
-<a id="Q-L17-02"></a>
+<a id="q-l17-02"></a>
 **Ferma e prova · Q-L17-02** · *scelta singola*
 
 Quale coppia di sottoreti si **sovrappone**?
@@ -297,7 +297,7 @@ Quale coppia di sottoreti si **sovrappone**?
 
 ---
 
-<a id="L17_6"></a>
+<a id="l17_6"></a>
 ## 17.6 Riassumere: più reti in una
 
 Un piano ben fatto ha un vantaggio nascosto. Le tre reti piccole dell'officina, magazzino (`.192/28`), officina (`.208/28`) e gestione (`.224/28`), insieme al collegamento e al libero, occupano tutto l'intervallo da .192 a .255. Quell'intervallo è un blocco allineato: **`192.168.10.192/26`**.
@@ -308,7 +308,7 @@ La regola per riconoscere un riassunto **esatto**: più reti contigue diventano 
 
 Userai i riassunti nelle tabelle di routing (L34, L37). Per ora basta riconoscerli.
 
-<a id="Q-L17-03"></a>
+<a id="q-l17-03"></a>
 **Ferma e prova · Q-L17-03** · *scelta singola*
 
 Quale prefisso riassume esattamente `10.1.4.0/24`, `10.1.5.0/24`, `10.1.6.0/24` e `10.1.7.0/24`?
@@ -332,10 +332,10 @@ Quale prefisso riassume esattamente `10.1.4.0/24`, `10.1.5.0/24`, `10.1.6.0/24` 
 
 ---
 
-<a id="L17_7"></a>
+<a id="l17_7"></a>
 ## 17.7 Il tuo piano
 
-<a id="A-L17-01"></a>
+<a id="a-l17-01"></a>
 **Attività · A-L17-01** · progettare un piano su carta
 
 Una piccola palestra ha `192.168.30.0/24` e chiede posto per questi dispositivi: **Wi-Fi clienti 100**, **Staff 20**, **Telecamere 10**, **Tornelli e casse 5**, **Gestione 5**. A ogni rete aggiungi un indirizzo per il gateway.
@@ -362,7 +362,7 @@ Libero da .192 a .255: un `/26` intero. Se tornelli o gestione crescessero oltre
 
 </details>
 
-<a id="CT-L17-01"></a>
+<a id="ct-l17-01"></a>
 **Caso tuo · CT-L17-01** · la carrozzeria cresce
 
 Un anno dopo, la seconda sede (la carrozzeria) ha bisogno di **45** host invece di 25. Nel piano dell'officina (T-L17-01) la sua rete è un `/27`. Che cosa proponi? Cerca una soluzione dentro il `/24`, senza spostare le altre reti; se non c'è, dillo e spiega l'alternativa.
@@ -388,10 +388,10 @@ Una buona risposta riconosce che manca un `/26` allineato libero e propone una d
 
 ---
 
-<a id="L17_8"></a>
+<a id="l17_8"></a>
 ## 17.8 Spiegalo con parole tue
 
-<a id="E-L17-01"></a>
+<a id="e-l17-01"></a>
 **Spiegalo con parole tue · E-L17-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, perché nel nuovo piano le reti hanno grandezze diverse e perché il tecnico le ha assegnate dalla più grande alla più piccola. Usa un paragone con un armadio o una scatola da riempire.
@@ -411,7 +411,7 @@ Spiega a Marta, in 5–7 righe, perché nel nuovo piano le reti hanno grandezze 
 
 ---
 
-<a id="L17_R2"></a>
+<a id="l17_r2"></a>
 ## Riepilogo
 
 - **VLSM:** sottoreti di prefisso diverso nello stesso blocco, ciascuna grande quanto serve.
@@ -424,12 +424,12 @@ Spiega a Marta, in 5–7 righe, perché nel nuovo piano le reti hanno grandezze 
 
 ---
 
-<a id="L17_V"></a>
+<a id="l17_v"></a>
 ## 17.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L13, L14 e L16. Annota la sicurezza, poi controlla nel paragrafo 17.10.
 
-<a id="V-L17-01"></a>
+<a id="v-l17-01"></a>
 ### V-L17-01 · scelta singola
 
 Quale di questi è un indirizzo di rete `/29` valido?
@@ -439,22 +439,22 @@ Quale di questi è un indirizzo di rete `/29` valido?
 - **C.** `192.168.1.48/29`
 - **D.** `192.168.1.100/29`
 
-<a id="V-L17-02"></a>
+<a id="v-l17-02"></a>
 ### V-L17-02 · calcolo
 
 Da `10.0.0.0/24` assegna con il VLSM: A 60 host, B 28 host, C 12 host. Scrivi le tre sottoreti con il loro broadcast.
 
-<a id="V-L17-03"></a>
+<a id="v-l17-03"></a>
 ### V-L17-03 · trova l'errore
 
 In un piano ci sono `172.16.1.0/25` per gli utenti e `172.16.1.64/26` per i server. Dov'è il problema?
 
-<a id="V-L17-04"></a>
+<a id="v-l17-04"></a>
 ### V-L17-04 · scenario
 
 Un collega assegna prima le reti piccole: `/30` a `.0`, poi `/28` a `.16`, poi vuole un `/25`. Qual è il primo inizio possibile per il `/25`? Che cosa è stato sprecato?
 
-<a id="V-L17-05"></a>
+<a id="v-l17-05"></a>
 ### V-L17-05 · scelta singola
 
 Quale prefisso riassume esattamente `192.168.8.0/24` e `192.168.9.0/24`?
@@ -464,22 +464,22 @@ Quale prefisso riassume esattamente `192.168.8.0/24` e `192.168.9.0/24`?
 - **C.** `192.168.9.0/23`
 - **D.** `192.168.0.0/16`
 
-<a id="V-L17-06"></a>
+<a id="v-l17-06"></a>
 ### V-L17-06 · vero o falso, con motivazione
 
 «Con il VLSM si possono assegnare a un `/24` una rete da 120 host e una da 130 host.»
 
-<a id="V-L17-07"></a>
+<a id="v-l17-07"></a>
 ### V-L17-07 · risposta aperta
 
 Perché è utile lasciare spazio libero in un piano di indirizzi, anche se oggi non serve?
 
-<a id="V-L17-08"></a>
+<a id="v-l17-08"></a>
 ### V-L17-08 · ripasso L16 · calcolo
 
 Quante sottoreti `/28` ci sono in un `/24`, e quanti host ha ciascuna?
 
-<a id="V-L17-09"></a>
+<a id="v-l17-09"></a>
 ### V-L17-09 · ripasso L14 · scelta singola
 
 Il piano della seconda sede usa `192.168.20.0/24`. Che tipo di indirizzo è?
@@ -489,17 +489,17 @@ Il piano della seconda sede usa `192.168.20.0/24`. Che tipo di indirizzo è?
 - **C.** APIPA
 - **D.** Privato
 
-<a id="V-L17-10"></a>
+<a id="v-l17-10"></a>
 ### V-L17-10 · ripasso L13 · trova l'errore
 
 Nel piano dell'officina, un PC dell'ufficio viene configurato con `192.168.10.180/27` e gateway `192.168.10.129`. Che cosa non funzionerà, e perché?
 
 ---
 
-<a id="L17_S"></a>
+<a id="l17_s"></a>
 ## 17.10 Soluzioni ragionate
 
-<a id="S-V-L17-01"></a>
+<a id="s-v-l17-01"></a>
 ### Soluzione V-L17-01
 
 **Risposta corretta: C.**
@@ -509,7 +509,7 @@ Nel piano dell'officina, un PC dell'ufficio viene configurato con `192.168.10.18
 - **C.** Corretta: 48 ÷ 8 = 6.
 - **D.** 100 ÷ 8 = 12,5: non allineato.
 
-<a id="S-V-L17-02"></a>
+<a id="s-v-l17-02"></a>
 ### Soluzione V-L17-02
 
 A `/26`, B `/27`, C `/28`, in quest'ordine:
@@ -520,17 +520,17 @@ A `/26`, B `/27`, C `/28`, in quest'ordine:
 | B | `10.0.0.64/27` | 10.0.0.95 |
 | C | `10.0.0.96/28` | 10.0.0.111 |
 
-<a id="S-V-L17-03"></a>
+<a id="s-v-l17-03"></a>
 ### Soluzione V-L17-03
 
 **Sovrapposizione.** `172.16.1.0/25` va da .0 a .127 e contiene `172.16.1.64/26` (.64–.127). La rete dei server sta tutta dentro quella degli utenti. Correzione: per esempio server a `172.16.1.128/26`.
 
-<a id="S-V-L17-04"></a>
+<a id="s-v-l17-04"></a>
 ### Soluzione V-L17-04
 
 Occupati: .0–.3 (`/30`) e .16–.31 (`/28`). Il `/25` deve cominciare a 0 o 128: lo 0 è occupato, quindi **`.128`**. Gli indirizzi da .4 a .15 e da .32 a .127 restano liberi ma **frammentati**: lì un blocco da 128 non ci sta più, e la metà bassa del `/24` è quasi sprecata per le reti grandi. Con l'ordine decrescente il `/25` sarebbe andato a .0 e le piccole subito dopo, a partire da .128.
 
-<a id="S-V-L17-05"></a>
+<a id="s-v-l17-05"></a>
 ### Soluzione V-L17-05
 
 **Risposta corretta: B.**
@@ -540,22 +540,22 @@ Occupati: .0–.3 (`/30`) e .16–.31 (`/28`). Il `/25` deve cominciare a 0 o 12
 - **C.** 9 non è un inizio allineato per un `/23`.
 - **D.** Comprende tutte le `192.168.x.0`.
 
-<a id="S-V-L17-06"></a>
+<a id="s-v-l17-06"></a>
 ### Soluzione V-L17-06
 
 **Falso.** 130 host richiedono un `/24` intero (2⁸ − 2 = 254, mentre un `/25` ne ha solo 126): non resta niente per l'altra rete. Il VLSM aiuta a non sprecare, ma non crea indirizzi: in un `/24` ci sono sempre 256 indirizzi in tutto.
 
-<a id="S-V-L17-07"></a>
+<a id="s-v-l17-07"></a>
 ### Soluzione V-L17-07
 
 Perché le reti crescono (nuovi dispositivi, nuove sedi, nuovi servizi) e **rinumerare** una rete già in funzione è lungo e rischioso: bisogna cambiare indirizzi, gateway, regole di sicurezza e documentazione. Lo spazio libero permette di allargare o aggiungere reti senza toccare le altre, e di mantenere blocchi contigui che si possono riassumere. Una buona risposta cita la crescita e il costo del rinumerare.
 
-<a id="S-V-L17-08"></a>
+<a id="s-v-l17-08"></a>
 ### Soluzione V-L17-08
 
-4 bit in prestito: **16 sottoreti**, ciascuna con 2⁴ − 2 = **14 host**. Rileggi [16.2 in L16](L16_subnetting_2.md#L16_2).
+4 bit in prestito: **16 sottoreti**, ciascuna con 2⁴ − 2 = **14 host**. Rileggi [16.2 in L16](L16_subnetting_2.md#l16_2).
 
-<a id="S-V-L17-09"></a>
+<a id="s-v-l17-09"></a>
 ### Soluzione V-L17-09
 
 **Risposta corretta: D.**
@@ -565,16 +565,16 @@ Perché le reti crescono (nuovi dispositivi, nuove sedi, nuovi servizi) e **rinu
 - **C.** APIPA è `169.254.0.0/16`.
 - **D.** Corretta: è in uno dei blocchi della RFC 1918.
 
-Rileggi [14.3 in L14](L14_indirizzi_speciali.md#L14_3).
+Rileggi [14.3 in L14](L14_indirizzi_speciali.md#l14_3).
 
-<a id="S-V-L17-10"></a>
+<a id="s-v-l17-10"></a>
 ### Soluzione V-L17-10
 
-Il PC è nella rete dell'ufficio `192.168.10.160/27` (.160–.191). Il gateway `.129` appartiene alla rete della seconda sede (`.128/27`): per il PC è **remoto**, e a un gateway remoto non può consegnare direttamente i pacchetti. Funzioneranno i vicini dell'ufficio; le altre reti e Internet no. In certe reti un router può mascherare l'errore (*proxy ARP*, [37.6 in L37](L37_statiche_ipv4.md#L37_6)), ma il gateway va corretto lo stesso. Quello giusto, secondo la convenzione del piano, è **`192.168.10.161`**. Rileggi [13.5 in L13](L13_ipv4.md#L13_5).
+Il PC è nella rete dell'ufficio `192.168.10.160/27` (.160–.191). Il gateway `.129` appartiene alla rete della seconda sede (`.128/27`): per il PC è **remoto**, e a un gateway remoto non può consegnare direttamente i pacchetti. Funzioneranno i vicini dell'ufficio; le altre reti e Internet no. In certe reti un router può mascherare l'errore (*proxy ARP*, [37.6 in L37](L37_statiche_ipv4.md#l37_6)), ma il gateway va corretto lo stesso. Quello giusto, secondo la convenzione del piano, è **`192.168.10.161`**. Rileggi [13.5 in L13](L13_ipv4.md#l13_5).
 
 ---
 
-<a id="L17_K"></a>
+<a id="l17_k"></a>
 ## 17.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -590,7 +590,7 @@ Il PC è nella rete dell'ufficio `192.168.10.160/27` (.160–.191). Il gateway `
 
 ---
 
-<a id="L17_F"></a>
+<a id="l17_f"></a>
 ## Fonti della lezione
 
 - V. Fuller, T. Li, *CIDR*, RFC 4632, 2006: prefissi di lunghezza variabile e aggregazione.

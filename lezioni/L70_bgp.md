@@ -1,4 +1,4 @@
-<a id="L70"></a>
+<a id="l70"></a>
 # Lezione 70 · BGP: parlare con Internet
 
 *Parte XI · Oltre l'esame*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore e un quarto. La pausa naturale è dopo il paragrafo 70.5. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio del paragrafo 70.10 (file `L70_bgp_due_provider.pkt`). Per i filtri e le preferenze serve IOS vero (CML o GNS3). |
-| **Prima di questa lezione** | [L37 Route statiche](L37_statiche_ipv4.md#L37) (default e floating), [L45 NAT e PAT](L45_nat.md#L45). Utili anche [L34](L34_router_decide.md#L34) e [L69](L69_ospf_multiarea.md#L69) (route verso `Null0`). |
+| **Prima di questa lezione** | [L37 Route statiche](L37_statiche_ipv4.md#l37) (default e floating), [L45 NAT e PAT](L45_nat.md#l45). Utili anche [L34](L34_router_decide.md#l34) e [L69](L69_ospf_multiarea.md#l69) (route verso `Null0`). |
 | **Esame CCNA v2.0** | **Oltre l'esame.** Al CCNA basta riconoscere la lettera `B` in una tabella di routing. Qui capisci che cosa c'è dietro. |
 
 **Alla fine di questa lezione saprai:**
@@ -21,10 +21,10 @@
 
 ---
 
-<a id="L70_1"></a>
+<a id="l70_1"></a>
 ## 70.1 Il problema di oggi: la seconda linea
 
-Ricordi la prova del venerdì sera, quando avete spento `R1-OFFICINA` apposta ([42.6 in L42](L42_hsrp_vrrp.md#L42_6))? Dentro l'officina tutto continuava a funzionare; Internet no, perché la linea arrivava a un router solo.
+Ricordi la prova del venerdì sera, quando avete spento `R1-OFFICINA` apposta ([42.6 in L42](L42_hsrp_vrrp.md#l42_6))? Dentro l'officina tutto continuava a funzionare; Internet no, perché la linea arrivava a un router solo.
 
 Oggi centralino, posta e prenotazioni stanno fuori, su Internet. Marta ha deciso:
 
@@ -32,10 +32,10 @@ Oggi centralino, posta e prenotazioni stanno fuori, su Internet. Marta ha deciso
 
 Il tecnico allarga le braccia: «BGP è il protocollo con cui i pezzi di Internet si parlano fra loro. Prima di dire sì o no, ti conviene vederlo da vicino. Il computer portatile ce l'hai: costruiamo un'Internet in miniatura, con due provider, e la facciamo funzionare. Poi decidiamo per l'officina vera.»
 
-<a id="L70_P"></a>
+<a id="l70_p"></a>
 ### Prova a indovinare
 
-<a id="P-L70-01"></a>
+<a id="p-l70-01"></a>
 **Prova a indovinare · P-L70-01** · *previsione*
 
 Il provider A ti ha dato `198.51.100.36/30`, una piccola rete presa dal suo blocco. Attivi una seconda linea con il provider B. Puoi chiedere a B di annunciare a tutta Internet che `198.51.100.36/30` si raggiunge **anche** da lui?
@@ -45,7 +45,7 @@ Il provider A ti ha dato `198.51.100.36/30`, una piccola rete presa dal suo bloc
 - **C.** No: il blocco è di A, ed è troppo piccolo perché Internet lo accetti.
 - **D.** No, perché gli indirizzi pubblici non si possono annunciare con BGP.
 
-<a id="P-L70-02"></a>
+<a id="p-l70-02"></a>
 **Prova a indovinare · P-L70-02** · *previsione*
 
 Il tuo router conosce la stessa rete lontana da due provider. Nessuno ha configurato preferenze. In base a che cosa, soprattutto, BGP sceglie la strada?
@@ -57,10 +57,10 @@ Il tuo router conosce la stessa rete lontana da due provider. Nessuno ha configu
 
 Le risposte arriveranno nei paragrafi 70.4 e 70.5.
 
-<a id="L70_R"></a>
+<a id="l70_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L70-01"></a>
+<a id="r-l70-01"></a>
 **Controllo lampo · R-L70-01**
 
 Che cos'è una route **floating**, e quando entra in tabella?
@@ -68,11 +68,11 @@ Che cos'è una route **floating**, e quando entra in tabella?
 <details>
 <summary>Riscontro</summary>
 
-Una statica con una distanza amministrativa **più alta** del normale. Resta in panchina finché la route principale è in tabella, e subentra quando quella sparisce. Rileggi [37.7 in L37](L37_statiche_ipv4.md#L37_7).
+Una statica con una distanza amministrativa **più alta** del normale. Resta in panchina finché la route principale è in tabella, e subentra quando quella sparisce. Rileggi [37.7 in L37](L37_statiche_ipv4.md#l37_7).
 
 </details>
 
-<a id="R-L70-02"></a>
+<a id="r-l70-02"></a>
 **Controllo lampo · R-L70-02**
 
 Con il PAT, con quale indirizzo di origine escono su Internet i PC dell'officina? Da chi viene quell'indirizzo?
@@ -80,11 +80,11 @@ Con il PAT, con quale indirizzo di origine escono su Internet i PC dell'officina
 <details>
 <summary>Riscontro</summary>
 
-Con `198.51.100.37`, l'indirizzo dell'interfaccia esterna di R1. Appartiene al blocco del **provider**. Rileggi [45.5 in L45](L45_nat.md#L45_5).
+Con `198.51.100.37`, l'indirizzo dell'interfaccia esterna di R1. Appartiene al blocco del **provider**. Rileggi [45.5 in L45](L45_nat.md#l45_5).
 
 </details>
 
-<a id="R-L70-03"></a>
+<a id="r-l70-03"></a>
 **Controllo lampo · R-L70-03**
 
 Che cosa garantisce una connessione **TCP** che UDP non garantisce?
@@ -92,24 +92,24 @@ Che cosa garantisce una connessione **TCP** che UDP non garantisce?
 <details>
 <summary>Riscontro</summary>
 
-La consegna completa e in ordine: conferme, ritrasmissioni, controllo del flusso. Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+La consegna completa e in ordine: conferme, ritrasmissioni, controllo del flusso. Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
 </details>
 
 ---
 
-<a id="L70_2"></a>
+<a id="l70_2"></a>
 ## 70.2 Internet è fatta di sistemi autonomi
 
 In L03 hai letto che Internet è «una rete di reti». Adesso puoi essere più preciso. I pezzi che la compongono si chiamano **sistemi autonomi** (*Autonomous System*, **AS**): ciascuno è un insieme di reti sotto **una sola gestione**, che decide da sé come instradare al proprio interno e presenta agli altri una politica unica. Un provider è un AS; lo sono anche un grande motore di ricerca, molte università, una banca.
 
-**Dentro** il proprio AS ognuno usa il protocollo che vuole: OSPF, come te, o altri. Sono gli **IGP** di [39.2](L39_ospf.md#L39_2). **Fra** un AS e l'altro si usa un solo protocollo, uguale per tutti: **BGP** (*Border Gateway Protocol*), versione 4. È l'unico **EGP** (*Exterior Gateway Protocol*, protocollo di routing esterno) in uso.
+**Dentro** il proprio AS ognuno usa il protocollo che vuole: OSPF, come te, o altri. Sono gli **IGP** di [39.2](L39_ospf.md#l39_2). **Fra** un AS e l'altro si usa un solo protocollo, uguale per tutti: **BGP** (*Border Gateway Protocol*), versione 4. È l'unico **EGP** (*Exterior Gateway Protocol*, protocollo di routing esterno) in uso.
 
 Perché non OSPF anche fuori? Perché OSPF vuole che tutti condividano la stessa mappa e lo stesso metro. Fra aziende concorrenti non può funzionare: nessuno mostra agli altri la propria rete, e ognuno sceglie le strade anche per **motivi commerciali** («da quel provider pago di più»). BGP non cerca la strada più veloce: applica **accordi**.
 
 Ogni AS ha un numero, l'**ASN** (*AS Number*). Come per gli indirizzi IP, lo assegnano i registri regionali; in Europa il RIPE NCC.
 
-<a id="T-L70-01"></a>
+<a id="t-l70-01"></a>
 **Tabella 70.1 · T-L70-01** · gli intervalli di ASN da riconoscere
 
 | Intervallo | A che cosa serve | Il suo «cugino» fra gli indirizzi |
@@ -126,14 +126,14 @@ Nelle pagine che seguono usi questi numeri, tutti di documentazione:
 - **AS 64501**: il provider B, il nuovo;
 - **AS 64510**: il resto di Internet, dove sta il server `203.0.113.80`.
 
-<a id="F-L70-01"></a>
+<a id="f-l70-01"></a>
 **Figura 70.1**
 
 ![Quattro sistemi autonomi a rombo: l'officina in basso, i provider A e B ai lati, il resto di Internet in alto. L'annuncio della rete 203.0.113.0/24 parte dall'alto e, passando per ciascun provider, si allunga con il suo numero: l'officina riceve due percorsi, 64500 64510 e 64501 64510.](../figure/L70/F-L70-01.svg)
 
 Gli annunci passano da un AS all'altro, e ogni AS aggiunge il proprio numero davanti al percorso.
 
-<a id="Q-L70-01"></a>
+<a id="q-l70-01"></a>
 **Ferma e prova · Q-L70-01** · *scelta singola*
 
 Un'azienda parla BGP solo con il suo provider, e il provider le ha chiesto di usare un numero che non uscirà mai su Internet. Quale ASN è adatto?
@@ -157,7 +157,7 @@ Un'azienda parla BGP solo con il suo provider, e il provider le ha chiesto di us
 
 ---
 
-<a id="L70_3"></a>
+<a id="l70_3"></a>
 ## 70.3 Due router si danno la mano: eBGP e iBGP
 
 OSPF scopre i vicini da solo, con gli Hello in multicast. BGP no: con un'altra azienda non ci si incontra per caso, ci si mette d'accordo. Ogni vicino (*neighbor* o *peer*) si scrive **a mano**, con il suo indirizzo e il suo ASN, **su tutti e due i lati**.
@@ -166,7 +166,7 @@ I due aprono poi una normale connessione **TCP sulla porta 179**. È TCP a garan
 
 La relazione si chiama **peering** o sessione BGP, e ne esistono due tipi:
 
-<a id="T-L70-02"></a>
+<a id="t-l70-02"></a>
 **Tabella 70.2 · T-L70-02** · eBGP e iBGP
 
 | | **eBGP** (*external*) | **iBGP** (*internal*) |
@@ -194,7 +194,7 @@ In mezzo ci sono *Connect*, *OpenSent* e *OpenConfirm*, che di solito durano un 
 
 > **Errore tipico · «È in Active, quindi funziona».** È il tranello più noto di BGP. `Active` significa che il router bussa e nessuno apre. Le cause abituali: indirizzo del vicino sbagliato, vicino non raggiungibile, una ACL che blocca TCP 179, oppure dall'altra parte non ti hanno ancora configurato.
 
-<a id="Q-L70-02"></a>
+<a id="q-l70-02"></a>
 **Ferma e prova · Q-L70-02** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni su BGP sono vere? Seleziona tutte le risposte corrette.
@@ -220,7 +220,7 @@ Quali affermazioni su BGP sono vere? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L70_4"></a>
+<a id="l70_4"></a>
 ## 70.4 Che cosa si annuncia: i prefissi
 
 In BGP un vicino dice all'altro: «questo **prefisso** si raggiunge da me, passando per questi AS». Un prefisso è una rete con la sua lunghezza, per esempio `192.0.2.0/24`.
@@ -255,7 +255,7 @@ Nel laboratorio fai finta di averlo: la tua rete sarà `192.0.2.0/24`.
 
 > Sui numeri del laboratorio. I blocchi di documentazione per IPv4 sono solo tre, quindi devono fare più mestieri: `192.0.2.0/24` è il **tuo** blocco (in L59 compariva nella linea della carrozzeria), `198.51.100.0/24` è del provider A, `203.0.113.0/24` è la rete del server su Internet. Anche il collegamento con B, `198.51.100.200/30`, è per forza preso da lì: immagina che sia un pezzetto di rete di B.
 
-<a id="Q-L70-03"></a>
+<a id="q-l70-03"></a>
 **Ferma e prova · Q-L70-03** · *vero o falso, con motivazione*
 
 «Con una seconda linea e una route floating, un cliente che si collega dall'esterno al nostro indirizzo `198.51.100.37` continua a raggiungerci anche quando il provider A è guasto.»
@@ -269,7 +269,7 @@ Nel laboratorio fai finta di averlo: la tua rete sarà `192.0.2.0/24`.
 
 ---
 
-<a id="L70_5"></a>
+<a id="l70_5"></a>
 ## 70.5 Come sceglie BGP
 
 Ogni annuncio porta con sé degli **attributi**: caratteristiche scritte sul biglietto, che BGP confronta in un ordine fisso. Te ne bastano quattro.
@@ -279,7 +279,7 @@ Ogni annuncio porta con sé degli **attributi**: caratteristiche scritte sul big
 - **Local preference** (preferenza locale). Un numero che decidi **tu**, valido solo dentro il tuo AS: **più alto è meglio**, predefinito 100. È il tuo modo di dire «preferisco uscire da A».
 - **MED** (*Multi-Exit Discriminator*). Un suggerimento che **tu** dai a un AS vicino con cui hai più collegamenti: «se puoi, entra da questo». **Più basso è meglio**. Il vicino può ignorarlo. Nel comando `show ip bgp` è la colonna *Metric*.
 
-<a id="T-L70-03"></a>
+<a id="t-l70-03"></a>
 **Tabella 70.3 · T-L70-03** · l'ordine di scelta, semplificato
 
 | Passo | Si confronta | Vince |
@@ -300,7 +300,7 @@ Ecco la risposta a **P-L70-02**: è la **B**. Senza preferenze configurate, i pr
 
 > **Sotto il cofano · Due scelte diverse.** Non confondere questa classifica con quella di L34. BGP sceglie la **sua** route migliore fra gli annunci per lo **stesso prefisso**; solo quella viene proposta alla tabella di routing, dove la distanza amministrativa la confronta con le altre fonti. E, come sempre, su tutto vince il **prefisso più lungo**: un `/24` batte un `/22` anche se il suo AS path è lunghissimo.
 
-<a id="ES-L70-01"></a>
+<a id="es-l70-01"></a>
 **Esempio svolto · ES-L70-01** · tre annunci, una scelta
 
 Un router (caso inventato) riceve per `203.0.113.0/24` tre annunci eBGP, tutti con prossimo salto raggiungibile:
@@ -318,7 +318,7 @@ L'AS path di Y è il doppio degli altri e il MED è il peggiore, ma non vengono 
 
 **Il ragionamento in breve:** scendi la tabella un gradino alla volta e fermati al primo che decide.
 
-<a id="Q-L70-04"></a>
+<a id="q-l70-04"></a>
 **Ferma e prova · Q-L70-04** · *scelta singola*
 
 Nessuna preferenza configurata. Per lo stesso prefisso arrivano da A il percorso `64500 64503 64510` e da B il percorso `64501 64510`. La linea di A è dieci volte più veloce. Da dove esce il traffico?
@@ -344,7 +344,7 @@ Nessuna preferenza configurata. Per lo stesso prefisso arrivano da A il percorso
 
 ---
 
-<a id="L70_6"></a>
+<a id="l70_6"></a>
 ## 70.6 Il primo peering
 
 Passiamo alla tastiera. `R1-OFFICINA`, nel laboratorio, ha tre interfacce:
@@ -371,7 +371,7 @@ Riga per riga:
 - `neighbor … remote-as …`: indirizzo e ASN del vicino. Il suo ASN è diverso dal tuo, quindi la sessione è eBGP.
 - `network 192.0.2.0 mask 255.255.255.0`: attenzione, **non** è il `network` di OSPF. Non accende interfacce. Dice: «annuncia questo prefisso, **se** nella mia tabella di routing c'è **esattamente** questa rete con questa maschera».
 
-> **Errore tipico · L'annuncio che non parte.** Hai diviso la tua `/24` in quattro `/26` e in tabella ci sono solo quelle: `network 192.0.2.0 mask 255.255.255.0` **non annuncia niente**, perché la `/24` esatta non c'è. Il rimedio lo conosci da [69.7 in L69](L69_ospf_multiarea.md#L69_7): `ip route 192.0.2.0 255.255.255.0 Null0`. La route di scarto mette la `/24` in tabella, e le `/26` più lunghe continuano a funzionare.
+> **Errore tipico · L'annuncio che non parte.** Hai diviso la tua `/24` in quattro `/26` e in tabella ci sono solo quelle: `network 192.0.2.0 mask 255.255.255.0` **non annuncia niente**, perché la `/24` esatta non c'è. Il rimedio lo conosci da [69.7 in L69](L69_ospf_multiarea.md#l69_7): `ip route 192.0.2.0 255.255.255.0 Null0`. La route di scarto mette la `/24` in tabella, e le `/26` più lunghe continuano a funzionare.
 
 Dall'altra parte, i due provider scrivono la parte speculare. Dopo qualche secondo:
 
@@ -413,7 +413,7 @@ Origin codes: i - IGP, e - EGP, ? - incomplete
  *>                    198.51.100.38                          0 64500 64510 i
 ```
 
-(Le reti compaiono senza `/24` perché è la maschera «classica» di quegli indirizzi, [14.6 in L14](L14_indirizzi_speciali.md#L14_6). Alcune versioni la scrivono sempre.)
+(Le reti compaiono senza `/24` perché è la maschera «classica» di quegli indirizzi, [14.6 in L14](L14_indirizzi_speciali.md#l14_6). Alcune versioni la scrivono sempre.)
 
 - `*` = valida, cioè con prossimo salto raggiungibile; `>` = **la migliore**, quella che finisce in tabella di routing.
 - **`192.0.2.0`**, prossimo salto `0.0.0.0`: è tua, nasce qui. *Weight* 32768 è il valore delle route locali.
@@ -434,7 +434,7 @@ B     203.0.113.0/24 [20/0] via 198.51.100.38, 00:12:40
 
 La tua `192.0.2.0/24` non compare fra le `B`: è una rete connessa, e in tabella vince con distanza 0.
 
-<a id="Q-L70-05"></a>
+<a id="q-l70-05"></a>
 **Ferma e prova · Q-L70-05** · *lettura di un output*
 
 ```
@@ -454,7 +454,7 @@ Con A è **su** da più di tre ore: 2 prefissi ricevuti. Con B **non è mai sali
 
 ---
 
-<a id="L70_7"></a>
+<a id="l70_7"></a>
 ## 70.7 Scegliere l'uscita, suggerire l'entrata
 
 Che il server si raggiunga da A è una coincidenza: se domani la sessione con A riparte, lo spareggio può dare B. Tu vuoi **deciderlo**. Uscita e ingresso sono due problemi diversi.
@@ -500,7 +500,7 @@ Qui `soft out` rimanda a B gli annunci con il percorso nuovo, sempre senza far c
 
 Chi sta lontano vede `64500 64496` da una parte e `64501 64496 64496 64496` dall'altra: 2 contro 4, preferisce A. Ma è un suggerimento: il provider B, per esempio, manderà comunque a te **direttamente** il traffico dei propri clienti, perché di solito dà la preferenza più alta alle route dei clienti, e la local preference si guarda prima dell'AS path.
 
-<a id="CG-L70-01"></a>
+<a id="cg-l70-01"></a>
 **Caso guidato · CG-L70-01** · la linea economica
 
 Un'azienda (inventata), AS 64499, ha il provider C (`203.0.113.1`, veloce) e il provider D (`203.0.113.5`, a consumo). Vuole uscire da C e usare D solo in caso di guasto, e vuole che anche il traffico in arrivo preferisca C. Completa.
@@ -522,7 +522,7 @@ Un'azienda (inventata), AS 64499, ha il provider C (`203.0.113.1`, veloce) e il 
 
 ---
 
-<a id="L70_8"></a>
+<a id="l70_8"></a>
 ## 70.8 Non diventare una strada di passaggio
 
 C'è un difetto nella configurazione, nato già in 70.6, ed è serio. Guarda che cosa R1 sta dicendo a B:
@@ -567,7 +567,7 @@ Una prefix-list è più precisa di un'ACL: `permit 192.0.2.0/24` ammette quel pr
 
 In una rete vera si filtra anche **in ingresso** (non accettare i propri prefissi, gli indirizzi privati, i prefissi più lunghi di `/24`) e si mette un tetto al numero di prefissi con `neighbor … maximum-prefix`. Una tabella completa di Internet conta ormai circa **un milione** di prefissi IPv4: un piccolo router non la regge. A un cliente basta chiedere al provider di mandargli **solo una route di default**, o la default più le reti del provider.
 
-<a id="F-L70-02"></a>
+<a id="f-l70-02"></a>
 **Figura 70.2**
 
 ![Due scene. Senza filtro il router dell'officina annuncia al provider B anche le reti del provider A, e il traffico fra i due provider attraversa la linea dell'officina, saturandola. Con una prefix-list in uscita viene annunciata solo la rete 192.0.2.0/24 e il traffico estraneo scompare.](../figure/L70/F-L70-02.svg)
@@ -576,7 +576,7 @@ Senza filtro in uscita l'officina diventa la scorciatoia fra due provider; con i
 
 > **Sotto il cofano · Chi ti protegge da te stesso.** Una norma recente (RFC 8212) chiede ai router di **non** scambiare niente su una sessione eBGP finché non si configura un filtro. Non tutti i sistemi la applicano: IOS XE, per impostazione predefinita, annuncia anche senza filtri; dalla versione 17.2.1 puoi chiedergli di seguire la norma, con `bgp safe-ebgp-policy`. Non contare su una protezione che nessuno ha acceso.
 
-<a id="Q-L70-06"></a>
+<a id="q-l70-06"></a>
 **Ferma e prova · Q-L70-06** · *scelta singola*
 
 Hai applicato `SOLO-NOSTRI` in uscita **solo** verso il provider B. Che cosa resta possibile?
@@ -600,7 +600,7 @@ Hai applicato `SOLO-NOSTRI` in uscita **solo** verso il provider B. Che cosa res
 
 ---
 
-<a id="L70_9"></a>
+<a id="l70_9"></a>
 ## 70.9 Chi garantisce che dici la verità? RPKI
 
 BGP è nato in un'Internet piccola, dove tutti si conoscevano: chi annuncia un prefisso viene creduto sulla parola. Se qualcuno annuncia per errore, o apposta, una rete **non sua**, e magari con un prefisso più lungo, il traffico va da lui. Si chiama **dirottamento** (*prefix hijacking*). È successo davvero: nel febbraio del 2008 un operatore pakistano, che voleva bloccare YouTube nel proprio paese, annunciò per errore al mondo un pezzo della sua rete, e per circa due ore il servizio fu irraggiungibile da gran parte di Internet.
@@ -613,7 +613,7 @@ La difesa più diffusa oggi è la **RPKI** (*Resource Public Key Infrastructure*
 
 Il limite da ricordare: la RPKI controlla **chi origina** il prefisso, cioè l'ultimo numero dell'AS path, non tutto il percorso. Se un giorno avrai un tuo blocco, pubblicare la ROA è un'operazione di pochi minuti sul portale del registro: è la prima cosa da fare.
 
-<a id="Q-L70-07"></a>
+<a id="q-l70-07"></a>
 **Ferma e prova · Q-L70-07** · *scenario*
 
 Esiste la ROA «`192.0.2.0/24`, AS 64496, lunghezza massima 24». Arrivano tre annunci: (1) `192.0.2.0/24` originato da 64496; (2) `192.0.2.0/25` originato da 64496; (3) `192.0.2.0/24` originato da 64511. Qual è l'esito di ciascuno?
@@ -627,12 +627,12 @@ Esiste la ROA «`192.0.2.0/24`, AS 64496, lunghezza massima 24». Arrivano tre a
 
 ---
 
-<a id="L70_10"></a>
+<a id="l70_10"></a>
 ## 70.10 Laboratorio: un'Internet in miniatura
 
 Quattro router ISR4331, un PC e un server. È una rete di prova, separata dall'officina vera: qui `R1-OFFICINA` tiene tutte e due le linee e nient'altro. La G0/0/2 di R1 e di R-INTERNET è un alloggiamento SFP: a router spento, montaci un modulo **GLC-T** (L35). I collegamenti fra i provider e «Internet» usano indirizzi privati: servono solo ai due router che ci stanno sopra e nessuno li annuncia.
 
-<a id="T-L70-04"></a>
+<a id="t-l70-04"></a>
 **Tabella 70.4 · T-L70-04** · indirizzi del laboratorio
 
 | Router | AS | Interfaccia | Indirizzo | Verso |
@@ -648,7 +648,7 @@ Quattro router ISR4331, un PC e un server. È una rete di prova, separata dall'o
 | | | G0/0/1 | `10.0.2.2/30` | R-PROV-B |
 | | | G0/0/2 | `203.0.113.1/24` | SERVER `203.0.113.80` |
 
-<a id="A-L70-01"></a>
+<a id="a-l70-01"></a>
 **Attività · A-L70-01** · peering, annunci, guasto (Packet Tracer)
 
 1. Configura indirizzi e porte (L35) e controlla con un ping ogni collegamento diretto. Gateway dei due host: il primo indirizzo della loro rete.
@@ -676,7 +676,7 @@ Packet Tracer simula solo una parte di BGP: accetta vicini eBGP, come in questa 
 
 </details>
 
-<a id="A-L70-02"></a>
+<a id="a-l70-02"></a>
 **Attività · A-L70-02** · variante senza istruzioni, su IOS vero
 
 In CML o GNS3, sulla stessa topologia: esci dal provider **B** come prima scelta, lascia A di riserva, e fai in modo che nessuno dei due possa usarti come transito. Prima di toccare la tastiera scrivi sul quaderno quali annunci ti aspetti di vedere in `advertised-routes` verso A e verso B, e che cosa troverai nella colonna `LocPrf`.
@@ -688,7 +688,7 @@ Una route-map con `set local-preference 200` applicata **in** al vicino `198.51.
 
 </details>
 
-<a id="CT-L70-01"></a>
+<a id="ct-l70-01"></a>
 **Caso tuo · CT-L70-01** · la clinica
 
 La Clinica Santa Chiara (inventata) ospita **in sede** il portale dei referti: i pazienti lo raggiungono da casa giorno e notte. Ha due linee di due provider, ciascuna con una `/29` del provider. Il direttore dice: «Abbiamo due linee, quindi siamo al sicuro».
@@ -708,7 +708,7 @@ La Clinica Santa Chiara (inventata) ospita **in sede** il portale dei referti: i
 
 ---
 
-<a id="L70_11"></a>
+<a id="l70_11"></a>
 ## 70.11 La decisione di Marta
 
 Torni da Marta con il quadro chiaro. L'officina:
@@ -718,7 +718,7 @@ Torni da Marta con il quadro chiaro. L'officina:
 
 Quindi: seconda linea **sì**, BGP **no**. Il provider B arriva su **`R2-OFFICINA`**, porta G0/0/0, con `198.51.100.201/30` e gateway `198.51.100.202` (gli stessi numeri del laboratorio: immagina anche qui un pezzetto della rete di B). Così un solo router guasto non porta via tutte e due le linee. Ecco che cosa cambia, router per router.
 
-**1. R2 diventa un'uscita.** Riceve la ricetta di [45.5](L45_nat.md#L45_5): `ip nat inside` sulle sue sottointerfacce, la stessa ACL 1 come selettore (le telecamere restano dentro), il PAT sulla nuova porta e una default verso B. Sulla porta vanno anche gli stessi filtri in ingresso di R1: `INTERNET-IN` di [56.7](L56_acl_estese.md#L56_7), con le due righe sul DNS aggiunte in [66.10](L66_progetto_finale.md#L66_10).
+**1. R2 diventa un'uscita.** Riceve la ricetta di [45.5](L45_nat.md#l45_5): `ip nat inside` sulle sue sottointerfacce, la stessa ACL 1 come selettore (le telecamere restano dentro), il PAT sulla nuova porta e una default verso B. Sulla porta vanno anche gli stessi filtri in ingresso di R1: `INTERNET-IN` di [56.7](L56_acl_estese.md#l56_7), con le due righe sul DNS aggiunte in [66.10](L66_progetto_finale.md#l66_10).
 
 ```
 R2-OFFICINA(config)# interface GigabitEthernet0/0/0
@@ -734,11 +734,11 @@ R2-OFFICINA(config)# ip route 192.168.10.128 255.255.255.224 192.168.10.237
 R2-OFFICINA(config)# ip route 192.168.0.0 255.255.0.0 Null0 250
 ```
 
-(Le sottointerfacce con `ip nat inside`, l'ACL 1 e `INTERNET-IN` si scrivono come su R1 e qui non le ripetiamo.) La penultima riga serve alla carrozzeria: R2 non partecipa a OSPF e non la conosce, quindi le risposte per `192.168.10.128/27` le rimanda a R1, che sta dall'altra parte della VLAN di gestione ([37.4](L37_statiche_ipv4.md#L37_4)). L'ultima è la route di scarto di [66.7](L66_progetto_finale.md#L66_7) e di [69.7](L69_ospf_multiarea.md#L69_7): una rete privata che R2 non conosce, per esempio quella di Rossi Gomme quando R1 è spento, finisce nel cestino invece di uscire verso B.
+(Le sottointerfacce con `ip nat inside`, l'ACL 1 e `INTERNET-IN` si scrivono come su R1 e qui non le ripetiamo.) La penultima riga serve alla carrozzeria: R2 non partecipa a OSPF e non la conosce, quindi le risposte per `192.168.10.128/27` le rimanda a R1, che sta dall'altra parte della VLAN di gestione ([37.4](L37_statiche_ipv4.md#l37_4)). L'ultima è la route di scarto di [66.7](L66_progetto_finale.md#l66_7) e di [69.7](L69_ospf_multiarea.md#l69_7): una rete privata che R2 non conosce, per esempio quella di Rossi Gomme quando R1 è spento, finisce nel cestino invece di uscire verso B.
 
 **2. R1 tiene A e prepara la riserva.** La default verso A resta; di riserva c'è una **floating** verso R2, attraverso la VLAN di gestione. Il traffico arriva a R2 con l'indirizzo privato intatto, perché la `.99` di R1 è `ip nat inside` e non traduce, ed è R2 a fare il PAT. Da lì esce anche la carrozzeria: R1 continua ad annunciarle la default con OSPF, perché una default in tabella ce l'ha sempre.
 
-La linea di A, però, può interrompersi **lontano**, con la porta di R1 ancora accesa: la floating da sola non scatterebbe ([37.7](L37_statiche_ipv4.md#L37_7)). Il tecnico aggiunge **IP SLA**, la funzione accennata lì: R1 manda un ping ogni 10 secondi a un indirizzo lontano, e un oggetto chiamato *track* ritira la default verso A quando le risposte smettono di arrivare.
+La linea di A, però, può interrompersi **lontano**, con la porta di R1 ancora accesa: la floating da sola non scatterebbe ([37.7](L37_statiche_ipv4.md#l37_7)). Il tecnico aggiunge **IP SLA**, la funzione accennata lì: R1 manda un ping ogni 10 secondi a un indirizzo lontano, e un oggetto chiamato *track* ritira la default verso A quando le risposte smettono di arrivare.
 
 ```
 R1-OFFICINA(config)# ip sla 1
@@ -755,19 +755,19 @@ R1-OFFICINA(config)# ip route 0.0.0.0 0.0.0.0 192.168.10.238 10
 R1-OFFICINA(config)# ip route 192.168.0.0 255.255.0.0 Null0 250
 ```
 
-- L'indirizzo sorvegliato è il server NTP preferito (L46). La route host lo fa raggiungere **sempre** dalla linea A, ed è scritta con porta **e** next hop: con il solo next hop, la route resta in tabella finché R1 trova una strada qualsiasi per `198.51.100.38`, anche attraverso un'altra linea; con la porta scritta, sparisce appena la porta si spegne ([37.6](L37_statiche_ipv4.md#L37_6)). Senza la route host, quando la default passa a R2 il ping riprenderebbe a rispondere attraverso B, la default verso A tornerebbe, e così via in altalena. Il prezzo: con A guasta R1 non sente quel server NTP, e usa il secondo, `192.0.2.123`.
+- L'indirizzo sorvegliato è il server NTP preferito (L46). La route host lo fa raggiungere **sempre** dalla linea A, ed è scritta con porta **e** next hop: con il solo next hop, la route resta in tabella finché R1 trova una strada qualsiasi per `198.51.100.38`, anche attraverso un'altra linea; con la porta scritta, sparisce appena la porta si spegne ([37.6](L37_statiche_ipv4.md#l37_6)). Senza la route host, quando la default passa a R2 il ping riprenderebbe a rispondere attraverso B, la default verso A tornerebbe, e così via in altalena. Il prezzo: con A guasta R1 non sente quel server NTP, e usa il secondo, `192.0.2.123`.
 - La route verso `Null0` evita un rimbalzo raro ma possibile: se cadono insieme la linea A, il punto-punto e `Tunnel1`, R1 manderebbe a R2 i pacchetti per la carrozzeria e R2, con la sua statica, glieli rimanderebbe.
 
-**3. Se si guasta R1.** HSRP passa il gateway a R2, che adesso **ha** un'uscita sua. Ma DNS e DHCP stanno su R1 ([44.7](L44_dns.md#L44_7), L43): senza nomi, Internet servirebbe a poco. Il tecnico realizza la proposta rimasta in sospeso in 44.7: R2 diventa anche server DNS, con le stesse righe `ip name-server`, `ip host` e `ip dns server` di R1, e ogni pool riceve un secondo DNS, l'indirizzo reale di R2 nella stessa VLAN (per l'ufficio `dns-server 192.168.10.189 192.168.10.190`). In `OSPITI-IN`, identica su R1 e R2, una riga lascia passare il DNS anche verso `.126`. Il DHCP invece resta solo su R1: con R1 fermo, chi è già in rete tiene l'indirizzo fino alla scadenza del lease, un dispositivo nuovo no. Limite già noto da L43, accettato.
+**3. Se si guasta R1.** HSRP passa il gateway a R2, che adesso **ha** un'uscita sua. Ma DNS e DHCP stanno su R1 ([44.7](L44_dns.md#l44_7), L43): senza nomi, Internet servirebbe a poco. Il tecnico realizza la proposta rimasta in sospeso in 44.7: R2 diventa anche server DNS, con le stesse righe `ip name-server`, `ip host` e `ip dns server` di R1, e ogni pool riceve un secondo DNS, l'indirizzo reale di R2 nella stessa VLAN (per l'ufficio `dns-server 192.168.10.189 192.168.10.190`). In `OSPITI-IN`, identica su R1 e R2, una riga lascia passare il DNS anche verso `.126`. Il DHCP invece resta solo su R1: con R1 fermo, chi è già in rete tiene l'indirizzo fino alla scadenza del lease, un dispositivo nuovo no. Limite già noto da L43, accettato.
 
-Non serve far seguire a HSRP lo stato della linea, come suggeriva il box di [42.6](L42_hsrp_vrrp.md#L42_6): se cade solo la linea A, R1 resta il gateway e passa il traffico a R2. Ed è meglio così, perché carrozzeria, tunnel e IPv6 arrivano soltanto a R1.
+Non serve far seguire a HSRP lo stato della linea, come suggeriva il box di [42.6](L42_hsrp_vrrp.md#l42_6): se cade solo la linea A, R1 resta il gateway e passa il traffico a R2. Ed è meglio così, perché carrozzeria, tunnel e IPv6 arrivano soltanto a R1.
 
 Al cambio di linea cambia l'indirizzo pubblico: una telefonata in corso può cadere, e la si rifà. Per un'officina va benissimo. Restano dei limiti da scrivere sul quaderno, in ordine di peso:
 
-- il tunnel di Rossi Gomme ([66.7](L66_progetto_finale.md#L66_7)) punta all'indirizzo di **A**: se cade quella linea, il negozio resta senza gestionale finché non gli si prepara un secondo tunnel verso B. Il tecnico lo mette in cima alle cose da fare;
-- anche la VPN di Marta da casa ([59.7](L59_vpn_ipsec.md#L59_7)) si collega all'indirizzo di A;
+- il tunnel di Rossi Gomme ([66.7](L66_progetto_finale.md#l66_7)) punta all'indirizzo di **A**: se cade quella linea, il negozio resta senza gestionale finché non gli si prepara un secondo tunnel verso B. Il tecnico lo mette in cima alle cose da fare;
+- anche la VPN di Marta da casa ([59.7](L59_vpn_ipsec.md#l59_7)) si collega all'indirizzo di A;
 - R2 non ha IPv6: durante un guasto di A l'officina esce solo in IPv4. I PC se ne accorgono da soli, dopo qualche istante, e ripiegano su IPv4;
-- la VPN di riserva della carrozzeria ([59.6 in L59](L59_vpn_ipsec.md#L59_6)) è costruita fra `192.0.2.130` e l'indirizzo di **A**: se si guastano insieme la linea A e il punto-punto, il tunnel non sale da solo su B;
+- la VPN di riserva della carrozzeria ([59.6 in L59](L59_vpn_ipsec.md#l59_6)) è costruita fra `192.0.2.130` e l'indirizzo di **A**: se si guastano insieme la linea A e il punto-punto, il tunnel non sale da solo su B;
 - se si ferma R1, la carrozzeria resta staccata dall'officina come prima, perché punto-punto e tunnel arrivano entrambi lì.
 
 Gli ultimi due sono guasti doppi o rari: Marta li accetta, per ora.
@@ -776,10 +776,10 @@ Il conoscente di Marta, con i suoi server in casa e centinaia di dipendenti, fa 
 
 ---
 
-<a id="L70_12"></a>
+<a id="l70_12"></a>
 ## 70.12 Spiegalo con parole tue
 
-<a id="E-L70-01"></a>
+<a id="e-l70-01"></a>
 **Spiegalo con parole tue · E-L70-01** · *risposta aperta*
 
 Scrivi a Marta, in 7–9 righe, che cos'è BGP e perché voi potete avere due provider senza usarlo. Usa le parole annuncio, strada e blocco di indirizzi.
@@ -800,7 +800,7 @@ Scrivi a Marta, in 7–9 righe, che cos'è BGP e perché voi potete avere due pr
 
 ---
 
-<a id="L70_R2"></a>
+<a id="l70_r2"></a>
 ## Riepilogo
 
 - Un **sistema autonomo** (AS) è un insieme di reti sotto una sola gestione; il suo numero è l'**ASN**. Documentazione **64496–64511**, privati **64512–65534**. Dentro l'AS si usa un IGP (OSPF), fra AS si usa **BGP**.
@@ -816,12 +816,12 @@ Scrivi a Marta, in 7–9 righe, che cos'è BGP e perché voi potete avere due pr
 
 ---
 
-<a id="L70_V"></a>
+<a id="l70_v"></a>
 ## 70.13 Verifica della lezione
 
 Undici domande; le ultime quattro ripassano L37, L45, L22 e L34. Annota la sicurezza, poi controlla nel paragrafo 70.14.
 
-<a id="V-L70-01"></a>
+<a id="v-l70-01"></a>
 ### V-L70-01 · scelta singola
 
 Due router dell'AS 64496 si scambiano le route imparate dai rispettivi provider. Che sessione usano?
@@ -831,7 +831,7 @@ Due router dell'AS 64496 si scambiano le route imparate dai rispettivi provider.
 - **C.** OSPF esterno
 - **D.** Nessuna: nello stesso AS non serve
 
-<a id="V-L70-02"></a>
+<a id="v-l70-02"></a>
 ### V-L70-02 · lettura di un output
 
 ```
@@ -842,12 +842,12 @@ Due router dell'AS 64496 si scambiano le route imparate dai rispettivi provider.
 
 Quale strada è in uso? Perché, se l'altra è più corta?
 
-<a id="V-L70-03"></a>
+<a id="v-l70-03"></a>
 ### V-L70-03 · trova l'errore
 
 In tabella di routing R5 ha `192.0.2.0/26`, `192.0.2.64/26`, `192.0.2.128/26` e `192.0.2.192/26`. Nella configurazione BGP c'è `network 192.0.2.0 mask 255.255.255.0`, la sessione è su, ma il provider non riceve niente. Perché? Scrivi la correzione.
 
-<a id="V-L70-04"></a>
+<a id="v-l70-04"></a>
 ### V-L70-04 · scelta singola
 
 Un router dell'AS 64500 riceve un annuncio con AS path `64501 64500 64496`. Che cosa ne fa?
@@ -857,7 +857,7 @@ Un router dell'AS 64500 riceve un annuncio con AS path `64501 64500 64496`. Che 
 - **C.** Lo scarta, perché contiene il proprio ASN.
 - **D.** Toglie il proprio numero e lo rimanda.
 
-<a id="V-L70-05"></a>
+<a id="v-l70-05"></a>
 ### V-L70-05 · scelta multipla (più risposte giuste)
 
 Un'azienda con due provider vuole evitare di fare da transito. Quali misure servono allo scopo? Seleziona tutte le risposte corrette.
@@ -868,7 +868,7 @@ Un'azienda con due provider vuole evitare di fare da transito. Quali misure serv
 - **D.** Controllare con `show ip bgp neighbors … advertised-routes` che cosa si annuncia.
 - **E.** Una ROA per i propri prefissi.
 
-<a id="V-L70-06"></a>
+<a id="v-l70-06"></a>
 ### V-L70-06 · abbinamento
 
 Abbina l'attributo alla descrizione.
@@ -880,12 +880,12 @@ Abbina l'attributo alla descrizione.
 | 3. MED | c. scelta interna all'AS: il valore più alto è preferito |
 | 4. Next hop | d. elenco degli AS attraversati; serve anche contro gli anelli |
 
-<a id="V-L70-07"></a>
+<a id="v-l70-07"></a>
 ### V-L70-07 · vero o falso, con motivazione
 
 «Se fra due provider preferisco A con la local preference, anche il traffico che arriva da Internet verso di me passerà da A.»
 
-<a id="V-L70-08"></a>
+<a id="v-l70-08"></a>
 ### V-L70-08 · ripasso L37 · scelta singola
 
 R1 ha la default verso A e vuole una default di riserva verso `192.168.10.238`. Quale comando è giusto?
@@ -895,12 +895,12 @@ R1 ha la default verso A e vuole una default di riserva verso `192.168.10.238`. 
 - **C.** `ip route 0.0.0.0 0.0.0.0 192.168.10.238 10`
 - **D.** `ip route 192.168.10.238 255.255.255.255 0.0.0.0 10`
 
-<a id="V-L70-09"></a>
+<a id="v-l70-09"></a>
 ### V-L70-09 · ripasso L45 · scenario
 
 La linea A cade e il traffico dell'ufficio passa a B, dove R2 fa il PAT con il proprio indirizzo pubblico. Un lungo download in corso si interrompe. Perché non prosegue da solo sull'altra linea?
 
-<a id="V-L70-10"></a>
+<a id="v-l70-10"></a>
 ### V-L70-10 · ripasso L22 · scelta singola
 
 Una ACL sull'interfaccia verso il provider lascia entrare solo il traffico web di risposta, e la sessione BGP non sale. Quale riga manca, per le connessioni aperte dal provider verso di te (`198.51.100.37`)?
@@ -910,7 +910,7 @@ Una ACL sull'interfaccia verso il provider lascia entrare solo il traffico web d
 - **C.** `permit ospf host 198.51.100.38 host 198.51.100.37`
 - **D.** `permit tcp host 198.51.100.38 host 198.51.100.37 eq 179`
 
-<a id="V-L70-11"></a>
+<a id="v-l70-11"></a>
 ### V-L70-11 · ripasso L34 · scelta singola
 
 In tabella ci sono `B 203.0.113.0/24 [20/0]` verso A e `O E2 203.0.113.64/26 [110/20]` verso un router interno. Dove va un pacchetto per `203.0.113.80`?
@@ -922,10 +922,10 @@ In tabella ci sono `B 203.0.113.0/24 [20/0]` verso A e `O E2 203.0.113.64/26 [11
 
 ---
 
-<a id="L70_S"></a>
+<a id="l70_s"></a>
 ## 70.14 Soluzioni ragionate
 
-<a id="S-V-L70-01"></a>
+<a id="s-v-l70-01"></a>
 ### Soluzione V-L70-01
 
 **Risposta corretta: A.**
@@ -935,19 +935,19 @@ In tabella ci sono `B 203.0.113.0/24 [20/0]` verso A e `O E2 203.0.113.64/26 [11
 - **C.** Non esiste un «OSPF esterno»: OSPF porta dentro route esterne, ma non è questo lo strumento.
 - **D.** Senza, ogni router conoscerebbe solo ciò che dice il proprio provider.
 
-Rileggi [70.3](#L70_3).
+Rileggi [70.3](#l70_3).
 
-<a id="S-V-L70-02"></a>
+<a id="s-v-l70-02"></a>
 ### Soluzione V-L70-02
 
-È in uso quella con `>`, via `198.51.100.10`. Ha local preference **300** contro 100, e la preferenza (passo 2) si guarda prima della lunghezza dell'AS path (passo 4): tre AS battono due. Qualcuno, in quell'AS, l'ha deciso. Rileggi [70.5](#L70_5).
+È in uso quella con `>`, via `198.51.100.10`. Ha local preference **300** contro 100, e la preferenza (passo 2) si guarda prima della lunghezza dell'AS path (passo 4): tre AS battono due. Qualcuno, in quell'AS, l'ha deciso. Rileggi [70.5](#l70_5).
 
-<a id="S-V-L70-03"></a>
+<a id="s-v-l70-03"></a>
 ### Soluzione V-L70-03
 
-Il comando `network` di BGP annuncia solo un prefisso presente in tabella **con la stessa maschera**. Qui ci sono quattro `/26`, non la `/24`. Correzione: `ip route 192.0.2.0 255.255.255.0 Null0`. La `/24` entra in tabella, viene annunciata, e le quattro `/26`, più lunghe, continuano a portare il traffico. Annunciare le `/26` non servirebbe: sono più lunghe di `/24` e verrebbero scartate. Rileggi [70.6](#L70_6).
+Il comando `network` di BGP annuncia solo un prefisso presente in tabella **con la stessa maschera**. Qui ci sono quattro `/26`, non la `/24`. Correzione: `ip route 192.0.2.0 255.255.255.0 Null0`. La `/24` entra in tabella, viene annunciata, e le quattro `/26`, più lunghe, continuano a portare il traffico. Annunciare le `/26` non servirebbe: sono più lunghe di `/24` e verrebbero scartate. Rileggi [70.6](#l70_6).
 
-<a id="S-V-L70-04"></a>
+<a id="s-v-l70-04"></a>
 ### Soluzione V-L70-04
 
 **Risposta corretta: C.**
@@ -957,9 +957,9 @@ Il comando `network` di BGP annuncia solo un prefisso presente in tabella **con 
 - **C.** Corretta: il proprio numero nel percorso vuol dire che l'annuncio è già passato di qui.
 - **D.** Un router non riscrive il percorso degli altri: aggiunge il proprio numero, non lo toglie.
 
-Rileggi [70.5](#L70_5).
+Rileggi [70.5](#l70_5).
 
-<a id="S-V-L70-05"></a>
+<a id="s-v-l70-05"></a>
 ### Soluzione V-L70-05
 
 **Risposte corrette: A, B, D.**
@@ -970,19 +970,19 @@ Rileggi [70.5](#L70_5).
 - **D.** Corretta: è il controllo che dimostra che il filtro funziona.
 - **E.** Protegge i tuoi prefissi da chi li annuncia al posto tuo; non impedisce a te di annunciare quelli degli altri.
 
-Rileggi [70.8](#L70_8).
+Rileggi [70.8](#l70_8).
 
-<a id="S-V-L70-06"></a>
+<a id="s-v-l70-06"></a>
 ### Soluzione V-L70-06
 
-**1–c, 2–d, 3–a, 4–b.** Rileggi [70.5](#L70_5).
+**1–c, 2–d, 3–a, 4–b.** Rileggi [70.5](#l70_5).
 
-<a id="S-V-L70-07"></a>
+<a id="s-v-l70-07"></a>
 ### Soluzione V-L70-07
 
-**Falso.** La local preference vale solo **dentro** il tuo AS e decide l'**uscita**. Da dove entra il traffico lo decidono gli altri, guardando i tuoi annunci: puoi influenzarli, per esempio allungando il percorso verso B, ma non obbligarli. Andata e ritorno possono usare linee diverse. Rileggi [70.7](#L70_7).
+**Falso.** La local preference vale solo **dentro** il tuo AS e decide l'**uscita**. Da dove entra il traffico lo decidono gli altri, guardando i tuoi annunci: puoi influenzarli, per esempio allungando il percorso verso B, ma non obbligarli. Andata e ritorno possono usare linee diverse. Rileggi [70.7](#l70_7).
 
-<a id="S-V-L70-08"></a>
+<a id="s-v-l70-08"></a>
 ### Soluzione V-L70-08
 
 **Risposta corretta: C.**
@@ -992,14 +992,14 @@ Rileggi [70.8](#L70_8).
 - **C.** Corretta: distanza 10, resta in panchina finché la principale è in tabella.
 - **D.** È una route verso il solo host `.238`, scritta a rovescio.
 
-Rileggi [37.7 in L37](L37_statiche_ipv4.md#L37_7).
+Rileggi [37.7 in L37](L37_statiche_ipv4.md#l37_7).
 
-<a id="S-V-L70-09"></a>
+<a id="s-v-l70-09"></a>
 ### Soluzione V-L70-09
 
-Una connessione TCP è identificata da indirizzi e porte dei due capi. Passando a B, R2 traduce il PC con un **altro** indirizzo pubblico: per il server è uno sconosciuto che manda segmenti di una connessione mai aperta, e li rifiuta. Il programma deve ricominciare. Con un blocco proprio annunciato da entrambe le linee l'indirizzo resterebbe lo stesso. Rileggi [45.4 in L45](L45_nat.md#L45_4) e [70.4](#L70_4).
+Una connessione TCP è identificata da indirizzi e porte dei due capi. Passando a B, R2 traduce il PC con un **altro** indirizzo pubblico: per il server è uno sconosciuto che manda segmenti di una connessione mai aperta, e li rifiuta. Il programma deve ricominciare. Con un blocco proprio annunciato da entrambe le linee l'indirizzo resterebbe lo stesso. Rileggi [45.4 in L45](L45_nat.md#l45_4) e [70.4](#l70_4).
 
-<a id="S-V-L70-10"></a>
+<a id="s-v-l70-10"></a>
 ### Soluzione V-L70-10
 
 **Risposta corretta: D.**
@@ -1009,9 +1009,9 @@ Una connessione TCP è identificata da indirizzi e porte dei due capi. Passando 
 - **C.** OSPF è il protocollo IP 89, e qui non c'entra.
 - **D.** Corretta: TCP, porta di destinazione 179.
 
-Se fossi tu ad aprire la connessione, le risposte arriverebbero con la 179 come porta di **origine**: nelle reti vere si permettono tutti e due i casi. Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Se fossi tu ad aprire la connessione, le risposte arriverebbero con la 179 come porta di **origine**: nelle reti vere si permettono tutti e due i casi. Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
-<a id="S-V-L70-11"></a>
+<a id="s-v-l70-11"></a>
 ### Soluzione V-L70-11
 
 **Risposta corretta: C.**
@@ -1021,11 +1021,11 @@ Se fossi tu ad aprire la connessione, le risposte arriverebbero con la 179 come 
 - **C.** Corretta: `203.0.113.64/26` va da `.64` a `.127`, quindi contiene `.80`, ed è il prefisso più lungo.
 - **D.** La divisione del carico richiede route allo stesso prefisso, dalla stessa fonte.
 
-Rileggi [34.4 in L34](L34_router_decide.md#L34_4).
+Rileggi [34.4 in L34](L34_router_decide.md#l34_4).
 
 ---
 
-<a id="L70_K"></a>
+<a id="l70_k"></a>
 ## 70.15 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1043,7 +1043,7 @@ Rileggi [34.4 in L34](L34_router_decide.md#L34_4).
 
 ---
 
-<a id="L70_F"></a>
+<a id="l70_f"></a>
 ## Fonti della lezione
 
 - Y. Rekhter, T. Li, S. Hares (a cura di), *A Border Gateway Protocol 4 (BGP-4)*, RFC 4271, 2006: TCP 179, stati, attributi, processo di scelta.

@@ -1,4 +1,4 @@
-<a id="L67"></a>
+<a id="l67"></a>
 # Lezione 67 · Documentazione e vita della rete
 
 *Parte X · Mettere tutto insieme*
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L67_1"></a>
+<a id="l67_1"></a>
 ## 67.1 Il problema di oggi: due settimane senza il tecnico
 
 Giovedì 15 giugno 2028. Rossi Gomme è aperto da quasi dieci settimane e la fila del cambio gomme è finita.
@@ -42,10 +42,10 @@ Il tecnico guarda da sopra la tua spalla. «Ah, sì. Quella pagina è vecchia. L
 
 E la testa, da lunedì, sta in montagna.
 
-<a id="L67_P"></a>
+<a id="l67_p"></a>
 ### Prova a indovinare
 
-<a id="P-L67-01"></a>
+<a id="p-l67-01"></a>
 **Prova a indovinare · P-L67-01** · *previsione*
 
 Di notte si ferma qualcosa, e tu hai in mano la documentazione. Quale situazione è la **peggiore**?
@@ -55,7 +55,7 @@ Di notte si ferma qualcosa, e tu hai in mano la documentazione. Quale situazione
 - **C.** Lo schema c'è, è ordinato, e contiene un errore che nessuno ha segnalato.
 - **D.** Lo schema c'è, con una nota: «porta Fa0/20 da verificare».
 
-<a id="P-L67-02"></a>
+<a id="p-l67-02"></a>
 **Prova a indovinare · P-L67-02** · *previsione*
 
 Devi modificare la configurazione di un router in produzione. Quale cosa va preparata **prima** di dare il primo comando?
@@ -67,10 +67,10 @@ Devi modificare la configurazione di un router in produzione. Quale cosa va prep
 
 Le risposte arriveranno nei paragrafi 67.3 e 67.6.
 
-<a id="L67_R"></a>
+<a id="l67_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L67-01"></a>
+<a id="r-l67-01"></a>
 **Controllo lampo · R-L67-01**
 
 Hai uno schema della rete e vuoi sapere se i collegamenti fra gli switch sono ancora quelli. Quali due comandi usi, e quale limite hanno?
@@ -78,11 +78,11 @@ Hai uno schema della rete e vuoi sapere se i collegamenti fra gli switch sono an
 <details>
 <summary>Riscontro</summary>
 
-`show cdp neighbors` e `show lldp neighbors`. Il limite: vedono solo chi si **annuncia**. Un PC o uno switch non gestito sono muti, e li scopri con lo stato delle porte e la tabella MAC. Rileggi [33.5 in L33](L33_cdp_lldp.md#L33_5).
+`show cdp neighbors` e `show lldp neighbors`. Il limite: vedono solo chi si **annuncia**. Un PC o uno switch non gestito sono muti, e li scopri con lo stato delle porte e la tabella MAC. Rileggi [33.5 in L33](L33_cdp_lldp.md#l33_5).
 
 </details>
 
-<a id="R-L67-02"></a>
+<a id="r-l67-02"></a>
 **Controllo lampo · R-L67-02**
 
 Vuoi riportare un router in funzione alla configurazione di ieri. Perché non basta copiarla sulla running-config, e che cosa usi?
@@ -90,11 +90,11 @@ Vuoi riportare un router in funzione alla configurazione di ieri. Perché non ba
 <details>
 <summary>Riscontro</summary>
 
-La copia sulla running-config **aggiunge** e sovrascrive, ma non toglie le righe di troppo. `configure replace` rende la running-config uguale al file. Rileggi [48.5 in L48](L48_configurazioni_software.md#L48_5).
+La copia sulla running-config **aggiunge** e sovrascrive, ma non toglie le righe di troppo. `configure replace` rende la running-config uguale al file. Rileggi [48.5 in L48](L48_configurazioni_software.md#l48_5).
 
 </details>
 
-<a id="R-L67-03"></a>
+<a id="r-l67-03"></a>
 **Controllo lampo · R-L67-03**
 
 In un playbook, che differenza c'è fra `cisco.ios.ios_command` e `cisco.ios.ios_config`?
@@ -102,18 +102,18 @@ In un playbook, che differenza c'è fra `cisco.ios.ios_command` e `cisco.ios.ios
 <details>
 <summary>Riscontro</summary>
 
-Il primo **esegue comandi** in modalità privilegiata e ne legge l'output; il secondo **cambia la configurazione**, mandando solo le righe che mancano. Rileggi [62.7](L62_ansible.md#L62_7) e [62.8 in L62](L62_ansible.md#L62_8).
+Il primo **esegue comandi** in modalità privilegiata e ne legge l'output; il secondo **cambia la configurazione**, mandando solo le righe che mancano. Rileggi [62.7](L62_ansible.md#l62_7) e [62.8 in L62](L62_ansible.md#l62_8).
 
 </details>
 
 ---
 
-<a id="L67_2"></a>
+<a id="l67_2"></a>
 ## 67.2 Che cosa scrivere, e dove
 
 Documentare tutto è impossibile, e nessuno lo leggerebbe. La domanda utile è: **chi** aprirà questo foglio, e **in quale momento**?
 
-<a id="T-L67-01"></a>
+<a id="t-l67-01"></a>
 **Tabella 67.1 · T-L67-01** · sei documenti, sei domande
 
 | Documento | Risponde a | Lo apri quando |
@@ -132,9 +132,9 @@ Quattro regole valgono per tutti.
 3. **Scrivi il perché, non solo il che cosa.** Che le telecamere non escano su Internet si legge nella configurazione. Che sia una **scelta di Marta**, e non una dimenticanza, no. Senza quella nota, prima o poi qualcuno «ripara».
 4. **Quello che la rete sa dire da sola, chiediglielo.** Elenchi di VLAN e versioni si possono raccogliere con un comando. Le motivazioni, i contratti e i numeri di telefono no: lì la tua penna è insostituibile.
 
-La prima regola ha un nome che hai incontrato in [61.7 in L61](L61_gestione_rete.md#L61_7): la **fonte di verità** (*source of truth*).
+La prima regola ha un nome che hai incontrato in [61.7 in L61](L61_gestione_rete.md#l61_7): la **fonte di verità** (*source of truth*).
 
-<a id="Q-L67-01"></a>
+<a id="q-l67-01"></a>
 **Ferma e prova · Q-L67-01** · *scelta singola*
 
 Quale di queste informazioni **non** si può ricavare dagli apparati, e va quindi scritta con più cura?
@@ -158,7 +158,7 @@ Quale di queste informazioni **non** si può ricavare dagli apparati, e va quind
 
 ---
 
-<a id="L67_3"></a>
+<a id="l67_3"></a>
 ## 67.3 Schema logico e schema fisico
 
 Sono due disegni diversi della stessa rete, e confonderli produce un foglio illeggibile.
@@ -168,7 +168,7 @@ Sono due disegni diversi della stessa rete, e confonderli produce un foglio ille
 
 Un esempio. `R1-OFFICINA` e `SW1-UFFICIO` sono uniti da **un** cavo: sullo schema fisico c'è una linea sola, da G0/0/1 a Fa0/24. Sullo schema logico le linee sono **sette**, una per ogni VLAN di cui R1 è gateway. Al contrario, `SW1-UFFICIO` e `SW2-MAGAZZINO` sono uniti da due collegamenti in **fibra** sul disegno fisico, che per la rete ne formano uno solo, `Port-channel1`. Il tipo di cavo è un'altra cosa che solo lo schema fisico dice: chi porta un cavo di rame di ricambio, lì non risolve niente.
 
-<a id="F-L67-01"></a>
+<a id="f-l67-01"></a>
 **Figura 67.1**
 
 ![Due schemi della stessa rete. Quello fisico mostra i tre switch, il router e i singoli cavi con le porte. Quello logico mostra il router con sette reti, una per VLAN, e non disegna gli switch.](../figure/L67/F-L67-01.svg)
@@ -177,7 +177,7 @@ La stessa rete, due disegni: a sinistra cavi e porte, a destra reti e gateway.
 
 **Lo schema va messo alla prova.** Ecco la risposta a **P-L67-01**: è la **C**. Senza schema (A) perdi tempo, ma sai di non sapere, e vai a guardare. La matita (B) non toglie verità a un disegno. Una nota «da verificare» (D) è onesta: ti avverte. Uno schema ordinato e sbagliato invece ti manda con sicurezza nel posto sbagliato, come all'Albergo Belvedere in L33.
 
-Il metodo è quello di [33.5](L33_cdp_lldp.md#L33_5): una riga alla volta, confrontata con l'output, con un esito. Sulla pagina del quaderno:
+Il metodo è quello di [33.5](L33_cdp_lldp.md#l33_5): una riga alla volta, confrontata con l'output, con un esito. Sulla pagina del quaderno:
 
 ```
 SW1-UFFICIO# show cdp neighbors
@@ -191,7 +191,7 @@ WLC-OFFICINA     Fas 0/21          127             H      …         Gig 0/0/1
 …
 ```
 
-<a id="CG-L67-01"></a>
+<a id="cg-l67-01"></a>
 **Caso guidato · CG-L67-01** · il quaderno contro lo switch
 
 Completa la tabella con l'output qui sopra e con ciò che sai della rete.
@@ -217,12 +217,12 @@ Completa la tabella con l'output qui sopra e con ciò che sai della rete.
 
 ---
 
-<a id="L67_4"></a>
+<a id="l67_4"></a>
 ## 67.4 Il piano degli indirizzi
 
 Il piano degli indirizzi si chiama spesso **IPAM** (*IP Address Management*, gestione degli indirizzi IP). È anche il nome dei programmi che lo tengono in un database; per tre sedi basta una tabella, purché sia **una**.
 
-<a id="T-L67-02"></a>
+<a id="t-l67-02"></a>
 **Tabella 67.2 · T-L67-02** · le reti delle tre sedi al 15/06/2028
 
 | Sede | VLAN | Nome | Rete IPv4 | Gateway | Prefisso IPv6 (`2001:db8:4f2a:…::/64`) |
@@ -268,7 +268,7 @@ Le righe **libere** sono importanti quanto le altre: senza, chi cerca spazio dev
 
 Il disco è l'esempio di ciò che si dimentica: è nella rete dell'ufficio, ma sta in magazzino. I prestiti del DHCP non si trascrivono: cambiano da soli, e li sai con `show ip dhcp binding`.
 
-<a id="ES-L67-01"></a>
+<a id="es-l67-01"></a>
 **Esempio svolto · ES-L67-01** · un indirizzo per il nuovo sensore
 
 Durante le ferie arriva un sensore di temperatura per l'armadio dell'officina. Deve stare nella VLAN 99, con indirizzo fisso.
@@ -281,7 +281,7 @@ Durante le ferie arriva un sensore di temperatura per l'armadio dell'officina. D
 
 **Il ragionamento in breve:** «non risponde al ping» non vuol dire «libero». Libero è ciò che il **piano** dice libero.
 
-<a id="Q-L67-02"></a>
+<a id="q-l67-02"></a>
 **Ferma e prova · Q-L67-02** · *scelta singola*
 
 Serve un nuovo collegamento punto-punto `/30` per l'officina. Quale rete proponi, leggendo T-L67-02?
@@ -305,12 +305,12 @@ Serve un nuovo collegamento punto-punto `/30` per l'officina. Quale rete proponi
 
 ---
 
-<a id="L67_5"></a>
+<a id="l67_5"></a>
 ## 67.5 Inventario ed etichette
 
 L'**inventario** (*asset inventory*) elenca gli oggetti. Serve in due momenti: quando uno si rompe, e quando il produttore pubblica un avviso di sicurezza e devi sapere in un minuto se ti riguarda.
 
-<a id="T-L67-03"></a>
+<a id="t-l67-03"></a>
 **Tabella 67.3 · T-L67-03** · un estratto dell'inventario (seriali, contratti e scadenze inventati)
 
 | Nome | Modello | Seriale | Software | Posizione | Gestione | Assistenza fino al |
@@ -330,14 +330,14 @@ Il seriale e il modello si leggono con `show version` e `show inventory`, senza 
 - **Sull'apparato** il nome, uguale all'hostname. Mai la password, e nemmeno l'indirizzo, se l'armadio sta dove passano i clienti.
 - **Nella configurazione**, la `description`: è l'etichetta che si legge a distanza. Scrivi che cosa c'è e dove, non «porta PC».
 
-<a id="F-L67-02"></a>
+<a id="f-l67-02"></a>
 **Figura 67.2**
 
 ![Un cavo con un'etichetta alle due estremità, la descrizione della porta nella configurazione e la riga della tabella delle porte riportano lo stesso collegamento, da SW1 Fa0/24 a R1 G0/0/1.](../figure/L67/F-L67-02.svg)
 
 La stessa informazione in tre posti che devono concordare: etichetta sul cavo, `description` sulla porta, riga della tabella.
 
-<a id="Q-L67-03"></a>
+<a id="q-l67-03"></a>
 **Ferma e prova · Q-L67-03** · *scelta singola*
 
 Esce un avviso: un difetto di sicurezza colpisce IOS XE prima della versione 17.12.04. Quale documento ti dice quali apparati controllare?
@@ -361,12 +361,12 @@ Esce un avviso: un difetto di sicurezza colpisce IOS XE prima della versione 17.
 
 ---
 
-<a id="L67_6"></a>
+<a id="l67_6"></a>
 ## 67.6 Cambiare senza rompere
 
 Gran parte dei guasti di una rete sana arriva dopo una **modifica**. La gestione delle modifiche (*change management*) non serve a impedirle: serve a farle in modo da accorgersi subito di un errore e poter tornare indietro.
 
-Il foglio di [48.7 in L48](L48_configurazioni_software.md#L48_7) era già questo, per un aggiornamento. Ora lo generalizzi in cinque parti.
+Il foglio di [48.7 in L48](L48_configurazioni_software.md#l48_7) era già questo, per un aggiornamento. Ora lo generalizzi in cinque parti.
 
 1. **Richiesta.** Chi chiede, che cosa vuole ottenere, entro quando. È il requisito di L66, in piccolo.
 2. **Rischio.** Che cosa può rompersi, e per chi? Due domande: *quanto è probabile* e *quanto fa male*.
@@ -374,7 +374,7 @@ Il foglio di [48.7 in L48](L48_configurazioni_software.md#L48_7) era già questo
 4. **Piano di ritorno** (*rollback plan*). I passi esatti per tornare allo stato di prima, già scritti e possibilmente provati.
 5. **Verifica.** Le prove, con l'atteso scritto prima. Quella della cosa nuova, e quelle delle cose **vecchie** che devono funzionare ancora. Poi si salva, si fa la copia, si aggiornano i documenti.
 
-<a id="T-L67-04"></a>
+<a id="t-l67-04"></a>
 **Tabella 67.4 · T-L67-04** · quanto prepararsi
 
 | | Tocca un solo posto di lavoro | Tocca una VLAN o un servizio | Tocca una sede intera o la gestione a distanza |
@@ -382,7 +382,7 @@ Il foglio di [48.7 in L48](L48_configurazioni_software.md#L48_7) era già questo
 | **Già fatta molte volte** | procedura standard, una riga nel registro | foglio breve, fuori orario | foglio completo, finestra |
 | **Nuova** | foglio breve | foglio completo, prova in laboratorio | foglio completo, prova in laboratorio, qualcuno **sul posto** |
 
-<a id="ES-L67-02"></a>
+<a id="es-l67-02"></a>
 **Esempio svolto · ES-L67-02** · un PC in più al banco
 
 Venerdì mattina Nadia scrive: «Da lunedì abbiamo una ragazza in più al banco. Il PC c'è, mi serve la presa». Il foglio:
@@ -425,7 +425,7 @@ Ecco la risposta a **P-L67-02**: è la **A**. Il messaggio finale (B) si scrive 
 
 > **Errore tipico · «Già che ci sono».** Mentre apri la Fa0/10 noti una `description` sbagliata su un'altra porta, e un'ACL che si potrebbe riordinare. Non farlo. Ogni cosa in più cambia il rischio, e se dopo qualcosa non va non sai più quale sia stata. Prendi nota: è una **nuova richiesta**.
 
-<a id="Q-L67-04"></a>
+<a id="q-l67-04"></a>
 **Ferma e prova · Q-L67-04** · *scelta singola*
 
 Dall'officina devi modificare l'ACL `GESTIONE-VTY` di `R-GOMME`, quella che decide chi entra in SSH. In negozio non c'è nessuno che conosca le reti. Quale piano di ritorno è il migliore?
@@ -442,7 +442,7 @@ Dall'officina devi modificare l'ACL `GESTIONE-VTY` di `R-GOMME`, quella che deci
 
 - **A.** È proprio la strada che un errore chiuderebbe.
 - **B.** Lascia il router ingestibile per giorni.
-- **C.** Corretta: se ti chiudi fuori, dopo 15 minuti il router riparte con la configurazione salvata, cioè quella vecchia. Se entri, dai `reload cancel` e solo allora salvi. La prova si fa da una sessione nuova, tenendo aperta la prima. (Su IOS XE, se hai configurato `archive`, c'è anche `configure terminal revert timer 15`, che torna indietro senza riavviare: [48.5](L48_configurazioni_software.md#L48_5).)
+- **C.** Corretta: se ti chiudi fuori, dopo 15 minuti il router riparte con la configurazione salvata, cioè quella vecchia. Se entri, dai `reload cancel` e solo allora salvi. La prova si fa da una sessione nuova, tenendo aperta la prima. (Su IOS XE, se hai configurato `archive`, c'è anche `configure terminal revert timer 15`, che torna indietro senza riavviare: [48.5](L48_configurazioni_software.md#l48_5).)
 - **D.** L'orario riduce il disturbo, non il rischio. E di sera non c'è nessuno che possa collegare un cavo console.
 
 </details>
@@ -455,7 +455,7 @@ Anche le riparazioni urgenti hanno il loro foglio: si compila **dopo**, ma si co
 
 ---
 
-<a id="L67_7"></a>
+<a id="l67_7"></a>
 ## 67.7 Le procedure: istruzioni per chi ha fretta
 
 Una **procedura operativa** (*runbook*) dice che cosa fare davanti a un sintomo. La scrivi a mente fredda per qualcuno che la leggerà a mente calda: magari tu, fra sei mesi.
@@ -467,7 +467,7 @@ Una buona procedura ha:
 - il punto in cui **smettere** e chiamare qualcuno, con il numero;
 - data dell'ultima prova.
 
-<a id="T-L67-05"></a>
+<a id="t-l67-05"></a>
 **Tabella 67.5 · T-L67-05** · procedura «Rossi Gomme non apre il gestionale»
 
 | Passo | Fai | Se va come atteso | Altrimenti |
@@ -483,7 +483,7 @@ Una buona procedura ha:
 
 Riconosci il metodo: sono i comandi che già usi per cercare i guasti, messi in ordine, dal sintomo alla causa. La procedura non ti rende più bravo; ti evita di saltare il passo 1 alle sette del mattino.
 
-<a id="Q-L67-05"></a>
+<a id="q-l67-05"></a>
 **Ferma e prova · Q-L67-05** · *trova l'errore*
 
 Questo è un passo di una procedura scritta di fretta: «4. Controllare il router e, se c'è qualcosa che non va, sistemarlo». Trova almeno tre difetti e riscrivilo.
@@ -499,7 +499,7 @@ Una riscrittura: «4. Su `R1-OFFICINA` dai `show ip route 0.0.0.0`. Atteso: via 
 
 ---
 
-<a id="L67_8"></a>
+<a id="l67_8"></a>
 ## 67.8 Copie, versioni e deriva
 
 In L48 hai imparato a fare una copia. Ora il problema è diverso: otto apparati su tre sedi, e nessuno che si ricordi di farla ogni settimana.
@@ -540,7 +540,7 @@ La VM `AUTOMAZIONE` si collega già agli switch (L62). Aggiungi all'inventario i
 
 Quello strumento è **Git**, che hai incontrato in L61: conserva ogni versione di un gruppo di file con data, autore e motivo.
 
-**La prima volta**, nella cartella `copie`, crei l'archivio e gli affidi tutti i file: `git init`, poi nome ed email come nell'[attività di L61](L61_gestione_rete.md#A-L61-02), `git add .` e `git commit -m "Prima copia"`. **Quando aggiungi un apparato**, dopo la prima raccolta affidi a Git anche il suo file: `git add SW-GOMME.cfg` e `git commit -m "Aggiunto SW-GOMME"`. Se salti questo passo, `git diff` e `git commit -am` ignorano il file nuovo: guardano solo quelli che Git conosce già.
+**La prima volta**, nella cartella `copie`, crei l'archivio e gli affidi tutti i file: `git init`, poi nome ed email come nell'[attività di L61](L61_gestione_rete.md#a-l61-02), `git add .` e `git commit -m "Prima copia"`. **Quando aggiungi un apparato**, dopo la prima raccolta affidi a Git anche il suo file: `git add SW-GOMME.cfg` e `git commit -m "Aggiunto SW-GOMME"`. Se salti questo passo, `git diff` e `git commit -am` ignorano il file nuovo: guardano solo quelli che Git conosce già.
 
 Poi, **dopo ogni raccolta**:
 
@@ -573,12 +573,12 @@ Leggi di nuovo l'output. Su `SW2-MAGAZZINO` la porta Fa0/10 era spenta e parcheg
 È la **deriva** di cui parlava L61: la rete si allontana da ciò che è scritto, un «provvisorio» alla volta. Di fronte a una differenza, tre domande:
 
 1. **È registrata?** Se sì, tutto bene: la copia conferma la modifica.
-2. **Se no, chi e perché?** L'accounting di TACACS+ ([54.6 in L54](L54_aaa.md#L54_6)) dice quale utente ha dato il comando e quando. Qui è il consulente, martedì 13 giugno, per provare un palmare.
+2. **Se no, chi e perché?** L'accounting di TACACS+ ([54.6 in L54](L54_aaa.md#l54_6)) dice quale utente ha dato il comando e quando. Qui è il consulente, martedì 13 giugno, per provare un palmare.
 3. **Si regolarizza o si toglie?** O diventa una modifica vera, con il suo foglio, o si torna a ciò che è scritto. La terza strada, «lasciamo così e vediamo», è la deriva.
 
 Giorgio conferma: il palmare è già tornato al suo posto. La porta si richiude, e si scrive una riga nel registro.
 
-<a id="F-L67-03"></a>
+<a id="f-l67-03"></a>
 **Figura 67.3**
 
 ![Ciclo in cinque passi: richiesta, modifica, verifica, copia, confronto. Se il confronto mostra una differenza non registrata, si cerca chi l'ha fatta e la si regolarizza o la si annulla.](../figure/L67/F-L67-03.svg)
@@ -591,7 +591,7 @@ Il ciclo che tiene insieme rete e documenti: richiesta e foglio, modifica, verif
 
 ---
 
-<a id="L67_9"></a>
+<a id="l67_9"></a>
 ## 67.9 I segreti e la consegna
 
 Una buona documentazione è anche una mappa perfetta per un ladro. Due regole.
@@ -604,7 +604,7 @@ Una buona documentazione è anche una mappa perfetta per un ladro. Due regole.
 
 Passare la rete a qualcuno si chiama **consegna** (*handover*). Non è «ti ho mandato la cartella». È una prova: chi riceve **fa**, chi consegna **guarda**.
 
-<a id="T-L67-06"></a>
+<a id="t-l67-06"></a>
 **Tabella 67.6 · T-L67-06** · la consegna di venerdì 16 giugno
 
 | N. | Chi riceve dimostra di saper… | Fatto |
@@ -635,7 +635,7 @@ Venerdì sera il tecnico ti restituisce il quaderno a quadretti. Sulla copertina
 
 ---
 
-<a id="L67_10"></a>
+<a id="l67_10"></a>
 ## 67.10 Laboratorio: la documentazione dell'officina
 
 ### I modelli
@@ -681,10 +681,10 @@ Verificata il: <data>   da: <nome>   con: <comandi>
 | Esito e data | |
 ```
 
-<a id="A-L67-01"></a>
+<a id="a-l67-01"></a>
 **Attività · A-L67-01** · Laboratorio: la pagina di `SW1-UFFICIO`
 
-Scrivi la **scheda apparato** e la **tabella porte** di `SW1-UFFICIO`, usando i modelli. Le fonti sono tre: questi appunti, l'output di 67.3 e le lezioni del libro (soprattutto [29.8 in L29](L29_bordo_rete.md#L29_8)). Lavori su carta, o sul tuo laboratorio se ce l'hai. La colonna *Name* è la `description`, e IOS la taglia quando non sta nella colonna: per questo quelle di Fa0/5 e Fa0/24 sembrano incomplete.
+Scrivi la **scheda apparato** e la **tabella porte** di `SW1-UFFICIO`, usando i modelli. Le fonti sono tre: questi appunti, l'output di 67.3 e le lezioni del libro (soprattutto [29.8 in L29](L29_bordo_rete.md#l29_8)). Lavori su carta, o sul tuo laboratorio se ce l'hai. La colonna *Name* è la `description`, e IOS la taglia quando non sta nella colonna: per questo quelle di Fa0/5 e Fa0/24 sembrano incomplete.
 
 ```
 SW1-UFFICIO# show interfaces status
@@ -771,7 +771,7 @@ Verificata il: 16/06/2028, da: tu
 
 </details>
 
-<a id="A-L67-02"></a>
+<a id="a-l67-02"></a>
 **Attività · A-L67-02** · La deriva, in Packet Tracer
 
 Packet Tracer non ha `archive`, `configure replace` né Ansible. Le copie si fanno con un server TFTP e il confronto a occhio: basta per capire il meccanismo. In produzione TFTP non si usa, perché trasmette in chiaro (L48).
@@ -792,7 +792,7 @@ Packet Tracer non ha `archive`, `configure replace` né Ansible. Le copie si fan
 
 </details>
 
-<a id="CT-L67-01"></a>
+<a id="ct-l67-01"></a>
 **Caso tuo · CT-L67-01** · i telefoni di Nadia
 
 Il 27 giugno Nadia scrive: «Ho cambiato idea sui telefoni. Ne arrivano due il 10 luglio, uno per il banco e uno per il retro. Puoi già preparare tutto oggi?». Compila il foglio della modifica e decidi **quando** farla. Nel piano di Rossi Gomme la voce ha già un posto.
@@ -819,10 +819,10 @@ Il PoE basta: ai 121,6 W di L66 si aggiungono due telefoni, per esempio di class
 
 ---
 
-<a id="L67_11"></a>
+<a id="l67_11"></a>
 ## 67.11 Spiegalo con parole tue
 
-<a id="E-L67-01"></a>
+<a id="e-l67-01"></a>
 **Spiegalo con parole tue · E-L67-01** · *risposta aperta*
 
 Il cugino di Marta vede il foglio per la Fa0/10 e ride: «Un modulo con otto righe per accendere una presa? Io ci metto trenta secondi». Rispondigli in 6–8 righe. Concedigli la parte di ragione che ha.
@@ -843,7 +843,7 @@ Il cugino di Marta vede il foglio per la Fa0/10 e ride: «Un modulo con otto rig
 
 ---
 
-<a id="L67_R2"></a>
+<a id="l67_r2"></a>
 ## Riepilogo
 
 - Documenta per **chi leggerà** e per il momento in cui leggerà. Un fatto in un posto solo, con data e autore; scrivi i **perché**.
@@ -859,12 +859,12 @@ Il 3 luglio il tecnico tornerà. Intanto hai due settimane tranquille, o quasi: 
 
 ---
 
-<a id="L67_V"></a>
+<a id="l67_v"></a>
 ## 67.12 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano lezioni precedenti. Le soluzioni sono nel paragrafo 67.13.
 
-<a id="V-L67-01"></a>
+<a id="v-l67-01"></a>
 ### V-L67-01 · scelta singola
 
 Quale informazione appartiene a uno schema **logico**?
@@ -874,7 +874,7 @@ Quale informazione appartiene a uno schema **logico**?
 - **C.** Lo switch è nel ripiano U5 dell'armadio.
 - **D.** Il router ha il seriale ESEMPIO-0001.
 
-<a id="V-L67-02"></a>
+<a id="v-l67-02"></a>
 ### V-L67-02 · scelta multipla (più risposte giuste)
 
 Che cosa **non** si ritrova ripristinando su un router nuovo il file con la sua running-config?
@@ -885,7 +885,7 @@ Che cosa **non** si ritrova ripristinando su un router nuovo il file con la sua 
 - **D.** Gli utenti SNMPv3 con autenticazione, come `pannello`.
 - **E.** L'immagine di IOS XE.
 
-<a id="V-L67-03"></a>
+<a id="v-l67-03"></a>
 ### V-L67-03 · scelta singola
 
 `show archive config differences` e il registro non concordano: sullo switch c'è una porta aperta che nessuno ha registrato. Qual è il primo passo?
@@ -895,7 +895,7 @@ Che cosa **non** si ritrova ripristinando su un router nuovo il file con la sua 
 - **C.** Ignorarla se gli utenti non si lamentano.
 - **D.** Scoprire chi l'ha aperta e perché, per esempio con l'accounting di TACACS+.
 
-<a id="V-L67-04"></a>
+<a id="v-l67-04"></a>
 ### V-L67-04 · riordino
 
 Metti nell'ordine giusto i passi di una modifica.
@@ -906,7 +906,7 @@ Metti nell'ordine giusto i passi di una modifica.
 - **D.** Salvare la configurazione e farne una copia.
 - **E.** Fare una copia della configurazione attuale e applicare la modifica nella finestra.
 
-<a id="V-L67-05"></a>
+<a id="v-l67-05"></a>
 ### V-L67-05 · lettura di un output
 
 La copia settimanale di `R-GOMME`, confrontata con la precedente, mostra:
@@ -919,7 +919,7 @@ La copia settimanale di `R-GOMME`, confrontata con la precedente, mostra:
 
 Che cosa è cambiato, che effetto ha, e quanto è urgente?
 
-<a id="V-L67-06"></a>
+<a id="v-l67-06"></a>
 ### V-L67-06 · scelta singola
 
 Dove si scrive la password dell'utente `emergenza`?
@@ -929,17 +929,17 @@ Dove si scrive la password dell'utente `emergenza`?
 - **C.** Nella `description` di una porta libera.
 - **D.** Su un'etichetta all'interno dell'armadio, che è sempre chiuso a chiave.
 
-<a id="V-L67-07"></a>
+<a id="v-l67-07"></a>
 ### V-L67-07 · vero o falso, con motivazione
 
 «Se il piano di ritorno c'è ed è buono, si possono fare tre modifiche indipendenti nella stessa finestra per risparmiare tempo.»
 
-<a id="V-L67-08"></a>
+<a id="v-l67-08"></a>
 ### V-L67-08 · scenario
 
 Domenica sera l'alimentatore di `SW1-UFFICIO` si guasta. Hai uno switch di scorta dello stesso modello, vuoto. Elenca, in ordine, i documenti che apri e a che cosa ti serve ciascuno.
 
-<a id="V-L67-09"></a>
+<a id="v-l67-09"></a>
 ### V-L67-09 · ripasso L33 · scelta singola
 
 `show cdp neighbors` non mostra nessun vicino sulla porta di una telecamera di Rossi Gomme, che però funziona. Perché?
@@ -949,7 +949,7 @@ Domenica sera l'alimentatore di `SW1-UFFICIO` si guasta. Hai uno switch di scort
 - **C.** Su quella porta CDP è stato spento di proposito.
 - **D.** CDP funziona solo fra router.
 
-<a id="V-L67-10"></a>
+<a id="v-l67-10"></a>
 ### V-L67-10 · ripasso L48 · scelta singola
 
 `R-GOMME` funziona, ma la sua configurazione contiene righe di troppo aggiunte ieri. Hai in flash il file buono. Quale comando lo riporta **esattamente** com'era, senza riavvio?
@@ -959,7 +959,7 @@ Domenica sera l'alimentatore di `SW1-UFFICIO` si guasta. Hai uno switch di scort
 - **C.** `copy running-config flash:buona.cfg`
 - **D.** `copy startup-config running-config`
 
-<a id="V-L67-11"></a>
+<a id="v-l67-11"></a>
 ### V-L67-11 · ripasso L62 · scelta singola
 
 Vuoi sapere che cosa cambierebbe un playbook sugli switch, senza cambiare niente. Come lo lanci?
@@ -969,7 +969,7 @@ Vuoi sapere che cosa cambierebbe un playbook sugli switch, senza cambiare niente
 - **C.** Con `save_when: modified`.
 - **D.** Con `--check`.
 
-<a id="V-L67-12"></a>
+<a id="v-l67-12"></a>
 ### V-L67-12 · ripasso L66 · scelta singola
 
 Con `Tunnel2` giù, dall'officina l'SSH verso `192.0.2.66` non riesce, anche se la linea Internet del negozio funziona. È un guasto?
@@ -981,10 +981,10 @@ Con `Tunnel2` giù, dall'officina l'SSH verso `192.0.2.66` non riesce, anche se 
 
 ---
 
-<a id="L67_S"></a>
+<a id="l67_s"></a>
 ## 67.13 Soluzioni ragionate
 
-<a id="S-V-L67-01"></a>
+<a id="s-v-l67-01"></a>
 ### Soluzione V-L67-01
 
 **Risposta corretta: B.**
@@ -994,9 +994,9 @@ Con `Tunnel2` giù, dall'officina l'SSH verso `192.0.2.66` non riesce, anche se 
 - **C.** Posizione: schema fisico o inventario.
 - **D.** Inventario.
 
-Rileggi [67.3](#L67_3).
+Rileggi [67.3](#l67_3).
 
-<a id="S-V-L67-02"></a>
+<a id="s-v-l67-02"></a>
 ### Soluzione V-L67-02
 
 **Risposte corrette: B, D, E.**
@@ -1007,9 +1007,9 @@ Rileggi [67.3](#L67_3).
 - **D.** Corretta: IOS non mostra nella running-config gli utenti con autenticazione, come il nostro `pannello`; vanno ricreati.
 - **E.** Corretta: è un altro file, da conservare a parte con la sua impronta.
 
-Rileggi [67.8](#L67_8) e [48.4 in L48](L48_configurazioni_software.md#L48_4).
+Rileggi [67.8](#l67_8) e [48.4 in L48](L48_configurazioni_software.md#l48_4).
 
-<a id="S-V-L67-03"></a>
+<a id="s-v-l67-03"></a>
 ### Soluzione V-L67-03
 
 **Risposta corretta: D.**
@@ -1019,21 +1019,21 @@ Rileggi [67.8](#L67_8) e [48.4 in L48](L48_configurazioni_software.md#L48_4).
 - **C.** Una porta aperta senza motivo non dà fastidio a nessuno: è proprio il problema.
 - **D.** Corretta: poi si decide se regolarizzare o annullare.
 
-Rileggi [67.8](#L67_8).
+Rileggi [67.8](#l67_8).
 
-<a id="S-V-L67-04"></a>
+<a id="s-v-l67-04"></a>
 ### Soluzione V-L67-04
 
 **Ordine corretto: C, E, B, D, A.**
 
 Prima il foglio, poi copia e modifica, poi le prove. Si salva **dopo** le prove: finché non salvi, la startup-config è ancora quella buona. I documenti si aggiornano a esito certo.
 
-<a id="S-V-L67-05"></a>
+<a id="s-v-l67-05"></a>
 ### Soluzione V-L67-05
 
 È sparita la riga 60 di `OSPITI-IN`: il divieto verso tutte le reti `192.168`. La riga 70 ora lascia passare gli ospiti verso il banco, il gestionale e l'officina. È un requisito di sicurezza violato (R5 di L66): **urgente**, anche durante il congelamento. Si rimette la riga (`60 deny ip any 192.168.0.0 0.0.255.255` nella modalità dell'ACL), si prova da un telefono ospite, si compila il foglio, e con l'accounting si cerca chi l'ha tolta e perché.
 
-<a id="S-V-L67-06"></a>
+<a id="s-v-l67-06"></a>
 ### Soluzione V-L67-06
 
 **Risposta corretta: A.**
@@ -1043,17 +1043,17 @@ Prima il foglio, poi copia e modifica, poi le prove. Si salva **dopo** le prove:
 - **C.** La `description` compare in ogni copia della configurazione e nelle interrogazioni SNMP.
 - **D.** L'armadio lo aprono anche l'elettricista e chi fa le pulizie.
 
-<a id="S-V-L67-07"></a>
+<a id="s-v-l67-07"></a>
 ### Soluzione V-L67-07
 
-**Falso.** Se dopo le tre modifiche qualcosa non va, non sai quale l'ha causato, e tornare indietro vuol dire annullarle tutte, comprese le due buone. Meglio farne una, verificare, poi decidere se c'è tempo per la seconda. Rileggi [48.7 in L48](L48_configurazioni_software.md#L48_7).
+**Falso.** Se dopo le tre modifiche qualcosa non va, non sai quale l'ha causato, e tornare indietro vuol dire annullarle tutte, comprese le due buone. Meglio farne una, verificare, poi decidere se c'è tempo per la seconda. Rileggi [48.7 in L48](L48_configurazioni_software.md#l48_7).
 
-<a id="S-V-L67-08"></a>
+<a id="s-v-l67-08"></a>
 ### Soluzione V-L67-08
 
 Una buona sequenza: la **procedura** «sostituire uno switch», se esiste; l'**inventario**, per modello, versione e assistenza; la **copia della configurazione**, da caricare sullo switch di scorta (dalla console: `SRV-GESTIONE` è collegato proprio allo switch guasto, quindi serve la copia fuori dal server); la **tabella delle porte** e le **etichette**, per rimettere ogni cavo al suo posto; la nota sui **segreti**, per l'utente `emergenza`; l'elenco di ciò che la copia non contiene (VLAN, chiavi RSA, utenti SNMPv3); alla fine il foglio di **collaudo** e il **registro**. Il dettaglio che conta: se l'unica copia sta su un server raggiungibile solo attraverso l'apparato rotto, non hai una copia.
 
-<a id="S-V-L67-09"></a>
+<a id="s-v-l67-09"></a>
 ### Soluzione V-L67-09
 
 **Risposta corretta: C.**
@@ -1063,9 +1063,9 @@ Una buona sequenza: la **procedura** «sostituire uno switch», se esiste; l'**i
 - **C.** Corretta: `no cdp enable` e LLDP spento verso un dispositivo che non ha bisogno di sapere niente della rete. Va scritto nella scheda.
 - **D.** CDP funziona su switch, router, telefoni e altri apparati Cisco.
 
-Rileggi [33.6 in L33](L33_cdp_lldp.md#L33_6).
+Rileggi [33.6 in L33](L33_cdp_lldp.md#l33_6).
 
-<a id="S-V-L67-10"></a>
+<a id="s-v-l67-10"></a>
 ### Soluzione V-L67-10
 
 **Risposta corretta: A.**
@@ -1075,9 +1075,9 @@ Rileggi [33.6 in L33](L33_cdp_lldp.md#L33_6).
 - **C.** Va nel verso opposto e distrugge il file buono.
 - **D.** Anche questa unisce; e la startup-config potrebbe contenere già le righe sbagliate.
 
-Rileggi [48.5 in L48](L48_configurazioni_software.md#L48_5).
+Rileggi [48.5 in L48](L48_configurazioni_software.md#l48_5).
 
-<a id="S-V-L67-11"></a>
+<a id="s-v-l67-11"></a>
 ### Soluzione V-L67-11
 
 **Risposta corretta: D.**
@@ -1087,9 +1087,9 @@ Rileggi [48.5 in L48](L48_configurazioni_software.md#L48_5).
 - **C.** Riguarda il salvataggio, ed è un'opzione del modulo, non del comando.
 - **D.** Corretta: prova a secco.
 
-Rileggi [62.8 in L62](L62_ansible.md#L62_8).
+Rileggi [62.8 in L62](L62_ansible.md#l62_8).
 
-<a id="S-V-L67-12"></a>
+<a id="s-v-l67-12"></a>
 ### Soluzione V-L67-12
 
 **Risposta corretta: B.**
@@ -1099,11 +1099,11 @@ Rileggi [62.8 in L62](L62_ansible.md#L62_8).
 - **C.** Le chiavi RSA di SSH non scadono da sole.
 - **D.** SSH funziona con entrambe le versioni di IP.
 
-Rileggi [66.9 in L66](L66_progetto_finale.md#L66_9).
+Rileggi [66.9 in L66](L66_progetto_finale.md#l66_9).
 
 ---
 
-<a id="L67_K"></a>
+<a id="l67_k"></a>
 ## 67.14 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1121,7 +1121,7 @@ Rileggi [66.9 in L66](L66_progetto_finale.md#L66_9).
 
 ---
 
-<a id="L67_F"></a>
+<a id="l67_f"></a>
 ## Fonti della lezione
 
 - NIST, *SP 800-128, Guide for Security-Focused Configuration Management of Information Systems*, 2011, aggiornata il 10/10/2019 (configurazione di riferimento, controllo delle modifiche, deriva).

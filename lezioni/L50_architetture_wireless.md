@@ -1,4 +1,4 @@
-<a id="L50"></a>
+<a id="l50"></a>
 # Lezione 50 · Architetture wireless
 
 *Parte VII · Senza fili*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore, laboratorio compreso. La pausa naturale è dopo il paragrafo 50.4. |
 | **Ti serve** | Quaderno e Packet Tracer. |
-| **Prima di questa lezione** | [L27 VLAN e porte di accesso](L27_vlan.md#L27), [L28 Trunk 802.1Q](L28_trunk.md#L28), [L29 Collegare il bordo della rete](L29_bordo_rete.md#L29) (porte per gli AP, PoE) e [L49 Onde radio e Wi-Fi](L49_wifi_radio.md) (SSID, BSS, ESS, canali). |
+| **Prima di questa lezione** | [L27 VLAN e porte di accesso](L27_vlan.md#l27), [L28 Trunk 802.1Q](L28_trunk.md#l28), [L29 Collegare il bordo della rete](L29_bordo_rete.md#l29) (porte per gli AP, PoE) e [L49 Onde radio e Wi-Fi](L49_wifi_radio.md) (SSID, BSS, ESS, canali). |
 | **Esame CCNA v2.0** | 2.2.b: configurare le porte dello switch verso gli access point, autonomi (*standalone*) e gestiti da un controller. La configurazione del controller non è un obiettivo esplicito della v2.0: la vediamo come base, perché fa capire tutto il resto. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L50_1"></a>
+<a id="l50_1"></a>
 ## 50.1 Il problema di oggi: Wi-Fi per i clienti
 
 Il sopralluogo di L49 ha deciso **dove** vanno gli access point: AP1 in ufficio, AP2 in magazzino, AP3 in sala clienti, con il loro piano di canali. Ora Marta pone le domande che contano per lei.
@@ -31,10 +31,10 @@ Due reti senza fili, quindi: `Rossi-Staff` per i dipendenti e `Rossi-Clienti` pe
 
 Il tecnico ti mette davanti tre strade, e chiede a te di spiegarle a Marta.
 
-<a id="L50_P"></a>
+<a id="l50_p"></a>
 ### Prova a indovinare
 
-<a id="P-L50-01"></a>
+<a id="p-l50-01"></a>
 **Prova a indovinare · P-L50-01** · *previsione*
 
 AP3 trasmette due SSID: `Rossi-Staff` (VLAN 10) e `Rossi-Clienti` (VLAN 40). Fra AP3 e lo switch c'è **un solo cavo**. Come fanno i due traffici a restare separati?
@@ -44,7 +44,7 @@ AP3 trasmette due SSID: `Rossi-Staff` (VLAN 10) e `Rossi-Clienti` (VLAN 40). Fra
 - **C.** Basta che le due reti abbiano password diverse.
 - **D.** Lo switch li separa guardando gli indirizzi MAC dei client.
 
-<a id="P-L50-02"></a>
+<a id="p-l50-02"></a>
 **Prova a indovinare · P-L50-02** · *previsione*
 
 Con un controller, un cliente in sala d'attesa apre un sito. Dove «esce» il suo traffico sulla rete cablata, cioè dove viene messo nella VLAN 40?
@@ -56,10 +56,10 @@ Con un controller, un cliente in sala d'attesa apre un sito. Dove «esce» il su
 
 Le risposte arriveranno nei paragrafi 50.2 e 50.3.
 
-<a id="L50_R"></a>
+<a id="l50_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L50-01"></a>
+<a id="r-l50-01"></a>
 **Controllo lampo · R-L50-01**
 
 Che differenza c'è fra una porta di **accesso** e una porta **trunk**? Che cos'è la **VLAN nativa**?
@@ -67,11 +67,11 @@ Che differenza c'è fra una porta di **accesso** e una porta **trunk**? Che cos'
 <details>
 <summary>Riscontro</summary>
 
-Una porta di accesso appartiene a **una** VLAN e manda i frame **senza etichetta**. Un trunk porta **più** VLAN sullo stesso cavo, aggiungendo a ogni frame l'etichetta **802.1Q** con il numero della VLAN; i frame della VLAN **nativa** viaggiano senza etichetta. Rileggi [27.2 in L27](L27_vlan.md#L27_2) e [28.4 in L28](L28_trunk.md#L28_4).
+Una porta di accesso appartiene a **una** VLAN e manda i frame **senza etichetta**. Un trunk porta **più** VLAN sullo stesso cavo, aggiungendo a ogni frame l'etichetta **802.1Q** con il numero della VLAN; i frame della VLAN **nativa** viaggiano senza etichetta. Rileggi [27.2 in L27](L27_vlan.md#l27_2) e [28.4 in L28](L28_trunk.md#l28_4).
 
 </details>
 
-<a id="R-L50-02"></a>
+<a id="r-l50-02"></a>
 **Controllo lampo · R-L50-02**
 
 Che cos'è un **ESS**, e che cosa collega fra loro gli AP che lo formano?
@@ -79,11 +79,11 @@ Che cos'è un **ESS**, e che cosa collega fra loro gli AP che lo formano?
 <details>
 <summary>Riscontro</summary>
 
-Più AP che trasmettono **lo stesso SSID**, così che il client possa passare dall'uno all'altro (roaming). Li collega la **rete cablata**, il sistema di distribuzione: switch e cavi. Rileggi [49.6 in L49](L49_wifi_radio.md#L49_6).
+Più AP che trasmettono **lo stesso SSID**, così che il client possa passare dall'uno all'altro (roaming). Li collega la **rete cablata**, il sistema di distribuzione: switch e cavi. Rileggi [49.6 in L49](L49_wifi_radio.md#l49_6).
 
 </details>
 
-<a id="R-L50-03"></a>
+<a id="r-l50-03"></a>
 **Controllo lampo · R-L50-03**
 
 Da dove prende la corrente un access point appeso al soffitto, lontano dalle prese?
@@ -91,13 +91,13 @@ Da dove prende la corrente un access point appeso al soffitto, lontano dalle pre
 <details>
 <summary>Riscontro</summary>
 
-Dal **cavo di rete**, con il **PoE** (*Power over Ethernet*): la porta dello switch gli fornisce l'alimentazione. Rileggi [29.5 in L29](L29_bordo_rete.md#L29_5).
+Dal **cavo di rete**, con il **PoE** (*Power over Ethernet*): la porta dello switch gli fornisce l'alimentazione. Rileggi [29.5 in L29](L29_bordo_rete.md#l29_5).
 
 </details>
 
 ---
 
-<a id="L50_2"></a>
+<a id="l50_2"></a>
 ## 50.2 Prima strada: access point autonomi
 
 Un **AP autonomo** (*autonomous* o *standalone*) fa tutto da solo, come quello dentro la scatoletta: ha la sua configurazione (SSID, sicurezza, canale, potenza), il suo indirizzo di gestione, la sua interfaccia web o la sua riga di comando. Con tre AP autonomi, il tecnico configura tre apparecchi, uno per uno.
@@ -127,7 +127,7 @@ Se un AP autonomo trasmettesse **un solo** SSID, basterebbe una porta di **acces
 
 > **Sotto il cofano · Altri ruoli di un AP autonomo.** Molti AP autonomi possono lavorare anche come **ripetitore** (riceve il Wi-Fi e lo ritrasmette, dimezzando però il tempo d'aria disponibile), come **bridge** fra due edifici (un collegamento radio punto-punto al posto del cavo) o come **workgroup bridge** (si comporta da client e porta nella rete cablata un dispositivo che ha solo la porta Ethernet).
 
-<a id="Q-L50-01"></a>
+<a id="q-l50-01"></a>
 **Ferma e prova · Q-L50-01** · *trova l'errore*
 
 Un AP autonomo trasmette due SSID, mappati sulle VLAN 10 e 40; gestione nella VLAN 99. La porta è configurata così:
@@ -159,12 +159,12 @@ I client di entrambi gli SSID si associano, ma nessuno riceve un indirizzo IP. P
 
 ---
 
-<a id="L50_3"></a>
+<a id="l50_3"></a>
 ## 50.3 Seconda strada: AP leggeri e controller
 
 Nella seconda strada il «cervello» si sposta in un apparato centrale, il **controller wireless** (**WLC**, *Wireless LAN Controller*), già incontrato in L08. Gli AP diventano **leggeri** (*lightweight*): sanno fare la parte radio, ma la configurazione e le decisioni le prendono dal controller. Si dice che le funzioni del Wi-Fi sono **divise** fra i due (*split-MAC*).
 
-<a id="T-L50-01"></a>
+<a id="t-l50-01"></a>
 **Tabella 50.1 · T-L50-01** · chi fa che cosa, con il controller
 
 | Sull'AP leggero (le cose da fare subito) | Sul controller (le cose da decidere) |
@@ -186,7 +186,7 @@ Che cosa vuol dire «tunnel»? Il frame del cliente in sala d'attesa arriva ad A
 
 Ecco la risposta a **P-L50-02**: è la **A**. Con gli AP in modalità normale, tutto il traffico dei client viaggia nel tunnel fino al **controller**, che lo consegna alla VLAN giusta. Non esce sulla porta dello switch dell'AP (**B**): lì passa solo il tunnel. Non va direttamente su Internet (**C**), né salta switch e controller per arrivare al router (**D**): dopo il controller, il traffico della VLAN 40 va al suo gateway come sempre.
 
-<a id="F-L50-01"></a>
+<a id="f-l50-01"></a>
 **Figura 50.1**
 
 ![Un telefono in sala clienti manda dati ad AP3. AP3 li chiude in un pacchetto CAPWAP indirizzato al controller, che viaggia nella VLAN di gestione. Il controller apre il pacchetto e consegna il frame alla VLAN 40, sul trunk verso lo switch e il router.](../figure/L50/F-L50-01.svg)
@@ -206,7 +206,7 @@ Poi si **unisce** (*join*) al controller, scarica configurazione ed eventuale ag
 
 > **Sotto il cofano · L'opzione 43 sul router.** Se gli AP prendessero l'indirizzo dal DHCP di `R1-OFFICINA` (L43), si potrebbe aggiungere al pool la riga `option 43 hex f104.c0a8.0ae8`. Si legge così: `f1` è il tipo (elenco di controller), `04` la lunghezza (4 byte, un indirizzo IPv4), e `c0a8.0ae8` è `192.168.10.232` in esadecimale (c0 = 192, a8 = 168, 0a = 10, e8 = 232; L05). Con due controller la lunghezza diventa `08` e seguono due indirizzi.
 
-<a id="Q-L50-02"></a>
+<a id="q-l50-02"></a>
 **Ferma e prova · Q-L50-02** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni su CAPWAP sono corrette? Seleziona tutte le risposte corrette.
@@ -232,7 +232,7 @@ Quali affermazioni su CAPWAP sono corrette? Seleziona tutte le risposte corrette
 
 ---
 
-<a id="L50_4"></a>
+<a id="l50_4"></a>
 ## 50.4 FlexConnect e il controller nel cloud
 
 ### FlexConnect: quando il controller è lontano
@@ -247,7 +247,7 @@ Conseguenza per lo switch: con FlexConnect e il traffico locale, la porta verso 
 
 Nella terza strada il controller non è un apparato in officina, ma un servizio su Internet: gli AP **gestiti dal cloud** (*cloud-managed*, per esempio la famiglia Cisco Meraki) si collegano da soli a un portale web, da cui si configura e si controlla tutto, anche dal telefono. Di solito solo la **gestione** va nel cloud; i **dati** dei client restano nella rete locale ed escono dall'AP, quindi anche qui la porta dello switch è di solito un **trunk**. Si paga una licenza periodica; in cambio non c'è un controller da comprare, aggiornare e tenere acceso. Se la linea Internet cade, il Wi-Fi continua a funzionare, ma non si possono cambiare le impostazioni.
 
-<a id="T-L50-02"></a>
+<a id="t-l50-02"></a>
 **Tabella 50.2 · T-L50-02** · le architetture a confronto
 
 | | AP autonomi | Controller, modalità normale (*local*) | Controller, FlexConnect | Gestiti dal cloud |
@@ -264,7 +264,7 @@ Nella terza strada il controller non è un apparato in officina, ma un servizio 
 
 > **Attenzione · Una VLAN separa, ma il router unisce.** Mettere i clienti nella VLAN 40 non basta a nascondere il gestionale: `R1-OFFICINA` fa passare i pacchetti da una VLAN all'altra (L36), e un cliente potrebbe raggiungere `192.168.10.170` attraverso il gateway. Serve un **filtro** sul router. Il tecnico ne mette subito uno provvisorio, prima di aprire la rete ai clienti; a scriverlo tu imparerai in L55 e L56.
 
-<a id="Q-L50-03"></a>
+<a id="q-l50-03"></a>
 **Ferma e prova · Q-L50-03** · *scelta singola*
 
 Nell'officina AP e controller sono tutti nella VLAN 99. Quale metodo di ricerca del controller funziona senza configurare niente di particolare?
@@ -290,12 +290,12 @@ Nell'officina AP e controller sono tutti nella VLAN 99. Quale metodo di ricerca 
 
 ---
 
-<a id="L50_5"></a>
+<a id="l50_5"></a>
 ## 50.5 Le modalità degli AP Cisco
 
 Un AP leggero non serve solo a collegare i client. Dal controller gli si può assegnare una **modalità** (*AP mode*), cioè un mestiere.
 
-<a id="T-L50-03"></a>
+<a id="t-l50-03"></a>
 **Tabella 50.3 · T-L50-03** · le modalità principali
 
 | Modalità | Serve i client? | Che cosa fa |
@@ -312,7 +312,7 @@ Un AP leggero non serve solo a collegare i client. Dal controller gli si può as
 
 > **All'esame.** Ricorda che **local** e **FlexConnect** servono i client, le altre modalità «di servizio» no, e qual è la differenza fondamentale fra le due: in local i dati passano dal controller, in FlexConnect possono uscire dall'AP.
 
-<a id="Q-L50-04"></a>
+<a id="q-l50-04"></a>
 **Ferma e prova · Q-L50-04** · *abbinamento*
 
 Abbina l'esigenza alla modalità.
@@ -333,12 +333,12 @@ Abbina l'esigenza alla modalità.
 
 ---
 
-<a id="L50_6"></a>
+<a id="l50_6"></a>
 ## 50.6 Le porte dello switch verso AP e controller
 
 Ora tocca a te: il tecnico ti lascia la tastiera. Gli AP dell'officina lavorano in modalità **local**: tutto il traffico dei client passa nel tunnel e la porta di ogni AP porta **solo** la VLAN di gestione degli AP. Il controller invece deve consegnare il traffico dei client a **più** VLAN: la sua porta è un **trunk**.
 
-<a id="ES-L50-01"></a>
+<a id="es-l50-01"></a>
 **Esempio svolto · ES-L50-01** · le porte dell'officina
 
 Collegamenti (numeri di porta di Packet Tracer): AP1 su `SW1-UFFICIO` Fa0/7 e AP3 su Fa0/8, le due porte che il tecnico aveva preparato e lasciato spente in L29; `WLC-OFFICINA` su `SW1-UFFICIO` Fa0/21, finora parcheggiata; AP2 su `SW2-MAGAZZINO` Fa0/21, parcheggiata anche lei. Gli AP sono alimentati con il PoE (L29).
@@ -416,7 +416,7 @@ AP3        …             …   192.168.10.231    Registered
 
 > **Nel mondo reale · Più cavi verso il controller.** I controller hanno più porte, e si collegano spesso con due o quattro cavi raggruppati in un **EtherChannel** (L32), per banda e ridondanza. Attenzione ai dettagli: i vecchi controller AireOS non parlano **LACP** e vogliono un canale statico (`channel-group … mode on`) sullo switch; i Catalyst 9800 supportano LACP. Leggi sempre la guida del modello.
 
-<a id="CG-L50-01"></a>
+<a id="cg-l50-01"></a>
 **Caso guidato · CG-L50-01** · l'AP in carrozzeria
 
 Ipotesi di lavoro (non ancora decisa da Marta): un AP4 in carrozzeria, su `R-CARROZZERIA` attraverso un piccolo switch, in **FlexConnect** con traffico locale. In carrozzeria c'è una sola rete, `192.168.10.128/27`; la gestione dell'AP sta in quella stessa rete. Completa.
@@ -436,7 +436,7 @@ Ipotesi di lavoro (non ancora decisa da Marta): un AP4 in carrozzeria, su `R-CAR
 
 </details>
 
-<a id="CT-L50-01"></a>
+<a id="ct-l50-01"></a>
 **Caso tuo · CT-L50-01** · il campeggio
 
 Un campeggio (caso inventato) ha un controller in direzione e dodici AP leggeri. Le VLAN sono: 60 gestione degli AP, 61 personale, 62 campeggiatori; i due SSID corrispondono alle VLAN 61 e 62.
@@ -473,15 +473,15 @@ Errore tipico: mettere in trunk anche i dieci AP in local «per sicurezza». Fun
 
 ---
 
-<a id="L50_7"></a>
+<a id="l50_7"></a>
 ## 50.7 Laboratorio: una WLAN sul controller
 
-<a id="A-L50-01"></a>
+<a id="a-l50-01"></a>
 **Attività · A-L50-01** · `Rossi-Clienti` su un WLC in Packet Tracer
 
 Costruisci la rete di partenza e salvala come `L50_wireless.pkt`. Contiene: `R1-OFFICINA` (ISR4331) con le sottointerfacce `.40` (`192.168.10.1/25`) e `.99` (`192.168.10.225/28`) e il pool DHCP della VLAN 40 (L43); `SW1-UFFICIO` (2960) con le VLAN 40 e 99 e il trunk verso il router su Fa0/24; un **WLC-2504** già inizializzato, `WLC-OFFICINA`, con interfaccia di gestione `192.168.10.232/28`, gateway `.225`, utente `admin` e password d'esempio `Esempio-Solo-Lab-1` (solo per il laboratorio: su un apparato vero va cambiata); un AP leggero **3702i** (AP1) non ancora collegato; `PC-ADMIN` (`192.168.10.235/28`, gateway `.225`) sulla porta Fa0/1 nella VLAN 99; un portatile. In Packet Tracer il controller si configura **dall'interfaccia web**, non dalla riga di comando.
 
-> **Perché qui FlexConnect.** L'officina vera lavora in modalità *local*: i dati dei client passano nel tunnel e la porta dell'AP è di accesso (50.6). Nelle sue attività per Packet Tracer, però, Cisco usa FlexConnect: nel laboratorio segui quindi la strada di [50.4](#L50_4): i dati escono **dall'AP**, e la sua porta diventa un **trunk**. Il controller è lo stesso: in quelle attività bastano due caselle in più nella WLAN. Su un controller vero non bastano: devi anche mettere l'AP in modalità **FlexConnect** (*AP Mode*), attivare su di lui le VLAN (*VLAN Support*), indicare la nativa e controllare la VLAN di ogni WLAN. Se l'AP resta in *local*, i dati passano ancora dal controller, anche con le caselle spuntate. La sequenza del laboratorio segue quelle attività, ma con questa topologia non è ancora stata eseguita: se un menu ha un altro nome, cerca la voce con lo stesso significato.
+> **Perché qui FlexConnect.** L'officina vera lavora in modalità *local*: i dati dei client passano nel tunnel e la porta dell'AP è di accesso (50.6). Nelle sue attività per Packet Tracer, però, Cisco usa FlexConnect: nel laboratorio segui quindi la strada di [50.4](#l50_4): i dati escono **dall'AP**, e la sua porta diventa un **trunk**. Il controller è lo stesso: in quelle attività bastano due caselle in più nella WLAN. Su un controller vero non bastano: devi anche mettere l'AP in modalità **FlexConnect** (*AP Mode*), attivare su di lui le VLAN (*VLAN Support*), indicare la nativa e controllare la VLAN di ogni WLAN. Se l'AP resta in *local*, i dati passano ancora dal controller, anche con le caselle spuntate. La sequenza del laboratorio segue quelle attività, ma con questa topologia non è ancora stata eseguita: se un menu ha un altro nome, cerca la voce con lo stesso significato.
 
 1. **Le porte.** Su `SW1-UFFICIO` sia Fa0/21 (verso il controller) sia Fa0/7 (verso AP1) sono trunk, con la VLAN 99 nativa:
 
@@ -517,7 +517,7 @@ Costruisci la rete di partenza e salvala come `L50_wireless.pkt`. Contiene: `R1-
 
 </details>
 
-<a id="A-L50-02"></a>
+<a id="a-l50-02"></a>
 **Attività · A-L50-02** · variante senza istruzioni
 
 Partendo dal risultato di A-L50-01 (passi 1–6):
@@ -537,10 +537,10 @@ Partendo dal risultato di A-L50-01 (passi 1–6):
 
 ---
 
-<a id="L50_8"></a>
+<a id="l50_8"></a>
 ## 50.8 Spiegalo con parole tue
 
-<a id="E-L50-01"></a>
+<a id="e-l50-01"></a>
 **Spiegalo con parole tue · E-L50-01** · *risposta aperta*
 
 Marta guarda la configurazione e chiede: «Perché la porta del controller è diversa da quelle degli access point?». Rispondile in 5–7 righe. Usa le parole tunnel, VLAN e controller.
@@ -561,7 +561,7 @@ Marta guarda la configurazione e chiede: «Perché la porta del controller è di
 
 ---
 
-<a id="L50_R2"></a>
+<a id="l50_r2"></a>
 ## Riepilogo
 
 - **AP autonomo:** configurato uno per uno; mappa SSID → VLAN e manda i frame etichettati: porta **trunk** (nativa = VLAN di gestione dell'AP, solo le VLAN che servono, PortFast trunk). Va bene con pochi AP.
@@ -574,12 +574,12 @@ Marta guarda la configurazione e chiede: «Perché la porta del controller è di
 
 ---
 
-<a id="L50_V"></a>
+<a id="l50_v"></a>
 ## 50.9 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L49, L28 e L22. Annota la sicurezza, poi controlla nel paragrafo 50.10.
 
-<a id="V-L50-01"></a>
+<a id="v-l50-01"></a>
 ### V-L50-01 · scelta singola
 
 Un AP leggero lavora in modalità local. Quale configurazione della porta dello switch è la più adatta?
@@ -589,7 +589,7 @@ Un AP leggero lavora in modalità local. Quale configurazione della porta dello 
 - **C.** Accesso nella VLAN dei clienti.
 - **D.** Porta spenta: l'AP comunica solo via radio.
 
-<a id="V-L50-02"></a>
+<a id="v-l50-02"></a>
 ### V-L50-02 · scelta singola
 
 Quali porte usa CAPWAP?
@@ -599,12 +599,12 @@ Quali porte usa CAPWAP?
 - **C.** UDP 5246 e 5247
 - **D.** UDP 67 e 68
 
-<a id="V-L50-03"></a>
+<a id="v-l50-03"></a>
 ### V-L50-03 · vero o falso, con motivazione
 
 «Con CAPWAP, gli access point e il controller devono stare nella stessa VLAN.»
 
-<a id="V-L50-04"></a>
+<a id="v-l50-04"></a>
 ### V-L50-04 · scelta multipla (più risposte giuste)
 
 Quali funzioni restano sull'AP leggero, in un'architettura con controller? Seleziona tutte le risposte corrette.
@@ -615,7 +615,7 @@ Quali funzioni restano sull'AP leggero, in un'architettura con controller? Selez
 - **D.** Autenticare i client.
 - **E.** Cifrare e decifrare i frame radio.
 
-<a id="V-L50-05"></a>
+<a id="v-l50-05"></a>
 ### V-L50-05 · trova l'errore
 
 Un AP in FlexConnect con traffico locale serve gli SSID delle VLAN 10 e 40; la sua gestione è nella VLAN 99. Porta dello switch:
@@ -629,7 +629,7 @@ interface fastEthernet0/12
 
 I dipendenti funzionano, i clienti no. Qual è l'errore e come lo correggi?
 
-<a id="V-L50-06"></a>
+<a id="v-l50-06"></a>
 ### V-L50-06 · abbinamento
 
 Abbina l'architettura alla frase.
@@ -640,17 +640,17 @@ Abbina l'architettura alla frase.
 | 2. Controller, modalità local | b. Ogni AP ha la sua configurazione |
 | 3. Gestiti dal cloud | c. I dati dei client escono dal controller |
 
-<a id="V-L50-07"></a>
+<a id="v-l50-07"></a>
 ### V-L50-07 · scenario
 
 Un'azienda ha 40 AP in tre edifici e un solo tecnico. Vuole cambiare la password del Wi-Fi ospiti ogni settimana e avere canali scelti in automatico. Che cosa sconsigli e che cosa proponi? Motiva in tre righe.
 
-<a id="V-L50-08"></a>
+<a id="v-l50-08"></a>
 ### V-L50-08 · risposta aperta
 
 Che cosa fa un AP in modalità **monitor**, e perché non conviene metterci tutti gli AP?
 
-<a id="V-L50-09"></a>
+<a id="v-l50-09"></a>
 ### V-L50-09 · ripasso L49 · scelta singola
 
 Tre AP leggeri dello stesso ESS si sentono fra loro a 2,4 GHz. Quale piano di canali dovrebbe scegliere il controller?
@@ -660,7 +660,7 @@ Tre AP leggeri dello stesso ESS si sentono fra loro a 2,4 GHz. Quale piano di ca
 - **C.** 1, 6, 11
 - **D.** 2, 7, 14
 
-<a id="V-L50-10"></a>
+<a id="v-l50-10"></a>
 ### V-L50-10 · ripasso L49 · scelta singola
 
 Che cosa identifica il BSSID che il client vede quando si associa ad AP3 su `Rossi-Clienti`?
@@ -670,7 +670,7 @@ Che cosa identifica il BSSID che il client vede quando si associa ad AP3 su `Ros
 - **C.** Il controller.
 - **D.** La radio di AP3 per quell'SSID.
 
-<a id="V-L50-11"></a>
+<a id="v-l50-11"></a>
 ### V-L50-11 · ripasso L28 · scelta singola
 
 Sul trunk verso il controller la VLAN nativa è la 99. Il controller manda un frame **senza etichetta**. In quale VLAN lo mette lo switch?
@@ -680,7 +680,7 @@ Sul trunk verso il controller la VLAN nativa è la 99. Il controller manda un fr
 - **C.** Lo scarta: su un trunk ogni frame deve avere l'etichetta.
 - **D.** Nella VLAN 40.
 
-<a id="V-L50-12"></a>
+<a id="v-l50-12"></a>
 ### V-L50-12 · ripasso L22 · scelta singola
 
 CAPWAP usa UDP. Che cosa vuol dire per un pacchetto di dati di un client perso nella rete fra AP e controller?
@@ -692,10 +692,10 @@ CAPWAP usa UDP. Che cosa vuol dire per un pacchetto di dati di un client perso n
 
 ---
 
-<a id="L50_S"></a>
+<a id="l50_s"></a>
 ## 50.10 Soluzioni ragionate
 
-<a id="S-V-L50-01"></a>
+<a id="s-v-l50-01"></a>
 ### Soluzione V-L50-01
 
 **Risposta corretta: B.**
@@ -705,9 +705,9 @@ CAPWAP usa UDP. Che cosa vuol dire per un pacchetto di dati di un client perso n
 - **C.** L'AP deve raggiungere il controller: la sua porta sta nella VLAN in cui ha l'indirizzo di gestione.
 - **D.** L'AP leggero ha bisogno del cavo per il tunnel e, spesso, per il PoE.
 
-Rileggi [50.6](#L50_6).
+Rileggi [50.6](#l50_6).
 
-<a id="S-V-L50-02"></a>
+<a id="s-v-l50-02"></a>
 ### Soluzione V-L50-02
 
 **Risposta corretta: C.**
@@ -717,14 +717,14 @@ Rileggi [50.6](#L50_6).
 - **C.** Corretta: 5246 controllo, 5247 dati.
 - **D.** 67 e 68 sono le porte del DHCP (L22).
 
-Rileggi [50.3](#L50_3).
+Rileggi [50.3](#l50_3).
 
-<a id="S-V-L50-03"></a>
+<a id="s-v-l50-03"></a>
 ### Soluzione V-L50-03
 
-**Falso.** CAPWAP viaggia su **IP** (UDP) e attraversa i router: il controller può stare in un'altra rete o in un'altra sede. La stessa VLAN serve solo se l'AP cerca il controller con un **broadcast**; altrimenti si usano l'opzione DHCP 43, il DNS o un indirizzo noto. Rileggi [50.3](#L50_3).
+**Falso.** CAPWAP viaggia su **IP** (UDP) e attraversa i router: il controller può stare in un'altra rete o in un'altra sede. La stessa VLAN serve solo se l'AP cerca il controller con un **broadcast**; altrimenti si usano l'opzione DHCP 43, il DNS o un indirizzo noto. Rileggi [50.3](#l50_3).
 
-<a id="S-V-L50-04"></a>
+<a id="s-v-l50-04"></a>
 ### Soluzione V-L50-04
 
 **Risposte corrette: A, C, E.**
@@ -735,29 +735,29 @@ Rileggi [50.3](#L50_3).
 - **D.** L'autenticazione la gestisce il controller.
 - **E.** Corretta.
 
-Rileggi [50.3](#L50_3).
+Rileggi [50.3](#l50_3).
 
-<a id="S-V-L50-05"></a>
+<a id="s-v-l50-05"></a>
 ### Soluzione V-L50-05
 
-La VLAN **40 non è ammessa** sul trunk: i frame dei clienti, che l'AP manda etichettati 40, vengono scartati. Correzione: `switchport trunk allowed vlan add 40` (oppure riscrivere l'elenco con `10,40,99`). Attenzione a non scrivere `allowed vlan 40` da solo: sostituirebbe l'elenco e toglierebbe 10 e 99. Rileggi [50.4](#L50_4) e [28.5 in L28](L28_trunk.md#L28_5).
+La VLAN **40 non è ammessa** sul trunk: i frame dei clienti, che l'AP manda etichettati 40, vengono scartati. Correzione: `switchport trunk allowed vlan add 40` (oppure riscrivere l'elenco con `10,40,99`). Attenzione a non scrivere `allowed vlan 40` da solo: sostituirebbe l'elenco e toglierebbe 10 e 99. Rileggi [50.4](#l50_4) e [28.5 in L28](L28_trunk.md#l28_5).
 
-<a id="S-V-L50-06"></a>
+<a id="s-v-l50-06"></a>
 ### Soluzione V-L50-06
 
-**1–b, 2–c, 3–a.** Rileggi [T-L50-02 in 50.4](#L50_4).
+**1–b, 2–c, 3–a.** Rileggi [T-L50-02 in 50.4](#l50_4).
 
-<a id="S-V-L50-07"></a>
+<a id="s-v-l50-07"></a>
 ### Soluzione V-L50-07
 
-Sconsiglio gli **AP autonomi**: 40 configurazioni da cambiare ogni settimana, canali a mano, roaming più lento. Propongo un'architettura **centralizzata**: un **controller** (in sede o virtuale) oppure la gestione **dal cloud**. In entrambi i casi la password si cambia una volta e canali e potenze si regolano in automatico. La scelta fra i due dipende da costi (licenze periodiche o acquisto), personale e collegamenti fra gli edifici. Rileggi [50.4](#L50_4).
+Sconsiglio gli **AP autonomi**: 40 configurazioni da cambiare ogni settimana, canali a mano, roaming più lento. Propongo un'architettura **centralizzata**: un **controller** (in sede o virtuale) oppure la gestione **dal cloud**. In entrambi i casi la password si cambia una volta e canali e potenze si regolano in automatico. La scelta fra i due dipende da costi (licenze periodiche o acquisto), personale e collegamenti fra gli edifici. Rileggi [50.4](#l50_4).
 
-<a id="S-V-L50-08"></a>
+<a id="s-v-l50-08"></a>
 ### Soluzione V-L50-08
 
-In modalità **monitor** l'AP **non serve client**: ascolta tutti i canali per scoprire AP estranei, attacchi e interferenze, e aiuta a localizzare i dispositivi. Non conviene usarla per tutti perché quegli AP non darebbero copertura: si mette in monitor qualche AP **in più**, oltre a quelli che servono i client. Rileggi [50.5](#L50_5).
+In modalità **monitor** l'AP **non serve client**: ascolta tutti i canali per scoprire AP estranei, attacchi e interferenze, e aiuta a localizzare i dispositivi. Non conviene usarla per tutti perché quegli AP non darebbero copertura: si mette in monitor qualche AP **in più**, oltre a quelli che servono i client. Rileggi [50.5](#l50_5).
 
-<a id="S-V-L50-09"></a>
+<a id="s-v-l50-09"></a>
 ### Soluzione V-L50-09
 
 **Risposta corretta: C.**
@@ -767,9 +767,9 @@ In modalità **monitor** l'AP **non serve client**: ascolta tutti i canali per s
 - **C.** Corretta.
 - **D.** Il 14 non esiste in Europa (solo in Giappone, per 802.11b), e il 2 si sovrappone all'1 dei vicini.
 
-Rileggi [49.5 in L49](L49_wifi_radio.md#L49_5).
+Rileggi [49.5 in L49](L49_wifi_radio.md#l49_5).
 
-<a id="S-V-L50-10"></a>
+<a id="s-v-l50-10"></a>
 ### Soluzione V-L50-10
 
 **Risposta corretta: D.**
@@ -779,9 +779,9 @@ Rileggi [49.5 in L49](L49_wifi_radio.md#L49_5).
 - **C.** Il controller non ha un BSSID: non trasmette onde radio.
 - **D.** Corretta: ogni radio, per ogni SSID, ha il suo BSSID.
 
-Rileggi [49.6 in L49](L49_wifi_radio.md#L49_6).
+Rileggi [49.6 in L49](L49_wifi_radio.md#l49_6).
 
-<a id="S-V-L50-11"></a>
+<a id="s-v-l50-11"></a>
 ### Soluzione V-L50-11
 
 **Risposta corretta: B.**
@@ -791,9 +791,9 @@ Rileggi [49.6 in L49](L49_wifi_radio.md#L49_6).
 - **C.** I frame della nativa viaggiano proprio senza etichetta.
 - **D.** La VLAN 40 viaggia con l'etichetta 40.
 
-Rileggi [28.4 in L28](L28_trunk.md#L28_4).
+Rileggi [28.4 in L28](L28_trunk.md#l28_4).
 
-<a id="S-V-L50-12"></a>
+<a id="s-v-l50-12"></a>
 ### Soluzione V-L50-12
 
 **Risposta corretta: A.**
@@ -803,11 +803,11 @@ Rileggi [28.4 in L28](L28_trunk.md#L28_4).
 - **C.** Una perdita isolata non chiude il tunnel.
 - **D.** L'associazione radio non dipende da un pacchetto perso sul cavo.
 
-Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
 ---
 
-<a id="L50_K"></a>
+<a id="l50_k"></a>
 ## 50.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -825,7 +825,7 @@ Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
 
 ---
 
-<a id="L50_F"></a>
+<a id="l50_f"></a>
 ## Fonti della lezione
 
 - P. Calhoun, M. Montemurro, D. Stanley (a cura di), *Control And Provisioning of Wireless Access Points (CAPWAP) Protocol Specification*, RFC 5415, 2009; RFC 5416 (CAPWAP per IEEE 802.11).

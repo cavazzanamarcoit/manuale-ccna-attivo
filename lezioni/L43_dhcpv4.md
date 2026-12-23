@@ -1,4 +1,4 @@
-<a id="L43"></a>
+<a id="l43"></a>
 # Lezione 43 · DHCPv4
 
 *Parte VI · Servizi che fanno funzionare tutto*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti, laboratorio compreso. La pausa naturale è dopo il paragrafo 43.5. |
 | **Ti serve** | Quaderno, Packet Tracer e il terminale del tuo computer. |
-| **Prima di questa lezione** | [L20 ARP](L20_arp.md) (broadcast e unicast), [L36 Routing fra VLAN](L36_inter_vlan.md#L36) (sottointerfacce) e [L42 HSRP e VRRP](L42_hsrp_vrrp.md) (il gateway virtuale). |
+| **Prima di questa lezione** | [L20 ARP](L20_arp.md) (broadcast e unicast), [L36 Routing fra VLAN](L36_inter_vlan.md#l36) (sottointerfacce) e [L42 HSRP e VRRP](L42_hsrp_vrrp.md) (il gateway virtuale). |
 | **Esame CCNA v2.0** | 1.7: diagnosticare i problemi di DHCPv4 su apparati IOS come client, server e relay. Per trovare il guasto devi prima sapere come si configura: qui fai tutte e due le cose. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L43_1"></a>
+<a id="l43_1"></a>
 ## 43.1 Il problema di oggi: i nuovi portatili
 
 Marta ha ordinato tre portatili per l'ufficio: arrivano giovedì. Ma prima che arrivino succede una cosa istruttiva. Mercoledì mattina i tablet di Giorgio e dei meccanici e i PC dell'ufficio si accendono e non trovano niente: indirizzo `169.254.x.x`, niente gestionale. Il tecnico va dritto all'armadio di rete, guarda in basso e sospira: accanto agli switch c'è un vecchio mini-PC, spento. Martedì sera qualcuno gli ha staccato la spina per attaccarci l'aspirapolvere.
@@ -31,10 +31,10 @@ Era il **suo** mini-PC. Fino alla migrazione gli indirizzi li dava la scatoletta
 
 Il tecnico riattacca la spina per oggi, ma non ha dubbi: il lavoro passa a `R1-OFFICINA`, che è già in tutte le VLAN, è sempre acceso e lo gestite voi, configurazione salvata compresa. Prima che tu lo configuri, però, devi capire come un computer «senza niente» riesce a farsi dare tutto.
 
-<a id="L43_P"></a>
+<a id="l43_p"></a>
 ### Prova a indovinare
 
-<a id="P-L43-01"></a>
+<a id="p-l43-01"></a>
 **Prova a indovinare · P-L43-01** · *previsione*
 
 Un portatile appena acceso non ha indirizzo IP e non sa dove sia il server che li distribuisce. Con quali indirizzi IP manda la sua prima richiesta?
@@ -44,7 +44,7 @@ Un portatile appena acceso non ha indirizzo IP e non sa dove sia il server che l
 - **C.** Origine `0.0.0.0`, destinazione l'indirizzo del server DHCP.
 - **D.** Origine l'ultimo indirizzo che aveva, destinazione `192.168.10.255`.
 
-<a id="P-L43-02"></a>
+<a id="p-l43-02"></a>
 **Prova a indovinare · P-L43-02** · *previsione*
 
 In una rete con molte VLAN, il server DHCP sta in **un'altra** rete, oltre il router. Che cosa succede alla richiesta del portatile quando arriva al router?
@@ -56,10 +56,10 @@ In una rete con molte VLAN, il server DHCP sta in **un'altra** rete, oltre il ro
 
 Le risposte arriveranno nei paragrafi 43.3 e 43.7.
 
-<a id="L43_R"></a>
+<a id="l43_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L43-01"></a>
+<a id="r-l43-01"></a>
 **Controllo lampo · R-L43-01**
 
 Che cosa significano gli indirizzi `0.0.0.0` (come origine) e `255.255.255.255` (come destinazione)? Un router inoltra un pacchetto destinato a `255.255.255.255`?
@@ -67,11 +67,11 @@ Che cosa significano gli indirizzi `0.0.0.0` (come origine) e `255.255.255.255` 
 <details>
 <summary>Riscontro</summary>
 
-`0.0.0.0` come origine vuol dire «non ho ancora un indirizzo»; `255.255.255.255` è il **broadcast limitato**, «tutti nella mia rete locale». Un router **non** lo inoltra. Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+`0.0.0.0` come origine vuol dire «non ho ancora un indirizzo»; `255.255.255.255` è il **broadcast limitato**, «tutti nella mia rete locale». Un router **non** lo inoltra. Rileggi [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
 </details>
 
-<a id="R-L43-02"></a>
+<a id="r-l43-02"></a>
 **Controllo lampo · R-L43-02**
 
 DHCP usa TCP o UDP? Su quali porte?
@@ -79,11 +79,11 @@ DHCP usa TCP o UDP? Su quali porte?
 <details>
 <summary>Riscontro</summary>
 
-**UDP**: porta **67** per il server, **68** per il client. Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+**UDP**: porta **67** per il server, **68** per il client. Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
 </details>
 
-<a id="R-L43-03"></a>
+<a id="r-l43-03"></a>
 **Controllo lampo · R-L43-03**
 
 Nella VLAN 10 dell'officina, qual è il gateway dei PC dopo la lezione 42, e a chi appartiene?
@@ -91,13 +91,13 @@ Nella VLAN 10 dell'officina, qual è il gateway dei PC dopo la lezione 42, e a c
 <details>
 <summary>Riscontro</summary>
 
-`192.168.10.161`, l'**indirizzo virtuale** del gruppo HSRP 10: lo serve il router attivo (R1, con indirizzo reale `.189`), e R2 (`.190`) subentra se R1 si guasta. Rileggi [42.4 in L42](L42_hsrp_vrrp.md#L42_4).
+`192.168.10.161`, l'**indirizzo virtuale** del gruppo HSRP 10: lo serve il router attivo (R1, con indirizzo reale `.189`), e R2 (`.190`) subentra se R1 si guasta. Rileggi [42.4 in L42](L42_hsrp_vrrp.md#l42_4).
 
 </details>
 
 ---
 
-<a id="L43_2"></a>
+<a id="l43_2"></a>
 ## 43.2 Che cosa chiede un computer alla rete
 
 In L23 hai visto i parametri che un client deve avere: indirizzo e maschera, gateway, server DNS. Scriverli a mano su ogni computer è lento, e prima o poi qualcuno sbaglia una cifra o usa un indirizzo già occupato (lo Studio Ferri ne sa qualcosa). Il **DHCP** (*Dynamic Host Configuration Protocol*) li fa distribuire da un **server**, che tiene l'elenco degli indirizzi liberi e di quelli assegnati.
@@ -106,7 +106,7 @@ Il server non regala un indirizzo per sempre: lo **presta** per un certo tempo, 
 
 Ogni informazione che il server manda viaggia in un campo del messaggio chiamato **opzione**, identificato da un numero. Non devi impararli a memoria, ma riconoscerli aiuta a leggere una cattura.
 
-<a id="T-L43-01"></a>
+<a id="t-l43-01"></a>
 **Tabella 43.1 · T-L43-01** · le opzioni DHCP più comuni
 
 | Opzione | Contenuto | Sul server Cisco |
@@ -123,7 +123,7 @@ L'**indirizzo** offerto non è un'opzione: ha un campo tutto suo nel messaggio (
 
 ---
 
-<a id="L43_3"></a>
+<a id="l43_3"></a>
 ## 43.3 I quattro messaggi: DORA
 
 Un client senza indirizzo ottiene la sua configurazione con quattro messaggi. Dalle iniziali dei nomi inglesi, si chiamano in breve **DORA**.
@@ -137,19 +137,19 @@ Tutti e quattro viaggiano in **UDP**: verso la porta **67** quando vanno al serv
 
 Ecco la risposta a **P-L43-01**: è la **A**. Il client non ha un indirizzo (origine `0.0.0.0`) e non conosce nessun server (destinazione il broadcast limitato). `169.254` (**B**) è ciò che il client si dà **dopo**, se nessuno risponde (L14); e un gateway non lo conosce ancora. L'indirizzo del server (**C**) è proprio quello che non sa. E un indirizzo vecchio (**D**) non è suo finché il server non lo conferma: un client che rientra in rete può **chiederlo** di nuovo, ma dentro il messaggio, non usandolo come origine.
 
-<a id="F-L43-01"></a>
+<a id="f-l43-01"></a>
 **Figura 43.1**
 
 ![Il portatile manda un Discover in broadcast da 0.0.0.0. Il router risponde con un Offer che propone 192.168.10.177 con maschera e gateway. Il portatile manda un Request in broadcast per accettare l'offerta, e il router conferma con un Ack: l'indirizzo è suo per un giorno. Ora il portatile ha la sua configurazione.](../figure/L43/F-L43-01.svg)
 
 DORA: il client chiede a tutti, il server offre, il client sceglie a voce alta, il server conferma.
 
-<a id="ES-L43-01"></a>
+<a id="es-l43-01"></a>
 **Esempio svolto · ES-L43-01** · DORA del primo portatile
 
 Il primo portatile (MAC `58:6c:2e:91:a0:3b`) si accende nella VLAN 10. Il server è R1, che nella VLAN ha l'indirizzo reale `192.168.10.189`. Ecco i quattro messaggi, nel caso più comune in cui le risposte del server vanno in unicast.
 
-<a id="T-L43-02"></a>
+<a id="t-l43-02"></a>
 **Tabella 43.2 · T-L43-02** · gli indirizzi di DORA
 
 | Messaggio | MAC origine → destinazione | IP origine → destinazione | Porte UDP |
@@ -168,7 +168,7 @@ Due dettagli da notare:
 
 > **All'esame · broadcast o unicast?** Discover e Request del client sono **broadcast**. Offer e Ack sono di norma **unicast** verso il MAC del client. Un client però può chiedere, con una bandierina nel messaggio (il *broadcast flag*), che le risposte gli arrivino in broadcast; alcuni sistemi lo fanno, e in una cattura vera puoi vedere Offer e Ack in broadcast. All'esame vale la regola: Discover e Request broadcast, Offer e Ack unicast.
 
-<a id="Q-L43-01"></a>
+<a id="q-l43-01"></a>
 **Ferma e prova · Q-L43-01** · *scelta singola*
 
 Perché il client manda il **Request** in broadcast, anche se ormai sa chi è il server?
@@ -192,7 +192,7 @@ Perché il client manda il **Request** in broadcast, anche se ormai sa chi è il
 
 ---
 
-<a id="L43_4"></a>
+<a id="l43_4"></a>
 ## 43.4 Il lease: prestito, rinnovo, restituzione
 
 Il server Cisco presta gli indirizzi, per impostazione predefinita, per **un giorno**. Il client non aspetta l'ultimo minuto:
@@ -203,7 +203,7 @@ Il server Cisco presta gli indirizzi, per impostazione predefinita, per **un gio
 
 Ci sono anche altri messaggi, meno famosi: **Release** (il client restituisce l'indirizzo, per esempio con `ipconfig /release`), **Decline** (il client rifiuta l'indirizzo perché scopre che qualcun altro lo usa già, con un ARP: L20), **NAK** (il server rifiuta una richiesta, per esempio di un indirizzo che non appartiene a quella rete), **Inform** (un client con indirizzo fisso chiede solo gli altri parametri).
 
-<a id="Q-L43-02"></a>
+<a id="q-l43-02"></a>
 **Ferma e prova · Q-L43-02** · *calcolo*
 
 Un portatile riceve un lease di **un giorno** alle 8:00 di lunedì. A che ora prova il primo rinnovo in unicast? E, se il server non risponde mai, a che ora prova in broadcast?
@@ -217,12 +217,12 @@ T1 = 50% di 24 ore = 12 ore → **lunedì alle 20:00** (se il portatile è acces
 
 ---
 
-<a id="L43_5"></a>
+<a id="l43_5"></a>
 ## 43.5 Configurare R1 come server DHCP
 
 Il piano degli indirizzi (L17) dice già che cosa distribuire e che cosa no. In ogni VLAN ci sono indirizzi **fissi** (gateway virtuale, indirizzi reali dei router, server, stampanti, apparati) e un **intervallo** da prestare.
 
-<a id="T-L43-03"></a>
+<a id="t-l43-03"></a>
 **Tabella 43.3 · T-L43-03** · i pool DHCP dell'officina
 
 | VLAN | Rete | Gateway (VIP) | Da escludere | Il pool distribuisce |
@@ -237,7 +237,7 @@ Nessun pool per la VLAN 60 (le telecamere hanno indirizzi fissi, da `192.168.11.
 
 Il server DHCP di IOS è attivo per impostazione predefinita: basta creare i pool. La configurazione si fa in tre mosse: **escludere**, **creare il pool**, **descriverlo**.
 
-<a id="ES-L43-02"></a>
+<a id="es-l43-02"></a>
 **Esempio svolto · ES-L43-02** · il pool dell'ufficio
 
 Giovedì, durante la pausa pranzo. Si può fare a officina aperta: spostare il server DHCP non interrompe nessuno, perché i computer accesi hanno già il loro prestito e continuano a usarlo. Fino a oggi R1 passava le richieste DHCP delle VLAN al mini-PC del tecnico, `192.168.10.233`, nella VLAN di gestione (lo capirai in 43.7). Prima mossa: R1 smette di inoltrare, e il tecnico spegne il mini-PC e se lo riprende.
@@ -298,7 +298,7 @@ Come fa R1 a sapere che il pool `UFFICIO` serve la VLAN 10? Dall'**interfaccia**
 
 > **Nel mondo reale · e se si guasta R1?** Con HSRP, se R1 si ferma, R2 porta il traffico fra le VLAN, ma il server DHCP è solo su R1 e si ferma con lui. I client già in rete tengono l'indirizzo **finché dura il lease**: chi lo ha rinnovato a metà, come vuole la regola, ha davanti almeno mezza giornata. Un portatile **nuovo**, invece, non riceve niente, e se il guasto dura più di un giorno restano senza indirizzo anche gli altri. È un passo indietro rispetto a L42, dove il mini-PC rispondeva anche con R1 spento, e va detto a Marta: in cambio il servizio non dipende più da una macchina in prestito. Su Internet, DNS e carrozzeria non cambia niente: con R1 spento erano fermi e restano fermi. Nelle reti più grandi si mettono due server che si dividono gli indirizzi di ogni rete (per esempio metà ciascuno), o un server centrale ridondato. All'officina per ora basta così.
 
-<a id="Q-L43-03"></a>
+<a id="q-l43-03"></a>
 **Ferma e prova · Q-L43-03** · *trova l'errore*
 
 Un collega ha scritto il pool del magazzino così:
@@ -323,7 +323,7 @@ La maschera del pool è **`255.255.255.224`** (/27), mentre la VLAN 20 è un **/
 
 ---
 
-<a id="L43_6"></a>
+<a id="l43_6"></a>
 ## 43.6 Giovedì pomeriggio: verificare
 
 Alle 15:05 il corriere consegna i portatili e Marta, impaziente, li accende subito, mentre tu sei in magazzino. Funzionano. Ma nel log di R1 trovi due righe:
@@ -392,7 +392,7 @@ Altri due comandi utili: `show ip dhcp pool` (quanti indirizzi ha ogni pool, qua
 
 > **Sotto il cofano · le prenotazioni.** In L23 hai visto che un dispositivo che deve avere sempre lo stesso indirizzo può riceverlo dal DHCP con una **prenotazione**. Su IOS si fa con un pool dedicato a un solo client: al posto di `network` si scrivono `host` con l'indirizzo e la maschera, e `client-identifier` con `01` seguito dal MAC (per il PC di Marta, `0100.1a2b.3c4d.5e`), più gateway e DNS. Nell'elenco dei prestiti comparirà con il tipo *Manual*. All'officina la stampante e gli altri apparati restano con l'indirizzo scritto a mano, fuori dagli intervalli dei pool: è una scelta altrettanto valida.
 
-<a id="CG-L43-01"></a>
+<a id="cg-l43-01"></a>
 **Caso guidato · CG-L43-01** · un portatile in magazzino
 
 Giorgio collega in magazzino uno dei portatili nuovi, quello con MAC `58:6c:2e:91:a0:3b`, dopo aver restituito l'indirizzo dell'ufficio. In `show ip dhcp binding` trovi:
@@ -422,7 +422,7 @@ Completa.
 
 ---
 
-<a id="L43_7"></a>
+<a id="l43_7"></a>
 ## 43.7 Il relay: quando il server sta in un'altra rete
 
 Il Discover è un broadcast, e i broadcast **non attraversano i router** (L14, L20). Se il server DHCP sta nella stessa VLAN dei client, o è il router stesso come all'officina, nessun problema. Ma in molte reti c'è **un solo** server DHCP, magari in una VLAN dei server, che serve tutte le altre. Come gli arrivano i Discover?
@@ -441,7 +441,7 @@ Da quel momento, quando l'interfaccia riceve un broadcast DHCP, il router:
 
 I messaggi sono sempre i quattro di DORA, nello stesso ordine; ciascuno fa solo una tappa in più:
 
-<a id="T-L43-04"></a>
+<a id="t-l43-04"></a>
 **Tabella 43.4 · T-L43-04** · DORA attraverso il relay
 
 | Messaggio | Nella rete del client | Fra relay e server |
@@ -455,7 +455,7 @@ Fra relay e server la porta di destinazione è la **67** in tutte e due le direz
 
 Ecco la risposta a **P-L43-02**: è la **C**. Senza configurazione, il router **scarta** il broadcast come qualunque altro (**A** è sbagliata: non basta che sia DHCP). Il router risponde al posto del server (**B**) solo se è **lui** il server, con un pool per quella rete, come R1 all'officina. E lo switch (**D**) non c'entra: inonda il broadcast solo nella VLAN, e il server sta in un'altra.
 
-<a id="F-L43-02"></a>
+<a id="f-l43-02"></a>
 **Figura 43.2**
 
 ![Il portatile manda un Discover in broadcast. Il router, configurato con ip helper-address, lo inoltra in unicast al server DHCP in un'altra rete, scrivendo nel campo giaddr l'indirizzo della propria interfaccia. Il server sceglie il pool in base al giaddr e risponde al router, che consegna la risposta al portatile.](../figure/L43/F-L43-02.svg)
@@ -464,7 +464,7 @@ Il relay: il router riceve il Discover in broadcast e lo inoltra in unicast al s
 
 > **Sotto il cofano · il ripiego del tecnico.** Dal sabato della migrazione (L37) all'officina è successo proprio questo: il server DHCP era il mini-PC `192.168.10.233`, nella VLAN 99, e il tecnico aveva scritto `ip helper-address 192.168.10.233` sulle sottointerfacce delle VLAN con dei client; da L42 la riga era anche su R2. Ogni router scrive nel giaddr il suo indirizzo **reale**, non il VIP: il server riceve due copie dello stesso Discover, una da R1 e una da R2, e il client accetta una sola Offer. Per questo, in ES-L43-02, la prima mossa era toglierlo. Il relay era configurato bene: il punto debole era il server, una macchina in prestito di cui nessuno si occupava. Un server centrale **curato** è invece una scelta normale. Nota che `ip helper-address` inoltra in unicast anche altri broadcast UDP oltre a DHCP (per esempio TFTP e DNS): di solito non dà fastidio, ma è bene saperlo.
 
-<a id="ES-L43-03"></a>
+<a id="es-l43-03"></a>
 **Esempio svolto · ES-L43-03** · il relay dimenticato
 
 L'**Agriturismo Le Querce** (un caso inventato) ha un router con una sottointerfaccia per VLAN e un server Windows con il DHCP per tutte le VLAN, `10.50.99.10`, nella VLAN 99 dei server. Venerdì il tecnico dell'agriturismo aggiunge la VLAN 30 per la nuova sala congressi: crea la VLAN sugli switch, la sottointerfaccia `.30` con `10.50.30.1/24` e, sul server, il pool per `10.50.30.0/24`. Lunedì i portatili dei congressisti mostrano `169.254.x.x`.
@@ -491,7 +491,7 @@ RT-QUERCE(config-subif)# ip helper-address 10.50.99.10
 
 **Il ragionamento in breve:** `169.254` in una sola VLAN, con il server in un'altra rete, fa pensare subito al relay. Si confronta la configurazione della VLAN nuova con una che funziona. Il pool sul server da solo non basta: qualcuno deve portargli le richieste.
 
-<a id="Q-L43-04"></a>
+<a id="q-l43-04"></a>
 **Ferma e prova · Q-L43-04** · *scelta singola*
 
 Come fa il server dell'agriturismo a sapere che deve dare un indirizzo della rete `10.50.30.0/24` e non della `10.50.10.0/24`?
@@ -515,7 +515,7 @@ Come fa il server dell'agriturismo a sapere che deve dare un indirizzo della ret
 
 ---
 
-<a id="L43_8"></a>
+<a id="l43_8"></a>
 ## 43.8 Il router come client DHCP
 
 Anche un'interfaccia di un router può **ricevere** il suo indirizzo da un server DHCP. Succede soprattutto sul lato verso il provider, quando il provider assegna l'indirizzo in modo dinamico, oppure in laboratorio. All'officina non serve: da L45 R1 avrà un indirizzo pubblico fisso. Ma provalo, per esempio con un router di prova collegato al modem di casa:
@@ -546,7 +546,7 @@ S*    0.0.0.0/0 [254/0] via 192.168.1.1
 
 Due cose da notare. La colonna **Method** dice `DHCP`, invece di `manual`. E il router ha usato il gateway ricevuto (opzione 3) per installare una **route di default** con distanza amministrativa **254**: altissima, così qualunque route configurata a mano (L37) ha la precedenza. `show dhcp lease` mostra i dettagli del prestito.
 
-<a id="Q-L43-05"></a>
+<a id="q-l43-05"></a>
 **Ferma e prova · Q-L43-05** · *scelta singola*
 
 Dopo `ip address dhcp`, nella tabella di routing di R-PROVA compare `S* 0.0.0.0/0 [254/0] via 192.168.1.1`. Da dove arriva questa route?
@@ -570,16 +570,16 @@ Dopo `ip address dhcp`, nella tabella di routing di R-PROVA compare `S* 0.0.0.0/
 
 ---
 
-<a id="L43_9"></a>
+<a id="l43_9"></a>
 ## 43.9 Laboratorio: server e relay in Packet Tracer
 
-<a id="A-L43-01"></a>
+<a id="a-l43-01"></a>
 **Attività · A-L43-01** · R1 distribuisce gli indirizzi
 
 Una versione ridotta dell'officina, senza VLAN e senza HSRP: due reti su due porte di un router. File proposto: `L43_dhcp.pkt`.
 
 1. **Gli apparati.** Un router **ISR4331** (`R1-OFFICINA`), due switch **2960** (`SW-UFFICIO`, `SW-MAGAZZINO`), tre PC: `PC1` e `PC2` sullo switch dell'ufficio, `PC3` su quello del magazzino.
-2. **Le interfacce di R1.** G0/0/1 verso `SW-UFFICIO`: `192.168.10.161 255.255.255.224`. G0/0/2 verso `SW-MAGAZZINO`: `192.168.10.193 255.255.255.240`. `no shutdown` su entrambe. La G0/0/2 vuole il modulo **GLC-T**, da montare a router spento ([A-L35-02](L35_primo_router.md#A-L35-02)). (Qui, senza HSRP, il gateway è l'indirizzo dell'interfaccia.)
+2. **Le interfacce di R1.** G0/0/1 verso `SW-UFFICIO`: `192.168.10.161 255.255.255.224`. G0/0/2 verso `SW-MAGAZZINO`: `192.168.10.193 255.255.255.240`. `no shutdown` su entrambe. La G0/0/2 vuole il modulo **GLC-T**, da montare a router spento ([A-L35-02](L35_primo_router.md#a-l35-02)). (Qui, senza HSRP, il gateway è l'indirizzo dell'interfaccia.)
 3. **Le esclusioni.** `ip dhcp excluded-address 192.168.10.161 192.168.10.174`, `ip dhcp excluded-address 192.168.10.189 192.168.10.190`, `ip dhcp excluded-address 192.168.10.193 192.168.10.194`, `ip dhcp excluded-address 192.168.10.201`, `ip dhcp excluded-address 192.168.10.205 192.168.10.206`.
 4. **I pool.** `UFFICIO`: `network 192.168.10.160 255.255.255.224`, `default-router 192.168.10.161`, `dns-server 192.168.10.246`. `MAGAZZINO`: `network 192.168.10.192 255.255.255.240`, `default-router 192.168.10.193`, `dns-server 192.168.10.246`. In Packet Tracer `domain-name` e `lease` nel pool possono mancare nelle versioni prima della 9.2: qui bastano queste tre righe. (Facoltativo, dalla 9.2: aggiungi `domain-name officinarossi.example` e `lease 1`, poi cerca la durata in `show ip dhcp binding`.)
 5. **I client.** Aspetta che i collegamenti siano verdi, altrimenti la richiesta va a vuoto. Su ogni PC, *Desktop → IP Configuration* → **DHCP**. Dopo un momento compare «DHCP request successful» e i campi si riempiono.
@@ -596,7 +596,7 @@ Una versione ridotta dell'officina, senza VLAN e senza HSRP: due reti su due por
 
 </details>
 
-<a id="A-L43-02"></a>
+<a id="a-l43-02"></a>
 **Attività · A-L43-02** · variante senza istruzioni: il server centrale
 
 Riprendi il file di A-L43-01. Ora gli indirizzi li deve dare un **Server-PT** collegato a una terza porta di R1 (G0/0/0), in una rete `172.16.99.0/24`, con indirizzo `172.16.99.10` e gateway `172.16.99.1`. R1 non deve più avere pool. Fai in modo che tutti e tre i PC ricevano di nuovo un indirizzo della **propria** rete. Indizio: il servizio DHCP del Server-PT sta nella scheda *Services* e accetta più pool.
@@ -608,7 +608,7 @@ Servono quattro cose: (1) G0/0/0 di R1 con `172.16.99.1/24`; (2) sul server, ser
 
 </details>
 
-<a id="CT-L43-01"></a>
+<a id="ct-l43-01"></a>
 **Caso tuo · CT-L43-01** · il DHCP della carrozzeria
 
 `R-CARROZZERIA` deve distribuire gli indirizzi nella sua LAN, `192.168.10.128/27`, gateway `192.168.10.129` (la sua G0/0/1). Luca, il capo della carrozzeria, vuole lasciare liberi per gli indirizzi fissi i primi dieci host dopo il gateway (il suo PC dell'accettazione, `.130`, la cabina di verniciatura e ciò che verrà). Per il DNS, per ora, la scatoletta `192.168.10.246`; dominio `officinarossi.example`; lease di 8 ore, perché in carrozzeria passano molti portatili di periti e clienti.
@@ -634,10 +634,10 @@ Gli host della rete vanno da `.129` a `.158` (30 indirizzi). Esclusi `.129` (gat
 
 ---
 
-<a id="L43_10"></a>
+<a id="l43_10"></a>
 ## 43.10 Spiegalo con parole tue
 
-<a id="E-L43-01"></a>
+<a id="e-l43-01"></a>
 **Spiegalo con parole tue · E-L43-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, come ha fatto un portatile appena tolto dalla scatola a ricevere tutto ciò che gli serve, e perché giovedì pomeriggio R1 ha segnalato due conflitti. Usa le parole prestito, tutti e conferma.
@@ -657,7 +657,7 @@ Spiega a Marta, in 5–7 righe, come ha fatto un portatile appena tolto dalla sc
 
 ---
 
-<a id="L43_R2"></a>
+<a id="l43_r2"></a>
 ## Riepilogo
 
 - **DHCP** distribuisce indirizzo, maschera, gateway (opzione 3), DNS (6), dominio (15) e durata (51), in **prestito** (*lease*). UDP: server **67**, client **68**.
@@ -670,12 +670,12 @@ Spiega a Marta, in 5–7 righe, come ha fatto un portatile appena tolto dalla sc
 
 ---
 
-<a id="L43_V"></a>
+<a id="l43_v"></a>
 ## 43.11 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L14, L42, L22 e L23. Annota la sicurezza, poi controlla nel paragrafo 43.12.
 
-<a id="V-L43-01"></a>
+<a id="v-l43-01"></a>
 ### V-L43-01 · riordino
 
 Metti in ordine i messaggi con cui un client ottiene il primo indirizzo.
@@ -685,7 +685,7 @@ Metti in ordine i messaggi con cui un client ottiene il primo indirizzo.
 - **C.** Ack
 - **D.** Discover
 
-<a id="V-L43-02"></a>
+<a id="v-l43-02"></a>
 ### V-L43-02 · scelta singola
 
 Qual è la porta UDP di destinazione di un Discover, e quale quella di destinazione dell'Offer?
@@ -695,7 +695,7 @@ Qual è la porta UDP di destinazione di un Discover, e quale quella di destinazi
 - **C.** 53 e 67
 - **D.** 67 e 67
 
-<a id="V-L43-03"></a>
+<a id="v-l43-03"></a>
 ### V-L43-03 · lettura di un output
 
 Vicino ai ponti il tecnico collega un portatile con il cavo. Su R1 leggi:
@@ -707,7 +707,7 @@ IP address      Client-ID/          Lease expiration        Type       State    
 
 Qual è il MAC del dispositivo, in che VLAN si trova e da quale pool viene l'indirizzo? Che gateway ha ricevuto?
 
-<a id="V-L43-04"></a>
+<a id="v-l43-04"></a>
 ### V-L43-04 · trova l'errore
 
 Un collega configura il pool del magazzino così:
@@ -724,22 +724,22 @@ ip dhcp pool MAGAZZINO
 
 Tutto funziona. Poi, durante una prova, R1 viene spento e i tablet non raggiungono più il gestionale, anche se R2 è diventato attivo. Trova l'errore.
 
-<a id="V-L43-05"></a>
+<a id="v-l43-05"></a>
 ### V-L43-05 · scenario
 
 In un'azienda il server DHCP è `10.1.99.20`. Il router ha `ip helper-address 10.1.99.20` sulle sottointerfacce delle VLAN 10 e 20. Si aggiunge la VLAN 40 con la sua sottointerfaccia e un pool sul server. I client della VLAN 40 ricevono `169.254.x.x`; quelli delle VLAN 10 e 20 funzionano. Qual è la causa più probabile e la correzione?
 
-<a id="V-L43-06"></a>
+<a id="v-l43-06"></a>
 ### V-L43-06 · vero o falso, con motivazione
 
 «Gli indirizzi esclusi con `ip dhcp excluded-address` valgono solo per il pool che hai creato subito dopo.»
 
-<a id="V-L43-07"></a>
+<a id="v-l43-07"></a>
 ### V-L43-07 · calcolo
 
 Il pool della carrozzeria ha `lease 0 8`. Un portatile riceve l'indirizzo alle 9:00. A che ora prova il rinnovo in unicast e a che ora, se il server non risponde, in broadcast?
 
-<a id="V-L43-08"></a>
+<a id="v-l43-08"></a>
 ### V-L43-08 · scelta multipla (più risposte giuste)
 
 Quali messaggi manda il client **in broadcast** quando entra in una rete per la prima volta? Seleziona tutte le risposte corrette.
@@ -750,7 +750,7 @@ Quali messaggi manda il client **in broadcast** quando entra in una rete per la 
 - **D.** Ack
 - **E.** Il rinnovo a metà del lease
 
-<a id="V-L43-09"></a>
+<a id="v-l43-09"></a>
 ### V-L43-09 · ripasso L14 · scelta singola
 
 Un PC mostra `169.254.80.12`. Che cosa ti dice?
@@ -760,7 +760,7 @@ Un PC mostra `169.254.80.12`. Che cosa ti dice?
 - **C.** Il server DHCP ha esaurito gli indirizzi e gliene ha dato uno di riserva.
 - **D.** Ha chiesto un indirizzo con DHCP e nessun server ha risposto.
 
-<a id="V-L43-10"></a>
+<a id="v-l43-10"></a>
 ### V-L43-10 · ripasso L42 · scelta singola
 
 Un PC della VLAN 10 fa ARP per il suo gateway `192.168.10.161`. Chi risponde, e con quale MAC?
@@ -770,7 +770,7 @@ Un PC della VLAN 10 fa ARP per il suo gateway `192.168.10.161`. Chi risponde, e 
 - **C.** R1 e R2 insieme, ciascuno con il suo MAC.
 - **D.** Il server DHCP, con il MAC che ha scritto nel lease.
 
-<a id="V-L43-11"></a>
+<a id="v-l43-11"></a>
 ### V-L43-11 · ripasso L22 · scelta singola
 
 Perché DHCP usa UDP e non TCP?
@@ -780,22 +780,22 @@ Perché DHCP usa UDP e non TCP?
 - **C.** Perché UDP è affidabile e garantisce da solo la consegna dei messaggi.
 - **D.** Perché TCP non funziona all'interno di una LAN.
 
-<a id="V-L43-12"></a>
+<a id="v-l43-12"></a>
 ### V-L43-12 · ripasso L23 · scenario
 
 In `ipconfig /all` di un portatile dell'ufficio leggi «Gateway predefinito: 192.168.10.161» e «Server DHCP: 192.168.10.189». Un collega dice che è un errore: «il server DHCP dovrebbe essere il gateway». Ha ragione?
 
 ---
 
-<a id="L43_S"></a>
+<a id="l43_s"></a>
 ## 43.12 Soluzioni ragionate
 
-<a id="S-V-L43-01"></a>
+<a id="s-v-l43-01"></a>
 ### Soluzione V-L43-01
 
-**Ordine corretto: D, B, A, C.** Discover, Offer, Request, Ack. Rileggi [43.3](#L43_3).
+**Ordine corretto: D, B, A, C.** Discover, Offer, Request, Ack. Rileggi [43.3](#l43_3).
 
-<a id="S-V-L43-02"></a>
+<a id="s-v-l43-02"></a>
 ### Soluzione V-L43-02
 
 **Risposta corretta: B.**
@@ -805,34 +805,34 @@ In `ipconfig /all` di un portatile dell'ufficio leggi «Gateway predefinito: 192
 - **C.** 53 è il DNS.
 - **D.** 67→67 è il caso del messaggio inoltrato da un relay al server, non dell'Offer al client.
 
-Rileggi [43.3](#L43_3).
+Rileggi [43.3](#l43_3).
 
-<a id="S-V-L43-03"></a>
+<a id="s-v-l43-03"></a>
 ### Soluzione V-L43-03
 
-Client-ID `01c8.d9d2.4e10.77` = `01` + MAC **`c8:d9:d2:4e:10:77`**. Interfaccia `.30`: **VLAN 30**, pool **OFFICINA**. Gateway ricevuto: il VIP **`192.168.10.209`**. Rileggi [43.6](#L43_6).
+Client-ID `01c8.d9d2.4e10.77` = `01` + MAC **`c8:d9:d2:4e:10:77`**. Interfaccia `.30`: **VLAN 30**, pool **OFFICINA**. Gateway ricevuto: il VIP **`192.168.10.209`**. Rileggi [43.6](#l43_6).
 
-<a id="S-V-L43-04"></a>
+<a id="s-v-l43-04"></a>
 ### Soluzione V-L43-04
 
-`default-router 192.168.10.205` è l'indirizzo **reale** di R1 nella VLAN 20, non il VIP. Finché R1 funziona va tutto bene; quando si spegne, i tablet mandano il traffico a un indirizzo che non risponde più, e R2, pur attivo, serve `.193`. Correzione: `default-router 192.168.10.193`, poi i client lo riceveranno al rinnovo (o subito, con un rinnovo forzato). Rileggi [43.5](#L43_5).
+`default-router 192.168.10.205` è l'indirizzo **reale** di R1 nella VLAN 20, non il VIP. Finché R1 funziona va tutto bene; quando si spegne, i tablet mandano il traffico a un indirizzo che non risponde più, e R2, pur attivo, serve `.193`. Correzione: `default-router 192.168.10.193`, poi i client lo riceveranno al rinnovo (o subito, con un rinnovo forzato). Rileggi [43.5](#l43_5).
 
-<a id="S-V-L43-05"></a>
+<a id="s-v-l43-05"></a>
 ### Soluzione V-L43-05
 
-Manca **`ip helper-address 10.1.99.20`** sulla sottointerfaccia della VLAN 40: i Discover arrivano al router e vengono scartati. Il pool sul server non basta. Si verifica con `show ip interface … | include Helper` e si corregge aggiungendo la riga. Rileggi [43.7](#L43_7).
+Manca **`ip helper-address 10.1.99.20`** sulla sottointerfaccia della VLAN 40: i Discover arrivano al router e vengono scartati. Il pool sul server non basta. Si verifica con `show ip interface … | include Helper` e si corregge aggiungendo la riga. Rileggi [43.7](#l43_7).
 
-<a id="S-V-L43-06"></a>
+<a id="s-v-l43-06"></a>
 ### Soluzione V-L43-06
 
-**Falso.** È un comando di **configurazione globale**, non legato a un pool: esclude quegli indirizzi da **qualunque** pool che li contenga. Si scrive nel modo `(config)#`, di solito prima di creare i pool; l'ordine in cui lo scrivi non lo lega a un pool particolare. Rileggi [43.5](#L43_5).
+**Falso.** È un comando di **configurazione globale**, non legato a un pool: esclude quegli indirizzi da **qualunque** pool che li contenga. Si scrive nel modo `(config)#`, di solito prima di creare i pool; l'ordine in cui lo scrivi non lo lega a un pool particolare. Rileggi [43.5](#l43_5).
 
-<a id="S-V-L43-07"></a>
+<a id="s-v-l43-07"></a>
 ### Soluzione V-L43-07
 
-Lease di 8 ore. T1 = 50% = 4 ore → **13:00**. T2 = 87,5% = 7 ore → **16:00**. Rileggi [43.4](#L43_4).
+Lease di 8 ore. T1 = 50% = 4 ore → **13:00**. T2 = 87,5% = 7 ore → **16:00**. Rileggi [43.4](#l43_4).
 
-<a id="S-V-L43-08"></a>
+<a id="s-v-l43-08"></a>
 ### Soluzione V-L43-08
 
 **Risposte corrette: A, C.**
@@ -843,9 +843,9 @@ Lease di 8 ore. T1 = 50% = 4 ore → **13:00**. T2 = 87,5% = 7 ore → **16:00**
 - **D.** Anche l'Ack lo manda il server.
 - **E.** Il rinnovo a T1 è **unicast**, diretto al server che ha prestato l'indirizzo. In broadcast si va solo a T2.
 
-Rileggi [43.3](#L43_3) e [43.4](#L43_4).
+Rileggi [43.3](#l43_3) e [43.4](#l43_4).
 
-<a id="S-V-L43-09"></a>
+<a id="s-v-l43-09"></a>
 ### Soluzione V-L43-09
 
 **Risposta corretta: D.**
@@ -855,9 +855,9 @@ Rileggi [43.3](#L43_3) e [43.4](#L43_4).
 - **C.** Un server senza indirizzi liberi non ne inventa: semplicemente non offre niente, e il client finisce comunque in `169.254`. La causa è «nessuna offerta», non un indirizzo «di riserva».
 - **D.** Corretta: il client si è dato un indirizzo link-local da solo.
 
-Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+Rileggi [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
-<a id="S-V-L43-10"></a>
+<a id="s-v-l43-10"></a>
 ### Soluzione V-L43-10
 
 **Risposta corretta: B.**
@@ -867,9 +867,9 @@ Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
 - **C.** Risponde solo l'attivo.
 - **D.** Il server DHCP non risponde all'ARP per il gateway, e il lease non contiene MAC del gateway.
 
-Rileggi [42.3 in L42](L42_hsrp_vrrp.md#L42_3).
+Rileggi [42.3 in L42](L42_hsrp_vrrp.md#l42_3).
 
-<a id="S-V-L43-11"></a>
+<a id="s-v-l43-11"></a>
 ### Soluzione V-L43-11
 
 **Risposta corretta: A.**
@@ -879,16 +879,16 @@ Rileggi [42.3 in L42](L42_hsrp_vrrp.md#L42_3).
 - **C.** UDP **non** è affidabile: DHCP ripete da sé i messaggi che non ricevono risposta.
 - **D.** TCP funziona benissimo in una LAN.
 
-Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
-<a id="S-V-L43-12"></a>
+<a id="s-v-l43-12"></a>
 ### Soluzione V-L43-12
 
-**No.** Sono due ruoli diversi: il **server DHCP** è R1, che firma i suoi messaggi con il suo indirizzo reale nella VLAN (`.189`); il **gateway** è l'indirizzo virtuale di HSRP (`.161`), servito da R1 o da R2. Spesso, nelle reti piccole, coincidono (come con la scatoletta, `192.168.10.1`, in L23), ma non è una regola. Rileggi [23.3 in L23](L23_client.md#L23_3) e [43.6](#L43_6).
+**No.** Sono due ruoli diversi: il **server DHCP** è R1, che firma i suoi messaggi con il suo indirizzo reale nella VLAN (`.189`); il **gateway** è l'indirizzo virtuale di HSRP (`.161`), servito da R1 o da R2. Spesso, nelle reti piccole, coincidono (come con la scatoletta, `192.168.10.1`, in L23), ma non è una regola. Rileggi [23.3 in L23](L23_client.md#l23_3) e [43.6](#l43_6).
 
 ---
 
-<a id="L43_K"></a>
+<a id="l43_k"></a>
 ## 43.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -906,7 +906,7 @@ Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
 
 ---
 
-<a id="L43_F"></a>
+<a id="l43_f"></a>
 ## Fonti della lezione
 
 - R. Droms, *Dynamic Host Configuration Protocol*, RFC 2131, 1997 (messaggi, T1 e T2, broadcast flag, giaddr).

@@ -1,4 +1,4 @@
-<a id="L42"></a>
+<a id="l42"></a>
 # Lezione 42 · HSRP e VRRP
 
 *Parte V · Trovare la strada*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti, laboratorio compreso. La pausa naturale è dopo il paragrafo 42.4. |
 | **Ti serve** | Quaderno e Packet Tracer. |
-| **Prima di questa lezione** | [L36 Routing fra VLAN](L36_inter_vlan.md#L36) (sottointerfacce e router-on-a-stick) e [L37 Route statiche IPv4](L37_statiche_ipv4.md#L37). Utile anche [L20 ARP](L20_arp.md) (ARP gratuito). |
+| **Prima di questa lezione** | [L36 Routing fra VLAN](L36_inter_vlan.md#l36) (sottointerfacce e router-on-a-stick) e [L37 Route statiche IPv4](L37_statiche_ipv4.md#l37). Utile anche [L20 ARP](L20_arp.md) (ARP gratuito). |
 | **Esame CCNA v2.0** | 3.4: interpretare lo stato operativo dei protocolli di ridondanza del primo salto (FHRP), cioè HSRP e VRRP. L'esame chiede di leggere e capire, non di configurare a memoria; qui configuri comunque, perché è il modo migliore per capire. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L42_1"></a>
+<a id="l42_1"></a>
 ## 42.1 Il problema di oggi: il router che si guasta il venerdì
 
 Da quando la rete nuova è in produzione (L37), `R1-OFFICINA` fa tutto: è il gateway di ogni VLAN, porta il traffico verso la scatoletta e verso la carrozzeria. Funziona così bene che nessuno ci pensa più.
@@ -38,10 +38,10 @@ Il tecnico arriva il sabato mattina con un alimentatore di ricambio. Il lunedì 
 
 È la domanda giusta. Un secondo router, da solo, non basta: bisogna che i computer **lo usino** quando il primo si ferma, senza che nessuno tocchi niente. È il lavoro dei **protocolli di ridondanza del primo salto**.
 
-<a id="L42_P"></a>
+<a id="l42_p"></a>
 ### Prova a indovinare
 
-<a id="P-L42-01"></a>
+<a id="p-l42-01"></a>
 **Prova a indovinare · P-L42-01** · *previsione*
 
 Marta compra `R2-OFFICINA`. Il tecnico lo collega alla rete e gli dà, nella VLAN 10, l'indirizzo `192.168.10.190`. I PC hanno ancora come gateway `192.168.10.161`, l'indirizzo di R1. R1 si guasta. Che cosa succede ai PC dell'ufficio?
@@ -51,7 +51,7 @@ Marta compra `R2-OFFICINA`. Il tecnico lo collega alla rete e gli dà, nella VLA
 - **C.** ARP trova da solo l'altro router e lo usa.
 - **D.** Restano isolati: continuano a mandare tutto a `192.168.10.161`.
 
-<a id="P-L42-02"></a>
+<a id="p-l42-02"></a>
 **Prova a indovinare · P-L42-02** · *previsione*
 
 Con il protocollo che vedrai oggi, i PC usano come gateway un indirizzo «virtuale», che il router di turno fa suo. Quando R1 si guasta e R2 prende il suo posto, la riga del gateway nella tabella ARP dei PC deve cambiare?
@@ -63,10 +63,10 @@ Con il protocollo che vedrai oggi, i PC usano come gateway un indirizzo «virtua
 
 Le risposte arriveranno nei paragrafi 42.2 e 42.3.
 
-<a id="L42_R"></a>
+<a id="l42_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L42-01"></a>
+<a id="r-l42-01"></a>
 **Controllo lampo · R-L42-01**
 
 Un PC deve mandare un pacchetto a un indirizzo di un'altra rete. A chi consegna il frame, e come scopre il MAC di destinazione?
@@ -74,11 +74,11 @@ Un PC deve mandare un pacchetto a un indirizzo di un'altra rete. A chi consegna 
 <details>
 <summary>Riscontro</summary>
 
-Al **gateway** predefinito. Il MAC lo scopre con una richiesta **ARP** per l'IP del gateway (se non l'ha già in tabella). Rileggi [13.5 in L13](L13_ipv4.md#L13_5) e [20.4 in L20](L20_arp.md#L20_4).
+Al **gateway** predefinito. Il MAC lo scopre con una richiesta **ARP** per l'IP del gateway (se non l'ha già in tabella). Rileggi [13.5 in L13](L13_ipv4.md#l13_5) e [20.4 in L20](L20_arp.md#l20_4).
 
 </details>
 
-<a id="R-L42-02"></a>
+<a id="r-l42-02"></a>
 **Controllo lampo · R-L42-02**
 
 Sulla porta G0/0/1 di R1 arrivano tutte le VLAN dell'officina attraverso un trunk. Come fa R1 ad avere un indirizzo in ciascuna VLAN?
@@ -86,11 +86,11 @@ Sulla porta G0/0/1 di R1 arrivano tutte le VLAN dell'officina attraverso un trun
 <details>
 <summary>Riscontro</summary>
 
-Con una **sottointerfaccia** per VLAN (`GigabitEthernet0/0/1.10`, `.20`…), ognuna con `encapsulation dot1Q` e il numero della VLAN, e con il suo indirizzo IP. È il router-on-a-stick. Rileggi [36.3 in L36](L36_inter_vlan.md#L36_3).
+Con una **sottointerfaccia** per VLAN (`GigabitEthernet0/0/1.10`, `.20`…), ognuna con `encapsulation dot1Q` e il numero della VLAN, e con il suo indirizzo IP. È il router-on-a-stick. Rileggi [36.3 in L36](L36_inter_vlan.md#l36_3).
 
 </details>
 
-<a id="R-L42-03"></a>
+<a id="r-l42-03"></a>
 **Controllo lampo · R-L42-03**
 
 Che cos'è un ARP gratuito e a che cosa serve?
@@ -98,13 +98,13 @@ Che cos'è un ARP gratuito e a che cosa serve?
 <details>
 <summary>Riscontro</summary>
 
-Un messaggio ARP che un dispositivo manda **per il proprio indirizzo**, senza che nessuno l'abbia chiesto: annuncia a tutti «questo IP ora è a questo MAC», così switch e host aggiornano le loro tabelle. Rileggi [20.6 in L20](L20_arp.md#L20_6).
+Un messaggio ARP che un dispositivo manda **per il proprio indirizzo**, senza che nessuno l'abbia chiesto: annuncia a tutti «questo IP ora è a questo MAC», così switch e host aggiornano le loro tabelle. Rileggi [20.6 in L20](L20_arp.md#l20_6).
 
 </details>
 
 ---
 
-<a id="L42_2"></a>
+<a id="l42_2"></a>
 ## 42.2 Il gateway è un punto unico di guasto
 
 Un PC conosce **un solo** gateway: l'indirizzo che ha ricevuto dal DHCP o che qualcuno ha scritto a mano. Non controlla se il gateway è vivo, non ne cerca un altro. Se il gateway sparisce, il PC continua a fare richieste ARP per `192.168.10.161` e nessuno risponde: tutto ciò che sta fuori dalla sua VLAN diventa irraggiungibile.
@@ -121,14 +121,14 @@ I protocolli che fanno questo lavoro si chiamano **FHRP** (*First Hop Redundancy
 - **VRRP** (*Virtual Router Redundancy Protocol*), standard aperto dell'IETF;
 - **GLBP** (*Gateway Load Balancing Protocol*), di Cisco, che in più divide il carico.
 
-<a id="F-L42-01"></a>
+<a id="f-l42-01"></a>
 **Figura 42.1**
 
 ![Due router, con indirizzi 192.168.10.189 e 192.168.10.190, formano un router virtuale con indirizzo 192.168.10.161 e MAC 0000.0c9f.f00a. I PC usano come gateway l'indirizzo virtuale. Il primo router è attivo e risponde per il router virtuale; il secondo è di riserva.](../figure/L42/F-L42-01.svg)
 
 Due router reali presentano ai PC un solo router virtuale, con un IP e un MAC propri. Il router attivo risponde per lui.
 
-<a id="Q-L42-01"></a>
+<a id="q-l42-01"></a>
 **Ferma e prova · Q-L42-01** · *scelta singola*
 
 Qual è il problema che un FHRP risolve?
@@ -152,7 +152,7 @@ Qual è il problema che un FHRP risolve?
 
 ---
 
-<a id="L42_3"></a>
+<a id="l42_3"></a>
 ## 42.3 HSRP: come funziona
 
 Prendiamo HSRP, che è il protocollo più diffuso sugli apparati Cisco e quello che userai all'officina. I concetti valgono quasi tutti anche per VRRP.
@@ -176,7 +176,7 @@ Prendiamo HSRP, che è il protocollo più diffuso sugli apparati Cisco e quello 
 
 Ecco la risposta a **P-L42-02**: è la **C**. Il PC conosce il gateway come `192.168.10.161` → `0000.0c9f.f00a`. Quando R2 diventa attivo, inizia a rispondere **per lo stesso IP con lo stesso MAC**: la riga nella tabella ARP del PC resta valida, e il PC non deve fare niente (**A** e **B** sono sbagliate). Ad accorgersi del cambio deve essere lo **switch**, perché quel MAC ora arriva da un'altra porta: per questo il nuovo attivo manda subito un **ARP gratuito** con il MAC virtuale, e la tabella MAC dello switch si aggiorna. I PC usano ARP anche per il gateway (**D**): è proprio quello che rende il trucco possibile.
 
-<a id="T-L42-01"></a>
+<a id="t-l42-01"></a>
 **Tabella 42.1 · T-L42-01** · gli stati di HSRP
 
 | Stato | Che cosa significa |
@@ -190,7 +190,7 @@ Ecco la risposta a **P-L42-02**: è la **C**. Il PC conosce il gateway come `192
 
 In un gruppo funzionante vedrai quasi sempre solo gli ultimi due: un router *Active* e uno *Standby*. Gli stati intermedi durano pochi secondi, all'avvio o dopo un guasto.
 
-<a id="T-L42-02"></a>
+<a id="t-l42-02"></a>
 **Tabella 42.2 · T-L42-02** · HSRP versione 1 e versione 2
 
 | | Versione 1 | Versione 2 |
@@ -202,7 +202,7 @@ In un gruppo funzionante vedrai quasi sempre solo gli ultimi due: un router *Act
 | IPv6 | no | sì (hello verso `ff02::66`, UDP 2029) |
 | Predefinita su IOS | **sì** | si attiva con `standby version 2` |
 
-<a id="ES-L42-01"></a>
+<a id="es-l42-01"></a>
 **Esempio svolto · ES-L42-01** · i MAC virtuali dell'officina
 
 Il tecnico propone gruppi con lo stesso numero della VLAN. Calcoliamo il MAC virtuale del gruppo 10 e del gruppo 99, nelle due versioni.
@@ -216,7 +216,7 @@ Il tecnico propone gruppi con lo stesso numero della VLAN. Calcoliamo il MAC vir
 
 **Il ragionamento in breve:** prendi il prefisso fisso della versione e aggiungi in coda il numero del gruppo in esadecimale, con gli zeri davanti che servono a riempire le cifre. Se in una tabella ARP vedi un gateway con un MAC che comincia per `0000.0c07.ac` o `0000.0c9f.f`, c'è HSRP dietro.
 
-<a id="Q-L42-02"></a>
+<a id="q-l42-02"></a>
 **Ferma e prova · Q-L42-02** · *scelta singola*
 
 In una tabella ARP vedi il gateway con il MAC `0000.0c07.ac14`. Che cosa ne deduci?
@@ -238,7 +238,7 @@ In una tabella ARP vedi il gateway con il MAC `0000.0c07.ac14`. Che cosa ne dedu
 
 </details>
 
-<a id="Q-L42-03"></a>
+<a id="q-l42-03"></a>
 **Ferma e prova · Q-L42-03** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni su HSRP sono vere con le impostazioni predefinite? Seleziona tutte le risposte corrette.
@@ -264,7 +264,7 @@ Quali affermazioni su HSRP sono vere con le impostazioni predefinite? Seleziona 
 
 ---
 
-<a id="L42_4"></a>
+<a id="l42_4"></a>
 ## 42.4 Configurare HSRP all'officina
 
 Il secondo router arriva. `R2-OFFICINA` è uguale a R1 e si collega con la sua porta G0/0/1 alla porta Fa0/24 di `SW2-MAGAZZINO`, che da L29 lo aspettava spenta nel parcheggio. Diventa un trunk con le stesse righe della porta di R1 (L36), più `no shutdown`:
@@ -283,7 +283,7 @@ Così i due router stanno su due switch diversi: se si guasta uno switch, l'altr
 
 > **In Packet Tracer.** Nei laboratori i router sono degli ISR4331 e gli switch dei 2960: i nomi delle porte sono quelli che leggi qui. Sugli apparati veri dell'officina (ISR serie 1000) i nomi possono differire leggermente.
 
-<a id="F-L42-02"></a>
+<a id="f-l42-02"></a>
 **Figura 42.2**
 
 ![Schema della rete dell'officina: tre switch a triangolo. R1 è collegato a SW1, alla scatoletta del provider e al collegamento con la carrozzeria. R2 è collegato solo a SW2. Nella VLAN 10, R1 ha l'indirizzo .189, R2 il .190, e il gateway virtuale è .161.](../figure/L42/F-L42-02.svg)
@@ -292,7 +292,7 @@ La rete dell'officina con il secondo router: R1 sul trunk di SW1, R2 sul trunk d
 
 **Il piano degli indirizzi.** Il gateway di ogni VLAN resta il **primo host**, come nel piano di L17: i PC e il DHCP non devono cambiare niente. Quell'indirizzo, però, diventa il **VIP**. I due router prendono gli **ultimi due host** della rete: R1 il penultimo, R2 l'ultimo.
 
-<a id="T-L42-03"></a>
+<a id="t-l42-03"></a>
 **Tabella 42.3 · T-L42-03** · indirizzi HSRP dell'officina (gruppo = numero della VLAN)
 
 | VLAN | Rete | VIP (gateway dei PC) | R1 (reale) | R2 (reale) | MAC virtuale (v2) |
@@ -307,7 +307,7 @@ La rete dell'officina con il secondo router: R1 sul trunk di SW1, R2 sul trunk d
 
 Userai la **versione 2**: è quella che serve anche per IPv6, e con i gruppi numerati come le VLAN è la scelta più ordinata. R1 sarà l'attivo, con **priorità 110** e **preempt**; R2 resta con la priorità predefinita.
 
-<a id="ES-L42-02"></a>
+<a id="es-l42-02"></a>
 **Esempio svolto · ES-L42-02** · HSRP per la VLAN 10
 
 Il lavoro si fa il sabato pomeriggio, a officina chiusa: cambiare l'indirizzo di R1 interrompe per qualche secondo il traffico della VLAN. Lavora dalla **console**: se fossi collegato a R1 in SSH, cambiandogli l'indirizzo taglieresti la tua stessa sessione.
@@ -361,7 +361,7 @@ Da oggi, per entrare con SSH in un router preciso, usi il suo indirizzo **reale*
 
 ---
 
-<a id="L42_5"></a>
+<a id="l42_5"></a>
 ## 42.5 Leggere lo stato
 
 Il comando che userai di più è `show standby brief`: una riga per gruppo.
@@ -436,7 +436,7 @@ Interfaccia: 192.168.10.175 --- 0xc
 
 Il gateway ha il **MAC virtuale**. Il PC non sa niente di R1 e R2.
 
-<a id="CG-L42-01"></a>
+<a id="cg-l42-01"></a>
 **Caso guidato · CG-L42-01** · leggere un output di un'altra rete
 
 Su un router di un'altra azienda leggi:
@@ -465,7 +465,7 @@ Completa.
 
 </details>
 
-<a id="Q-L42-04"></a>
+<a id="q-l42-04"></a>
 **Ferma e prova · Q-L42-04** · *lettura di un output*
 
 Su R2 leggi `Gi0/0/1.30  30  100    Active  local  unknown  192.168.10.209`. Che cosa è successo, molto probabilmente?
@@ -489,7 +489,7 @@ Su R2 leggi `Gi0/0/1.30  30  100    Active  local  unknown  192.168.10.209`. Che
 
 ---
 
-<a id="L42_6"></a>
+<a id="l42_6"></a>
 ## 42.6 Il venerdì della prova
 
 Tre settimane dopo, un altro venerdì, alle 18:00, a officina chiusa. Il tecnico ti propone di fare quello che a febbraio è successo per caso: spegnere R1 e guardare.
@@ -511,7 +511,7 @@ Risposta da 192.168.10.170: byte=32 durata<1ms TTL=127
 
 Fra la seconda e la terza riga, il tecnico stacca l'alimentazione di R1. Due richieste perse, una decina di secondi, poi tutto riprende. Che cosa è successo dietro le quinte?
 
-<a id="F-L42-03"></a>
+<a id="f-l42-03"></a>
 **Figura 42.3**
 
 ![R1 e R2 si scambiano messaggi hello. R1 si spegne; R2 aspetta il tempo di hold di 10 secondi, poi diventa attivo e manda un ARP gratuito con il MAC virtuale. Lo switch aggiorna la sua tabella e il traffico del portatile passa da R2. Quando R1 si riaccende, con priorità più alta e preempt, torna attivo.](../figure/L42/F-L42-03.svg)
@@ -531,7 +531,7 @@ Il failover di HSRP: R2 non sente più gli hello di R1, aspetta il tempo di hold
 
 Ora il tecnico ti chiede di aprire un sito dal portatile. Non va. E nemmeno la carrozzeria risponde. È un guasto della prova? No: è la **pianta della rete**. La scatoletta e il collegamento con la carrozzeria sono collegati **solo a R1** (F-L42-02). HSRP ha protetto il **primo salto**, il gateway delle VLAN; non può inventare un'uscita verso Internet che R2 non ha. Prima di parlarne con Marta, fai l'elenco onesto di che cosa va e che cosa no.
 
-<a id="T-L42-05"></a>
+<a id="t-l42-05"></a>
 **Tabella 42.4 · T-L42-05** · l'officina con R1 spento
 
 | Servizio | Con R1 spento | Perché |
@@ -542,13 +542,13 @@ Ora il tecnico ti chiede di aprire un sito dal portatile. Non va. E nemmeno la c
 | Internet e posta | **fermi** | l'unica uscita è su R1 |
 | Carrozzeria | **isolata**: niente gestionale e niente Internet per Luca | il collegamento fra le sedi arriva solo a R1 |
 
-È già molto più di quel venerdì di febbraio, ma non è «tutto». Una seconda uscita verso Internet, con un secondo provider, è un altro progetto: lo vedrai in [70.11](L70_bgp.md#L70_11).
+È già molto più di quel venerdì di febbraio, ma non è «tutto». Una seconda uscita verso Internet, con un secondo provider, è un altro progetto: lo vedrai in [70.11](L70_bgp.md#l70_11).
 
 Il tecnico riattacca l'alimentazione di R1. Dopo l'avvio (qualche minuto), R1 entra nei gruppi, sente R2 attivo con priorità 100 e, avendo priorità 110 e il **preempt**, si riprende il ruolo. Il ping, nel frattempo, perde di solito pochissimi pacchetti, o nessuno: questo passaggio è pianificato, e i due router se lo scambiano con un messaggio apposito invece di aspettare il tempo di hold. `show standby brief` su R1 torna come in 42.5.
 
 > **Nel mondo reale · e se si guasta solo l'uscita?** Se si rompe il collegamento fra R1 e la scatoletta, R1 è vivo e resta attivo: il gateway funziona, ma porta il traffico verso un'uscita morta. HSRP può **seguire** (*track*) lo stato di un'interfaccia o di una route e abbassare la priorità del router quando l'uscita cade, così l'altro diventa attivo. All'officina non servirebbe, perché R2 non ha un'uscita sua; in una rete con due uscite è la regola. Un altro accorgimento comune è `standby 10 preempt delay minimum 60`: R1 aspetta un minuto dopo l'avvio prima di riprendersi il ruolo, per dare tempo al resto (routing, trunk) di essere pronto.
 
-<a id="Q-L42-05"></a>
+<a id="q-l42-05"></a>
 **Ferma e prova · Q-L42-05** · *scelta singola*
 
 Durante la prova, perché il portatile non deve rifare ARP per il suo gateway quando R2 diventa attivo?
@@ -572,7 +572,7 @@ Durante la prova, perché il portatile non deve rifare ARP per il suo gateway qu
 
 ---
 
-<a id="L42_7"></a>
+<a id="l42_7"></a>
 ## 42.7 VRRP e GLBP
 
 **VRRP** fa lo stesso lavoro di HSRP, ma è uno **standard** dell'IETF: lo trovi anche su router e firewall di altre marche, e sugli apparati Cisco convive con HSRP. Le idee sono le stesse, con qualche nome e valore diverso.
@@ -609,7 +609,7 @@ Gi0/0/1.10         10  110 3570       Y  Master  192.168.10.189  192.168.10.161
 
 > **Sotto il cofano · due sintassi per VRRP.** Le righe `vrrp 10 ip …` sono la sintassi classica (VRRP versione 2). Le versioni recenti di IOS XE offrono anche **VRRPv3** (che supporta IPv6), con una sintassi diversa: si attiva con `fhrp version vrrp v3` e poi si configura il gruppo con `vrrp 10 address-family ipv4`. Anche l'output di `show vrrp brief` cambia un po': c'è una colonna in più, `A-F` (la famiglia di indirizzi, `IPv4` o `IPv6`), e lo stato è scritto in maiuscolo (`MASTER`, `BACKUP`). Il significato è lo stesso; all'esame conta il concetto. Anche i nomi si muovono: lo standard più recente (RFC 9568, 2024) chiama *active router* quello che i comandi di IOS e i libri chiamano *master*.
 
-<a id="Q-L42-06"></a>
+<a id="q-l42-06"></a>
 **Ferma e prova · Q-L42-06** · *lettura di un output*
 
 Su un router di un'altra azienda leggi:
@@ -640,7 +640,7 @@ Quale conclusione è giusta?
 
 **GLBP**, solo per riconoscerlo. HSRP e VRRP lasciano il router di riserva a guardare: lavora uno solo per gruppo. **GLBP**, di Cisco, fa lavorare tutti: un router del gruppo, l'**AVG** (*Active Virtual Gateway*), risponde alle richieste ARP per il VIP dando a PC diversi MAC virtuali diversi, ciascuno di un router diverso (gli **AVF**, *Active Virtual Forwarder*, fino a quattro). Così il traffico si **divide** fra i router. I suoi MAC virtuali cominciano per `0007.b400`. Con HSRP e VRRP si ottiene un effetto simile in modo più grossolano: più gruppi, con un attivo diverso per ciascuno (per esempio R1 attivo per le VLAN 10 e 30, R2 per la 20).
 
-<a id="T-L42-04"></a>
+<a id="t-l42-04"></a>
 **Tabella 42.5 · T-L42-04** · i tre FHRP a confronto
 
 | | HSRP | VRRP | GLBP |
@@ -659,16 +659,16 @@ Quale conclusione è giusta?
 
 ---
 
-<a id="L42_8"></a>
+<a id="l42_8"></a>
 ## 42.8 Laboratorio: HSRP in Packet Tracer
 
-<a id="A-L42-01"></a>
+<a id="a-l42-01"></a>
 **Attività · A-L42-01** · due router, un gateway
 
 Costruisci una versione ridotta della rete dell'officina: una sola VLAN, senza sottointerfacce, così ti concentri su HSRP. File proposto: `L42_hsrp.pkt`.
 
 1. **Gli apparati.** Due router **ISR4331** (`R1-OFFICINA`, `R2-OFFICINA`), due switch **2960** (`SW-LAN` e `SW-SERVER`), due PC (`PC-MARTA` e `PC-MAGAZZINO`) e un **Server-PT** (`SERVER`).
-2. **I cavi.** Lato PC: R1 G0/0/1 → SW-LAN Fa0/24; R2 G0/0/1 → SW-LAN Fa0/23; i due PC su Fa0/1 e Fa0/2. Lato server: R1 G0/0/2 → SW-SERVER Fa0/24; R2 G0/0/2 → SW-SERVER Fa0/23; il server su Fa0/1. La G0/0/2 dell'ISR4331 è un alloggiamento SFP: prima del cavo monta in ciascun router un modulo **GLC-T**, a router spento, come in [A-L35-02](L35_primo_router.md#A-L35-02). Lascia le porte degli switch nella VLAN 1: oggi le VLAN non contano.
+2. **I cavi.** Lato PC: R1 G0/0/1 → SW-LAN Fa0/24; R2 G0/0/1 → SW-LAN Fa0/23; i due PC su Fa0/1 e Fa0/2. Lato server: R1 G0/0/2 → SW-SERVER Fa0/24; R2 G0/0/2 → SW-SERVER Fa0/23; il server su Fa0/1. La G0/0/2 dell'ISR4331 è un alloggiamento SFP: prima del cavo monta in ciascun router un modulo **GLC-T**, a router spento, come in [A-L35-02](L35_primo_router.md#a-l35-02). Lascia le porte degli switch nella VLAN 1: oggi le VLAN non contano.
 3. **Gli indirizzi degli host.** `PC-MARTA` `192.168.10.175/27`, `PC-MAGAZZINO` `192.168.10.176/27`, gateway `192.168.10.161`. `SERVER` `172.16.1.10/24`, gateway `172.16.1.1`. Anche il server ha bisogno di un gateway che non muoia: lo proteggerai con un secondo gruppo.
 4. **R1.** In CLI, `interface GigabitEthernet0/0/1`: `ip address 192.168.10.189 255.255.255.224`, `standby version 2`, `standby 10 ip 192.168.10.161`, `standby 10 priority 110`, `standby 10 preempt`, `no shutdown`. Poi `interface GigabitEthernet0/0/2`: `ip address 172.16.1.2 255.255.255.0`, `standby version 2`, `standby 1 ip 172.16.1.1`, `standby 1 priority 110`, `standby 1 preempt`, `no shutdown`.
 5. **R2.** `interface GigabitEthernet0/0/1`: `ip address 192.168.10.190 255.255.255.224`, `standby version 2`, `standby 10 ip 192.168.10.161`, `no shutdown`. `interface GigabitEthernet0/0/2`: `ip address 172.16.1.3 255.255.255.0`, `standby version 2`, `standby 1 ip 172.16.1.1`, `no shutdown`.
@@ -685,7 +685,7 @@ Costruisci una versione ridotta della rete dell'officina: una sola VLAN, senza s
 
 </details>
 
-<a id="A-L42-02"></a>
+<a id="a-l42-02"></a>
 **Attività · A-L42-02** · variante senza istruzioni
 
 Riprendi il file di A-L42-01. Senza guardare i passi:
@@ -701,7 +701,7 @@ Riprendi il file di A-L42-01. Senza guardare i passi:
 
 </details>
 
-<a id="CT-L42-01"></a>
+<a id="ct-l42-01"></a>
 **Caso tuo · CT-L42-01** · il gateway della biblioteca
 
 La **Biblioteca civica di Montefiore** (un caso inventato) ha due router Cisco e due VLAN: **10** (sala lettura, `10.8.10.0/24`) e **20** (uffici, `10.8.20.0/24`). Il responsabile vuole:
@@ -731,10 +731,10 @@ Non serve `standby version`: la versione 1 è la predefinita. Il preempt va su *
 
 ---
 
-<a id="L42_9"></a>
+<a id="l42_9"></a>
 ## 42.9 Spiegalo con parole tue
 
-<a id="E-L42-01"></a>
+<a id="e-l42-01"></a>
 **Spiegalo con parole tue · E-L42-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, che cosa è successo durante la prova del venerdì: perché il gestionale ha continuato a funzionare da magazzino, perché Internet no, e perché i computer non si sono accorti di niente. Usa le parole gateway, indirizzo virtuale e uscita.
@@ -754,7 +754,7 @@ Spiega a Marta, in 5–7 righe, che cosa è successo durante la prova del venerd
 
 ---
 
-<a id="L42_R2"></a>
+<a id="l42_r2"></a>
 ## Riepilogo
 
 - Il **gateway** dei PC è un punto unico di guasto: i PC ne conoscono uno e non lo cambiano da soli. Un **FHRP** fa sì che più router presentino un **router virtuale** (IP e MAC virtuali), servito da uno di loro alla volta.
@@ -768,12 +768,12 @@ Spiega a Marta, in 5–7 righe, che cosa è successo durante la prova del venerd
 
 ---
 
-<a id="L42_V"></a>
+<a id="l42_v"></a>
 ## 42.10 Verifica della lezione
 
 Undici domande; le ultime quattro ripassano L20, L36, L37 e L14. Annota la sicurezza, poi controlla nel paragrafo 42.11.
 
-<a id="V-L42-01"></a>
+<a id="v-l42-01"></a>
 ### V-L42-01 · scelta singola
 
 Con le impostazioni predefinite di HSRP, quali sono la priorità e lo stato del preempt?
@@ -783,7 +783,7 @@ Con le impostazioni predefinite di HSRP, quali sono la priorità e lo stato del 
 - **C.** Priorità 100, preempt disattivato.
 - **D.** Priorità 0, preempt attivo.
 
-<a id="V-L42-02"></a>
+<a id="v-l42-02"></a>
 ### V-L42-02 · lettura di un output
 
 Su R2 leggi:
@@ -795,12 +795,12 @@ Gi0/0/1.99  99   100   Standby 192.168.10.237  local           192.168.10.225
 
 Quale indirizzo usano gli switch come gateway nella VLAN 99, quale router lo serve in questo momento e con quale MAC, se il gruppo usa la versione 2?
 
-<a id="V-L42-03"></a>
+<a id="v-l42-03"></a>
 ### V-L42-03 · calcolo
 
 Calcola il MAC virtuale del gruppo 30 in HSRP versione 1, in HSRP versione 2 e in VRRP.
 
-<a id="V-L42-04"></a>
+<a id="v-l42-04"></a>
 ### V-L42-04 · scelta multipla (più risposte giuste)
 
 Quali affermazioni sono vere per **VRRP**? Seleziona tutte le risposte corrette.
@@ -811,7 +811,7 @@ Quali affermazioni sono vere per **VRRP**? Seleziona tutte le risposte corrette.
 - **D.** Il VIP può coincidere con l'indirizzo reale di uno dei router.
 - **E.** È uno standard aperto, non solo di Cisco.
 
-<a id="V-L42-05"></a>
+<a id="v-l42-05"></a>
 ### V-L42-05 · riordino
 
 R1 (attivo, priorità 110, preempt) si spegne e poi si riaccende. Metti in ordine gli eventi.
@@ -822,7 +822,7 @@ R1 (attivo, priorità 110, preempt) si spegne e poi si riaccende. Metti in ordin
 - **D.** Scade il tempo di hold e R2 diventa attivo.
 - **E.** R1 si riaccende e rientra nel gruppo con priorità 110.
 
-<a id="V-L42-06"></a>
+<a id="v-l42-06"></a>
 ### V-L42-06 · trova l'errore
 
 Dopo la configurazione, `show standby brief` mostra *Active* sia su R1 sia su R2 per la VLAN 20, e il log segnala un indirizzo duplicato. Le righe sono:
@@ -842,12 +842,12 @@ R2: interface GigabitEthernet0/0/1.20
 
 Trova l'errore e correggilo.
 
-<a id="V-L42-07"></a>
+<a id="v-l42-07"></a>
 ### V-L42-07 · vero o falso, con motivazione
 
 «All'officina, con HSRP configurato, se si guasta il collegamento fra R1 e la scatoletta il traffico verso Internet passa automaticamente da R2.»
 
-<a id="V-L42-08"></a>
+<a id="v-l42-08"></a>
 ### V-L42-08 · ripasso L20 · scelta singola
 
 Un ARP gratuito è…
@@ -857,7 +857,7 @@ Un ARP gratuito è…
 - **C.** una richiesta ARP per l'indirizzo del gateway.
 - **D.** una risposta ARP mandata a un indirizzo multicast.
 
-<a id="V-L42-09"></a>
+<a id="v-l42-09"></a>
 ### V-L42-09 · ripasso L36 · scelta singola
 
 Sulla sottointerfaccia `GigabitEthernet0/0/1.20` di R2 manca la riga `encapsulation dot1Q 20`. Che cosa succede al gruppo HSRP 20?
@@ -867,7 +867,7 @@ Sulla sottointerfaccia `GigabitEthernet0/0/1.20` di R2 manca la riga `encapsulat
 - **C.** R2 diventa attivo nella VLAN 1.
 - **D.** R2 resta fuori dalla VLAN 20, e R1 resta senza un riserva.
 
-<a id="V-L42-10"></a>
+<a id="v-l42-10"></a>
 ### V-L42-10 · ripasso L37 · scelta singola
 
 Una route statica *floating* serve a…
@@ -877,7 +877,7 @@ Una route statica *floating* serve a…
 - **C.** sostituire HSRP sul gateway dei PC.
 - **D.** raggiungere un host preciso con prefisso /32.
 
-<a id="V-L42-11"></a>
+<a id="v-l42-11"></a>
 ### V-L42-11 · ripasso L14 · scelta singola
 
 Gli hello di HSRP versione 2 vanno a `224.0.0.102`. Che tipo di indirizzo è?
@@ -889,10 +889,10 @@ Gli hello di HSRP versione 2 vanno a `224.0.0.102`. Che tipo di indirizzo è?
 
 ---
 
-<a id="L42_S"></a>
+<a id="l42_s"></a>
 ## 42.11 Soluzioni ragionate
 
-<a id="S-V-L42-01"></a>
+<a id="s-v-l42-01"></a>
 ### Soluzione V-L42-01
 
 **Risposta corretta: C.**
@@ -902,14 +902,14 @@ Gli hello di HSRP versione 2 vanno a `224.0.0.102`. Che tipo di indirizzo è?
 - **C.** Corretta.
 - **D.** La priorità predefinita è 100, e il preempt va attivato a mano.
 
-Rileggi [42.3](#L42_3).
+Rileggi [42.3](#l42_3).
 
-<a id="S-V-L42-02"></a>
+<a id="s-v-l42-02"></a>
 ### Soluzione V-L42-02
 
-Il gateway della VLAN 99 è il VIP **`192.168.10.225`**. In questo momento lo serve il router attivo, con indirizzo reale **`192.168.10.237`**, cioè **R1** (R2 è *Standby*). Il MAC, gruppo 99 in versione 2: 99 = `063` in esadecimale, quindi **`0000.0c9f.f063`**. Rileggi [42.5](#L42_5).
+Il gateway della VLAN 99 è il VIP **`192.168.10.225`**. In questo momento lo serve il router attivo, con indirizzo reale **`192.168.10.237`**, cioè **R1** (R2 è *Standby*). Il MAC, gruppo 99 in versione 2: 99 = `063` in esadecimale, quindi **`0000.0c9f.f063`**. Rileggi [42.5](#l42_5).
 
-<a id="S-V-L42-03"></a>
+<a id="s-v-l42-03"></a>
 ### Soluzione V-L42-03
 
 30 = 1 × 16 + 14 = `1e` in esadecimale.
@@ -918,9 +918,9 @@ Il gateway della VLAN 99 è il VIP **`192.168.10.225`**. In questo momento lo se
 - HSRP v2: **`0000.0c9f.f01e`**;
 - VRRP: **`0000.5e00.011e`**.
 
-Rileggi [42.3](#L42_3) e [L05](L05_esadecimale.md).
+Rileggi [42.3](#l42_3) e [L05](L05_esadecimale.md).
 
-<a id="S-V-L42-04"></a>
+<a id="s-v-l42-04"></a>
 ### Soluzione V-L42-04
 
 **Risposte corrette: C, D, E.**
@@ -931,26 +931,26 @@ Rileggi [42.3](#L42_3) e [L05](L05_esadecimale.md).
 - **D.** Corretta: quel router è il proprietario, con priorità 255.
 - **E.** Corretta: è dell'IETF.
 
-Rileggi [42.7](#L42_7).
+Rileggi [42.7](#l42_7).
 
-<a id="S-V-L42-05"></a>
+<a id="s-v-l42-05"></a>
 ### Soluzione V-L42-05
 
 **Ordine corretto: C, D, A, E, B.**
 
-R2 smette di sentire R1, aspetta il tempo di hold, diventa attivo e annuncia il MAC virtuale; poi R1 torna e, con priorità più alta e preempt, si riprende il ruolo. Rileggi [42.6](#L42_6).
+R2 smette di sentire R1, aspetta il tempo di hold, diventa attivo e annuncia il MAC virtuale; poi R1 torna e, con priorità più alta e preempt, si riprende il ruolo. Rileggi [42.6](#l42_6).
 
-<a id="S-V-L42-06"></a>
+<a id="s-v-l42-06"></a>
 ### Soluzione V-L42-06
 
-Su R2 il gruppo è **`2`** invece di **`20`**. I due router sono in gruppi diversi, non si considerano a vicenda, e ciascuno si fa attivo per lo stesso VIP: da qui il duplicato. Correzione su R2: `no standby 2 ip 192.168.10.193` e `standby 20 ip 192.168.10.193`. Versione e VIP sono già uguali. Rileggi l'errore tipico in [42.4](#L42_4).
+Su R2 il gruppo è **`2`** invece di **`20`**. I due router sono in gruppi diversi, non si considerano a vicenda, e ciascuno si fa attivo per lo stesso VIP: da qui il duplicato. Correzione su R2: `no standby 2 ip 192.168.10.193` e `standby 20 ip 192.168.10.193`. Versione e VIP sono già uguali. Rileggi l'errore tipico in [42.4](#l42_4).
 
-<a id="S-V-L42-07"></a>
+<a id="s-v-l42-07"></a>
 ### Soluzione V-L42-07
 
-**Falso.** R1 resta vivo nelle VLAN e quindi resta **attivo**: i PC continuano a consegnargli il traffico, che non ha più un'uscita. E anche se R2 diventasse attivo, all'officina R2 **non ha** un collegamento verso la scatoletta. Nelle reti con due uscite si usa il **tracciamento** dell'interfaccia per abbassare la priorità dell'attivo quando l'uscita cade. Rileggi [42.6](#L42_6).
+**Falso.** R1 resta vivo nelle VLAN e quindi resta **attivo**: i PC continuano a consegnargli il traffico, che non ha più un'uscita. E anche se R2 diventasse attivo, all'officina R2 **non ha** un collegamento verso la scatoletta. Nelle reti con due uscite si usa il **tracciamento** dell'interfaccia per abbassare la priorità dell'attivo quando l'uscita cade. Rileggi [42.6](#l42_6).
 
-<a id="S-V-L42-08"></a>
+<a id="s-v-l42-08"></a>
 ### Soluzione V-L42-08
 
 **Risposta corretta: A.**
@@ -960,9 +960,9 @@ Su R2 il gruppo è **`2`** invece di **`20`**. I due router sono in gruppi diver
 - **C.** Una richiesta per il gateway è un ARP normale.
 - **D.** ARP non usa indirizzi multicast: l'ARP gratuito viaggia in broadcast.
 
-Rileggi [20.6 in L20](L20_arp.md#L20_6).
+Rileggi [20.6 in L20](L20_arp.md#l20_6).
 
-<a id="S-V-L42-09"></a>
+<a id="s-v-l42-09"></a>
 ### Soluzione V-L42-09
 
 **Risposta corretta: D.**
@@ -972,9 +972,9 @@ Rileggi [20.6 in L20](L20_arp.md#L20_6).
 - **C.** Una sottointerfaccia senza incapsulamento non finisce in automatico nella VLAN 1.
 - **D.** Corretta: è `encapsulation dot1Q 20` a legare la sottointerfaccia alla VLAN 20, e va scritto prima dell'indirizzo IP. Senza, gli hello dei due router non si incontrano e il gruppo 20 ha solo R1 (riserva `unknown`).
 
-Rileggi [36.3 in L36](L36_inter_vlan.md#L36_3).
+Rileggi [36.3 in L36](L36_inter_vlan.md#l36_3).
 
-<a id="S-V-L42-10"></a>
+<a id="s-v-l42-10"></a>
 ### Soluzione V-L42-10
 
 **Risposta corretta: B.**
@@ -984,9 +984,9 @@ Rileggi [36.3 in L36](L36_inter_vlan.md#L36_3).
 - **C.** La floating protegge una **strada** del router, HSRP il **gateway** dei PC: sono due livelli diversi di ridondanza.
 - **D.** Quella è una route host.
 
-Rileggi [37.7 in L37](L37_statiche_ipv4.md#L37_7).
+Rileggi [37.7 in L37](L37_statiche_ipv4.md#l37_7).
 
-<a id="S-V-L42-11"></a>
+<a id="s-v-l42-11"></a>
 ### Soluzione V-L42-11
 
 **Risposta corretta: C.**
@@ -996,11 +996,11 @@ Rileggi [37.7 in L37](L37_statiche_ipv4.md#L37_7).
 - **C.** Corretta: da 224 a 239 nel primo ottetto è multicast; `224.0.0.x` è riservato ai protocolli della rete locale e non attraversa i router.
 - **D.** Gli indirizzi APIPA sono in `169.254.0.0/16`.
 
-Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+Rileggi [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
 ---
 
-<a id="L42_K"></a>
+<a id="l42_k"></a>
 ## 42.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1018,7 +1018,7 @@ Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
 
 ---
 
-<a id="L42_F"></a>
+<a id="l42_f"></a>
 ## Fonti della lezione
 
 - T. Li e altri, *Cisco Hot Standby Router Protocol (HSRP)*, RFC 2281, 1998 (informativo: descrive la versione 1; VIP diverso dagli indirizzi reali, messaggio Resign).

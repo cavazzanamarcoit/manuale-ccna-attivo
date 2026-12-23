@@ -1,4 +1,4 @@
-<a id="L52"></a>
+<a id="l52"></a>
 # Lezione 52 · Client che non si connettono
 
 *Parte VII · Senza fili*
@@ -20,12 +20,12 @@
 
 ---
 
-<a id="L52_1"></a>
+<a id="l52_1"></a>
 ## 52.1 Cinque persone, un solo messaggio: «Internet non va»
 
 L'officina oggi può aspettare. Un consulente di rete, amico del tecnico, gestisce la rete del **Coworking Ponte Vecchio** (caso inventato), e ti chiede di affiancarlo un lunedì mattina. Alle nove e mezza ci sono già cinque segnalazioni.
 
-<a id="T-L52-01"></a>
+<a id="t-l52-01"></a>
 **Tabella 52.1 · T-L52-01** · le cinque segnalazioni
 
 | Chi | Computer | Che cosa dice |
@@ -38,7 +38,7 @@ L'officina oggi può aspettare. Un consulente di rete, amico del tecnico, gestis
 
 La rete del coworking è semplice.
 
-<a id="T-L52-02"></a>
+<a id="t-l52-02"></a>
 **Tabella 52.2 · T-L52-02** · la rete del coworking
 
 | Rete | VLAN | Indirizzi | Gateway | Come si entra |
@@ -48,10 +48,10 @@ La rete del coworking è semplice.
 
 La stampante (`10.20.10.21`) e l'archivio dei file (`10.20.10.20`) stanno nella rete dei membri. Dalla rete ospiti si va **solo** su Internet.
 
-<a id="L52_P"></a>
+<a id="l52_p"></a>
 ### Prova a indovinare
 
-<a id="P-L52-01"></a>
+<a id="p-l52-01"></a>
 **Prova a indovinare · P-L52-01** · *previsione*
 
 Marco naviga, ma non trova la stampante. Da che cosa cominci?
@@ -61,7 +61,7 @@ Marco naviga, ma non trova la stampante. Da che cosa cominci?
 - **C.** Guardo a quale rete Wi-Fi è collegato.
 - **D.** Cambio il server DNS.
 
-<a id="P-L52-02"></a>
+<a id="p-l52-02"></a>
 **Prova a indovinare · P-L52-02** · *previsione*
 
 Chiara non riesce a collegarsi alla rete ospiti; chi le siede accanto ci riesce. Qual è la spiegazione più probabile?
@@ -73,10 +73,10 @@ Chiara non riesce a collegarsi alla rete ospiti; chi le siede accanto ci riesce.
 
 Le risposte arriveranno nei paragrafi 52.5 e 52.6.
 
-<a id="L52_R"></a>
+<a id="l52_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L52-01"></a>
+<a id="r-l52-01"></a>
 **Controllo lampo · R-L52-01**
 
 Quali sono i quattro parametri da leggere su un client, e che cosa segnala un indirizzo `169.254.x.x`?
@@ -84,11 +84,11 @@ Quali sono i quattro parametri da leggere su un client, e che cosa segnala un in
 <details>
 <summary>Riscontro</summary>
 
-Indirizzo, maschera, gateway, DNS. `169.254` vuol dire che il **DHCP non ha risposto**. Rileggi [23.2 in L23](L23_client.md#L23_2) e [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+Indirizzo, maschera, gateway, DNS. `169.254` vuol dire che il **DHCP non ha risposto**. Rileggi [23.2 in L23](L23_client.md#l23_2) e [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
 </details>
 
-<a id="R-L52-02"></a>
+<a id="r-l52-02"></a>
 **Controllo lampo · R-L52-02**
 
 Segnale −67 dBm, rumore −92 dBm. Quanto vale l'SNR, e com'è?
@@ -96,11 +96,11 @@ Segnale −67 dBm, rumore −92 dBm. Quanto vale l'SNR, e com'è?
 <details>
 <summary>Riscontro</summary>
 
-−67 − (−92) = **25 dB**: è la soglia consigliata per voce e video. Rileggi [49.4 in L49](L49_wifi_radio.md#L49_4).
+−67 − (−92) = **25 dB**: è la soglia consigliata per voce e video. Rileggi [49.4 in L49](L49_wifi_radio.md#l49_4).
 
 </details>
 
-<a id="R-L52-03"></a>
+<a id="r-l52-03"></a>
 **Controllo lampo · R-L52-03**
 
 In una rete Wi-Fi protetta, viene prima l'autenticazione o il DHCP?
@@ -108,13 +108,13 @@ In una rete Wi-Fi protetta, viene prima l'autenticazione o il DHCP?
 <details>
 <summary>Riscontro</summary>
 
-L'**autenticazione**. Se un client ha ricevuto un indirizzo, la password era giusta. Rileggi [51.5 in L51](L51_sicurezza_wifi.md#L51_5).
+L'**autenticazione**. Se un client ha ricevuto un indirizzo, la password era giusta. Rileggi [51.5 in L51](L51_sicurezza_wifi.md#l51_5).
 
 </details>
 
 ---
 
-<a id="L52_2"></a>
+<a id="l52_2"></a>
 ## 52.2 L'albero: dove si ferma la catena
 
 In L23 hai imparato la scaletta **dai parametri al ping**. Partiva da un client già collegato. Oggi aggiungiamo ciò che viene prima: **il collegamento**. Per un cavo è una domanda sola, «la porta è accesa?». Per il Wi-Fi sono quattro passaggi, sempre nello stesso ordine:
@@ -125,14 +125,14 @@ Solo dopo vengono l'indirizzo, il gateway e il DNS, uguali per cavo e Wi-Fi. Se 
 
 Nel Wi-Fi, però, due domande restano aperte anche quando tutto risponde: il segnale è **buono**? È la rete **giusta**? Si può navigare con un segnale pessimo, o dalla rete sbagliata.
 
-<a id="F-L52-01"></a>
+<a id="f-l52-01"></a>
 **Figura 52.1**
 
 ![Albero decisionale. Per il cavo si controlla la spia della porta. Per il Wi-Fi si controllano, in ordine, rete visibile, autenticazione, qualità del segnale, rete giusta. Poi, per entrambi, indirizzo IP, gateway, indirizzo esterno e DNS. Se tutto risponde, il problema è del servizio.](../figure/L52/F-L52-01.svg)
 
 L'albero decisionale del client: due rami, cavo e Wi-Fi, che si riuniscono sull'indirizzo IP. I nomi segnano il punto in cui si ferma ciascuno dei cinque casi.
 
-<a id="T-L52-03"></a>
+<a id="t-l52-03"></a>
 **Tabella 52.3 · T-L52-03** · sintomo, passo, sospetti
 
 | Che cosa vedi | Passo | Primi sospetti |
@@ -150,7 +150,7 @@ L'albero decisionale del client: due rami, cavo e Wi-Fi, che si riuniscono sull'
 
 > **All'esame.** Prima di leggere le alternative, trova l'**ultimo passo riuscito**. Se la catena si interrompe, il guasto sta subito dopo. Se invece arriva in fondo ma è lenta, o mancano solo le risorse interne, ricontrolla segnale e SSID. Un client con un indirizzo valido non ha problemi di password; un client con `169.254` non ha (ancora) problemi di DNS.
 
-<a id="Q-L52-01"></a>
+<a id="q-l52-01"></a>
 **Ferma e prova · Q-L52-01** · *riordino*
 
 Metti i controlli nell'ordine dell'albero, per un client Wi-Fi.
@@ -170,12 +170,12 @@ Metti i controlli nell'ordine dell'albero, per un client Wi-Fi.
 
 ---
 
-<a id="L52_3"></a>
+<a id="l52_3"></a>
 ## 52.3 Gli attrezzi: leggere il Wi-Fi sui tre sistemi
 
 I comandi IP li conosci da L23. Questi leggono la parte **senza fili**. Osservano soltanto, tranne dove è scritto.
 
-<a id="T-L52-04"></a>
+<a id="t-l52-04"></a>
 **Tabella 52.4 · T-L52-04** · la parte Wi-Fi sui tre sistemi
 
 | Che cosa cerchi | Windows | macOS | Linux |
@@ -212,7 +212,7 @@ nmcli --ask connection up Membri
 
 **Controllare la sicurezza già impostata.** Se un client rifiuta una rete che gli altri usano, confronta il tipo di sicurezza del profilo salvato con quello della rete. Su **Windows** lo mostra `netsh wlan show profile name="NOME"`, e `netsh wlan show drivers` elenca i tipi che la scheda **sa** usare (WPA3 compreso, se c'è). Su **Linux** usa `nmcli connection show "NOME"` e cerca la riga `802-11-wireless-security.key-mgmt`: `wpa-psk` è Personal (WPA2, e anche WPA3 se la scheda lo supporta), `sae` è **solo** WPA3-Personal, `wpa-eap` è Enterprise. Su **macOS** la sicurezza del collegamento attuale si legge nel menu con Opzione.
 
-<a id="Q-L52-02"></a>
+<a id="q-l52-02"></a>
 **Ferma e prova · Q-L52-02** · *scelta singola*
 
 Su un Mac recente vuoi leggere nome della rete, BSSID, canale, RSSI e rumore. Quale strada è la più affidabile?
@@ -236,10 +236,10 @@ Su un Mac recente vuoi leggere nome della rete, BSSID, canale, RSSI e rumore. Qu
 
 ---
 
-<a id="L52_4"></a>
+<a id="l52_4"></a>
 ## 52.4 Elena e Davide: il collegamento
 
-<a id="ES-L52-01"></a>
+<a id="es-l52-01"></a>
 **Esempio svolto · ES-L52-01** · Elena ha cambiato scrivania
 
 Elena usa il **cavo**. Segui l'albero.
@@ -291,7 +291,7 @@ WIFI
 
 `2g11/20` vuol dire banda a 2,4 GHz, canale 11, larghezza 20 MHz.
 
-<a id="CG-L52-01"></a>
+<a id="cg-l52-01"></a>
 **Caso guidato · CG-L52-01** · la saletta di Davide
 
 1. Davide è autenticato? **____**. Lo dimostra la riga **____** insieme al fatto che è associato e naviga.
@@ -311,7 +311,7 @@ WIFI
 
 </details>
 
-<a id="Q-L52-03"></a>
+<a id="q-l52-03"></a>
 **Ferma e prova · Q-L52-03** · *scelta singola*
 
 Un PC cablato ha la spia accesa e un indirizzo `169.254.x.x`. I PC vicini, sulle altre prese, funzionano. Qual è la causa più probabile?
@@ -337,7 +337,7 @@ Un PC cablato ha la spia accesa e un indirizzo `169.254.x.x`. I PC vicini, sulle
 
 ---
 
-<a id="L52_5"></a>
+<a id="l52_5"></a>
 ## 52.5 Chiara: la password di venerdì
 
 Chiara vede `Ponte-Ospiti`, il segnale è ottimo, ma il collegamento cade dopo pochi secondi.
@@ -375,7 +375,7 @@ Device 'wlp2s0' successfully activated with '…'.
 
 > **Nel mondo reale · Il messaggio cambia, il fatto è lo stesso.** Con la password sbagliata Windows di solito dice che non è possibile connettersi alla rete, il Mac chiede di nuovo la password, il telefono resta su «Autenticazione…» e poi torna «Salvata». Non imparare le frasi: riconosci il **punto** in cui la catena si ferma.
 
-<a id="CT-L52-01"></a>
+<a id="ct-l52-01"></a>
 **Caso tuo · CT-L52-01** · tre sfumature dello stesso errore
 
 Per ciascun caso scrivi a quale passo si ferma la catena, la causa più probabile e il primo rimedio.
@@ -395,7 +395,7 @@ La domanda che separa i tre casi è sempre la stessa: il guasto segue **il dispo
 
 </details>
 
-<a id="Q-L52-04"></a>
+<a id="q-l52-04"></a>
 **Ferma e prova · Q-L52-04** · *abbinamento*
 
 Abbina ciò che leggi al passo in cui la catena si è fermata.
@@ -416,10 +416,10 @@ Abbina ciò che leggi al passo in cui la catena si è fermata.
 
 ---
 
-<a id="L52_6"></a>
+<a id="l52_6"></a>
 ## 52.6 Marco e Sofia: collegati, ma non a tutto
 
-<a id="ES-L52-02"></a>
+<a id="es-l52-02"></a>
 **Esempio svolto · ES-L52-02** · la stampante sparita di Marco
 
 Marco è collegato e naviga: collegamento, indirizzo, gateway e DNS funzionano. Resta una domanda dell'albero: **è la rete giusta?**
@@ -475,7 +475,7 @@ Router: 10.20.10.1
 
 Poi il consulente guarda l'elenco degli indirizzi assegnati dal DHCP: accanto a `10.20.10.143` c'è il MAC `d2:7f:31:08:a4:6e`, non quello della prenotazione.
 
-<a id="CT-L52-02"></a>
+<a id="ct-l52-02"></a>
 **Caso tuo · CT-L52-02** · perché Sofia ha un altro indirizzo?
 
 1. Guarda il primo byte del MAC `d2:…`. Che tipo di indirizzo è?
@@ -485,7 +485,7 @@ Poi il consulente guarda l'elenco degli indirizzi assegnati dal DHCP: accanto a 
 <details>
 <summary>Soluzione</summary>
 
-1. `d2` = `11010010`. Ultimo bit 0: unicast. Penultimo bit 1: **amministrato localmente**. È un **indirizzo privato** (casuale), non quello della scheda. Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
+1. `d2` = `11010010`. Ultimo bit 0: unicast. Penultimo bit 1: **amministrato localmente**. È un **indirizzo privato** (casuale), non quello della scheda. Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#l11_6).
 2. La prenotazione riconosce il client dal **MAC**. Il Mac si presenta con un MAC diverso, quindi per il DHCP è un dispositivo nuovo, e riceve un indirizzo libero qualunque: giusto per la rete, ma non quello dell'elenco. L'archivio non riconosce `.143` e lo rifiuta: per questo la catena si ferma solo all'ultimo passo, sul servizio.
 3. **Sul Mac:** nei dettagli di **quella rete**, la voce *Indirizzo Wi-Fi privato* si può impostare su *Fisso* (sempre lo stesso per quella rete, e la prenotazione va aggiornata con quello) oppure su *Non attivo* (il MAC della scheda). La terza scelta, *A rotazione*, lo cambia ogni tanto. Queste voci ci sono da macOS Sequoia 15. Lasciala attiva altrove: protegge la privacy. **Sulla rete:** smettere di riconoscere le persone da un indirizzo. L'archivio dovrebbe chiedere **nome utente e password**; un IP o un MAC si possono copiare.
 
@@ -493,7 +493,7 @@ I telefoni Android e iOS fanno lo stesso, e Windows ha un'opzione simile (*Indir
 
 </details>
 
-<a id="Q-L52-05"></a>
+<a id="q-l52-05"></a>
 **Ferma e prova · Q-L52-05** · *scelta singola*
 
 Un portatile naviga, ha `10.20.20.60/24`, e non raggiunge l'archivio `10.20.10.20`. Gli altri membri ci arrivano. Qual è il primo rimedio?
@@ -517,10 +517,10 @@ Un portatile naviga, ha `10.20.20.60/24`, e non raggiunge l'archivio `10.20.10.2
 
 ---
 
-<a id="L52_7"></a>
+<a id="l52_7"></a>
 ## 52.7 Laboratorio e prova dal vivo
 
-<a id="A-L52-01"></a>
+<a id="a-l52-01"></a>
 **Attività · A-L52-01** · quattro client guasti in Packet Tracer
 
 Costruisci questa rete e salvala come `L52_guasti_client.pkt`. È una versione ridotta del coworking: un router con le VLAN 10 e 20 e il DHCP per entrambe, uno switch, un server `10.20.10.20` (web e DNS per `archivio.pontevecchio.example`) e un access point sulla VLAN 20 con SSID `Ponte-Ospiti`, WPA2-Personal, password `Ospiti-Esempio-2026`. Il filtro degli ospiti qui **non** c'è: anche loro raggiungono il server. Quattro client devono aprire `http://archivio.pontevecchio.example`:
@@ -552,7 +552,7 @@ C e D si somigliano: in Packet Tracer il messaggio non spiega il motivo. Lo trov
 
 </details>
 
-<a id="A-L52-02"></a>
+<a id="a-l52-02"></a>
 **Attività · A-L52-02** · variante senza istruzioni
 
 Nel file riparato, inventa **due guasti** che diano lo stesso sintomo (`169.254.x.x`) su un client Wi-Fi e su tutti i client della VLAN 20. Poi scrivi la prova che li distingue senza toccare i client.
@@ -564,7 +564,7 @@ Guasti adatti: la porta dell'access point nella VLAN sbagliata; il pool DHCP del
 
 </details>
 
-<a id="A-L52-03"></a>
+<a id="a-l52-03"></a>
 **Attività · A-L52-03** · la scheda sanitaria del tuo Wi-Fi
 
 Sul **tuo** computer, quando il Wi-Fi funziona bene, annota con i comandi di T-L52-04: SSID, banda e canale, segnale (specifica se dBm o percentuale), sicurezza, indirizzo, gateway, DNS. Poi ripeti nel punto di casa dove va peggio. Che cosa cambia?
@@ -578,10 +578,10 @@ Cambiano segnale, velocità e a volte banda o BSSID (il client è passato a un a
 
 ---
 
-<a id="L52_8"></a>
+<a id="l52_8"></a>
 ## 52.8 Spiegalo con parole tue
 
-<a id="E-L52-01"></a>
+<a id="e-l52-01"></a>
 **Spiegalo con parole tue · E-L52-01** · *risposta aperta*
 
 Una collega ti telefona: «Il Wi-Fi non va». Scrivi le tre o quattro domande che le fai, in ordine, e che cosa esclude ogni risposta.
@@ -602,7 +602,7 @@ Una collega ti telefona: «Il Wi-Fi non va». Scrivi le tre o quattro domande ch
 
 ---
 
-<a id="L52_R2"></a>
+<a id="l52_r2"></a>
 ## Riepilogo
 
 - **Albero:** (cavo) spia; (Wi-Fi) vedo l'SSID → mi autentico → segnale buono → rete giusta; poi per tutti indirizzo → gateway → IP esterno → DNS → servizio. Trova l'**ultimo passo riuscito**: se la catena si interrompe, il guasto è subito dopo; se è solo lenta, o mancano solo le risorse interne, ricontrolla segnale e SSID.
@@ -616,12 +616,12 @@ Una collega ti telefona: «Il Wi-Fi non va». Scrivi le tre o quattro domande ch
 
 ---
 
-<a id="L52_V"></a>
+<a id="l52_v"></a>
 ## 52.9 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L23, L49, L51 e L14. Annota la sicurezza, poi controlla nel paragrafo 52.10.
 
-<a id="V-L52-01"></a>
+<a id="v-l52-01"></a>
 ### V-L52-01 · scelta singola
 
 Su Windows vuoi vedere SSID, canale, segnale e tipo di autenticazione del collegamento attuale. Quale comando usi?
@@ -631,7 +631,7 @@ Su Windows vuoi vedere SSID, canale, segnale e tipo di autenticazione del colleg
 - **C.** `netstat -an`
 - **D.** `netsh wlan show interfaces`
 
-<a id="V-L52-02"></a>
+<a id="v-l52-02"></a>
 ### V-L52-02 · scenario
 
 Un portatile Linux mostra questo:
@@ -649,7 +649,7 @@ $ ip -4 addr show wlp2s0
 
 Qual è l'ultimo passo riuscito? Quali cause escludi e quali restano?
 
-<a id="V-L52-03"></a>
+<a id="v-l52-03"></a>
 ### V-L52-03 · scelta singola
 
 Un portatile recente è accanto all'access point ma non vede `Lab-6G`; il telefono sì. Le altre reti compaiono su entrambi. Qual è la causa più probabile?
@@ -659,7 +659,7 @@ Un portatile recente è accanto all'access point ma non vede `Lab-6G`; il telefo
 - **C.** Il DHCP non risponde.
 - **D.** Il segnale è troppo debole.
 
-<a id="V-L52-04"></a>
+<a id="v-l52-04"></a>
 ### V-L52-04 · abbinamento
 
 Abbina il sistema allo strumento.
@@ -670,12 +670,12 @@ Abbina il sistema allo strumento.
 | 2. macOS | b. `netsh wlan show networks mode=bssid` |
 | 3. Linux | c. `sudo wdutil info` |
 
-<a id="V-L52-05"></a>
+<a id="v-l52-05"></a>
 ### V-L52-05 · vero o falso, con motivazione
 
 «Se il client ha ricevuto un indirizzo dal DHCP della rete, la password del Wi-Fi era giusta.»
 
-<a id="V-L52-06"></a>
+<a id="v-l52-06"></a>
 ### V-L52-06 · scelta multipla (più risposte giuste)
 
 Un solo utente non riesce ad autenticarsi su una rete Enterprise, da **nessuno** dei suoi dispositivi. Gli altri entrano. Quali cause sono plausibili? Seleziona tutte le risposte corrette.
@@ -686,27 +686,27 @@ Un solo utente non riesce ad autenticarsi su una rete Enterprise, da **nessuno**
 - **D.** Lo shared secret fra controller e server è sbagliato.
 - **E.** La scheda Wi-Fi del portatile è guasta.
 
-<a id="V-L52-07"></a>
+<a id="v-l52-07"></a>
 ### V-L52-07 · trova l'errore
 
 Un tecnico scrive: «Utente collegato a `Ponte-Ospiti`, la stampante non si vede. Ho aperto il filtro della VLAN 20 verso la VLAN 10, ora funziona. Caso chiuso.» Che cosa c'è di sbagliato?
 
-<a id="V-L52-08"></a>
+<a id="v-l52-08"></a>
 ### V-L52-08 · risposta aperta
 
 Perché la domanda «succede solo a te?» vale più di dieci comandi?
 
-<a id="V-L52-09"></a>
+<a id="v-l52-09"></a>
 ### V-L52-09 · ripasso L23 · scenario
 
 Un PC in Wi-Fi ha `10.20.10.77`, maschera `255.255.255.0`, gateway `10.20.20.1`, DNS `10.20.10.20`, tutto scritto a mano. Raggiunge la stampante `10.20.10.21`, ma non Internet. Trova l'errore e il rimedio.
 
-<a id="V-L52-10"></a>
+<a id="v-l52-10"></a>
 ### V-L52-10 · ripasso L49 · calcolo
 
 Un client misura RSSI −74 dBm e rumore −93 dBm. Calcola l'SNR. Basta per una videochiamata?
 
-<a id="V-L52-11"></a>
+<a id="v-l52-11"></a>
 ### V-L52-11 · ripasso L51 · scelta singola
 
 Un vecchio terminale supporta solo WPA2-Personal. Quale impostazione gli permette di entrare, senza togliere WPA3 ai dispositivi recenti?
@@ -716,7 +716,7 @@ Un vecchio terminale supporta solo WPA2-Personal. Quale impostazione gli permett
 - **C.** Modalità di transizione WPA2/WPA3-Personal.
 - **D.** WPA con TKIP.
 
-<a id="V-L52-12"></a>
+<a id="v-l52-12"></a>
 ### V-L52-12 · ripasso L14 · scelta singola
 
 Due portatili senza DHCP, sullo stesso switch e nella stessa VLAN, hanno `169.254.8.19` e `169.254.200.3`. Possono parlarsi?
@@ -728,10 +728,10 @@ Due portatili senza DHCP, sullo stesso switch e nella stessa VLAN, hanno `169.25
 
 ---
 
-<a id="L52_S"></a>
+<a id="l52_s"></a>
 ## 52.10 Soluzioni ragionate
 
-<a id="S-V-L52-01"></a>
+<a id="s-v-l52-01"></a>
 ### Soluzione V-L52-01
 
 **Risposta corretta: D.**
@@ -741,14 +741,14 @@ Due portatili senza DHCP, sullo stesso switch e nella stessa VLAN, hanno `169.25
 - **C.** Mostra le connessioni e le porte in ascolto (L22).
 - **D.** Corretta.
 
-Rileggi [52.3](#L52_3).
+Rileggi [52.3](#l52_3).
 
-<a id="S-V-L52-02"></a>
+<a id="s-v-l52-02"></a>
 ### Soluzione V-L52-02
 
-Ultimo passo riuscito: il **collegamento Wi-Fi**, con la rete giusta e un buon segnale (−58 dBm, a 5180 MHz, cioè canale 36). Escludi quindi distanza, SSID sbagliato e, se il collegamento resta su, credenziali. Il client non ha nessun indirizzo IPv4: su Linux è il modo tipico di vedere che il **DHCP non ha risposto**, mentre Windows e macOS mostrerebbero un `169.254`. Hai letto i comandi nei primi secondi: fra poco NetworkManager si arrenderà e, se la rete non dà nemmeno un indirizzo IPv6, chiuderà anche il collegamento. Restano: la VLAN assegnata alla rete o all'utente, il trunk che non la ammette, il server DHCP fermo o senza indirizzi. Prima domanda: succede anche agli altri su `Ponte-Membri`? Rileggi [52.2](#L52_2).
+Ultimo passo riuscito: il **collegamento Wi-Fi**, con la rete giusta e un buon segnale (−58 dBm, a 5180 MHz, cioè canale 36). Escludi quindi distanza, SSID sbagliato e, se il collegamento resta su, credenziali. Il client non ha nessun indirizzo IPv4: su Linux è il modo tipico di vedere che il **DHCP non ha risposto**, mentre Windows e macOS mostrerebbero un `169.254`. Hai letto i comandi nei primi secondi: fra poco NetworkManager si arrenderà e, se la rete non dà nemmeno un indirizzo IPv6, chiuderà anche il collegamento. Restano: la VLAN assegnata alla rete o all'utente, il trunk che non la ammette, il server DHCP fermo o senza indirizzi. Prima domanda: succede anche agli altri su `Ponte-Membri`? Rileggi [52.2](#l52_2).
 
-<a id="S-V-L52-03"></a>
+<a id="s-v-l52-03"></a>
 ### Soluzione V-L52-03
 
 **Risposta corretta: B.**
@@ -758,19 +758,19 @@ Ultimo passo riuscito: il **collegamento Wi-Fi**, con la rete giusta e un buon s
 - **C.** Il DHCP viene dopo il collegamento.
 - **D.** Il portatile è accanto all'AP.
 
-Rileggi [52.2](#L52_2) e [49.5 in L49](L49_wifi_radio.md#L49_5).
+Rileggi [52.2](#l52_2) e [49.5 in L49](L49_wifi_radio.md#l49_5).
 
-<a id="S-V-L52-04"></a>
+<a id="s-v-l52-04"></a>
 ### Soluzione V-L52-04
 
-**1–b, 2–c, 3–a.** Rileggi [52.3](#L52_3).
+**1–b, 2–c, 3–a.** Rileggi [52.3](#l52_3).
 
-<a id="S-V-L52-05"></a>
+<a id="s-v-l52-05"></a>
 ### Soluzione V-L52-05
 
-**Vero.** Prima di completare l'autenticazione, l'access point non lascia passare i messaggi DHCP. Un indirizzo ricevuto dalla rete dimostra che l'autenticazione è riuscita. Attenzione a due inganni: un `169.254` **non** è un indirizzo ricevuto, e un indirizzo scritto a mano non dimostra niente. Rileggi [52.2](#L52_2).
+**Vero.** Prima di completare l'autenticazione, l'access point non lascia passare i messaggi DHCP. Un indirizzo ricevuto dalla rete dimostra che l'autenticazione è riuscita. Attenzione a due inganni: un `169.254` **non** è un indirizzo ricevuto, e un indirizzo scritto a mano non dimostra niente. Rileggi [52.2](#l52_2).
 
-<a id="S-V-L52-06"></a>
+<a id="s-v-l52-06"></a>
 ### Soluzione V-L52-06
 
 **Risposte corrette: A, C.**
@@ -781,29 +781,29 @@ Rileggi [52.2](#L52_2) e [49.5 in L49](L49_wifi_radio.md#L49_5).
 - **D.** Anche questo fermerebbe tutti gli utenti Enterprise.
 - **E.** Non spiega perché fallisce anche dagli altri dispositivi.
 
-Rileggi [52.5](#L52_5).
+Rileggi [52.5](#l52_5).
 
-<a id="S-V-L52-07"></a>
+<a id="s-v-l52-07"></a>
 ### Soluzione V-L52-07
 
-Ha «riparato» la cosa sbagliata. Il filtro faceva il suo lavoro: gli ospiti non devono vedere la rete dei membri. Ora **tutti** gli ospiti raggiungono stampante e archivio, per un utente che era solo sulla **rete sbagliata**. Il rimedio giusto è collegarlo a `Ponte-Membri` e fargli dimenticare `Ponte-Ospiti`; e il filtro va ripristinato subito. Rileggi [52.6](#L52_6).
+Ha «riparato» la cosa sbagliata. Il filtro faceva il suo lavoro: gli ospiti non devono vedere la rete dei membri. Ora **tutti** gli ospiti raggiungono stampante e archivio, per un utente che era solo sulla **rete sbagliata**. Il rimedio giusto è collegarlo a `Ponte-Membri` e fargli dimenticare `Ponte-Ospiti`; e il filtro va ripristinato subito. Rileggi [52.6](#l52_6).
 
-<a id="S-V-L52-08"></a>
+<a id="s-v-l52-08"></a>
 ### Soluzione V-L52-08
 
-Perché divide il problema in due metà. Se succede a **uno**, access point, DHCP, DNS e linea funzionano: si guarda il suo client, la sua porta o il suo account. Se succede a **tutti**, è inutile toccare i client: il guasto sta in qualcosa che hanno in comune. Una risposta di due secondi esclude metà delle cause. Rileggi [52.4](#L52_4) e [52.5](#L52_5).
+Perché divide il problema in due metà. Se succede a **uno**, access point, DHCP, DNS e linea funzionano: si guarda il suo client, la sua porta o il suo account. Se succede a **tutti**, è inutile toccare i client: il guasto sta in qualcosa che hanno in comune. Una risposta di due secondi esclude metà delle cause. Rileggi [52.4](#l52_4) e [52.5](#l52_5).
 
-<a id="S-V-L52-09"></a>
+<a id="s-v-l52-09"></a>
 ### Soluzione V-L52-09
 
-Il **gateway** `10.20.20.1` non è nella rete del PC (`10.20.10.0/24`): è quello degli ospiti. La stampante è locale, quindi funziona senza gateway; Internet no. Rimedio: tornare al **DHCP**, oppure scrivere `10.20.10.1`. Rileggi [23.6 in L23](L23_client.md#L23_6).
+Il **gateway** `10.20.20.1` non è nella rete del PC (`10.20.10.0/24`): è quello degli ospiti. La stampante è locale, quindi funziona senza gateway; Internet no. Rimedio: tornare al **DHCP**, oppure scrivere `10.20.10.1`. Rileggi [23.6 in L23](L23_client.md#l23_6).
 
-<a id="S-V-L52-10"></a>
+<a id="s-v-l52-10"></a>
 ### Soluzione V-L52-10
 
-SNR = −74 − (−93) = **19 dB**. Per navigare può bastare, ma per una **videochiamata** i riferimenti sono 25 dB di SNR e −67 dBm di segnale: qui sono sotto entrambi, quindi aspettati scatti. Rileggi [49.4 in L49](L49_wifi_radio.md#L49_4).
+SNR = −74 − (−93) = **19 dB**. Per navigare può bastare, ma per una **videochiamata** i riferimenti sono 25 dB di SNR e −67 dBm di segnale: qui sono sotto entrambi, quindi aspettati scatti. Rileggi [49.4 in L49](L49_wifi_radio.md#l49_4).
 
-<a id="S-V-L52-11"></a>
+<a id="s-v-l52-11"></a>
 ### Soluzione V-L52-11
 
 **Risposta corretta: C.**
@@ -813,9 +813,9 @@ SNR = −74 − (−93) = **19 dB**. Per navigare può bastare, ma per una **vid
 - **C.** Corretta: lo stesso SSID accetta entrambi. In alternativa, una rete separata per i dispositivi vecchi.
 - **D.** È superato: abbasserebbe la sicurezza senza motivo, visto che il terminale conosce WPA2.
 
-Rileggi [51.6 in L51](L51_sicurezza_wifi.md#L51_6).
+Rileggi [51.6 in L51](L51_sicurezza_wifi.md#l51_6).
 
-<a id="S-V-L52-12"></a>
+<a id="s-v-l52-12"></a>
 ### Soluzione V-L52-12
 
 **Risposta corretta: A.**
@@ -825,11 +825,11 @@ Rileggi [51.6 in L51](L51_sicurezza_wifi.md#L51_6).
 - **C.** Funzionano, ma solo fra vicini della stessa rete locale.
 - **D.** Un gateway non serve fra vicini, e comunque i router non inoltrano questi indirizzi.
 
-Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
+Rileggi [14.4 in L14](L14_indirizzi_speciali.md#l14_4).
 
 ---
 
-<a id="L52_K"></a>
+<a id="l52_k"></a>
 ## 52.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -847,7 +847,7 @@ Rileggi [14.4 in L14](L14_indirizzi_speciali.md#L14_4).
 
 ---
 
-<a id="L52_F"></a>
+<a id="l52_f"></a>
 ## Fonti della lezione
 
 - Microsoft, documentazione di `netsh wlan` e note sui permessi di posizione per le informazioni Wi-Fi in Windows 11. Il messaggio sull'autorizzazione di posizione è stato letto su un Windows 11 in italiano il 20/12/2026.

@@ -1,4 +1,4 @@
-<a id="L29"></a>
+<a id="l29"></a>
 # Lezione 29 · Collegare il bordo della rete
 
 *Parte IV · Le mani sugli apparati*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore e un quarto. La pausa naturale è dopo il paragrafo 29.4. |
 | **Ti serve** | Quaderno, calcolatrice e Packet Tracer, con il file `L28_trunk.pkt`. |
-| **Prima di questa lezione** | [L27 VLAN e porte di accesso](L27_vlan.md) e [L28 Trunk 802.1Q](L28_trunk.md). Per il PoE, [9.6 in L09](L09_rame.md#L09_6) (i cavi in rame). |
+| **Prima di questa lezione** | [L27 VLAN e porte di accesso](L27_vlan.md) e [L28 Trunk 802.1Q](L28_trunk.md). Per il PoE, [9.6 in L09](L09_rame.md#l09_6) (i cavi in rame). |
 | **Esame CCNA v2.0** | 2.2.a–e: configurare le porte verso PC, stampanti e dispositivi IoT (a), access point autonomi e con controller (b), telefoni IP (c), host virtualizzati (d) e appliance di rete (e), con VLAN e PoE. Port channel e LACP verso gli host li vedrai in L32. |
 
 **Alla fine di questa lezione saprai:**
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L29_1"></a>
+<a id="l29_1"></a>
 ## 29.1 Il problema di oggi: telefoni, telecamere e access point
 
 Marta ha deciso di fare le cose per bene, e in una settimana arrivano tre scatoloni:
@@ -34,14 +34,14 @@ Marta ha deciso di fare le cose per bene, e in una settimana arrivano tre scatol
 
 > «Il telefono e il PC dove li attacco, se la presa è una? E le telecamere, fuori, chi le accende? Mi hanno detto che basta il cavo di rete. Ma allora lo switch è anche una ciabatta?»
 
-È il momento di decidere, porta per porta, che cosa si collega e come. Lo switch arrivato in L24 era stato scelto con il **PoE** proprio per questo ([9.6 in L09](L09_rame.md#L09_6) te l'aveva promesso).
+È il momento di decidere, porta per porta, che cosa si collega e come. Lo switch arrivato in L24 era stato scelto con il **PoE** proprio per questo ([9.6 in L09](L09_rame.md#l09_6) te l'aveva promesso).
 
 > Nella storia `SW1-UFFICIO` è un Catalyst PoE con IOS XE e le porte si chiamano `GigabitEthernet1/0/1`…`1/0/24`; il 2960-24TT di Packet Tracer ha `Fa0/1`…`Fa0/24` e **non ha PoE**. Le configurazioni usano i nomi di Packet Tracer (stesso numero di porta); gli output del PoE vengono dallo switch vero.
 
-<a id="L29_P"></a>
+<a id="l29_p"></a>
 ### Prova a indovinare
 
-<a id="P-L29-01"></a>
+<a id="p-l29-01"></a>
 **Prova a indovinare · P-L29-01** · *previsione*
 
 Alla scrivania c'è una sola presa. Il telefono deve stare nella VLAN 50 VOCE, il PC nella VLAN 10 UFFICIO. Come si fa?
@@ -51,7 +51,7 @@ Alla scrivania c'è una sola presa. Il telefono deve stare nella VLAN 50 VOCE, i
 - **C.** Il PC si collega al telefono, il telefono allo switch; la porta resta di accesso nella VLAN 10, con in più una VLAN per la voce.
 - **D.** Si mettono telefono e PC nella stessa VLAN 10: la VLAN voce non serve.
 
-<a id="P-L29-02"></a>
+<a id="p-l29-02"></a>
 **Prova a indovinare · P-L29-02** · *previsione*
 
 Una telecamera PoE dichiara di consumare al massimo **12,95 W**. Quanta potenza riserva lo switch sulla sua porta?
@@ -63,10 +63,10 @@ Una telecamera PoE dichiara di consumare al massimo **12,95 W**. Quanta potenza 
 
 Le risposte arriveranno nei paragrafi 29.4 e 29.5.
 
-<a id="L29_R"></a>
+<a id="l29_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L29-01"></a>
+<a id="r-l29-01"></a>
 **Controllo lampo · R-L29-01**
 
 Una porta di accesso porta quante VLAN? E un trunk? Su quale dei due viaggiano frame con l'etichetta 802.1Q?
@@ -74,11 +74,11 @@ Una porta di accesso porta quante VLAN? E un trunk? Su quale dei due viaggiano f
 <details>
 <summary>Riscontro</summary>
 
-La porta di accesso **una**, senza etichetta; il trunk **molte**, con l'etichetta (tranne la nativa). Rileggi [28.2 in L28](L28_trunk.md#L28_2).
+La porta di accesso **una**, senza etichetta; il trunk **molte**, con l'etichetta (tranne la nativa). Rileggi [28.2 in L28](L28_trunk.md#l28_2).
 
 </details>
 
-<a id="R-L29-02"></a>
+<a id="r-l29-02"></a>
 **Controllo lampo · R-L29-02**
 
 Quale campo dell'etichetta 802.1Q porta la **priorità** del frame, e su quanti bit?
@@ -86,11 +86,11 @@ Quale campo dell'etichetta 802.1Q porta la **priorità** del frame, e su quanti 
 <details>
 <summary>Riscontro</summary>
 
-Il **PCP** (*Priority Code Point*), 3 bit: valori da 0 a 7. Rileggi [28.3 in L28](L28_trunk.md#L28_3).
+Il **PCP** (*Priority Code Point*), 3 bit: valori da 0 a 7. Rileggi [28.3 in L28](L28_trunk.md#l28_3).
 
 </details>
 
-<a id="R-L29-03"></a>
+<a id="r-l29-03"></a>
 **Controllo lampo · R-L29-03**
 
 Qual è la lunghezza massima di un collegamento Ethernet su rame (1000BASE-T)? Quante coppie usa?
@@ -98,18 +98,18 @@ Qual è la lunghezza massima di un collegamento Ethernet su rame (1000BASE-T)? Q
 <details>
 <summary>Riscontro</summary>
 
-**100 metri**, usando tutte e **quattro** le coppie. Rileggi [9.3](L09_rame.md#L09_3) (la distanza) e [9.6 in L09](L09_rame.md#L09_6) (le coppie).
+**100 metri**, usando tutte e **quattro** le coppie. Rileggi [9.3](L09_rame.md#l09_3) (la distanza) e [9.6 in L09](L09_rame.md#l09_6) (le coppie).
 
 </details>
 
 ---
 
-<a id="L29_2"></a>
+<a id="l29_2"></a>
 ## 29.2 Una porta, un mestiere
 
 Finora hai configurato porte «generiche»: di accesso in una VLAN, oppure trunk. Al bordo della rete (*edge*), dove si collegano i dispositivi, ogni tipo di dispositivo ha le sue esigenze. Conviene pensare per **schede porta**: per ogni tipo, che modo, che VLAN, se serve il PoE, che cosa aggiungere per la sicurezza.
 
-<a id="T-L29-01"></a>
+<a id="t-l29-01"></a>
 **Tabella 29.1 · T-L29-01** · le schede porta in sintesi (le sigle nuove sono spiegate nei paragrafi dell'ultima colonna)
 
 | Dispositivo | Modo della porta | VLAN | PoE | Dove lo studi |
@@ -125,7 +125,7 @@ Finora hai configurato porte «generiche»: di accesso in una VLAN, oppure trunk
 
 Due aggiunte valgono per **tutte** le porte verso i dispositivi e le vedrai più avanti: **PortFast**, che accende subito la porta senza le attese dello Spanning Tree (L31), e la **port security**, che limita chi può collegarsi (L57).
 
-<a id="F-L29-01"></a>
+<a id="f-l29-01"></a>
 **Figura 29.1**
 
 ![Otto schede, una per tipo di dispositivo. PC, stampante e telecamera su porte di accesso nella loro VLAN; telefono con PC dietro su porta di accesso con VLAN voce; access point su accesso o trunk secondo l'architettura; host di virtualizzazione su trunk; firewall, NAS e NVR su accesso o trunk secondo il ruolo, con l'NVR nella VLAN 60; porta inutilizzata spenta nella VLAN 998. Un fulmine indica le porte con PoE.](../figure/L29/F-L29-01.svg)
@@ -134,7 +134,7 @@ Una scheda per ogni tipo di dispositivo: modo della porta, VLAN, PoE e comandi c
 
 ---
 
-<a id="L29_3"></a>
+<a id="l29_3"></a>
 ## 29.3 PC, stampanti e dispositivi IoT
 
 **PC e stampanti** sono il caso di L27: porta di accesso nella VLAN del gruppo, con una `description` che dica che cosa c'è dall'altra parte. Per la **stampante** vale un'abitudine in più: ha un **indirizzo fisso** (all'officina `192.168.10.171`, nel piano), perché tutti i PC la cercano lì. Oggi ne prepari la porta, la Fa0/6; il giorno della migrazione (L37) la stampante passerà dal Wi-Fi al cavo, così ai preventivi che a volte non si stampano (L01) togliete almeno un sospetto.
@@ -174,7 +174,7 @@ Le Fa0/18–Fa0/20 ricevono allo stesso modo le descrizioni `TELECAMERA 2`, `3` 
 
 > **Errore tipico · L'IoT insieme ai PC.** «Tanto è solo una telecamera»: e la si mette nella VLAN dell'ufficio. Ma se qualcuno ne sfrutta un difetto, si ritrova nella stessa VLAN dei PC e del server del gestionale, senza nessun router in mezzo. Una VLAN per l'IoT costa un comando.
 
-<a id="Q-L29-01"></a>
+<a id="q-l29-01"></a>
 **Ferma e prova · Q-L29-01** · *scelta singola*
 
 Arriva un sensore di temperatura con il cavo di rete per il magazzino. Qual è la scelta migliore per la sua porta?
@@ -198,7 +198,7 @@ Arriva un sensore di temperatura con il cavo di rete per il magazzino. Qual è l
 
 ---
 
-<a id="L29_4"></a>
+<a id="l29_4"></a>
 ## 29.4 Telefono e PC sulla stessa presa: la voice VLAN
 
 Un **telefono IP** ha dentro un piccolo switch a tre porte: una verso la presa a muro (lo switch), una verso il PC, una interna per il telefono stesso. Così basta **una presa** per due dispositivi: il PC si collega al telefono, il telefono allo switch.
@@ -211,14 +211,14 @@ Ma voce e dati devono stare in VLAN diverse (voce 50, ufficio 10): la voce ha bi
 
 Ecco la risposta a **P-L29-01**: è la **C**. PC dietro al telefono, porta di accesso nella VLAN 10 con la voice VLAN 50: due VLAN sulla stessa presa, una senza etichetta (dati) e una con l'etichetta (voce). Non serve un secondo cavo (**A**): la regola «una porta, una VLAN» ha questa eccezione voluta. Un trunk con tutte le VLAN (**B**) funzionerebbe tecnicamente, ma porterebbe al PC e al telefono VLAN che non devono vedere, e il PC non sa scegliere niente: è un rischio, non una soluzione. Telefono e PC nella stessa VLAN (**D**) mescolano voce e dati: niente priorità separata, niente rete separata per i telefoni.
 
-<a id="F-L29-02"></a>
+<a id="f-l29-02"></a>
 **Figura 29.2**
 
 ![Un PC è collegato a un telefono IP, che è collegato allo switch. Lo switch comunica al telefono che la VLAN voce è la 50. I frame del PC arrivano allo switch senza etichetta e finiscono nella VLAN 10; i frame del telefono hanno l'etichetta della VLAN 50 con priorità 5 e finiscono nella VLAN 50.](../figure/L29/F-L29-02.svg)
 
 Telefono e PC sulla stessa presa: i frame del PC viaggiano senza etichetta nella VLAN 10, quelli del telefono con l'etichetta della VLAN 50 e la priorità 5.
 
-<a id="ES-L29-01"></a>
+<a id="es-l29-01"></a>
 **Esempio svolto · ES-L29-01** · le tre scrivanie dell'ufficio
 
 La VLAN 50 non esiste ancora: la crei, poi configuri le porte Fa0/1–Fa0/3.
@@ -253,7 +253,7 @@ Voice VLAN: 50 (VOCE)
 
 La porta è ancora `static access`, non un trunk: non comparirà in `show interfaces trunk`. In `show vlan brief`, invece, la Fa0/1 compare **due volte**: nella riga della VLAN 10 e in quella della VLAN 50.
 
-Ultimo passo: il trunk. Un giorno anche il magazzino avrà un telefono, su `SW2-MAGAZZINO`, e più avanti un secondo router si collegherà proprio a quello switch (L42) e dovrà vedere tutte le VLAN. Quindi la 50 e la 60 vanno **create** anche su SW2 e **aggiunte** alle ammesse ai due capi del trunk, con **`add`**, come hai imparato in [28.5](L28_trunk.md#L28_5):
+Ultimo passo: il trunk. Un giorno anche il magazzino avrà un telefono, su `SW2-MAGAZZINO`, e più avanti un secondo router si collegherà proprio a quello switch (L42) e dovrà vedere tutte le VLAN. Quindi la 50 e la 60 vanno **create** anche su SW2 e **aggiunte** alle ammesse ai due capi del trunk, con **`add`**, come hai imparato in [28.5](L28_trunk.md#l28_5):
 
 ```
 SW1-UFFICIO(config)# interface gigabitEthernet 0/1
@@ -266,7 +266,7 @@ SW1-UFFICIO(config-if)# switchport trunk allowed vlan add 50,60
 
 > **Nel mondo reale · La priorità della voce.** Marcare i frame con PCP 5 serve solo se gli apparati **rispettano** la marcatura. Sugli switch Cisco si usano comandi di QoS come `mls qos trust` o `auto qos voip` (variano fra modelli, e Packet Tracer ne simula pochi). È la **qualità del servizio**, che vedrai in L71, oltre l'esame.
 
-<a id="Q-L29-02"></a>
+<a id="q-l29-02"></a>
 **Ferma e prova · Q-L29-02** · *scelta multipla (più risposte giuste)*
 
 Sulla porta Fa0/2 configurata come in ES-L29-01, quali affermazioni sono vere? Seleziona tutte le risposte corrette.
@@ -294,7 +294,7 @@ Sulla porta Fa0/2 configurata come in ES-L29-01, quali affermazioni sono vere? S
 
 ---
 
-<a id="L29_5"></a>
+<a id="l29_5"></a>
 ## 29.5 Il PoE: energia sullo stesso cavo
 
 Ed ecco la promessa di L09. Il **PoE** (*Power over Ethernet*) porta sullo stesso cavo i dati e l'**alimentazione**. I ruoli hanno un nome:
@@ -310,7 +310,7 @@ Lo switch non manda corrente alla cieca. Prima di alimentare una porta segue tre
 
 Per questo collegare un PC a una porta PoE non è pericoloso: è la domanda che Marta fa sempre.
 
-<a id="T-L29-02"></a>
+<a id="t-l29-02"></a>
 **Tabella 29.2 · T-L29-02** · le norme PoE
 
 | Norma (anno) | Nome comune | Tipo | Potenza alla porta dello switch (PSE) | Potenza garantita al dispositivo (PD) | Coppie usate |
@@ -324,7 +324,7 @@ Oggi tutte queste norme sono confluite nella norma Ethernet IEEE 802.3. Cisco us
 
 Perché la potenza al dispositivo è più bassa? Perché una parte si **disperde** nel cavo, che per lo standard può essere lungo fino a **100 m** (lo stesso limite di L09: il PoE non lo allunga). Il PSE deve garantire al PD la sua potenza anche con il cavo più lungo e peggiore ammesso.
 
-<a id="T-L29-03"></a>
+<a id="t-l29-03"></a>
 **Tabella 29.3 · T-L29-03** · le classi PoE
 
 | Classe | Riservato dallo switch (PSE) | Massimo al dispositivo (PD) | Esempi | Norma |
@@ -345,7 +345,7 @@ Ecco la risposta a **P-L29-02**: è la **B**. Una telecamera da 12,95 W è di **
 
 **Il budget PoE.** Ogni switch PoE ha un **budget**: la potenza totale che può distribuire, che dipende dall'alimentatore e di solito è **minore** di «tutte le porte al massimo». Lo switch somma quanto riserva a ogni porta; quando il budget è finito, un nuovo PD resta **senza corrente**, anche se la sua porta è configurata bene. Il budget è una delle prime cose da guardare nella scheda tecnica di uno switch PoE.
 
-<a id="ES-L29-02"></a>
+<a id="es-l29-02"></a>
 **Esempio svolto · ES-L29-02** · basta il budget di `SW1-UFFICIO`?
 
 Supponiamo che il modello scelto per `SW1-UFFICIO` abbia un budget PoE di **370 W** (un valore tipico per un 24 porte PoE+; quello vero va letto nella scheda tecnica). I dispositivi PoE previsti:
@@ -408,7 +408,7 @@ La Gi1/0/16 è l'NVR: si alimenta dalla presa di corrente, non è un PD, e la po
 
 > **All'esame · Packet Tracer e il PoE.** In Packet Tracer il 2960-24TT non ha PoE e non accetta i comandi `power inline`; i telefoni IP del simulatore si accendono con un alimentatore (lo vedi nel laboratorio). Il 3560 del simulatore ha invece `show power inline`, ma non aspettarti che si comporti in tutto come uno switch vero. All'esame ti basta sapere che cosa fanno i comandi, leggere `show power inline` e fare il conto del budget.
 
-<a id="Q-L29-03"></a>
+<a id="q-l29-03"></a>
 **Ferma e prova · Q-L29-03** · *calcolo*
 
 All'officina arriva una quinta telecamera, motorizzata, di **classe 4**. Quanto riserva lo switch per lei, e quanto resta del budget di ES-L29-02 (con gli access point compresi)?
@@ -420,7 +420,7 @@ Classe 4: **30 W**. Il totale passa da 142,6 a 172,6 W; restano 370 − 172,6 = 
 
 </details>
 
-<a id="CG-L29-01"></a>
+<a id="cg-l29-01"></a>
 **Caso guidato · CG-L29-01** · la telecamera spenta
 
 Il tecnico collega la quarta telecamera alla Gi1/0/20, ma la telecamera resta spenta. Leggi la riga e completa.
@@ -450,7 +450,7 @@ Gi1/0/20  off    off        0.0     n/a                 n/a   30.0
 
 ---
 
-<a id="L29_6"></a>
+<a id="l29_6"></a>
 ## 29.6 Gli access point
 
 Un access point (L08) porta i dispositivi Wi-Fi nella rete. Come si collega allo switch dipende dall'**architettura**, che vedrai in L50:
@@ -473,7 +473,7 @@ SW1-UFFICIO(config-if)# shutdown
 
 E lo stesso per la Fa0/8 con `description AP3 SALA CLIENTI (L50)`. Se in L50 sceglierete AP autonomi, le due porte diventeranno trunk.
 
-<a id="Q-L29-04"></a>
+<a id="q-l29-04"></a>
 **Ferma e prova · Q-L29-04** · *scelta singola*
 
 Un access point lavora con un controller in modalità locale: tutto il traffico Wi-Fi viaggia nel tunnel CAPWAP. Come configuri la porta dello switch?
@@ -497,7 +497,7 @@ Un access point lavora con un controller in modalità locale: tutto il traffico 
 
 ---
 
-<a id="L29_7"></a>
+<a id="l29_7"></a>
 ## 29.7 Host virtualizzati e appliance
 
 **Host di virtualizzazione.** Un solo server fisico può far girare molte **macchine virtuali** (VM), grazie a un programma chiamato **hypervisor** (L60). Dentro il server c'è uno **switch virtuale** (*vSwitch*) che collega le VM alla scheda di rete fisica. Se le VM stanno in VLAN diverse (per esempio il gestionale nella 10 e un server di prova nella 30), la porta dello switch verso il server deve essere un **trunk**: lo switch virtuale legge le etichette e consegna ogni frame alla VM giusta. Le regole sono quelle di L28: VLAN ammesse solo quelle che servono, nativa concordata, DTP spento. Spesso il server ha **due** schede collegate a due porte, unite in un unico canale con **LACP** per avere più banda e una riserva: lo vedrai in L32. All'officina succederà in L60, quando il server del gestionale diventerà una VM.
@@ -508,7 +508,7 @@ Un access point lavora con un controller in modalità locale: tutto il traffico 
 - se deve stare in **più** VLAN, per esempio un firewall che fa da gateway per l'ufficio e per gli ospiti, un **trunk** verso le sue interfacce logiche, come il router di L36;
 - se serve banda o ridondanza, due porte in **LACP** (L32).
 
-<a id="Q-L29-05"></a>
+<a id="q-l29-05"></a>
 **Ferma e prova · Q-L29-05** · *abbinamento*
 
 Abbina il dispositivo alla configurazione della porta.
@@ -529,7 +529,7 @@ Abbina il dispositivo alla configurazione della porta.
 
 ---
 
-<a id="L29_8"></a>
+<a id="l29_8"></a>
 ## 29.8 Le porte che nessuno usa
 
 Ogni porta accesa e non configurata è un invito: chiunque ci colleghi un portatile si ritrova nella VLAN 1, o peggio (L28) può negoziare un trunk. La regola dell'officina per le porte **inutilizzate**:
@@ -541,7 +541,7 @@ Ogni porta accesa e non configurata è un invito: chiunque ci colleghi un portat
 
 Vale anche per le porte **riservate** a collegamenti futuri: finché il cavo non c'è, restano parcheggiate e spente.
 
-<a id="T-L29-04"></a>
+<a id="t-l29-04"></a>
 **Tabella 29.4 · T-L29-04** · la mappa delle porte di `SW1-UFFICIO`
 
 | Porte | Dispositivo | Modo | VLAN | PoE | Stato |
@@ -561,7 +561,7 @@ Vale anche per le porte **riservate** a collegamenti futuri: finché il cavo non
 | Gi0/1 | trunk verso `SW2-MAGAZZINO` | trunk | nativa 999 | — | attiva |
 | Gi0/2 | riservata: secondo cavo verso SW2 (L32) | accesso | 998 | — | spenta |
 
-<a id="ES-L29-03"></a>
+<a id="es-l29-03"></a>
 **Esempio svolto · ES-L29-03** · parcheggiare le porte
 
 ```
@@ -592,7 +592,7 @@ In `interface range` si possono elencare più intervalli separati da virgole (co
 - in **SSH**, finché non c'è il router, riaprendo la Fa0/22 solo per il tempo che serve: dalla console, sull'interfaccia, `switchport access vlan 99` e `no shutdown`; alla fine la parcheggi di nuovo;
 - in **SSH attraverso il router**, da L36 in poi, senza bisogno di una presa dedicata. Da quali reti sarà permesso entrare lo deciderete in L55.
 
-L'indirizzo `192.168.10.226` non si spegne: la `Vlan99` resta `up` / `up` perché il trunk `Gi0/1` porta la VLAN 99 ([28.5](L28_trunk.md#L28_5)).
+L'indirizzo `192.168.10.226` non si spegne: la `Vlan99` resta `up` / `up` perché il trunk `Gi0/1` porta la VLAN 99 ([28.5](L28_trunk.md#l28_5)).
 
 > **Errore tipico · Segare il ramo su cui sei seduto.** Se dai i comandi di ES-L29-03 in SSH dal portatile sulla Fa0/22, appena cambi VLAN a quella porta la sessione cade, a metà lavoro e senza aver salvato. Prima di toccare una porta, chiediti se è quella da cui stai passando. Qui si lavora dalla console.
 
@@ -646,7 +646,7 @@ Nota la Fa0/1–Fa0/3 sia nella 10 sia nella 50 (la voice VLAN), e la Gi0/1 asse
 
 > **Errore tipico · Spegnere senza parcheggiare (o il contrario).** Una porta solo spenta, ma nella VLAN 1, basta un `no shutdown` distratto per riaprirla sulla rete. Una porta solo parcheggiata, ma accesa, fa comunque passare chi si collega nella VLAN 998 (dove per fortuna non c'è niente). Servono **entrambe** le cose; la port security di L57 aggiungerà un terzo strato.
 
-<a id="Q-L29-06"></a>
+<a id="q-l29-06"></a>
 **Ferma e prova · Q-L29-06** · *vero o falso*
 
 «La VLAN 998 PARCHEGGIO va aggiunta alle VLAN ammesse sul trunk, così le porte parcheggiate di SW1 e di SW2 stanno nella stessa VLAN.»
@@ -660,10 +660,10 @@ Nota la Fa0/1–Fa0/3 sia nella 10 sia nella 50 (la voice VLAN), e la Gi0/1 asse
 
 ---
 
-<a id="L29_9"></a>
+<a id="l29_9"></a>
 ## 29.9 Laboratorio: le porte di `SW1-UFFICIO`
 
-<a id="A-L29-01"></a>
+<a id="a-l29-01"></a>
 **Attività · A-L29-01** · telefono, PC e porte parcheggiate
 
 Parti da `L28_trunk.pkt` e salvalo subito come `L29_bordo_rete.pkt`. Dai i comandi dalla scheda **CLI** degli switch, che è la console.
@@ -689,7 +689,7 @@ In Packet Tracer `show interfaces status` può mostrare colonne leggermente dive
 
 </details>
 
-<a id="A-L29-02"></a>
+<a id="a-l29-02"></a>
 **Attività · A-L29-02** · variante senza istruzioni
 
 Nello stesso file `L29_bordo_rete.pkt`, su `SW2-MAGAZZINO` metti in ordine le porte. La Fa0/1 è dell'etichettatrice, la Fa0/2 del PC del magazzino, la Fa0/3 di un futuro telefono con il PC dietro; la Fa0/23 è riservata al trunk verso `SW3-OFFICINA` (L30), la Fa0/24 a `R2-OFFICINA` (L42), la Gi0/2 al secondo cavo verso SW1 (L32). Tutto il resto non serve, compresa la porta di prova Fa0/10 di L28. Scrivi prima la tabella delle porte, poi la configurazione, poi verifica che nessuna porta di accesso sia rimasta nella VLAN 1. Salva: il laboratorio di L30 riparte da qui.
@@ -703,7 +703,7 @@ Se hai lasciato le Fa0/4–Fa0/8 nella VLAN 20, come in L28, chiediti: c'è un d
 
 </details>
 
-<a id="CT-L29-01"></a>
+<a id="ct-l29-01"></a>
 **Caso tuo · CT-L29-01** · lo studio dentistico (caso inventato)
 
 Lo Studio Dentistico Fabbri compra uno switch PoE+ a 24 porte con un budget di **240 W**. Da collegare: 4 PC con telefono IP dietro (telefoni di classe 2), 2 PC senza telefono, una stampante, un NAS per le radiografie, un access point autonomo con due SSID (personale nella VLAN 10, sala d'attesa nella VLAN 40), 3 telecamere di classe 3, il router. Le VLAN: 10 STUDIO, 40 OSPITI, 50 VOCE, 60 CAMERE, 90 GESTIONE, 998 PARCHEGGIO, 999 NATIVA.
@@ -725,10 +725,10 @@ Una buona risposta non lascia porte nella VLAN 1, mette il NAS e le telecamere s
 
 ---
 
-<a id="L29_10"></a>
+<a id="l29_10"></a>
 ## 29.10 Spiegalo con parole tue
 
-<a id="E-L29-01"></a>
+<a id="e-l29-01"></a>
 **Spiegalo con parole tue · E-L29-01** · *risposta aperta*
 
 Rispondi a Marta in 5–7 righe: «Lo switch è anche una ciabatta? E se ci attacco il portatile, lo brucio?». Usa le parole PoE, classe e budget.
@@ -748,7 +748,7 @@ Rispondi a Marta in 5–7 righe: «Lo switch è anche una ciabatta? E se ci atta
 
 ---
 
-<a id="L29_R2"></a>
+<a id="l29_r2"></a>
 ## Riepilogo
 
 - Al bordo della rete ogni dispositivo ha la sua **scheda porta** (T-L29-01). PC, stampanti, appliance di una sola VLAN: **accesso**. IoT: accesso in una **VLAN sua** (all'officina 60 TELECAMERE).
@@ -760,12 +760,12 @@ Rispondi a Marta in 5–7 righe: «Lo switch è anche una ciabatta? E se ci atta
 
 ---
 
-<a id="L29_V"></a>
+<a id="l29_v"></a>
 ## 29.11 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L27, L28, L09 e L17. Annota la sicurezza, poi controlla nel paragrafo 29.12.
 
-<a id="V-L29-01"></a>
+<a id="v-l29-01"></a>
 ### V-L29-01 · scelta singola
 
 Una porta ha `switchport access vlan 10` e `switchport voice vlan 50`. Quali frame la attraversano con l'etichetta 802.1Q?
@@ -775,7 +775,7 @@ Una porta ha `switchport access vlan 10` e `switchport voice vlan 50`. Quali fra
 - **C.** Solo quelli del PC, nella VLAN 10.
 - **D.** Solo quelli del telefono, nella VLAN 50.
 
-<a id="V-L29-02"></a>
+<a id="v-l29-02"></a>
 ### V-L29-02 · scelta singola
 
 Un access point ha bisogno di 25 W al dispositivo. Quale norma deve supportare, come minimo, la porta dello switch?
@@ -785,12 +785,12 @@ Un access point ha bisogno di 25 W al dispositivo. Quale norma deve supportare, 
 - **C.** IEEE 802.3bt tipo 4
 - **D.** IEEE 802.1Q
 
-<a id="V-L29-03"></a>
+<a id="v-l29-03"></a>
 ### V-L29-03 · calcolo
 
 Uno switch ha un budget PoE di 240 W. Vuoi collegare 10 telefoni di classe 2 e 8 access point di classe 4. Basta il budget? Se no, quanti access point al massimo puoi alimentare dopo i telefoni?
 
-<a id="V-L29-04"></a>
+<a id="v-l29-04"></a>
 ### V-L29-04 · lettura di un output
 
 ```
@@ -809,7 +809,7 @@ Quale porta **non** darà energia nemmeno se ci colleghi un dispositivo PoE, per
 - **C.** Gi1/0/17
 - **D.** Gi1/0/18
 
-<a id="V-L29-05"></a>
+<a id="v-l29-05"></a>
 ### V-L29-05 · trova l'errore
 
 Per le porte inutilizzate, un collega scrive:
@@ -822,12 +822,12 @@ SW1-UFFICIO(config-if-range)# shutdown
 
 Che cosa manca, rispetto alla regola dell'officina, e perché conta?
 
-<a id="V-L29-06"></a>
+<a id="v-l29-06"></a>
 ### V-L29-06 · vero o falso, con motivazione
 
 «Una porta con la voice VLAN è un trunk con due VLAN ammesse.»
 
-<a id="V-L29-07"></a>
+<a id="v-l29-07"></a>
 ### V-L29-07 · scelta multipla
 
 Quali dispositivi si collegano **di solito** a una porta trunk? Seleziona tutte le risposte corrette.
@@ -838,7 +838,7 @@ Quali dispositivi si collegano **di solito** a una porta trunk? Seleziona tutte 
 - **D.** Una telecamera IP.
 - **E.** Un access point lightweight in modalità locale con un controller.
 
-<a id="V-L29-08"></a>
+<a id="v-l29-08"></a>
 ### V-L29-08 · riordino
 
 Metti in ordine ciò che succede quando colleghi una telecamera PoE a una porta in `power inline auto`.
@@ -848,7 +848,7 @@ Metti in ordine ciò che succede quando colleghi una telecamera PoE a una porta 
 - **C.** Lo switch verifica che nel budget ci sia la potenza della classe.
 - **D.** Lo switch applica una tensione bassa e rileva la firma di un PD.
 
-<a id="V-L29-09"></a>
+<a id="v-l29-09"></a>
 ### V-L29-09 · ripasso L27 · scelta singola
 
 Una porta mai configurata, accesa, in quale VLAN si trova?
@@ -858,7 +858,7 @@ Una porta mai configurata, accesa, in quale VLAN si trova?
 - **C.** In nessuna, finché non la configuri.
 - **D.** Nella VLAN nativa del trunk, la 999.
 
-<a id="V-L29-10"></a>
+<a id="v-l29-10"></a>
 ### V-L29-10 · ripasso L28 · scelta singola
 
 Il trunk `Gi0/1` di SW1 ammette 10,20,30,40,99,999. Per far passare voce e telecamere, quale comando è corretto?
@@ -868,7 +868,7 @@ Il trunk `Gi0/1` di SW1 ammette 10,20,30,40,99,999. Per far passare voce e telec
 - **C.** `switchport voice vlan 50`
 - **D.** `switchport trunk allowed vlan add 50,60`
 
-<a id="V-L29-11"></a>
+<a id="v-l29-11"></a>
 ### V-L29-11 · ripasso L09 · scelta singola
 
 Una telecamera del parcheggio dista 115 m di cavo dallo switch. Che cosa fai?
@@ -878,17 +878,17 @@ Una telecamera del parcheggio dista 115 m di cavo dallo switch. Che cosa fai?
 - **C.** Metti a metà strada un apparato che rigeneri il segnale e porti il PoE (per esempio un piccolo switch PoE alimentato), oppure usi la fibra fino a un punto vicino.
 - **D.** Imposti `power inline static` per dare più potenza.
 
-<a id="V-L29-12"></a>
+<a id="v-l29-12"></a>
 ### V-L29-12 · ripasso L17 · calcolo
 
 La VLAN 60 TELECAMERE ha la rete `192.168.11.64/27`. Quanti host ammette? Il blocco di indirizzi fissi `192.168.11.70`–`.80` ci sta? Qual è il broadcast?
 
 ---
 
-<a id="L29_S"></a>
+<a id="l29_s"></a>
 ## 29.12 Soluzioni ragionate
 
-<a id="S-V-L29-01"></a>
+<a id="s-v-l29-01"></a>
 ### Soluzione V-L29-01
 
 **Risposta corretta: D.**
@@ -898,9 +898,9 @@ La VLAN 60 TELECAMERE ha la rete `192.168.11.64/27`. Quanti host ammette? Il blo
 - **C.** È il contrario: i dati del PC viaggiano senza etichetta.
 - **D.** Corretta: il telefono etichetta i suoi frame con la VLAN 50.
 
-Rileggi [29.4](#L29_4).
+Rileggi [29.4](#l29_4).
 
-<a id="S-V-L29-02"></a>
+<a id="s-v-l29-02"></a>
 ### Soluzione V-L29-02
 
 **Risposta corretta: B.**
@@ -910,14 +910,14 @@ Rileggi [29.4](#L29_4).
 - **C.** Funzionerebbe, ma è molto più del minimo necessario.
 - **D.** La 802.1Q è la norma delle etichette di VLAN, non del PoE.
 
-Rileggi [29.5](#L29_5).
+Rileggi [29.5](#l29_5).
 
-<a id="S-V-L29-03"></a>
+<a id="s-v-l29-03"></a>
 ### Soluzione V-L29-03
 
-Telefoni: 10 × 7,0 = 70 W. Access point: 8 × 30 = 240 W. Totale **310 W**: **non basta** (240 W). Dopo i telefoni restano 240 − 70 = 170 W; 170 / 30 = 5,67, quindi **5 access point** (150 W), con 20 W che avanzano. Per tutti e otto serve un alimentatore più grande, un secondo switch o iniettori. Rileggi [29.5](#L29_5).
+Telefoni: 10 × 7,0 = 70 W. Access point: 8 × 30 = 240 W. Totale **310 W**: **non basta** (240 W). Dopo i telefoni restano 240 − 70 = 170 W; 170 / 30 = 5,67, quindi **5 access point** (150 W), con 20 W che avanzano. Per tutti e otto serve un alimentatore più grande, un secondo switch o iniettori. Rileggi [29.5](#l29_5).
 
-<a id="S-V-L29-04"></a>
+<a id="s-v-l29-04"></a>
 ### Soluzione V-L29-04
 
 **Risposta corretta: D.**
@@ -927,19 +927,19 @@ Telefoni: 10 × 7,0 = 70 W. Access point: 8 × 30 = 240 W. Totale **310 W**: **n
 - **C.** Gi1/0/17 è in `static`: ha la potenza massima riservata in anticipo, 30 W anche se il dispositivo è di classe 3, e sta alimentando.
 - **D.** Corretta: Admin `off` vuol dire `power inline never`. Nessun rilevamento, nessuna energia.
 
-Rileggi CG-L29-01 in [29.5](#L29_5).
+Rileggi CG-L29-01 in [29.5](#l29_5).
 
-<a id="S-V-L29-05"></a>
+<a id="s-v-l29-05"></a>
 ### Soluzione V-L29-05
 
-Mancano `switchport mode access` e `switchport access vlan 998`. Le porte sono spente, ma restano nella **VLAN 1** e nel modo predefinito: basta un `no shutdown` distratto per riaprirle sulla VLAN 1, e in modo dinamico potrebbero perfino negoziare un trunk (L28). La regola vuole entrambe le protezioni: parcheggio **e** spegnimento. Rileggi [29.8](#L29_8).
+Mancano `switchport mode access` e `switchport access vlan 998`. Le porte sono spente, ma restano nella **VLAN 1** e nel modo predefinito: basta un `no shutdown` distratto per riaprirle sulla VLAN 1, e in modo dinamico potrebbero perfino negoziare un trunk (L28). La regola vuole entrambe le protezioni: parcheggio **e** spegnimento. Rileggi [29.8](#l29_8).
 
-<a id="S-V-L29-06"></a>
+<a id="s-v-l29-06"></a>
 ### Soluzione V-L29-06
 
-**Falso.** Resta una porta di **accesso** (`Operational Mode: static access`) e non compare in `show interfaces trunk`. Ha una VLAN di accesso senza etichetta per il PC e una VLAN voce con l'etichetta per il telefono: è un caso particolare della porta di accesso, non un trunk. Rileggi [29.4](#L29_4).
+**Falso.** Resta una porta di **accesso** (`Operational Mode: static access`) e non compare in `show interfaces trunk`. Ha una VLAN di accesso senza etichetta per il PC e una VLAN voce con l'etichetta per il telefono: è un caso particolare della porta di accesso, non un trunk. Rileggi [29.4](#l29_4).
 
-<a id="S-V-L29-07"></a>
+<a id="s-v-l29-07"></a>
 ### Soluzione V-L29-07
 
 **Risposte corrette: A, C.**
@@ -950,16 +950,16 @@ Mancano `switchport mode access` e `switchport access vlan 998`. Le porte sono s
 - **D.** La telecamera sta in una VLAN: accesso (con PoE).
 - **E.** Con il controller in modalità locale tutto passa nel tunnel: di solito basta l'accesso.
 
-Rileggi [29.6](#L29_6) e [29.7](#L29_7).
+Rileggi [29.6](#l29_6) e [29.7](#l29_7).
 
-<a id="S-V-L29-08"></a>
+<a id="s-v-l29-08"></a>
 ### Soluzione V-L29-08
 
 **Ordine corretto: D, B, C, A.**
 
-Prima il rilevamento con una tensione innocua, poi la classe dichiarata dalla telecamera, poi il controllo del budget, infine l'alimentazione vera. Rileggi [29.5](#L29_5).
+Prima il rilevamento con una tensione innocua, poi la classe dichiarata dalla telecamera, poi il controllo del budget, infine l'alimentazione vera. Rileggi [29.5](#l29_5).
 
-<a id="S-V-L29-09"></a>
+<a id="s-v-l29-09"></a>
 ### Soluzione V-L29-09
 
 **Risposta corretta: A.**
@@ -969,9 +969,9 @@ Prima il rilevamento con una tensione innocua, poi la classe dichiarata dalla te
 - **C.** Una porta di switch è sempre in una VLAN.
 - **D.** La nativa riguarda i trunk, non le porte di accesso.
 
-Rileggi [27.3 in L27](L27_vlan.md#L27_3).
+Rileggi [27.3 in L27](L27_vlan.md#l27_3).
 
-<a id="S-V-L29-10"></a>
+<a id="s-v-l29-10"></a>
 ### Soluzione V-L29-10
 
 **Risposta corretta: D.**
@@ -981,9 +981,9 @@ Rileggi [27.3 in L27](L27_vlan.md#L27_3).
 - **C.** È un comando per le porte dei telefoni, non per i trunk.
 - **D.** Corretta: le aggiunge alle VLAN già ammesse.
 
-Rileggi [28.5 in L28](L28_trunk.md#L28_5).
+Rileggi [28.5 in L28](L28_trunk.md#l28_5).
 
-<a id="S-V-L29-11"></a>
+<a id="s-v-l29-11"></a>
 ### Soluzione V-L29-11
 
 **Risposta corretta: C.**
@@ -993,16 +993,16 @@ Rileggi [28.5 in L28](L28_trunk.md#L28_5).
 - **C.** Corretta: oltre i 100 m serve un apparato intermedio (che a sua volta deve essere alimentato o ricevere PoE) o un tratto in fibra (L10), che però il PoE non lo porta.
 - **D.** La potenza non allunga il cavo; e il problema è anche dei dati, non solo dell'energia.
 
-Rileggi [9.3 in L09](L09_rame.md#L09_3).
+Rileggi [9.3 in L09](L09_rame.md#l09_3).
 
-<a id="S-V-L29-12"></a>
+<a id="s-v-l29-12"></a>
 ### Soluzione V-L29-12
 
-Un `/27` lascia 5 bit per gli host: 2^5 − 2 = **30 host**, da `192.168.11.65` (il gateway) a `192.168.11.94`. Il blocco `.70`–`.80` (11 indirizzi) ci sta tutto. Il broadcast è **`192.168.11.95`**. Rileggi [17.4 in L17](L17_subnetting_3.md#L17_4).
+Un `/27` lascia 5 bit per gli host: 2^5 − 2 = **30 host**, da `192.168.11.65` (il gateway) a `192.168.11.94`. Il blocco `.70`–`.80` (11 indirizzi) ci sta tutto. Il broadcast è **`192.168.11.95`**. Rileggi [17.4 in L17](L17_subnetting_3.md#l17_4).
 
 ---
 
-<a id="L29_K"></a>
+<a id="l29_k"></a>
 ## 29.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -1020,7 +1020,7 @@ Un `/27` lascia 5 bit per gli host: 2^5 − 2 = **30 host**, da `192.168.11.65` 
 
 ---
 
-<a id="L29_F"></a>
+<a id="l29_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.3-2022, clausola 33 (PoE su due coppie, ex 802.3af e 802.3at) e clausola 145 (PoE su quattro coppie, ex 802.3bt): tipi, classi, potenze al PSE e al PD, rilevamento e classificazione.

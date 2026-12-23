@@ -1,4 +1,4 @@
-<a id="L05"></a>
+<a id="l05"></a>
 # Lezione 5 · Esadecimale
 
 *Parte I · Il linguaggio delle macchine*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L05_1"></a>
+<a id="l05_1"></a>
 ## 5.1 Il problema di oggi: l'etichetta sotto la stampante
 
 La stampante dell'officina ha smesso di nuovo di funzionare con il Wi-Fi, e il tecnico del fornitore, al telefono, chiede a Marta: «Mi legge l'indirizzo MAC? È sull'etichetta sotto la stampante».
@@ -35,10 +35,10 @@ Domanda giustissima. Quelle lettere sono **cifre**: appartengono a un terzo modo
 
 *(L'indirizzo dell'etichetta è d'esempio: quelli veri hanno la stessa forma. La sua prima metà potrebbe coincidere con quella di un produttore vero, ma qui non indica nessuno.)*
 
-<a id="L05_P"></a>
+<a id="l05_p"></a>
 ### Prova a indovinare
 
-<a id="P-L05-01"></a>
+<a id="p-l05-01"></a>
 **Prova a indovinare · P-L05-01** · *previsione*
 
 Nell'etichetta compare `A4`. Che cosa rappresenta?
@@ -48,7 +48,7 @@ Nell'etichetta compare `A4`. Che cosa rappresenta?
 - **C.** Un codice segreto che solo il produttore sa decifrare.
 - **D.** Due informazioni separate: la lettera indica la rete, il numero il dispositivo.
 
-<a id="P-L05-02"></a>
+<a id="p-l05-02"></a>
 **Prova a indovinare · P-L05-02** · *previsione*
 
 Nel sistema che userai oggi, una sola cifra rappresenta un certo numero di bit. Quanti?
@@ -60,10 +60,10 @@ Nel sistema che userai oggi, una sola cifra rappresenta un certo numero di bit. 
 
 Le risposte arriveranno nei paragrafi 5.2 e 5.3.
 
-<a id="L05_R"></a>
+<a id="l05_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L05-01"></a>
+<a id="r-l05-01"></a>
 **Controllo lampo · R-L05-01**
 
 Converti in decimale `00001111`.
@@ -71,11 +71,11 @@ Converti in decimale `00001111`.
 <details>
 <summary>Riscontro</summary>
 
-**15** = 8 + 4 + 2 + 1. Tienilo a mente: è il numero più grande che si scrive con **4 bit**, e oggi lo ritroverai sotto forma di lettera. Se ti sei bloccato, rileggi [4.3 in L04](L04_bit_byte_binario.md#L04_3).
+**15** = 8 + 4 + 2 + 1. Tienilo a mente: è il numero più grande che si scrive con **4 bit**, e oggi lo ritroverai sotto forma di lettera. Se ti sei bloccato, rileggi [4.3 in L04](L04_bit_byte_binario.md#l04_3).
 
 </details>
 
-<a id="R-L05-02"></a>
+<a id="r-l05-02"></a>
 **Controllo lampo · R-L05-02**
 
 Quante combinazioni diverse si ottengono con 4 bit?
@@ -83,11 +83,11 @@ Quante combinazioni diverse si ottengono con 4 bit?
 <details>
 <summary>Riscontro</summary>
 
-**16**, da 0 a 15: 2 × 2 × 2 × 2. Se hai risposto 8 o 15, rileggi [4.5 in L04](L04_bit_byte_binario.md#L04_5): le combinazioni raddoppiano a ogni bit, e il valore più grande è il numero di combinazioni meno uno.
+**16**, da 0 a 15: 2 × 2 × 2 × 2. Se hai risposto 8 o 15, rileggi [4.5 in L04](L04_bit_byte_binario.md#l04_5): le combinazioni raddoppiano a ogni bit, e il valore più grande è il numero di combinazioni meno uno.
 
 </details>
 
-<a id="R-L05-03"></a>
+<a id="r-l05-03"></a>
 **Controllo lampo · R-L05-03**
 
 Converti in binario a 8 bit: **200**.
@@ -95,13 +95,13 @@ Converti in binario a 8 bit: **200**.
 <details>
 <summary>Riscontro</summary>
 
-**`11001000`** = 128 + 64 + 8. Se ti sei bloccato, rileggi il [metodo delle sottrazioni in L04](L04_bit_byte_binario.md#L04_4).
+**`11001000`** = 128 + 64 + 8. Se ti sei bloccato, rileggi il [metodo delle sottrazioni in L04](L04_bit_byte_binario.md#l04_4).
 
 </details>
 
 ---
 
-<a id="L05_2"></a>
+<a id="l05_2"></a>
 ## 5.2 Perché un altro modo di scrivere i numeri
 
 Il computer lavora in binario, e a noi il binario serve per capire come ragiona. Però è **lunghissimo**. L'indirizzo MAC sull'etichetta della stampante è di 48 bit: scritto in binario sarebbe una fila di 48 zeri e uni, impossibile da dettare al telefono senza sbagliare.
@@ -112,7 +112,7 @@ Serve una scrittura che sia **corta come il decimale** e **trasparente come il b
 
 ---
 
-<a id="L05_3"></a>
+<a id="l05_3"></a>
 ## 5.3 Sedici cifre
 
 Le cifre da 0 a 9 le abbiamo già. Ne servono altre sei, per i valori da 10 a 15: si usano le prime sei lettere dell'alfabeto.
@@ -125,7 +125,7 @@ Ed ecco il punto chiave. Con 4 bit ci sono esattamente 16 combinazioni (R-L05-02
 
 Un gruppo di 4 bit ha anche un nome simpatico: **nibble** (in inglese, «bocconcino»: mezzo *byte*, che si pronuncia come *bite*, morso).
 
-<a id="T-L05-01"></a>
+<a id="t-l05-01"></a>
 **Tabella 5.1 · T-L05-01** · le sedici cifre
 
 | Decimale | Binario (4 bit) | Esadecimale | | Decimale | Binario (4 bit) | Esadecimale |
@@ -141,14 +141,14 @@ Un gruppo di 4 bit ha anche un nome simpatico: **nibble** (in inglese, «bocconc
 
 Non serve impararla a memoria: si ricostruisce con i pesi di un nibble, **8 4 2 1**, gli ultimi quattro della riga di L04. Per esempio C = 12 = 8 + 4 → `1100`.
 
-<a id="F-L05-01"></a>
+<a id="f-l05-01"></a>
 **Figura 5.1**
 
 ![Quattro interruttori con pesi 8, 4, 2 e 1 producono una cifra esadecimale da 0 a F. Un byte diviso in due nibble, 1010 e 0100, si scrive A4.](../figure/L05/F-L05-01.svg)
 
 Quattro interruttori con i pesi 8, 4, 2, 1 bastano per una cifra esadecimale: ogni combinazione, da 0000 a 1111, ha la sua cifra, da 0 a F.
 
-<a id="Q-L05-01"></a>
+<a id="q-l05-01"></a>
 **Ferma e prova · Q-L05-01** · *scelta singola*
 
 Quanto vale, in decimale, la cifra esadecimale **D**?
@@ -174,7 +174,7 @@ Un modo per ricordarle: «A come 10», poi si conta.
 
 ---
 
-<a id="L05_4"></a>
+<a id="l05_4"></a>
 ## 5.4 Da binario a esadecimale: a gruppi di quattro
 
 Ora il passaggio più comodo di tutta la lezione. Per convertire un numero binario in esadecimale:
@@ -183,7 +183,7 @@ Ora il passaggio più comodo di tutta la lezione. Per convertire un numero binar
 2. converti ogni gruppo nella sua cifra (8 4 2 1, oppure la Tabella 5.1);
 3. metti le cifre in fila, nello stesso ordine.
 
-<a id="ES-L05-01"></a>
+<a id="es-l05-01"></a>
 **Esempio svolto · ES-L05-01** · due ottetti di L04
 
 In L04 hai scritto 192 come `11000000` e 168 come `10101000`. Passiamoli in esadecimale.
@@ -197,14 +197,14 @@ Nota che **non c'è nessun calcolo sul numero intero**: ogni gruppo si converte 
 
 **Il ragionamento in breve:** taglia in quattro da destra, converti ogni pezzo con 8 4 2 1, metti in fila.
 
-<a id="F-L05-02"></a>
+<a id="f-l05-02"></a>
 **Figura 5.2**
 
 ![L'ottetto 10101000 viene diviso in 1010 e 1000. Con i pesi 8, 4, 2, 1 il primo vale 10, cioè A, il secondo 8. Il risultato è A8.](../figure/L05/F-L05-02.svg)
 
 Un ottetto si taglia in due nibble; ogni nibble diventa una cifra. Da `10101000` ad `A8`.
 
-<a id="Q-L05-02"></a>
+<a id="q-l05-02"></a>
 **Ferma e prova · Q-L05-02** · *calcolo*
 
 Due ottetti da passare in esadecimale: `11010110` e `00111111`.
@@ -223,12 +223,12 @@ Se per il secondo hai scritto solo «F», hai saltato il gruppo `0011`, che vale
 
 ---
 
-<a id="L05_5"></a>
+<a id="l05_5"></a>
 ## 5.5 Da esadecimale a binario
 
 La strada inversa è altrettanto semplice: **ogni cifra diventa quattro bit**, sempre quattro, anche quando comincia con zeri.
 
-<a id="ES-L05-02"></a>
+<a id="es-l05-02"></a>
 **Esempio svolto · ES-L05-02** · `A4` e `3C` in binario
 
 | Esadecimale | Ogni cifra in 4 bit | Binario |
@@ -238,7 +238,7 @@ La strada inversa è altrettanto semplice: **ogni cifra diventa quattro bit**, s
 
 Attenzione a `4 → 0100`: se scrivi solo `100`, i bit del byte diventano sette e tutto slitta.
 
-<a id="Q-L05-03"></a>
+<a id="q-l05-03"></a>
 **Ferma e prova · Q-L05-03** · *calcolo*
 
 Converti in binario a 8 bit: **5E** e **9F**.
@@ -255,7 +255,7 @@ Converti in binario a 8 bit: **5E** e **9F**.
 
 ---
 
-<a id="L05_6"></a>
+<a id="l05_6"></a>
 ## 5.6 Fra esadecimale e decimale
 
 A volte serve sapere quanto vale in decimale un numero esadecimale, o viceversa. Per i numeri di **due cifre**, cioè un byte, il ragionamento è lo stesso del decimale, con pesi diversi.
@@ -264,7 +264,7 @@ Nel decimale le posizioni valgono 10 e 1. Nell'esadecimale valgono **16** e **1*
 
 **valore = (prima cifra × 16) + seconda cifra**
 
-<a id="ES-L05-03"></a>
+<a id="es-l05-03"></a>
 **Esempio svolto · ES-L05-03** · da esadecimale a decimale, e ritorno
 
 **Da esadecimale a decimale.**
@@ -283,7 +283,7 @@ Nel decimale le posizioni valgono 10 e 1. Nell'esadecimale valgono **16** e **1*
 
 > **Errore tipico · Leggere «10» esadecimale come dieci.** In esadecimale `10` vale 1 × 16 + 0 = **16**, e `20` vale 32. Per evitare equivoci, i programmatori scrivono spesso `0x` davanti ai numeri esadecimali: `0x10` = 16. Negli indirizzi MAC e nei gruppi di un indirizzo IPv6 lo `0x` non si usa, perché il contesto basta: quelle cifre si leggono in esadecimale. È invece decimale il numero che può seguire un indirizzo IPv6 dopo `%` o `/`: lo vedrai in L18.
 
-<a id="Q-L05-04"></a>
+<a id="q-l05-04"></a>
 **Ferma e prova · Q-L05-04** · *calcolo*
 
 Quanto vale in decimale `A4`, la prima coppia dell'etichetta di Marta? Fai il calcolo in due modi.
@@ -300,7 +300,7 @@ Se i due risultati non coincidono, c'è un errore in una delle due strade: è pr
 
 </details>
 
-<a id="CG-L05-01"></a>
+<a id="cg-l05-01"></a>
 **Caso guidato · CG-L05-01** · 250 in esadecimale
 
 1. 250 : 16. Quante volte ci sta 16 in 250? **____** volte, perché **____** × 16 = 240.
@@ -320,7 +320,7 @@ Se i due risultati non coincidono, c'è un errore in una delle due strade: è pr
 
 </details>
 
-<a id="CT-L05-01"></a>
+<a id="ct-l05-01"></a>
 **Caso tuo · CT-L05-01** · un indirizzo in esadecimale
 
 In L04 (V-L04-06) hai trovato l'indirizzo `172.16.5.254`. Scrivi ciascuno dei quattro ottetti in esadecimale, scegliendo tu la strada, e controlla con l'altra.
@@ -341,7 +341,7 @@ Il secondo è un bel tranello: **16 in esadecimale si scrive `10`**. Il terzo si
 
 ---
 
-<a id="L05_7"></a>
+<a id="l05_7"></a>
 ## 5.7 Leggere un indirizzo MAC
 
 Ora puoi leggere l'etichetta di Marta. Un **indirizzo MAC** è il numero che identifica una scheda di rete, quella con il cavo o quella Wi-Fi. È lungo **48 bit**, cioè **6 byte**, cioè **12 cifre esadecimali**. Lo trovi scritto in tre forme diverse, tutte equivalenti:
@@ -356,7 +356,7 @@ Maiuscole e minuscole non contano: `A4` e `a4` sono lo stesso numero.
 
 Un MAC ha due metà. Le prime tre coppie identificano di solito il **produttore** della scheda: si chiamano **OUI** (*Organizationally Unique Identifier*) e sono assegnate dall'IEEE, l'organizzazione che cura gli standard di Ethernet e Wi-Fi. Le ultime tre le sceglie il produttore, in modo che ogni scheda abbia un indirizzo diverso. A che cosa serve il MAC, e come lo usano gli switch, lo vedrai in L11 e L12.
 
-<a id="F-L05-03"></a>
+<a id="f-l05-03"></a>
 **Figura 5.3**
 
 ![L'indirizzo MAC A4:5E:60:0B:3C:9F: le prime tre coppie identificano il produttore, le ultime tre la scheda. Sotto, lo stesso indirizzo scritto con trattini, con due punti e nel formato Cisco a gruppi di quattro.](../figure/L05/F-L05-03.svg)
@@ -365,7 +365,7 @@ Un MAC è di 48 bit: 12 cifre esadecimali. La prima metà indica di solito il pr
 
 > **Nel mondo reale · Il MAC che cambia.** Smartphone e computer recenti, per proteggere la privacy, usano spesso sul Wi-Fi un **MAC casuale**, diverso per ogni rete. In quel caso la prima metà non indica il produttore. Se il MAC del tuo telefono non corrisponde a quello scritto nelle impostazioni «Info», è per questo.
 
-<a id="A-L05-01"></a>
+<a id="a-l05-01"></a>
 **Attività · A-L05-01** · il tuo MAC
 
 1. Apri il terminale e scrivi il comando del tuo sistema. Sono comandi che **osservano** e non cambiano nulla.
@@ -388,7 +388,7 @@ Se hai più schede (cavo e Wi-Fi), ciascuna ha il **suo** MAC: è normale. Se il
 
 </details>
 
-<a id="Q-L05-05"></a>
+<a id="q-l05-05"></a>
 **Ferma e prova · Q-L05-05** · *scelta singola*
 
 Quale di questi **non** può essere un indirizzo MAC valido?
@@ -412,7 +412,7 @@ Quale di questi **non** può essere un indirizzo MAC valido?
 
 ---
 
-<a id="L05_8"></a>
+<a id="l05_8"></a>
 ## 5.8 Un assaggio di IPv6
 
 In L02 il comando `ipconfig` ti ha mostrato una riga strana, «Indirizzo IPv6 locale rispetto al collegamento», con qualcosa come `fe80::1c2b:9a4f:6d3e:21a7`. Ora puoi riconoscerlo: sono cifre esadecimali.
@@ -429,7 +429,7 @@ Il gruppo `0db8`, aperto, diventa:
 
 Tutti quegli zeri si possono abbreviare, e gli indirizzi IPv6 hanno regole precise per farlo: le vedrai in L18, insieme al resto di IPv6. Per oggi ti basta sapere **leggere** un gruppo.
 
-<a id="Q-L05-06"></a>
+<a id="q-l05-06"></a>
 **Ferma e prova · Q-L05-06** · *calcolo*
 
 Scrivi in binario il gruppo IPv6 `ff00`.
@@ -443,10 +443,10 @@ Scrivi in binario il gruppo IPv6 `ff00`.
 
 ---
 
-<a id="L05_9"></a>
+<a id="l05_9"></a>
 ## 5.9 Spiegalo con parole tue
 
-<a id="E-L05-01"></a>
+<a id="e-l05-01"></a>
 **Spiegalo con parole tue · E-L05-01** · *risposta aperta*
 
 Il tecnico al telefono ha detto a Marta: «Il MAC si scrive in esadecimale perché così è corto e si vede subito che bit ci sono». Spiega a Marta, in 4–6 righe, che cosa voleva dire. Usa le parole nibble, bit e cifra.
@@ -466,7 +466,7 @@ Il tecnico al telefono ha detto a Marta: «Il MAC si scrive in esadecimale perch
 
 ---
 
-<a id="L05_R2"></a>
+<a id="l05_r2"></a>
 ## Riepilogo
 
 - L'**esadecimale** ha sedici cifre: 0–9 e **A–F** (A = 10, B = 11, C = 12, D = 13, E = 14, F = 15).
@@ -480,22 +480,22 @@ Il tecnico al telefono ha detto a Marta: «Il MAC si scrive in esadecimale perch
 
 ---
 
-<a id="L05_V"></a>
+<a id="l05_v"></a>
 ## 5.10 Verifica della lezione
 
 Dodici domande; le ultime tre ripassano L03 e L04. Fai i calcoli a mano, poi controlla nel paragrafo 5.11.
 
-<a id="V-L05-01"></a>
+<a id="v-l05-01"></a>
 ### V-L05-01 · calcolo
 
 Converti in esadecimale: `01111010`.
 
-<a id="V-L05-02"></a>
+<a id="v-l05-02"></a>
 ### V-L05-02 · calcolo
 
 Converti `6C` in binario a 8 bit e in decimale.
 
-<a id="V-L05-03"></a>
+<a id="v-l05-03"></a>
 ### V-L05-03 · scelta singola
 
 Quante cifre esadecimali servono per scrivere un indirizzo MAC completo?
@@ -505,22 +505,22 @@ Quante cifre esadecimali servono per scrivere un indirizzo MAC completo?
 - **C.** 24
 - **D.** 48
 
-<a id="V-L05-04"></a>
+<a id="v-l05-04"></a>
 ### V-L05-04 · trova l'errore
 
 Uno studente scrive: «`4B` in decimale vale 4 × 10 + 11 = 51». Dov'è l'errore, e qual è il valore giusto?
 
-<a id="V-L05-05"></a>
+<a id="v-l05-05"></a>
 ### V-L05-05 · vero o falso, con motivazione
 
 «`aa:bb:cc:00:11:22` e `AA-BB-CC-00-11-22` sono due indirizzi MAC diversi.»
 
-<a id="V-L05-06"></a>
+<a id="v-l05-06"></a>
 ### V-L05-06 · calcolo
 
 Converti in esadecimale il numero decimale **220**, poi il numero decimale **32**.
 
-<a id="V-L05-07"></a>
+<a id="v-l05-07"></a>
 ### V-L05-07 · scelta multipla (più risposte giuste)
 
 Quali di questi sono numeri esadecimali validi? Seleziona tutte le risposte corrette.
@@ -531,22 +531,22 @@ Quali di questi sono numeri esadecimali validi? Seleziona tutte le risposte corr
 - **D.** `BE`
 - **E.** `2H`
 
-<a id="V-L05-08"></a>
+<a id="v-l05-08"></a>
 ### V-L05-08 · scenario
 
 Su uno switch Cisco leggi il MAC `a45e.600b.3c9f`. Sull'etichetta della stampante di Marta c'è scritto `A4:5E:60:0B:3C:9F`. Si tratta dello stesso dispositivo? Motiva.
 
-<a id="V-L05-09"></a>
+<a id="v-l05-09"></a>
 ### V-L05-09 · risposta aperta
 
 Spiega perché un gruppo di un indirizzo IPv6, come `0db8`, vale 16 bit.
 
-<a id="V-L05-10"></a>
+<a id="v-l05-10"></a>
 ### V-L05-10 · ripasso L04 · calcolo
 
 Converti in binario a 8 bit: **224**.
 
-<a id="V-L05-11"></a>
+<a id="v-l05-11"></a>
 ### V-L05-11 · ripasso L04 · scelta singola
 
 Un sensore del magazzino misura la temperatura e la invia come numero intero, usando 6 bit. Qual è il numero più alto che può inviare?
@@ -556,7 +556,7 @@ Un sensore del magazzino misura la temperatura e la invia come numero intero, us
 - **C.** 63
 - **D.** 64
 
-<a id="V-L05-12"></a>
+<a id="v-l05-12"></a>
 ### V-L05-12 · ripasso L03 · scelta singola
 
 La stampante di Marta riceve i documenti dai PC dell'ufficio e li stampa. Che cos'è, nel vocabolario di L03?
@@ -568,20 +568,20 @@ La stampante di Marta riceve i documenti dai PC dell'ufficio e li stampa. Che co
 
 ---
 
-<a id="L05_S"></a>
+<a id="l05_s"></a>
 ## 5.11 Soluzioni ragionate
 
-<a id="S-V-L05-01"></a>
+<a id="s-v-l05-01"></a>
 ### Soluzione V-L05-01
 
 **7A.** `0111` = 4 + 2 + 1 = 7; `1010` = 8 + 2 = 10 = A.
 
-<a id="S-V-L05-02"></a>
+<a id="s-v-l05-02"></a>
 ### Soluzione V-L05-02
 
 **`01101100`**, cioè **108**. 6 → `0110`, C → `1100`. In decimale: 6 × 16 + 12 = 96 + 12 = 108. Controllo dal binario: 64 + 32 + 8 + 4 = 108.
 
-<a id="S-V-L05-03"></a>
+<a id="s-v-l05-03"></a>
 ### Soluzione V-L05-03
 
 **Risposta corretta: B.**
@@ -591,23 +591,23 @@ La stampante di Marta riceve i documenti dai PC dell'ufficio e li stampa. Che co
 - **C.** Hai contato 2 bit per cifra: una cifra esadecimale ne vale 4.
 - **D.** 48 sono i **bit**.
 
-<a id="S-V-L05-04"></a>
+<a id="s-v-l05-04"></a>
 ### Soluzione V-L05-04
 
 Lo studente ha dato alla prima cifra il peso **10**, come nel decimale. In esadecimale la prima cifra di una coppia pesa **16**: 4B = 4 × 16 + 11 = 64 + 11 = **75**. Controllo dal binario: `0100` `1011` = `01001011` = 64 + 8 + 2 + 1 = 75.
 
-<a id="S-V-L05-05"></a>
+<a id="s-v-l05-05"></a>
 ### Soluzione V-L05-05
 
 **Falso.** È lo stesso indirizzo: maiuscole e minuscole non contano, e trattini e due punti sono solo separatori.
 
-<a id="S-V-L05-06"></a>
+<a id="s-v-l05-06"></a>
 ### Soluzione V-L05-06
 
 - **220 = DC.** 220 : 16 = 13 resto 12 (13 × 16 = 208; 220 − 208 = 12) → D, C. Controllo: 220 = `11011100` → `1101` `1100` → DC.
 - **32 = 20.** 32 : 16 = 2 resto 0 → 2, 0. Come in CT-L05-01 con il 16: in esadecimale «20» vale trentadue.
 
-<a id="S-V-L05-07"></a>
+<a id="s-v-l05-07"></a>
 ### Soluzione V-L05-07
 
 **Risposte corrette: A, C, D.**
@@ -618,22 +618,22 @@ Lo studente ha dato alla prima cifra il peso **10**, come nel decimale. In esade
 - **D.** Corretta: B ed E sono cifre (vale 190).
 - **E.** H non è una cifra esadecimale.
 
-<a id="S-V-L05-08"></a>
+<a id="s-v-l05-08"></a>
 ### Soluzione V-L05-08
 
 **Sì, è lo stesso dispositivo** (o meglio, la stessa scheda di rete). Le 12 cifre sono identiche: a4 5e 60 0b 3c 9f. Cambiano solo il formato (gruppi di quattro con i punti, nello stile Cisco, invece di coppie con i due punti) e le maiuscole, che non contano.
 
-<a id="S-V-L05-09"></a>
+<a id="s-v-l05-09"></a>
 ### Soluzione V-L05-09
 
 Il gruppo ha **4 cifre esadecimali**, e ogni cifra esadecimale corrisponde a **4 bit**: 4 × 4 = 16 bit. Una buona risposta cita il legame «una cifra = 4 bit»; meglio ancora se aggiunge che 8 gruppi da 16 bit fanno i 128 bit di un indirizzo IPv6.
 
-<a id="S-V-L05-10"></a>
+<a id="s-v-l05-10"></a>
 ### Soluzione V-L05-10
 
-**`11100000`** = 128 + 64 + 32. È uno degli «uni da sinistra» della [Tabella 4.3 di L04](L04_bit_byte_binario.md#L04_7). In esadecimale, per inciso, è **E0**.
+**`11100000`** = 128 + 64 + 32. È uno degli «uni da sinistra» della [Tabella 4.3 di L04](L04_bit_byte_binario.md#l04_7). In esadecimale, per inciso, è **E0**.
 
-<a id="S-V-L05-11"></a>
+<a id="s-v-l05-11"></a>
 ### Soluzione V-L05-11
 
 **Risposta corretta: C.**
@@ -643,9 +643,9 @@ Il gruppo ha **4 cifre esadecimali**, e ogni cifra esadecimale corrisponde a **4
 - **C.** Corretta: 2⁶ = 64 combinazioni, da 0 a 63.
 - **D.** 64 è il numero di combinazioni, non il valore massimo.
 
-Se ti sei bloccato, rileggi [4.5 in L04](L04_bit_byte_binario.md#L04_5).
+Se ti sei bloccato, rileggi [4.5 in L04](L04_bit_byte_binario.md#l04_5).
 
-<a id="S-V-L05-12"></a>
+<a id="s-v-l05-12"></a>
 ### Soluzione V-L05-12
 
 **Risposta corretta: B.**
@@ -655,11 +655,11 @@ Se ti sei bloccato, rileggi [4.5 in L04](L04_bit_byte_binario.md#L04_5).
 - **C.** Il client è il PC che chiede di stampare.
 - **D.** Non è un apparato di rete: non inoltra i messaggi di altri.
 
-Rileggi [3.3 in L03](L03_che_cos_e_una_rete.md#L03_3).
+Rileggi [3.3 in L03](L03_che_cos_e_una_rete.md#l03_3).
 
 ---
 
-<a id="L05_K"></a>
+<a id="l05_k"></a>
 ## 5.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -676,7 +676,7 @@ Rileggi [3.3 in L03](L03_che_cos_e_una_rete.md#L03_3).
 
 ---
 
-<a id="L05_F"></a>
+<a id="l05_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802-2024, *IEEE Standard for Local and Metropolitan Area Networks: Overview and Architecture*, § 8, «MAC addresses» (sostituisce l'edizione 2014).

@@ -1,4 +1,4 @@
-<a id="L20"></a>
+<a id="l20"></a>
 # Lezione 20 · ARP: dall'IP al MAC
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L20_1"></a>
+<a id="l20_1"></a>
 ## 20.1 Il problema di oggi: il primo messaggio della giornata
 
 Il tecnico, quello curioso della cattura di L11, ha lasciato a Marta un regalo: un piccolo programma che registra i frame del suo PC appena acceso. Ogni mattina, quando Marta manda la prima stampa della giornata, il registro mostra **due righe** prima del documento vero e proprio:
@@ -35,10 +35,10 @@ Il tecnico, quello curioso della cattura di L11, ha lasciato a Marta un regalo: 
 
 È **ARP**, e l'hai già incontrato senza saperlo: è il motivo per cui in L02 il primo ping a volte andava perso. Oggi capisci perché esiste, che cosa chiede, e perché il «rito» non si ripete a ogni stampa.
 
-<a id="L20_P"></a>
+<a id="l20_p"></a>
 ### Prova a indovinare
 
-<a id="P-L20-01"></a>
+<a id="p-l20-01"></a>
 **Prova a indovinare · P-L20-01** · *previsione*
 
 Il PC di Marta (`192.168.10.23/24`) deve mandare un pacchetto al sito del fornitore, `203.0.113.80`. Di chi chiede il MAC con ARP?
@@ -48,7 +48,7 @@ Il PC di Marta (`192.168.10.23/24`) deve mandare un pacchetto al sito del fornit
 - **C.** Di nessuno: per le destinazioni remote ARP non serve.
 - **D.** Del server DNS.
 
-<a id="P-L20-02"></a>
+<a id="p-l20-02"></a>
 **Prova a indovinare · P-L20-02** · *previsione*
 
 Un pacchetto va dal PC di Marta a un server su Internet, attraversando la scatoletta e molti altri router. Durante il viaggio, che cosa resta uguale?
@@ -60,10 +60,10 @@ Un pacchetto va dal PC di Marta a un server su Internet, attraversando la scatol
 
 Le risposte arriveranno nei paragrafi 20.4 e 20.5.
 
-<a id="L20_R"></a>
+<a id="l20_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L20-01"></a>
+<a id="r-l20-01"></a>
 **Controllo lampo · R-L20-01**
 
 Che cosa fa uno switch con un frame la cui destinazione è `ff:ff:ff:ff:ff:ff`?
@@ -71,11 +71,11 @@ Che cosa fa uno switch con un frame la cui destinazione è `ff:ff:ff:ff:ff:ff`?
 <details>
 <summary>Riscontro</summary>
 
-Lo **inonda** su tutte le porte tranne quella di ingresso. Rileggi [12.3 in L12](L12_switch.md#L12_3).
+Lo **inonda** su tutte le porte tranne quella di ingresso. Rileggi [12.3 in L12](L12_switch.md#l12_3).
 
 </details>
 
-<a id="R-L20-02"></a>
+<a id="r-l20-02"></a>
 **Controllo lampo · R-L20-02**
 
 Un host con destinazione remota: nel frame, quale MAC di destinazione mette?
@@ -83,13 +83,13 @@ Un host con destinazione remota: nel frame, quale MAC di destinazione mette?
 <details>
 <summary>Riscontro</summary>
 
-Quello del **gateway**. L'IP di destinazione nel pacchetto resta quello finale. Rileggi [13.5 in L13](L13_ipv4.md#L13_5).
+Quello del **gateway**. L'IP di destinazione nel pacchetto resta quello finale. Rileggi [13.5 in L13](L13_ipv4.md#l13_5).
 
 </details>
 
 ---
 
-<a id="L20_2"></a>
+<a id="l20_2"></a>
 ## 20.2 Il buco fra due indirizzi
 
 Riassumiamo che cosa sa il PC di Marta quando deve stampare:
@@ -104,7 +104,7 @@ Questo modo è **ARP** (*Address Resolution Protocol*): «io conosco l'IP, chi s
 
 ---
 
-<a id="L20_3"></a>
+<a id="l20_3"></a>
 ## 20.3 Richiesta e risposta
 
 ARP funziona con due messaggi.
@@ -113,7 +113,7 @@ ARP funziona con due messaggi.
 
 **La risposta** (*ARP reply*). Tutti ricevono la richiesta (lo switch la inonda), tutti la aprono, ma **risponde solo** chi ha l'IP richiesto. La stampante risponde **solo al PC**, in **unicast**: conosce già il suo MAC, perché era scritto nella richiesta. «`192.168.10.31` sono io, il mio MAC è `a4:5e:60:0b:3c:9f`».
 
-<a id="T-L20-01"></a>
+<a id="t-l20-01"></a>
 **Tabella 20.1 · T-L20-01** · i campi principali di ARP
 
 | Campo | Richiesta | Risposta |
@@ -127,14 +127,14 @@ ARP funziona con due messaggi.
 
 Nota due dettagli: nella richiesta il campo «MAC del destinatario» è tutto a zero, perché è quello che si sta chiedendo; e il **frame** che porta la richiesta è in broadcast, mentre il frame della risposta è in unicast.
 
-<a id="F-L20-01"></a>
+<a id="f-l20-01"></a>
 **Figura 20.1**
 
 ![Il PC di Marta manda una richiesta ARP in broadcast: lo switch la consegna a tutti, ma risponde solo la stampante, con una risposta unicast che contiene il suo MAC. Il PC salva la corrispondenza fra IP e MAC nella sua tabella ARP e invia il documento direttamente alla stampante.](../figure/L20/F-L20-01.svg)
 
 La richiesta ARP va a tutti in broadcast; risponde solo chi ha l'IP cercato, in unicast. Intanto lo switch impara le posizioni di entrambi.
 
-<a id="Q-L20-01"></a>
+<a id="q-l20-01"></a>
 **Ferma e prova · Q-L20-01** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni su ARP sono vere? Seleziona tutte le risposte corrette.
@@ -160,7 +160,7 @@ Quali affermazioni su ARP sono vere? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L20_4"></a>
+<a id="l20_4"></a>
 ## 20.4 La tabella ARP, e a chi si chiede
 
 Fare una domanda a tutti per ogni pacchetto sarebbe uno spreco. Così ogni dispositivo tiene una **tabella ARP** (o *cache* ARP): l'elenco delle corrispondenze IP → MAC che ha scoperto di recente. Prima di chiedere, guarda lì. Se trova la riga, usa subito il MAC; se non la trova, chiede.
@@ -176,7 +176,7 @@ Ecco spiegato il «rito» di Marta: al mattino la tabella ARP del suo PC è vuot
 
 Ecco la risposta a **P-L20-01**: è la **A**. Il PC chiede il MAC del **gateway**, `192.168.10.1`. Una richiesta per `203.0.113.80` (**B**) non riceverebbe risposta: nessuno nella rete locale ha quell'IP. ARP serve anche per le destinazioni remote (**C**), solo che riguarda il gateway. E il DNS (**D**) traduce nomi in IP, non IP in MAC (L44).
 
-<a id="ES-L20-01"></a>
+<a id="es-l20-01"></a>
 **Esempio svolto · ES-L20-01** · tre destinazioni, tre ragionamenti
 
 Il PC di Marta (`192.168.10.23/24`, gateway `192.168.10.1`) è appena stato acceso e ha la tabella ARP vuota. Manda tre pacchetti, uno dopo l'altro.
@@ -191,7 +191,7 @@ Dopo i tre pacchetti, la tabella ARP ha **due** righe: il server del gestionale 
 
 **Il ragionamento in breve:** prima la decisione locale/remota; poi l'ARP per il destinatario o per il gateway; prima di chiedere, la tabella.
 
-<a id="CG-L20-01"></a>
+<a id="cg-l20-01"></a>
 **Caso guidato · CG-L20-01** · la stazione di diagnosi con il gateway sbagliato
 
 Ricordi la stazione di diagnosi di L13 (`192.168.10.40/24`, gateway sbagliato `192.168.1.1`)? Completa.
@@ -205,7 +205,7 @@ Ricordi la stazione di diagnosi di L13 (`192.168.10.40/24`, gateway sbagliato `1
 
 1. **Remota**; ARP per **il gateway, `192.168.1.1`**.
 2. **No**: `192.168.1.1` AND 255.255.255.0 = `192.168.1.0`, diverso da `192.168.10.0`.
-3. **Nessuno** ha quell'indirizzo, quindi manca **il MAC** del gateway: senza, i pacchetti per Internet non partono. Un router con il *proxy ARP* attivo può rispondere lo stesso e mascherare l'errore ([37.6 in L37](L37_statiche_ipv4.md#L37_6)), ma il gateway va corretto comunque.
+3. **Nessuno** ha quell'indirizzo, quindi manca **il MAC** del gateway: senza, i pacchetti per Internet non partono. Un router con il *proxy ARP* attivo può rispondere lo stesso e mascherare l'errore ([37.6 in L37](L37_statiche_ipv4.md#l37_6)), ma il gateway va corretto comunque.
 
 </details>
 
@@ -213,12 +213,12 @@ Ricordi la stazione di diagnosi di L13 (`192.168.10.40/24`, gateway sbagliato `1
 
 ---
 
-<a id="L20_5"></a>
+<a id="l20_5"></a>
 ## 20.5 Che cosa cambia a ogni salto
 
 Seguiamo un pacchetto dal PC di Marta a un server su Internet, passando dalla scatoletta e da un router del provider.
 
-<a id="T-L20-02"></a>
+<a id="t-l20-02"></a>
 **Tabella 20.2 · T-L20-02** · gli indirizzi a ogni tratto
 
 | Tratto | MAC origine | MAC destinazione | IP origine | IP destinazione |
@@ -231,14 +231,14 @@ Ecco la risposta a **P-L20-02**: è la **C**. Gli **IP** restano gli stessi per 
 
 L'unica eccezione per gli IP è il **NAT** della scatoletta (L14, L45): l'IP di origine privato viene sostituito con quello pubblico al primo passaggio verso Internet. Da lì in poi resta uguale.
 
-<a id="F-L20-02"></a>
+<a id="f-l20-02"></a>
 **Figura 20.2**
 
 ![Un pacchetto viaggia dal PC a un server attraverso più router. A ogni router il frame esterno viene sostituito con uno nuovo, con indirizzi MAC diversi; gli indirizzi IP del pacchetto restano gli stessi, salvo l'origine sostituita dal NAT nel modem-router.](../figure/L20/F-L20-02.svg)
 
 Il pacchetto IP attraversa i router con gli stessi indirizzi IP; il frame che lo avvolge viene rifatto a ogni tratto, con MAC nuovi.
 
-<a id="Q-L20-02"></a>
+<a id="q-l20-02"></a>
 **Ferma e prova · Q-L20-02** · *scelta singola*
 
 Un frame esce dalla scatoletta verso il router del provider, portando un pacchetto per `203.0.113.80`. Qual è il suo MAC di destinazione?
@@ -262,7 +262,7 @@ Un frame esce dalla scatoletta verso il router del provider, portando un pacchet
 
 ---
 
-<a id="L20_6"></a>
+<a id="l20_6"></a>
 ## 20.6 Curiosità utili: ARP gratuito e conflitti
 
 **ARP gratuito** (*gratuitous ARP*). Un dispositivo, appena acceso o quando cambia indirizzo, può mandare una richiesta ARP **per il proprio IP**. Non si aspetta risposta: serve ad annunciare a tutti «ora `192.168.10.31` è a questo MAC», così le tabelle degli altri si aggiornano. Se invece qualcuno **risponde**, vuol dire che quell'IP è già usato da un altro dispositivo: è un **conflitto di indirizzi**, e il sistema avvisa (Windows mostra un messaggio di «conflitto di indirizzi IP»).
@@ -273,10 +273,10 @@ Un frame esce dalla scatoletta verso il router del provider, portando un pacchet
 
 ---
 
-<a id="L20_7"></a>
+<a id="l20_7"></a>
 ## 20.7 ARP dal vivo
 
-<a id="A-L20-01"></a>
+<a id="a-l20-01"></a>
 **Attività · A-L20-01** · la tabella ARP del tuo computer
 
 Sono comandi che **osservano** soltanto.
@@ -300,7 +300,7 @@ Sono comandi che **osservano** soltanto.
 
 </details>
 
-<a id="A-L20-02"></a>
+<a id="a-l20-02"></a>
 **Attività · A-L20-02** · ARP in Packet Tracer
 
 1. Apri `L02_primo_lab.pkt` (con gli indirizzi originali, come alla fine di A-L16-01). Passa in **Simulation** e, in *Edit Filters*, lascia visibili **ARP** e **ICMP**.
@@ -318,7 +318,7 @@ Il comando `arp -d` è presente nei PC di Packet Tracer; se nella tua versione n
 
 </details>
 
-<a id="CT-L20-01"></a>
+<a id="ct-l20-01"></a>
 **Caso tuo · CT-L20-01** · il server traslocato
 
 Immagina questa scena: un venerdì sera il tecnico sostituisce il server del gestionale con uno nuovo, e gli dà lo **stesso IP** del vecchio, `192.168.10.10`. Il lunedì tutto funziona. Ma un tecnico meno esperto, in un'altra azienda, fa lo stesso a metà mattina, con i PC accesi, e per qualche minuto alcuni PC «non vedono» il nuovo server, poi improvvisamente sì. Spiega perché, e come l'ARP gratuito può evitare il problema.
@@ -336,10 +336,10 @@ Se il nuovo server, all'accensione, manda un **ARP gratuito** per `192.168.10.10
 
 ---
 
-<a id="L20_8"></a>
+<a id="l20_8"></a>
 ## 20.8 Spiegalo con parole tue
 
-<a id="E-L20-01"></a>
+<a id="e-l20-01"></a>
 **Spiegalo con parole tue · E-L20-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, il «rito» del mattino: perché il PC chiede a tutti, perché risponde solo la stampante e perché non lo rifà a ogni stampa. Usa le parole indirizzo IP, MAC e tabella.
@@ -359,7 +359,7 @@ Spiega a Marta, in 5–7 righe, il «rito» del mattino: perché il PC chiede a 
 
 ---
 
-<a id="L20_R2"></a>
+<a id="l20_r2"></a>
 ## Riepilogo
 
 - **ARP** trova il **MAC** corrispondente a un **IP** nella rete locale. Viaggia direttamente nel frame Ethernet, Tipo **`0x0806`**.
@@ -371,12 +371,12 @@ Spiega a Marta, in 5–7 righe, il «rito» del mattino: perché il PC chiede a 
 
 ---
 
-<a id="L20_V"></a>
+<a id="l20_v"></a>
 ## 20.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L11, L12 e L16. Annota la sicurezza, poi controlla nel paragrafo 20.10.
 
-<a id="V-L20-01"></a>
+<a id="v-l20-01"></a>
 ### V-L20-01 · scelta singola
 
 Dentro il messaggio di richiesta ARP (non nell'intestazione del frame), quanto vale il campo «MAC del destinatario»?
@@ -386,12 +386,12 @@ Dentro il messaggio di richiesta ARP (non nell'intestazione del frame), quanto v
 - **C.** Il MAC del gateway
 - **D.** Il MAC del mittente
 
-<a id="V-L20-02"></a>
+<a id="v-l20-02"></a>
 ### V-L20-02 · scenario
 
 Un PC con `10.0.5.20/24` e gateway `10.0.5.1` deve raggiungere `10.0.6.20`. Per quale IP fa la richiesta ARP? Quale MAC di destinazione avrà il frame con il pacchetto?
 
-<a id="V-L20-03"></a>
+<a id="v-l20-03"></a>
 ### V-L20-03 · riordino
 
 Metti in ordine i passi con cui un PC, con la tabella ARP vuota, manda il primo pacchetto a un host locale.
@@ -402,12 +402,12 @@ Metti in ordine i passi con cui un PC, con la tabella ARP vuota, manda il primo 
 - **D.** Cerca l'IP nella tabella ARP e non lo trova.
 - **E.** Manda la richiesta ARP in broadcast.
 
-<a id="V-L20-04"></a>
+<a id="v-l20-04"></a>
 ### V-L20-04 · vero o falso, con motivazione
 
 «Dopo aver navigato su dieci siti diversi, la tabella ARP del PC contiene i MAC dei dieci server.»
 
-<a id="V-L20-05"></a>
+<a id="v-l20-05"></a>
 ### V-L20-05 · scelta singola
 
 Un pacchetto attraversa tre router per arrivare a destinazione. Quante volte viene rifatto il frame Ethernet che lo trasporta, dopo che ha lasciato il PC di origine?
@@ -417,22 +417,22 @@ Un pacchetto attraversa tre router per arrivare a destinazione. Quante volte vie
 - **C.** Tre, una per router
 - **D.** Dipende dal numero di switch
 
-<a id="V-L20-06"></a>
+<a id="v-l20-06"></a>
 ### V-L20-06 · trova l'errore
 
 Uno studente scrive: «Per raggiungere `8.8.8.8`, il PC manda una richiesta ARP in broadcast chiedendo chi ha `8.8.8.8`; il router la inoltra su Internet finché il server risponde con il suo MAC». Correggi.
 
-<a id="V-L20-07"></a>
+<a id="v-l20-07"></a>
 ### V-L20-07 · risposta aperta
 
 Dopo un ping riuscito da PC0 a PC1, anche PC1 ha una riga per PC0 nella sua tabella ARP, pur non avendo mai fatto una richiesta. Come l'ha ottenuta?
 
-<a id="V-L20-08"></a>
+<a id="v-l20-08"></a>
 ### V-L20-08 · ripasso L16 · scenario
 
 Nel piano dell'officina, l'ufficio è `192.168.10.0/26` e l'officina `192.168.10.64/26` (piano di L16). Un PC dell'ufficio `.20` vuole raggiungere `.70`. Per quale IP fa ARP, supponendo il gateway a `.1`?
 
-<a id="V-L20-09"></a>
+<a id="v-l20-09"></a>
 ### V-L20-09 · ripasso L12 · scelta singola
 
 Quando la stampante manda la risposta ARP al PC di Marta, che cosa impara lo switch dell'ufficio?
@@ -442,7 +442,7 @@ Quando la stampante manda la risposta ARP al PC di Marta, che cosa impara lo swi
 - **C.** L'indirizzo IP della stampante.
 - **D.** Che il PC di Marta è sulla porta della stampante.
 
-<a id="V-L20-10"></a>
+<a id="v-l20-10"></a>
 ### V-L20-10 · ripasso L11 · scelta singola
 
 Quanti byte occupa un frame Ethernet che porta una richiesta ARP (28 byte di dati ARP), dal MAC di destinazione all'FCS?
@@ -454,10 +454,10 @@ Quanti byte occupa un frame Ethernet che porta una richiesta ARP (28 byte di dat
 
 ---
 
-<a id="L20_S"></a>
+<a id="l20_s"></a>
 ## 20.10 Soluzioni ragionate
 
-<a id="S-V-L20-01"></a>
+<a id="s-v-l20-01"></a>
 ### Soluzione V-L20-01
 
 **Risposta corretta: A.**
@@ -467,22 +467,22 @@ Quanti byte occupa un frame Ethernet che porta una richiesta ARP (28 byte di dat
 - **C.** Non c'entra, a meno che la richiesta sia per il gateway, e anche allora il campo è a zero.
 - **D.** Il MAC del mittente sta nel suo campo.
 
-<a id="S-V-L20-02"></a>
+<a id="s-v-l20-02"></a>
 ### Soluzione V-L20-02
 
 `10.0.6.20` AND 255.255.255.0 = `10.0.6.0`, diverso da `10.0.5.0`: **remota**. ARP per **`10.0.5.1`** (il gateway); il frame avrà come destinazione il **MAC del gateway**, il pacchetto l'IP `10.0.6.20`.
 
-<a id="S-V-L20-03"></a>
+<a id="s-v-l20-03"></a>
 ### Soluzione V-L20-03
 
 **Ordine corretto: B, D, E, A, C.**
 
-<a id="S-V-L20-04"></a>
+<a id="s-v-l20-04"></a>
 ### Soluzione V-L20-04
 
 **Falso.** I server sono **remoti**: il PC non fa ARP per loro, ma solo per il **gateway**. La tabella contiene il gateway (e i dispositivi locali con cui ha parlato), non i server lontani.
 
-<a id="S-V-L20-05"></a>
+<a id="s-v-l20-05"></a>
 ### Soluzione V-L20-05
 
 **Risposta corretta: C.**
@@ -492,22 +492,22 @@ Quanti byte occupa un frame Ethernet che porta una richiesta ARP (28 byte di dat
 - **C.** Corretta: ogni router rifà il frame per il tratto successivo.
 - **D.** Gli switch inoltrano i frame senza rifarli.
 
-<a id="S-V-L20-06"></a>
+<a id="s-v-l20-06"></a>
 ### Soluzione V-L20-06
 
 `8.8.8.8` è **remoto**: il PC fa ARP per il **gateway**, non per `8.8.8.8`. E un router **non inoltra** i broadcast (L12): una richiesta ARP non esce mai dalla rete locale. Il MAC del server lontano non serve a nessuno fuori dalla sua rete.
 
-<a id="S-V-L20-07"></a>
+<a id="s-v-l20-07"></a>
 ### Soluzione V-L20-07
 
 Dalla **richiesta ARP** di PC0: dentro c'erano l'IP e il MAC del mittente. PC1, che era il destinatario della domanda, ha salvato quella coppia nella sua tabella prima di rispondere. Così, quando deve mandare la risposta al ping, il MAC di PC0 ce l'ha già.
 
-<a id="S-V-L20-08"></a>
+<a id="s-v-l20-08"></a>
 ### Soluzione V-L20-08
 
-`.70` è nella rete `.64/26`, diversa dalla rete dell'ufficio (`.0/26`): **remota**. ARP per il **gateway `192.168.10.1`**. Rileggi [16.3 in L16](L16_subnetting_2.md#L16_3).
+`.70` è nella rete `.64/26`, diversa dalla rete dell'ufficio (`.0/26`): **remota**. ARP per il **gateway `192.168.10.1`**. Rileggi [16.3 in L16](L16_subnetting_2.md#l16_3).
 
-<a id="S-V-L20-09"></a>
+<a id="s-v-l20-09"></a>
 ### Soluzione V-L20-09
 
 **Risposta corretta: B.**
@@ -517,9 +517,9 @@ Dalla **richiesta ARP** di PC0: dentro c'erano l'IP e il MAC del mittente. PC1, 
 - **C.** Lo switch non legge gli IP.
 - **D.** Lo switch impara il mittente del frame, cioè la stampante.
 
-Rileggi [12.2 in L12](L12_switch.md#L12_2).
+Rileggi [12.2 in L12](L12_switch.md#l12_2).
 
-<a id="S-V-L20-10"></a>
+<a id="s-v-l20-10"></a>
 ### Soluzione V-L20-10
 
 **Risposta corretta: D.**
@@ -529,11 +529,11 @@ Rileggi [12.2 in L12](L12_switch.md#L12_2).
 - **C.** Sono solo i dati ARP.
 - **D.** Corretta: 28 byte di ARP sono meno del minimo di 46, quindi si aggiunge riempitivo fino a 46; 46 + 18 = **64**, il frame minimo.
 
-Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#L11_2).
+Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#l11_2).
 
 ---
 
-<a id="L20_K"></a>
+<a id="l20_k"></a>
 ## 20.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -550,7 +550,7 @@ Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#L11_2).
 
 ---
 
-<a id="L20_F"></a>
+<a id="l20_f"></a>
 ## Fonti della lezione
 
 - D. Plummer, *An Ethernet Address Resolution Protocol*, RFC 826, 1982.

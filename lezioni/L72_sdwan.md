@@ -1,4 +1,4 @@
-<a id="L72"></a>
+<a id="l72"></a>
 # Lezione 72 · SD-WAN e sedi moderne
 
 *Parte XI · Oltre l'esame*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti. La pausa naturale è dopo il paragrafo 72.5. |
 | **Ti serve** | Quaderno e matita. Packet Tracer oggi resta chiuso: non simula l'SD-WAN, e il paragrafo 72.9 ti dice che cosa usare al suo posto. |
-| **Prima di questa lezione** | [L59 VPN e IPsec](L59_vpn_ipsec.md#L59) e [L61 Gestire la rete](L61_gestione_rete.md#L61). Utili anche [L66](L66_progetto_finale.md#L66), [L70](L70_bgp.md#L70) e [L71](L71_qos.md#L71). |
+| **Prima di questa lezione** | [L59 VPN e IPsec](L59_vpn_ipsec.md#l59) e [L61 Gestire la rete](L61_gestione_rete.md#l61). Utili anche [L66](L66_progetto_finale.md#l66), [L70](L70_bgp.md#l70) e [L71](L71_qos.md#l71). |
 | **Esame CCNA v2.0** | **Oltre l'esame.** Le idee di fondo, però, sono quelle di L61: piani separati, controller, overlay. |
 
 **Alla fine di questa lezione saprai:**
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L72_1"></a>
+<a id="l72_1"></a>
 ## 72.1 Il problema di oggi: cinque sedi
 
 Rossi Gomme va bene. Tanto bene che Marta ha due fogli sulla scrivania: due locali, in due città, per altri **due punti vendita**. Non è ancora deciso, ma i conti li vuole fare prima.
@@ -34,10 +34,10 @@ Poi tira fuori il volantino di un fornitore: «SD-WAN: tutte le tue sedi in un c
 
 Un po' tutte e due. Alla fine di questa lezione saprai risponderle.
 
-<a id="L72_P"></a>
+<a id="l72_p"></a>
 ### Prova a indovinare
 
-<a id="P-L72-01"></a>
+<a id="p-l72-01"></a>
 **Prova a indovinare · P-L72-01** · *previsione*
 
 Una ditta passa all'SD-WAN. Che cosa trasporta i pacchetti da una sede all'altra?
@@ -47,7 +47,7 @@ Una ditta passa all'SD-WAN. Che cosa trasporta i pacchetti da una sede all'altra
 - **C.** Il controller centrale: ogni pacchetto passa da lui.
 - **D.** Il cloud del fornitore, che sostituisce i provider.
 
-<a id="P-L72-02"></a>
+<a id="p-l72-02"></a>
 **Prova a indovinare · P-L72-02** · *previsione*
 
 Alle 10 di mattina il controller dell'SD-WAN diventa irraggiungibile, per un'ora. I collegamenti Internet delle sedi funzionano. Che cosa succede al gestionale che un negozio usa attraverso il tunnel?
@@ -59,10 +59,10 @@ Alle 10 di mattina il controller dell'SD-WAN diventa irraggiungibile, per un'ora
 
 Le risposte arriveranno nei paragrafi 72.3 e 72.4.
 
-<a id="L72_R"></a>
+<a id="l72_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L72-01"></a>
+<a id="r-l72-01"></a>
 **Controllo lampo · R-L72-01**
 
 In un tunnel IPsec fra due sedi, quali indirizzi vede il provider? E quali vedono i PC?
@@ -70,11 +70,11 @@ In un tunnel IPsec fra due sedi, quali indirizzi vede il provider? E quali vedon
 <details>
 <summary>Riscontro</summary>
 
-Il provider vede solo gli indirizzi **pubblici** dei due router, nell'intestazione esterna. I PC usano i loro indirizzi **privati**, che viaggiano cifrati dentro. Rileggi [59.4 in L59](L59_vpn_ipsec.md#L59_4).
+Il provider vede solo gli indirizzi **pubblici** dei due router, nell'intestazione esterna. I PC usano i loro indirizzi **privati**, che viaggiano cifrati dentro. Rileggi [59.4 in L59](L59_vpn_ipsec.md#l59_4).
 
 </details>
 
-<a id="R-L72-02"></a>
+<a id="r-l72-02"></a>
 **Controllo lampo · R-L72-02**
 
 Quali sono i tre piani di un apparato di rete, e che cosa fa ciascuno?
@@ -82,11 +82,11 @@ Quali sono i tre piani di un apparato di rete, e che cosa fa ciascuno?
 <details>
 <summary>Riscontro</summary>
 
-Piano dei **dati**: inoltra i pacchetti. Piano di **controllo**: decide le strade (OSPF, per esempio). Piano di **gestione**: è la porta da cui si configura e si osserva (SSH, SNMP). Rileggi [61.3 in L61](L61_gestione_rete.md#L61_3).
+Piano dei **dati**: inoltra i pacchetti. Piano di **controllo**: decide le strade (OSPF, per esempio). Piano di **gestione**: è la porta da cui si configura e si osserva (SSH, SNMP). Rileggi [61.3 in L61](L61_gestione_rete.md#l61_3).
 
 </details>
 
-<a id="R-L72-03"></a>
+<a id="r-l72-03"></a>
 **Controllo lampo · R-L72-03**
 
 Che cosa vuol dire *zero-touch provisioning*?
@@ -94,13 +94,13 @@ Che cosa vuol dire *zero-touch provisioning*?
 <details>
 <summary>Riscontro</summary>
 
-L'apparato nuovo, collegato alla corrente e a Internet, si presenta **da solo** al suo sistema di gestione e scarica la configurazione preparata per lui. Rileggi [61.5 in L61](L61_gestione_rete.md#L61_5).
+L'apparato nuovo, collegato alla corrente e a Internet, si presenta **da solo** al suo sistema di gestione e scarica la configurazione preparata per lui. Rileggi [61.5 in L61](L61_gestione_rete.md#l61_5).
 
 </details>
 
 ---
 
-<a id="L72_2"></a>
+<a id="l72_2"></a>
 ## 72.2 I limiti della WAN tradizionale
 
 La rete fra sedi lontane si chiama **WAN**, come sai da L03. Quella di Marta l'hai costruita tu, ed è fatta bene: un punto-punto con la carrozzeria, la sua VPN di riserva, un tunnel verso Rossi Gomme, OSPF che annuncia le reti. Con tre sedi, funziona e si governa.
@@ -113,7 +113,7 @@ I problemi crescono con il numero.
 
 > n × (n − 1) ÷ 2
 
-<a id="ES-L72-01"></a>
+<a id="es-l72-01"></a>
 **Esempio svolto · ES-L72-01** · quanti tunnel per quante sedi
 
 Cinque sedi, maglia completa. Quanti tunnel, e quanti «capi» da configurare?
@@ -121,7 +121,7 @@ Cinque sedi, maglia completa. Quanti tunnel, e quanti «capi» da configurare?
 1. Ogni sede parla con le altre quattro: 5 × 4 = 20.
 2. Così però ogni tunnel è contato due volte, una per capo: 20 ÷ 2 = **10 tunnel**, **20 capi**.
 
-<a id="T-L72-01"></a>
+<a id="t-l72-01"></a>
 **Tabella 72.1 · T-L72-01** · la maglia completa cresce in fretta
 
 | Sedi | Tunnel | Capi da configurare |
@@ -141,7 +141,7 @@ E se ogni sede ha **due** linee, e le vuoi usare entrambe, i tunnel raddoppiano 
 
 **5. La riserva sta ferma.** Una linea pagata tutto l'anno e usata due giorni: è il *floating* di L37 e L70.
 
-<a id="Q-L72-01"></a>
+<a id="q-l72-01"></a>
 **Ferma e prova · Q-L72-01** · *calcolo*
 
 Una catena ha 8 sedi. Quanti tunnel servono con la maglia completa? E con una stella? Quanti tunnel nuovi richiede, nei due casi, la nona sede?
@@ -155,7 +155,7 @@ Maglia completa: 8 × 7 ÷ 2 = **28**. Stella: **7**, uno per ogni sede che non 
 
 ---
 
-<a id="L72_3"></a>
+<a id="l72_3"></a>
 ## 72.3 Due reti, una sopra l'altra
 
 L'idea dell'**SD-WAN** (*Software-Defined WAN*, WAN definita dal software) comincia con una distinzione che in realtà usi già da L59.
@@ -167,7 +167,7 @@ Pensa a una ditta di consegne. Le strade statali le mantiene qualcun altro, e le
 
 Ecco la risposta a **P-L72-01**: è la **B**. L'SD-WAN non posa cavi (**A**) e non sostituisce i provider (**D**): usa le linee che ci sono, anche diverse fra loro, e costruisce sopra i tunnel. E i pacchetti vanno da sede a sede senza passare dal controller (**C**), come vedrai fra un attimo. Conseguenza pratica: se tutte le linee di un negozio sono interrotte, **nessuna** SD-WAN lo collega.
 
-<a id="F-L72-01"></a>
+<a id="f-l72-01"></a>
 **Figura 72.1**
 
 ![Due piani sovrapposti. In basso le reti dei provider, con molti router e percorsi intrecciati. In alto cinque sedi: due tunnel esistono oggi, dall'officina alla carrozzeria e dall'officina a Rossi Gomme; gli altri, tratteggiati, sarebbero possibili con l'SD-WAN. Linee verticali collegano ogni sede alla sua linea fisica.](../figure/L72/F-L72-01.svg)
@@ -176,7 +176,7 @@ Sotto, le linee dei provider; sopra, la rete logica fra le sedi: gli stessi cinq
 
 Fin qui niente di nuovo: anche `Tunnel2` verso Rossi Gomme è un overlay. Nella figura i tunnel di oggi sono i due pieni; quelli tratteggiati completano la maglia, e l'SD-WAN li potrebbe creare da sé. La novità è **chi** costruisce e governa i tunnel.
 
-<a id="Q-L72-02"></a>
+<a id="q-l72-02"></a>
 **Ferma e prova · Q-L72-02** · *classificazione*
 
 Underlay o overlay?
@@ -195,14 +195,14 @@ Underlay o overlay?
 
 ---
 
-<a id="L72_4"></a>
+<a id="l72_4"></a>
 ## 72.4 Quattro piani, quattro mestieri
 
 In L61 hai visto che un controller può togliere agli apparati una parte delle decisioni e lasciare loro il lavoro di inoltro. L'SD-WAN porta l'idea fra sedi lontane, e ai tre piani ne aggiunge uno, l'**orchestrazione**: far incontrare e riconoscere i pezzi.
 
 Ogni prodotto lo fa a modo suo. Qui seguiamo quello di Cisco, **Cisco Catalyst SD-WAN**.
 
-<a id="T-L72-02"></a>
+<a id="t-l72-02"></a>
 **Tabella 72.2 · T-L72-02** · i componenti di Cisco Catalyst SD-WAN
 
 | Piano | Componente | Nome precedente | Che cosa fa |
@@ -225,14 +225,14 @@ Un'immagine per ricordarli, l'aeroporto:
 
 L'analogia ha un limite: senza torre gli aerei non decollano. Nell'SD-WAN invece chi è in volo prosegue. Ecco la risposta a **P-L72-02**: è la **C**. I pacchetti degli utenti vanno **da bordo a bordo**, cifrati, e non toccano mai i tre componenti centrali. Se il Controller non risponde, i router continuano con le ultime strade e chiavi ricevute, per un periodo stabilito (nei prodotti Cisco il valore predefinito è di 12 ore). Quindi niente stop immediato (**A**), la cifratura resta (**B**), e nessuna sede è privilegiata (**D**). Quello che perdi è la possibilità di **cambiare**: niente sedi nuove, niente politiche nuove.
 
-<a id="F-L72-02"></a>
+<a id="f-l72-02"></a>
 **Figura 72.2**
 
 ![In alto i tre componenti centrali dell'SD-WAN: Validator, Manager e Controller. In basso i router di tre sedi, uniti fra loro da tunnel cifrati. I router ricevono dall'alto identità, configurazione, strade e chiavi. I dati degli utenti passano soltanto nei tunnel fra i router, anche quando i componenti centrali non rispondono.](../figure/L72/F-L72-02.svg)
 
 In alto chi decide, in basso chi trasporta: le linee sottili sono di controllo, i tubi spessi portano i dati.
 
-<a id="Q-L72-03"></a>
+<a id="q-l72-03"></a>
 **Ferma e prova · Q-L72-03** · *scelta singola*
 
 Il tecnico vuole cambiare, in una volta sola, i server NTP di tutti i router di bordo. Con quale componente lavora?
@@ -256,7 +256,7 @@ Il tecnico vuole cambiare, in una volta sola, i server NTP di tutti i router di 
 
 ---
 
-<a id="L72_5"></a>
+<a id="l72_5"></a>
 ## 72.5 La mattina in cui apre il Punto 4
 
 Vediamo i pezzi lavorare insieme. Il router del nuovo negozio è ancora nella scatola. Il tecnico ha già registrato il suo numero di serie e gli ha assegnato un **modello** di configurazione: lo stesso di Rossi Gomme, con altri valori per nome e reti.
@@ -279,9 +279,9 @@ Nessuno ha toccato il router dell'officina. È qui la differenza con L59 e L66.
 
 > **Sotto il cofano · E IKE?** In L59 ogni coppia di router negoziava le chiavi con IKE. Qui ogni router genera la **propria** chiave e la consegna al Controller, che la distribuisce con OMP agli altri, dentro connessioni già cifrate. Niente negoziazione coppia per coppia: è ciò che rende sopportabili centinaia di tunnel. I dati, poi, viaggiano in IPsec con ESP, come sai già.
 
-**BFD** (*Bidirectional Forwarding Detection*) è il controllo di salute. Dentro **ogni** tunnel i due router si scambiano piccoli pacchetti, di norma **uno al secondo**. Servono a due cose: accorgersi che il tunnel è morto (sette mancati di fila, circa **7 secondi**), e **misurare** perdita, latenza e jitter. Queste tre misure, le stesse di [71.2](L71_qos.md#L71_2), sono il carburante del prossimo paragrafo.
+**BFD** (*Bidirectional Forwarding Detection*) è il controllo di salute. Dentro **ogni** tunnel i due router si scambiano piccoli pacchetti, di norma **uno al secondo**. Servono a due cose: accorgersi che il tunnel è morto (sette mancati di fila, circa **7 secondi**), e **misurare** perdita, latenza e jitter. Queste tre misure, le stesse di [71.2](L71_qos.md#l71_2), sono il carburante del prossimo paragrafo.
 
-<a id="Q-L72-04"></a>
+<a id="q-l72-04"></a>
 **Ferma e prova · Q-L72-04** · *riordino*
 
 Metti in ordine la messa in servizio di un router di bordo.
@@ -304,7 +304,7 @@ Identità, configurazione, strade e chiavi, tunnel. I tunnel vengono per ultimi:
 
 ---
 
-<a id="L72_6"></a>
+<a id="l72_6"></a>
 ## 72.6 Scegliere la strada per applicazione
 
 Ecco il vantaggio che si sente. Se una sede ha due linee, e ogni tunnel viene misurato di continuo, si può scrivere una regola così:
@@ -313,11 +313,11 @@ Ecco il vantaggio che si sente. Se una sede ha due linee, e ogni tunnel viene mi
 
 Si chiama **instradamento in base all'applicazione** (*application-aware routing*). Ha tre ingredienti:
 
-1. **l'applicazione**: riconosciuta da indirizzi, porte, DSCP o dal contenuto, come in [71.4](L71_qos.md#L71_4);
+1. **l'applicazione**: riconosciuta da indirizzi, porte, DSCP o dal contenuto, come in [71.4](L71_qos.md#l71_4);
 2. la **classe SLA**: i limiti massimi di perdita, latenza e jitter. SLA sta per *Service Level Agreement*, livello di servizio;
 3. la **preferenza**: quale colore usare, se più di uno va bene.
 
-<a id="CG-L72-01"></a>
+<a id="cg-l72-01"></a>
 **Caso guidato · CG-L72-01** · quale linea, per chi?
 
 Sono le 10. Fra l'officina e un negozio ci sono due tunnel, misurati così:
@@ -357,7 +357,7 @@ Due applicazioni, due strade, nello stesso istante: con una tabella di routing s
 
 > **Errore tipico · «Con l'SD-WAN la QoS non serve più».** Sono due decisioni diverse. La politica per applicazione sceglie **quale linea**; la QoS decide **chi passa prima** dentro quella linea. Se tutte e due le linee del negozio sono piene, cambiare strada non serve: servono ancora marche, code e shaping (L71), che il Manager può distribuire a tutte le sedi.
 
-<a id="Q-L72-05"></a>
+<a id="q-l72-05"></a>
 **Ferma e prova · Q-L72-05** · *scelta singola*
 
 In un negozio con **una sola** linea si attiva una politica che, per la voce, richiede una perdita massima dell'1%. Un giorno la linea perde il 4%. Che cosa può fare l'SD-WAN?
@@ -381,12 +381,12 @@ In un negozio con **una sola** linea si attiva una politica che, per la voce, ri
 
 ---
 
-<a id="L72_7"></a>
+<a id="l72_7"></a>
 ## 72.7 Uscire su Internet dal negozio
 
 Un tempo le applicazioni stavano nella sede centrale, e far passare tutto da lì aveva senso. Oggi posta, documenti e centralino stanno su Internet. Conviene che ogni negozio esca **direttamente** dalla propria linea: *Direct Internet Access*, **DIA**.
 
-A Rossi Gomme l'hai già fatto, in [66.8](L66_progetto_finale.md#L66_8): il gestionale nel tunnel, il resto fuori con il PAT. Con l'SD-WAN la scelta diventa una politica, **per applicazione**: «le videochiamate escono subito; i siti non classificati passano prima dal controllo centrale».
+A Rossi Gomme l'hai già fatto, in [66.8](L66_progetto_finale.md#l66_8): il gestionale nel tunnel, il resto fuori con il PAT. Con l'SD-WAN la scelta diventa una politica, **per applicazione**: «le videochiamate escono subito; i siti non classificati passano prima dal controllo centrale».
 
 Il vantaggio è evidente: meno strada, meno traffico sulla linea dell'officina. Il prezzo è meno evidente: **ogni negozio diventa una porta su Internet**, da difendere. Con cinque uscite servono cinque difese, tutte uguali e tutte aggiornate. Ci sono due strade, che si possono combinare:
 
@@ -397,7 +397,7 @@ La seconda, unita all'SD-WAN e venduta come un servizio solo, ha un nome che sen
 
 **La segmentazione.** I router di bordo tengono separate più reti logiche, che Cisco qui chiama **VPN** con un numero. Attenzione alla parola: non è la VPN di L59, è più simile a una VLAN che attraversa le sedi, con una **tabella di routing propria**. La `VPN 0` è riservata alle linee verso i provider, la `VPN 512` alla gestione, le altre sono tue: per esempio la 10 per il lavoro e la 40 per gli ospiti. Fra l'una e l'altra non si passa, a meno che tu non lo decida.
 
-<a id="Q-L72-06"></a>
+<a id="q-l72-06"></a>
 **Ferma e prova · Q-L72-06** · *scenario*
 
 Il fornitore propone: «Attiviamo l'uscita diretta in tutti i negozi, così il traffico verso il cloud è più veloce». Quale domanda gli fai prima di firmare?
@@ -411,10 +411,10 @@ Il fornitore propone: «Attiviamo l'uscita diretta in tutti i negozi, così il t
 
 ---
 
-<a id="L72_8"></a>
+<a id="l72_8"></a>
 ## 72.8 Conviene? Il confronto con L59
 
-<a id="T-L72-03"></a>
+<a id="t-l72-03"></a>
 **Tabella 72.3 · T-L72-03** · VPN costruite a mano e SD-WAN
 
 | | **VPN di L59 e L66** | **SD-WAN** |
@@ -441,7 +441,7 @@ La prima riga è la più importante per Marta: l'SD-WAN **non** è «più cifrat
 
 «Quindi il volantino?» «È una cosa seria, non un trucco. Ma risolve un problema che non hai ancora.» Marta decide di chiedere comunque **due preventivi**, con il costo su cinque anni, da tenere nella cartella dei nuovi negozi. Intanto le sedi restano collegate come sono.
 
-<a id="CT-L72-01"></a>
+<a id="ct-l72-01"></a>
 **Caso tuo · CT-L72-01** · tre aziende, tre risposte
 
 Per ognuna (tutte inventate), scegli fra **VPN tradizionali** e **SD-WAN** e motiva in due righe.
@@ -461,7 +461,7 @@ Se hai risposto in modo diverso, controlla che la tua motivazione citi almeno un
 
 </details>
 
-<a id="Q-L72-07"></a>
+<a id="q-l72-07"></a>
 **Ferma e prova · Q-L72-07** · *vero o falso, con motivazione*
 
 «Passando all'SD-WAN possiamo disdire le linee dei provider.»
@@ -475,12 +475,12 @@ Se hai risposto in modo diverso, controlla che la tua motivazione citi almeno un
 
 ---
 
-<a id="L72_9"></a>
+<a id="l72_9"></a>
 ## 72.9 Dal vivo, sulla carta
 
 Packet Tracer non ha i componenti dell'SD-WAN. Per provarli davvero, cerca «SD-WAN» fra i laboratori **gratuiti su prenotazione** di Cisco DevNet (*Sandbox*): il catalogo cambia, e in quel momento potrebbe non essercene uno. L'alternativa è Cisco Modeling Labs, con immagini e licenze adatte. Le due attività che seguono si fanno con la matita, e allenano la parte che conta.
 
-<a id="A-L72-01"></a>
+<a id="a-l72-01"></a>
 **Attività · A-L72-01** · leggere un router di bordo
 
 È un esempio costruito: la rete di Marta **se** passasse all'SD-WAN. Sei su `R-GOMME`.
@@ -524,7 +524,7 @@ Rispondi:
 
 </details>
 
-<a id="A-L72-02"></a>
+<a id="a-l72-02"></a>
 **Attività · A-L72-02** · le politiche di Marta, su un foglio
 
 Immagina cinque sedi, e in ogni negozio due linee: `biz-internet` (fibra) e `lte` (rete mobile, a consumo). Scrivi una tabella con una riga per applicazione: **gestionale** (sta in officina), **voce** (il centralino è su Internet), **copia serale delle foto** verso l'officina, **Wi-Fi dei clienti**. Le colonne: dove esce (tunnel o Internet diretta), linea preferita, che cosa succede se la preferita non va bene.
@@ -551,10 +551,10 @@ Nella variante tutte e due le linee sono a consumo: la copia delle foto va ridot
 
 ---
 
-<a id="L72_10"></a>
+<a id="l72_10"></a>
 ## 72.10 Spiegalo con parole tue
 
-<a id="E-L72-01"></a>
+<a id="e-l72-01"></a>
 **Spiegalo con parole tue · E-L72-01** · *risposta aperta*
 
 Marta ti chiede: «In due parole: che cos'è questa SD-WAN, e perché non la prendiamo subito?». Rispondile in 6–8 righe, senza sigle non spiegate.
@@ -576,7 +576,7 @@ Marta ti chiede: «In due parole: che cos'è questa SD-WAN, e perché non la pre
 
 ---
 
-<a id="L72_R2"></a>
+<a id="l72_r2"></a>
 ## Riepilogo
 
 - Una WAN fatta a mano ha limiti che crescono con le sedi: configurazione router per router, **n(n−1)/2** tunnel in maglia completa, giri lunghi nella stella, strade scelte senza guardare l'applicazione, riserve ferme.
@@ -590,17 +590,17 @@ Marta ti chiede: «In due parole: che cos'è questa SD-WAN, e perché non la pre
 
 ---
 
-<a id="L72_V"></a>
+<a id="l72_v"></a>
 ## 72.11 Verifica della lezione
 
 Undici domande; le ultime quattro ripassano L59, L61, L39 e L70. Annota la sicurezza, poi controlla nel paragrafo 72.12.
 
-<a id="V-L72-01"></a>
+<a id="v-l72-01"></a>
 ### V-L72-01 · calcolo
 
 Un'azienda ha 12 sedi in maglia completa. Quanti tunnel? Quanti tunnel in più servono per aggiungere la tredicesima?
 
-<a id="V-L72-02"></a>
+<a id="v-l72-02"></a>
 ### V-L72-02 · abbinamento
 
 | Componente | Compito |
@@ -610,7 +610,7 @@ Un'azienda ha 12 sedi in maglia completa. Quanti tunnel? Quanti tunnel in più s
 | 3. Controller | c. verifica l'identità di chi entra e lo presenta agli altri |
 | 4. Router di bordo | d. offre il pannello per configurare e osservare |
 
-<a id="V-L72-03"></a>
+<a id="v-l72-03"></a>
 ### V-L72-03 · scelta singola
 
 Quale affermazione descrive l'overlay?
@@ -620,7 +620,7 @@ Quale affermazione descrive l'overlay?
 - **C.** È la linea di riserva, usata quando la prima si guasta.
 - **D.** È il collegamento fra il tecnico e il Manager.
 
-<a id="V-L72-04"></a>
+<a id="v-l72-04"></a>
 ### V-L72-04 · scelta multipla (più risposte giuste)
 
 Un tunnel ha 0,5% di perdita, 170 ms di latenza e 10 ms di jitter. La classe SLA della voce ammette 1%, 150 ms e 30 ms. Un secondo tunnel ha 0,8%, 60 ms e 25 ms. Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
@@ -631,12 +631,12 @@ Un tunnel ha 0,5% di perdita, 170 ms di latenza e 10 ms di jitter. La classe SLA
 - **D.** La voce va sul secondo tunnel.
 - **E.** Il primo tunnel viene spento per tutte le applicazioni.
 
-<a id="V-L72-05"></a>
+<a id="v-l72-05"></a>
 ### V-L72-05 · trova l'errore
 
 Un collega scrive nella relazione: «Con l'SD-WAN tutto il traffico fra le sedi passa dal Controller, che lo decifra, lo controlla e lo inoltra. Il Controller va quindi dimensionato per la somma delle linee.» Correggi.
 
-<a id="V-L72-06"></a>
+<a id="v-l72-06"></a>
 ### V-L72-06 · scelta singola
 
 Da quali tre elementi è identificato un TLOC?
@@ -646,12 +646,12 @@ Da quali tre elementi è identificato un TLOC?
 - **C.** Nome della sede, provider, banda
 - **D.** System IP, colore, incapsulamento
 
-<a id="V-L72-07"></a>
+<a id="v-l72-07"></a>
 ### V-L72-07 · risposta aperta
 
 Un negozio ha due linee, tutte e due piene nelle ore di punta, e le telefonate vanno a scatti. Perché l'instradamento per applicazione da solo non basta? Che cosa aggiungi?
 
-<a id="V-L72-08"></a>
+<a id="v-l72-08"></a>
 ### V-L72-08 · ripasso L59 · scelta singola
 
 Il traffico del gestionale viaggia in una VPN IPsec con ESP in modalità tunnel. Che cosa vede chi intercetta i pacchetti a metà strada, su Internet?
@@ -661,7 +661,7 @@ Il traffico del gestionale viaggia in una VPN IPsec con ESP in modalità tunnel.
 - **C.** Solo gli indirizzi pubblici dei due router, e dati cifrati.
 - **D.** Niente: i pacchetti in un tunnel sono invisibili.
 
-<a id="V-L72-09"></a>
+<a id="v-l72-09"></a>
 ### V-L72-09 · ripasso L61 · scelta singola
 
 Uno script chiede al Manager, con una richiesta HTTPS, l'elenco delle sedi, e riceve JSON. Come si chiama quel tipo di interfaccia?
@@ -671,32 +671,32 @@ Uno script chiede al Manager, con una richiesta HTTPS, l'elenco delle sedi, e ri
 - **C.** Underlay
 - **D.** Console
 
-<a id="V-L72-10"></a>
+<a id="v-l72-10"></a>
 ### V-L72-10 · ripasso L39 · vero o falso, con motivazione
 
 «Se un collegamento perde il 3% dei pacchetti, OSPF ne alza il costo e sposta il traffico.»
 
-<a id="V-L72-11"></a>
+<a id="v-l72-11"></a>
 ### V-L72-11 · ripasso L70 · scenario
 
 L'officina ha due linee, A e B. Un collega dice: «Con l'SD-WAN avremmo due provider attivi per i tunnel, quindi ci serve BGP». Ha ragione?
 
 ---
 
-<a id="L72_S"></a>
+<a id="l72_s"></a>
 ## 72.12 Soluzioni ragionate
 
-<a id="S-V-L72-01"></a>
+<a id="s-v-l72-01"></a>
 ### Soluzione V-L72-01
 
-12 × 11 ÷ 2 = **66** tunnel. La tredicesima ne richiede **12** in più, uno verso ogni sede esistente (13 × 12 ÷ 2 = 78, cioè 66 + 12). Rileggi [72.2](#L72_2).
+12 × 11 ÷ 2 = **66** tunnel. La tredicesima ne richiede **12** in più, uno verso ogni sede esistente (13 × 12 ÷ 2 = 78, cioè 66 + 12). Rileggi [72.2](#l72_2).
 
-<a id="S-V-L72-02"></a>
+<a id="s-v-l72-02"></a>
 ### Soluzione V-L72-02
 
-**1–c, 2–d, 3–a, 4–b.** Rileggi [72.4](#L72_4).
+**1–c, 2–d, 3–a, 4–b.** Rileggi [72.4](#l72_4).
 
-<a id="S-V-L72-03"></a>
+<a id="s-v-l72-03"></a>
 ### Soluzione V-L72-03
 
 **Risposta corretta: A.**
@@ -706,9 +706,9 @@ L'officina ha due linee, A e B. Un collega dice: «Con l'SD-WAN avremmo due prov
 - **C.** Anche la linea di riserva è underlay; l'overlay può usare tutte e due le linee insieme.
 - **D.** È traffico di gestione.
 
-Rileggi [72.3](#L72_3).
+Rileggi [72.3](#l72_3).
 
-<a id="S-V-L72-04"></a>
+<a id="s-v-l72-04"></a>
 ### Soluzione V-L72-04
 
 **Risposte corrette: A, B, D.**
@@ -719,14 +719,14 @@ Rileggi [72.3](#L72_3).
 - **D.** Corretta: è l'unico che rispetta la classe.
 - **E.** Resta attivo: le applicazioni con limiti diversi, o senza limiti, possono usarlo.
 
-Rileggi [72.6](#L72_6).
+Rileggi [72.6](#l72_6).
 
-<a id="S-V-L72-05"></a>
+<a id="s-v-l72-05"></a>
 ### Soluzione V-L72-05
 
-Il Controller lavora nel piano di **controllo**: distribuisce strade, chiavi e politiche. I dati degli utenti viaggiano cifrati **da router di bordo a router di bordo**, e il Controller non li vede. Si dimensiona quindi sul numero di sedi e di strade, non sulla banda; a reggere la cifratura devono essere i router di bordo. Rileggi [72.4](#L72_4).
+Il Controller lavora nel piano di **controllo**: distribuisce strade, chiavi e politiche. I dati degli utenti viaggiano cifrati **da router di bordo a router di bordo**, e il Controller non li vede. Si dimensiona quindi sul numero di sedi e di strade, non sulla banda; a reggere la cifratura devono essere i router di bordo. Rileggi [72.4](#l72_4).
 
-<a id="S-V-L72-06"></a>
+<a id="s-v-l72-06"></a>
 ### Soluzione V-L72-06
 
 **Risposta corretta: D.**
@@ -736,14 +736,14 @@ Il Controller lavora nel piano di **controllo**: distribuisce strade, chiavi e p
 - **C.** Sono informazioni utili nel quaderno, non un identificatore del protocollo.
 - **D.** Corretta: chi è il router, su quale linea, con quale tipo di tunnel.
 
-Rileggi [72.5](#L72_5).
+Rileggi [72.5](#l72_5).
 
-<a id="S-V-L72-07"></a>
+<a id="s-v-l72-07"></a>
 ### Soluzione V-L72-07
 
-Può solo scegliere **fra** le linee, e qui nessuna delle due è libera: le perdite e il ritardo ci sono su entrambe. Serve la **QoS** su ogni linea: shaping poco sotto la velocità reale e coda a priorità per la voce. Se sono piene tutto il giorno, serve anche più banda o meno traffico. Rileggi l'errore tipico in [72.6](#L72_6) e [71.7 in L71](L71_qos.md#L71_7).
+Può solo scegliere **fra** le linee, e qui nessuna delle due è libera: le perdite e il ritardo ci sono su entrambe. Serve la **QoS** su ogni linea: shaping poco sotto la velocità reale e coda a priorità per la voce. Se sono piene tutto il giorno, serve anche più banda o meno traffico. Rileggi l'errore tipico in [72.6](#l72_6) e [71.7 in L71](L71_qos.md#l71_7).
 
-<a id="S-V-L72-08"></a>
+<a id="s-v-l72-08"></a>
 ### Soluzione V-L72-08
 
 **Risposta corretta: C.**
@@ -753,9 +753,9 @@ Può solo scegliere **fra** le linee, e qui nessuna delle due è libera: le perd
 - **C.** Corretta.
 - **D.** I pacchetti si vedono, e se ne possono contare quantità e orari: è il contenuto a essere illeggibile.
 
-Rileggi [59.4 in L59](L59_vpn_ipsec.md#L59_4).
+Rileggi [59.4 in L59](L59_vpn_ipsec.md#l59_4).
 
-<a id="S-V-L72-09"></a>
+<a id="s-v-l72-09"></a>
 ### Soluzione V-L72-09
 
 **Risposta corretta: A.**
@@ -765,21 +765,21 @@ Rileggi [59.4 in L59](L59_vpn_ipsec.md#L59_4).
 - **C.** L'underlay è il trasporto, non un'interfaccia per i programmi.
 - **D.** La console è l'accesso fisico al singolo apparato.
 
-Rileggi [61.4 in L61](L61_gestione_rete.md#L61_4).
+Rileggi [61.4 in L61](L61_gestione_rete.md#l61_4).
 
-<a id="S-V-L72-10"></a>
+<a id="s-v-l72-10"></a>
 ### Soluzione V-L72-10
 
-**Falso.** Il costo di OSPF dipende dalla **banda** configurata o da un valore scritto a mano, non dalla qualità misurata. Finché passa abbastanza Hello da non far scadere il *dead interval*, il vicinato resta in piedi e la strada non cambia. È uno dei limiti elencati in 72.2. Rileggi [39.3 in L39](L39_ospf.md#L39_3) e [39.5](L39_ospf.md#L39_5).
+**Falso.** Il costo di OSPF dipende dalla **banda** configurata o da un valore scritto a mano, non dalla qualità misurata. Finché passa abbastanza Hello da non far scadere il *dead interval*, il vicinato resta in piedi e la strada non cambia. È uno dei limiti elencati in 72.2. Rileggi [39.3 in L39](L39_ospf.md#l39_3) e [39.5](L39_ospf.md#l39_5).
 
-<a id="S-V-L72-11"></a>
+<a id="s-v-l72-11"></a>
 ### Soluzione V-L72-11
 
-**No.** I tunnel partono da ciascuna linea con l'indirizzo pubblico di quella linea, e per farlo bastano due indirizzi e una default per provider. BGP serve a chi annuncia a Internet un **proprio** blocco di indirizzi, raggiungibile da entrambi i provider: l'officina non ne ha e non ospita servizi pubblici. Rileggi [70.11 in L70](L70_bgp.md#L70_11).
+**No.** I tunnel partono da ciascuna linea con l'indirizzo pubblico di quella linea, e per farlo bastano due indirizzi e una default per provider. BGP serve a chi annuncia a Internet un **proprio** blocco di indirizzi, raggiungibile da entrambi i provider: l'officina non ne ha e non ospita servizi pubblici. Rileggi [70.11 in L70](L70_bgp.md#l70_11).
 
 ---
 
-<a id="L72_K"></a>
+<a id="l72_k"></a>
 ## 72.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -798,7 +798,7 @@ Rileggi [61.4 in L61](L61_gestione_rete.md#L61_4).
 
 ---
 
-<a id="L72_F"></a>
+<a id="l72_f"></a>
 ## Fonti della lezione
 
 - Cisco, *Cisco Catalyst SD-WAN Terminologies* (nomi attuali e precedenti dei componenti): `https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sd-wan-terminologies.html`, consultata il 20/12/2026.

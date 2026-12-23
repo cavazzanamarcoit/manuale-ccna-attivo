@@ -1,4 +1,4 @@
-<a id="L04"></a>
+<a id="l04"></a>
 # Lezione 4 · Bit, byte e numeri binari
 
 *Parte I · Il linguaggio delle macchine*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L04_1"></a>
+<a id="l04_1"></a>
 ## 4.1 Il problema di oggi: perché proprio 255?
 
 Marta ha seguito il tuo consiglio e la sera, a casa, ha provato `ipconfig` sul suo portatile. Ti manda una foto dello schermo con una domanda:
@@ -29,10 +29,10 @@ Marta ha seguito il tuo consiglio e la sera, a casa, ha provato `ipconfig` sul s
 
 Non sono messi a caso. Sono numeri «tondi», solo che sono tondi nella lingua del computer, non nella nostra. Il computer conta in **binario**, con due sole cifre, 0 e 1. In quella lingua 255 è tondo come per noi lo è 999. Oggi impari a leggerla.
 
-<a id="L04_P"></a>
+<a id="l04_p"></a>
 ### Prova a indovinare
 
-<a id="P-L04-01"></a>
+<a id="p-l04-01"></a>
 **Prova a indovinare · P-L04-01** · *previsione*
 
 Hai una fila di 8 interruttori, ognuno può stare acceso o spento. Quante combinazioni diverse puoi ottenere?
@@ -42,7 +42,7 @@ Hai una fila di 8 interruttori, ognuno può stare acceso o spento. Quante combin
 - **C.** 255
 - **D.** 256
 
-<a id="P-L04-02"></a>
+<a id="p-l04-02"></a>
 **Prova a indovinare · P-L04-02** · *previsione*
 
 Negli indirizzi come `192.168.1.23` nessuno dei quattro numeri supera mai 255. Perché, secondo te?
@@ -54,10 +54,10 @@ Negli indirizzi come `192.168.1.23` nessuno dei quattro numeri supera mai 255. P
 
 Le risposte arriveranno nei paragrafi 4.5 e 4.6.
 
-<a id="L04_R"></a>
+<a id="l04_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L04-01"></a>
+<a id="r-l04-01"></a>
 **Controllo lampo · R-L04-01**
 
 Nel numero 345, quanto «vale» la cifra 3? E la cifra 4?
@@ -69,7 +69,7 @@ Il 3 vale **300**, il 4 vale **40**: in un numero, una cifra vale di più quanto
 
 </details>
 
-<a id="R-L04-02"></a>
+<a id="r-l04-02"></a>
 **Controllo lampo · R-L04-02**
 
 Parti da 1 e raddoppia sette volte. Scrivi tutti i numeri che ottieni.
@@ -81,7 +81,7 @@ Parti da 1 e raddoppia sette volte. Scrivi tutti i numeri che ottieni.
 
 </details>
 
-<a id="R-L04-03"></a>
+<a id="r-l04-03"></a>
 **Controllo lampo · R-L04-03**
 
 In L03 abbiamo detto che ogni pacchetto porta con sé due informazioni. Quali?
@@ -89,13 +89,13 @@ In L03 abbiamo detto che ogni pacchetto porta con sé due informazioni. Quali?
 <details>
 <summary>Riscontro</summary>
 
-**Mittente** e **destinatario**. Sono scritti come indirizzi, e oggi scoprirai che per il computer un indirizzo è soltanto una fila di 0 e 1. Rileggi [3.4 in L03](L03_che_cos_e_una_rete.md#L03_4).
+**Mittente** e **destinatario**. Sono scritti come indirizzi, e oggi scoprirai che per il computer un indirizzo è soltanto una fila di 0 e 1. Rileggi [3.4 in L03](L03_che_cos_e_una_rete.md#l03_4).
 
 </details>
 
 ---
 
-<a id="L04_2"></a>
+<a id="l04_2"></a>
 ## 4.2 Il bit: acceso o spento
 
 Dentro un computer, e lungo un cavo di rete, non ci sono lettere né numeri. Ci sono segnali: una tensione elettrica più alta o più bassa, un lampo di luce in una fibra o il buio, un'onda radio in una forma o in un'altra. Nel caso più semplice, in ogni istante la macchina deve solo distinguere fra **due** stati.
@@ -106,7 +106,7 @@ Perché solo due stati e non dieci, come le nostre cifre? Perché distinguere «
 
 Con un solo bit diciamo poco. Ma mettendone in fila tanti possiamo rappresentare qualunque cosa: numeri, lettere, immagini, il preventivo di Marta. È quello che fanno tutte le macchine digitali.
 
-<a id="F-L04-01"></a>
+<a id="f-l04-01"></a>
 **Figura 4.1**
 
 ![Un interruttore spento rappresenta 0 e acceso rappresenta 1. La sequenza 1 0 1 1 è mostrata come segnale elettrico su un cavo, come impulsi di luce in una fibra e come onde radio.](../figure/L04/F-L04-01.svg)
@@ -115,7 +115,7 @@ Un bit è un interruttore: spento vale 0, acceso vale 1. Lo stesso bit può viag
 
 ---
 
-<a id="L04_3"></a>
+<a id="l04_3"></a>
 ## 4.3 Il valore delle posizioni: da binario a decimale
 
 Partiamo da ciò che sai già. Nel nostro sistema, il **decimale**, ci sono dieci cifre (da 0 a 9) e ogni posizione vale **dieci volte** quella alla sua destra: unità, decine, centinaia, migliaia.
@@ -130,7 +130,7 @@ Partiamo da ciò che sai già. Nel nostro sistema, il **decimale**, ci sono diec
 
 Nel **binario** le cifre sono solo due, 0 e 1, e ogni posizione vale **il doppio** di quella alla sua destra. I pesi, da destra a sinistra, sono quindi 1, 2, 4, 8, 16, 32, 64, 128: proprio i numeri del controllo lampo R-L04-02.
 
-<a id="T-L04-01"></a>
+<a id="t-l04-01"></a>
 **Tabella 4.1 · T-L04-01** · i pesi di 8 bit
 
 | Posizione (da sinistra) | 1ª | 2ª | 3ª | 4ª | 5ª | 6ª | 7ª | 8ª |
@@ -141,7 +141,7 @@ Questa riga di otto numeri è lo strumento più usato della prima metà del libr
 
 **Per convertire da binario a decimale** si fa come con 345: si sommano i pesi delle posizioni dove c'è un 1. Dove c'è uno 0, quella posizione non conta.
 
-<a id="ES-L04-01"></a>
+<a id="es-l04-01"></a>
 **Esempio svolto · ES-L04-01** · `11000000` in decimale
 
 Scriviamo il numero sotto i pesi, cifra per cifra.
@@ -166,14 +166,14 @@ Un secondo esempio, `10101000`:
 
 **Il ragionamento in breve:** scrivi i pesi, metti sotto i bit, somma i pesi sopra agli 1.
 
-<a id="F-L04-02"></a>
+<a id="f-l04-02"></a>
 **Figura 4.2**
 
 ![Otto interruttori etichettati con i pesi da 128 a 1. Accendendo quelli da 128 e 64 il contatore segna 192; accendendo 128, 32 e 8 segna 168.](../figure/L04/F-L04-02.svg)
 
 Otto interruttori con il loro peso: si sommano i pesi degli interruttori accesi. Qui sono accesi 128 e 64, il totale è 192.
 
-<a id="Q-L04-01"></a>
+<a id="q-l04-01"></a>
 **Ferma e prova · Q-L04-01** · *calcolo*
 
 Converti in decimale: `00001010`.
@@ -187,7 +187,7 @@ Se hai ottenuto 80, hai messo il 128 a destra: ricorda che il **128 sta a sinist
 
 </details>
 
-<a id="Q-L04-02"></a>
+<a id="q-l04-02"></a>
 **Ferma e prova · Q-L04-02** · *calcolo*
 
 Converti in decimale: `11111111` e `10000001`.
@@ -206,7 +206,7 @@ Un trucco per controllare il primo: la somma di tutti i pesi fino a 128 vale sem
 
 ---
 
-<a id="L04_4"></a>
+<a id="l04_4"></a>
 ## 4.4 Da decimale a binario
 
 Ora la strada inversa: hai un numero come 200 e vuoi scriverlo con 8 bit. Il metodo più comodo è quello delle **sottrazioni**: si va da sinistra a destra lungo la tabella dei pesi e, per ogni peso, ci si chiede: **ci sta?**
@@ -216,7 +216,7 @@ Ora la strada inversa: hai un numero come 200 e vuoi scriverlo con 8 bit. Il met
 
 È come pagare una somma con banconote da 128, 64, 32 e così via: parti dalla più grande e ne usi al massimo una per taglio.
 
-<a id="ES-L04-02"></a>
+<a id="es-l04-02"></a>
 **Esempio svolto · ES-L04-02** · 200 in binario
 
 | Peso | Ci sta in quello che rimane? | Bit | Rimane |
@@ -236,14 +236,14 @@ Leggendo la colonna dei bit dall'alto in basso: **200 = `11001000`**.
 
 **Il ragionamento in breve:** peso per peso, da sinistra, «ci sta? 1 e sottraggo; non ci sta? 0». Quando rimane 0, tutti i bit seguenti sono 0. Alla fine i bit devono essere **sempre otto**.
 
-<a id="F-L04-03"></a>
+<a id="f-l04-03"></a>
 **Figura 4.3**
 
 ![Per scrivere 200 in binario si usano le banconote da 128, 64 e 8, che sommate fanno 200: il risultato è 11001000.](../figure/L04/F-L04-03.svg)
 
 Il metodo delle sottrazioni come un pagamento: per pagare 200 si usano le «banconote» da 128, 64 e 8.
 
-<a id="Q-L04-03"></a>
+<a id="q-l04-03"></a>
 **Ferma e prova · Q-L04-03** · *calcolo*
 
 Converti in binario a 8 bit: **100**.
@@ -261,7 +261,7 @@ Se hai scritto `1100100`, il calcolo è giusto ma hai solo **sette** cifre: aggi
 
 </details>
 
-<a id="CG-L04-01"></a>
+<a id="cg-l04-01"></a>
 **Caso guidato · CG-L04-01** · 23 in binario
 
 Completa la tabella per convertire 23, l'ultimo numero dell'indirizzo di Marta.
@@ -299,7 +299,7 @@ L'errore più comune qui è sulla riga dell'8: «8 ci sta in 7?» No, 8 è più 
 
 </details>
 
-<a id="CT-L04-01"></a>
+<a id="ct-l04-01"></a>
 **Caso tuo · CT-L04-01** · numeri a scelta
 
 Converti in binario, senza tabella guida, poi fai il controllo all'indietro: **172**, **63**, **1**.
@@ -319,12 +319,12 @@ Converti in binario, senza tabella guida, poi fai il controllo all'indietro: **1
 
 ---
 
-<a id="L04_5"></a>
+<a id="l04_5"></a>
 ## 4.5 Quante combinazioni?
 
 Torniamo agli interruttori di **P-L04-01**. Con **1** bit hai 2 possibilità: 0 e 1. Aggiungi un secondo bit: per ogni possibilità del primo, il secondo può essere 0 oppure 1, quindi le combinazioni **raddoppiano**: 00, 01, 10, 11, cioè 4. Ogni bit in più le raddoppia ancora.
 
-<a id="T-L04-02"></a>
+<a id="t-l04-02"></a>
 **Tabella 4.2 · T-L04-02** · bit e combinazioni
 
 | Bit | Combinazioni | Valori possibili |
@@ -345,7 +345,7 @@ In formula: con *n* bit ci sono **2ⁿ** combinazioni (2 moltiplicato per sé st
 
 Ecco quindi la risposta a **P-L04-01**: è la **D**, **256**. Chi risponde **A** (8) conta gli interruttori, non le combinazioni. Chi risponde **B** (16) di solito ha fatto 8 × 2 invece di raddoppiare otto volte. Chi risponde **C** (255) confonde il numero di combinazioni con il valore più grande: 256 combinazioni, da 0 a 255. È una distinzione che nel subnetting tornerà spesso, quindi vale la pena fissarla: **256 combinazioni, la più grande vale 255**.
 
-<a id="Q-L04-04"></a>
+<a id="q-l04-04"></a>
 **Ferma e prova · Q-L04-04** · *scelta singola*
 
 Con 5 bit, qual è il valore più grande che puoi scrivere?
@@ -371,7 +371,7 @@ Con 5 bit, qual è il valore più grande che puoi scrivere?
 
 ---
 
-<a id="L04_6"></a>
+<a id="l04_6"></a>
 ## 4.6 Byte, ottetti e l'indirizzo di Marta
 
 Un gruppo di **8 bit** si chiama **byte**. È l'unità con cui si misurano file e memorie: un documento da 300 kilobyte contiene circa 300.000 byte, cioè circa 2,4 milioni di bit. Le misure le vedrai per bene in L06.
@@ -393,7 +393,7 @@ Per il computer, l'indirizzo è questa fila unica di 32 bit:
 
 Illeggibile per noi, ecco perché la scriviamo in decimale puntato.
 
-<a id="F-L04-04"></a>
+<a id="f-l04-04"></a>
 **Figura 4.4**
 
 ![L'indirizzo 192.168.1.23 è diviso in quattro ottetti: 11000000, 10101000, 00000001, 00010111. Messi di fila formano 32 bit.](../figure/L04/F-L04-04.svg)
@@ -406,7 +406,7 @@ E la maschera `255.255.255.0` che incuriosiva Marta? Ogni 255 è `11111111`, lo 
 
 Che cosa vogliano dire quegli uni e quegli zeri lo scoprirai in L13. Per ora nota che 255 non è affatto un numero strano: è «tutti accesi».
 
-<a id="Q-L04-05"></a>
+<a id="q-l04-05"></a>
 **Ferma e prova · Q-L04-05** · *calcolo*
 
 Scrivi in binario l'indirizzo `10.0.0.1`, ottetto per ottetto.
@@ -426,12 +426,12 @@ Se hai scritto solo `1010.0.0.1`, il valore è giusto ma il formato no: ogni ott
 
 ---
 
-<a id="L04_7"></a>
+<a id="l04_7"></a>
 ## 4.7 Otto numeri da conoscere a memoria
 
 Nel subnetting (L15) incontrerai di continuo un piccolo gruppo di numeri. Sono gli ottetti formati da **uni a sinistra, uno dopo l'altro, seguiti da zeri**. Conviene riconoscerli a colpo d'occhio.
 
-<a id="T-L04-03"></a>
+<a id="t-l04-03"></a>
 **Tabella 4.3 · T-L04-03** · uni da sinistra
 
 | Uni da sinistra | Binario | Decimale | Come si ottiene |
@@ -447,7 +447,7 @@ Nel subnetting (L15) incontrerai di continuo un piccolo gruppo di numeri. Sono g
 
 Non serve impararla come una poesia: basta saperla **ricostruire**. Si parte da 128 e si aggiunge ogni volta il peso successivo: 64, 32, 16, 8, 4, 2, 1.
 
-<a id="Q-L04-06"></a>
+<a id="q-l04-06"></a>
 **Ferma e prova · Q-L04-06** · *scelta singola*
 
 Quale di questi numeri, scritto in binario, ha **quattro uni a sinistra seguiti da quattro zeri**?
@@ -471,12 +471,12 @@ Quale di questi numeri, scritto in binario, ha **quattro uni a sinistra seguiti 
 
 ---
 
-<a id="L04_8"></a>
+<a id="l04_8"></a>
 ## 4.8 Controlla con il computer
 
 Il computer sa fare queste conversioni in un istante. Usalo per **controllare** i tuoi calcoli, non per sostituirli: all'esame non puoi portare la tua calcolatrice. Un articolo di Cisco del 2024 dice che il software d'esame ne contiene una, ma non farci affidamento: a mano, con un po' di pratica, fai prima. Anche nel lavoro di tutti i giorni il binario si fa a mente.
 
-<a id="A-L04-01"></a>
+<a id="a-l04-01"></a>
 **Attività · A-L04-01** · la calcolatrice in modalità programmatore
 
 1. Apri la calcolatrice del tuo sistema e passa alla modalità per programmatori:
@@ -497,10 +497,10 @@ Se i tuoi calcoli a mano e quelli della calcolatrice non coincidono, rifai il co
 
 ---
 
-<a id="L04_9"></a>
+<a id="l04_9"></a>
 ## 4.9 Spiegalo con parole tue
 
-<a id="E-L04-01"></a>
+<a id="e-l04-01"></a>
 **Spiegalo con parole tue · E-L04-01** · *risposta aperta*
 
 Rispondi a Marta, in 4–6 righe: perché nella maschera c'è proprio 255, e perché nessun numero dell'indirizzo supera 255? Usa le parole bit, ottetto e combinazioni.
@@ -520,7 +520,7 @@ Rispondi a Marta, in 4–6 righe: perché nella maschera c'è proprio 255, e per
 
 ---
 
-<a id="L04_R2"></a>
+<a id="l04_r2"></a>
 ## Riepilogo
 
 - Un **bit** è la più piccola informazione: 0 o 1, spento o acceso. Le macchine usano due stati perché sono facili da distinguere anche con segnali disturbati.
@@ -534,22 +534,22 @@ Rispondi a Marta, in 4–6 righe: perché nella maschera c'è proprio 255, e per
 
 ---
 
-<a id="L04_V"></a>
+<a id="l04_v"></a>
 ## 4.10 Verifica della lezione
 
 Dodici domande; le ultime tre ripassano L02 e L03. Fai i calcoli a mano. Annota la sicurezza, poi controlla nel paragrafo 4.11.
 
-<a id="V-L04-01"></a>
+<a id="v-l04-01"></a>
 ### V-L04-01 · calcolo
 
 Converti in decimale: `01010101`.
 
-<a id="V-L04-02"></a>
+<a id="v-l04-02"></a>
 ### V-L04-02 · calcolo
 
 Converti in binario a 8 bit: **129** e **254**.
 
-<a id="V-L04-03"></a>
+<a id="v-l04-03"></a>
 ### V-L04-03 · scelta singola
 
 Quante combinazioni diverse si ottengono con 4 bit?
@@ -559,22 +559,22 @@ Quante combinazioni diverse si ottengono con 4 bit?
 - **C.** 15
 - **D.** 16
 
-<a id="V-L04-04"></a>
+<a id="v-l04-04"></a>
 ### V-L04-04 · trova l'errore
 
 Uno studente converte 96 in binario e scrive: «128 no, 64 sì (rimane 32), 32 sì (rimane 0). Risultato: `011`». Dov'è l'errore, e qual è il risultato corretto?
 
-<a id="V-L04-05"></a>
+<a id="v-l04-05"></a>
 ### V-L04-05 · vero o falso, con motivazione
 
 «`11100000` vale più di `00011111`.» Vero o falso? Motiva la risposta senza convertire i due numeri, poi controlla convertendoli.
 
-<a id="V-L04-06"></a>
+<a id="v-l04-06"></a>
 ### V-L04-06 · calcolo
 
 Scrivi in decimale puntato l'indirizzo `10101100.00010000.00000101.11111110`.
 
-<a id="V-L04-07"></a>
+<a id="v-l04-07"></a>
 ### V-L04-07 · scelta multipla (più risposte giuste)
 
 Quali di questi numeri, in binario, hanno gli uni **tutti a sinistra**, uno dopo l'altro, seguiti solo da zeri? Seleziona tutte le risposte corrette.
@@ -585,17 +585,17 @@ Quali di questi numeri, in binario, hanno gli uni **tutti a sinistra**, uno dopo
 - **D.** 252
 - **E.** 127
 
-<a id="V-L04-08"></a>
+<a id="v-l04-08"></a>
 ### V-L04-08 · scenario
 
 Un tecnico ti dice: «Questa vecchia apparecchiatura identifica i dispositivi con un numero di 7 bit». Quanti dispositivi diversi può distinguere al massimo, e qual è il numero più alto che può usare?
 
-<a id="V-L04-09"></a>
+<a id="v-l04-09"></a>
 ### V-L04-09 · risposta aperta
 
 Spiega perché l'indirizzo `192.168.300.1` non può essere un indirizzo IPv4 valido.
 
-<a id="V-L04-10"></a>
+<a id="v-l04-10"></a>
 ### V-L04-10 · ripasso L03 · scelta singola
 
 Quale apparato collega **reti diverse** e sceglie la strada verso una rete lontana?
@@ -605,12 +605,12 @@ Quale apparato collega **reti diverse** e sceglie la strada verso una rete lonta
 - **C.** Lo switch.
 - **D.** Il server.
 
-<a id="V-L04-11"></a>
+<a id="v-l04-11"></a>
 ### V-L04-11 · ripasso L03 · scenario
 
 Il computer del gestionale dell'officina condivide anche una cartella di foto con i meccanici, e di sera scarica gli aggiornamenti da Internet. In ciascuna delle due attività, fa da client o da server?
 
-<a id="V-L04-12"></a>
+<a id="v-l04-12"></a>
 ### V-L04-12 · ripasso L02 · scelta singola
 
 Su Linux il comando `ping` non si ferma da solo. Come lo fermi, o come gli dici di inviare solo 4 messaggi?
@@ -622,21 +622,21 @@ Su Linux il comando `ping` non si ferma da solo. Come lo fermi, o come gli dici 
 
 ---
 
-<a id="L04_S"></a>
+<a id="l04_s"></a>
 ## 4.11 Soluzioni ragionate
 
-<a id="S-V-L04-01"></a>
+<a id="s-v-l04-01"></a>
 ### Soluzione V-L04-01
 
 **85.** Gli 1 sono sotto 64, 16, 4 e 1: 64 + 16 + 4 + 1 = 85.
 
-<a id="S-V-L04-02"></a>
+<a id="s-v-l04-02"></a>
 ### Soluzione V-L04-02
 
 - **129 = `10000001`.** 128 sì (rimane 1), poi no fino all'ultimo, 1 sì.
 - **254 = `11111110`.** Tutti sì tranne l'ultimo: 128 + 64 + 32 + 16 + 8 + 4 + 2 = 254. Scorciatoia: 254 = 255 − 1, cioè «tutti accesi» tranne il bit da 1.
 
-<a id="S-V-L04-03"></a>
+<a id="s-v-l04-03"></a>
 ### Soluzione V-L04-03
 
 **Risposta corretta: D.**
@@ -646,17 +646,17 @@ Su Linux il comando `ping` non si ferma da solo. Come lo fermi, o come gli dici 
 - **C.** È il valore più grande, non il numero di combinazioni.
 - **D.** Corretta: 2⁴ = 16, da 0 a 15. Questo gruppo di 4 bit ha un nome, *nibble*, e sarà il protagonista di L05.
 
-<a id="S-V-L04-04"></a>
+<a id="s-v-l04-04"></a>
 ### Soluzione V-L04-04
 
 L'errore è che lo studente **si è fermato** quando è rimasto 0, senza scrivere gli zeri dei pesi restanti (16, 8, 4, 2, 1). Il calcolo era giusto, il formato no: servono otto bit. Il risultato corretto è **`01100000`** (64 + 32 = 96). Scritto `011`, sotto la tabella verrebbe letto come 3.
 
-<a id="S-V-L04-05"></a>
+<a id="s-v-l04-05"></a>
 ### Soluzione V-L04-05
 
 **Vero.** Il primo ha un 1 nella posizione da 128, il secondo no: e da solo il 128 vale più di tutti i pesi più piccoli messi insieme (64 + 32 + 16 + 8 + 4 + 2 + 1 = 127). Controllo: `11100000` = 224, `00011111` = 31. Nota che il secondo ha **più** uni (cinque contro tre): non conta quanti uni ci sono, ma **dove** stanno.
 
-<a id="S-V-L04-06"></a>
+<a id="s-v-l04-06"></a>
 ### Soluzione V-L04-06
 
 **172.16.5.254.**
@@ -666,7 +666,7 @@ L'errore è che lo studente **si è fermato** quando è rimasto 0, senza scriver
 - `00000101` = 4 + 1 = 5
 - `11111110` = 254
 
-<a id="S-V-L04-07"></a>
+<a id="s-v-l04-07"></a>
 ### Soluzione V-L04-07
 
 **Risposte corrette: A, C, D.**
@@ -677,17 +677,17 @@ L'errore è che lo studente **si è fermato** quando è rimasto 0, senza scriver
 - **D.** Corretta: 252 = `11111100`.
 - **E.** 127 = `01111111`: gli uni sono a **destra**, c'è uno zero in testa.
 
-<a id="S-V-L04-08"></a>
+<a id="s-v-l04-08"></a>
 ### Soluzione V-L04-08
 
 Con 7 bit ci sono 2⁷ = **128** combinazioni, quindi al massimo **128** dispositivi diversi. Il numero più alto è **127** (`1111111`), perché si parte da 0.
 
-<a id="S-V-L04-09"></a>
+<a id="s-v-l04-09"></a>
 ### Soluzione V-L04-09
 
 Ogni numero di un indirizzo IPv4 è un **ottetto**, cioè 8 bit, e con 8 bit il valore massimo è **255**. Il numero 300 avrebbe bisogno di 9 bit (300 = 256 + 32 + 8 + 4), quindi non può stare in un ottetto. Una buona risposta cita entrambe le cose: gli 8 bit e il massimo di 255.
 
-<a id="S-V-L04-10"></a>
+<a id="s-v-l04-10"></a>
 ### Soluzione V-L04-10
 
 **Risposta corretta: A.**
@@ -697,17 +697,17 @@ Ogni numero di un indirizzo IPv4 è un **ottetto**, cioè 8 bit, e con 8 bit il 
 - **C.** Lo switch lavora dentro una rete locale.
 - **D.** Il server è un host: risponde alle richieste, non inoltra.
 
-Se ti sei bloccato, rileggi [3.5 in L03](L03_che_cos_e_una_rete.md#L03_5).
+Se ti sei bloccato, rileggi [3.5 in L03](L03_che_cos_e_una_rete.md#l03_5).
 
-<a id="S-V-L04-11"></a>
+<a id="s-v-l04-11"></a>
 ### Soluzione V-L04-11
 
 - Quando i meccanici aprono la cartella di foto, il computer **risponde**: fa da **server**.
 - Quando scarica gli aggiornamenti, **chiede** a un server su Internet: fa da **client**.
 
-Stesso apparecchio, due ruoli: client e server sono ruoli, non tipi di computer. Rileggi [3.3.1 in L03](L03_che_cos_e_una_rete.md#L03_3_1).
+Stesso apparecchio, due ruoli: client e server sono ruoli, non tipi di computer. Rileggi [3.3.1 in L03](L03_che_cos_e_una_rete.md#l03_3_1).
 
-<a id="S-V-L04-12"></a>
+<a id="s-v-l04-12"></a>
 ### Soluzione V-L04-12
 
 **Risposta corretta: B.**
@@ -717,11 +717,11 @@ Stesso apparecchio, due ruoli: client e server sono ruoli, non tipi di computer.
 - **C.** `-4` serve a usare IPv4, non a limitare il numero di messaggi; spegnere il Wi-Fi non ferma il comando.
 - **D.** Si ferma benissimo, con Ctrl + C.
 
-Rileggi [2.5 in L02](L02_il_tuo_laboratorio.md#L02_5).
+Rileggi [2.5 in L02](L02_il_tuo_laboratorio.md#l02_5).
 
 ---
 
-<a id="L04_K"></a>
+<a id="l04_k"></a>
 ## 4.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -738,7 +738,7 @@ Rileggi [2.5 in L02](L02_il_tuo_laboratorio.md#L02_5).
 
 ---
 
-<a id="L04_F"></a>
+<a id="l04_f"></a>
 ## Fonti della lezione
 
 - J. Postel (a cura di), *Internet Protocol*, RFC 791, 1981: indirizzi di 32 bit.

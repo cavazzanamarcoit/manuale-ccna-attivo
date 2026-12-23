@@ -1,4 +1,4 @@
-<a id="L33"></a>
+<a id="l33"></a>
 # Lezione 33 · CDP e LLDP
 
 *Parte IV · Le mani sugli apparati*
@@ -20,12 +20,12 @@
 
 ---
 
-<a id="L33_1"></a>
+<a id="l33_1"></a>
 ## 33.1 Il caso di oggi: lo schema che mente
 
 *Caso inventato.* L'Albergo Belvedere ha tre switch Cisco: `SW-CENTRALE` al piano terra, `SW-PIANO1` e `SW-PIANO2` ai piani. Nell'armadio di rete è appeso uno schema, firmato da un tecnico che non lavora più lì. Dice così:
 
-<a id="T-L33-01"></a>
+<a id="t-l33-01"></a>
 **Tabella 33.1 · T-L33-01** · i collegamenti secondo lo schema appeso
 
 | Da | Porta | A | Porta |
@@ -41,10 +41,10 @@ Una stella ordinata: ogni piano ha il suo cavo verso il piano terra. Alle tre di
 
 Se il fatto contraddice lo schema, è lo schema che sbaglia. Gli armadi sono chiusi a chiave, i cavi spariscono nei muri e nessuno ha voglia di seguirli a mano. Per fortuna non serve: gli apparati sanno già chi hanno accanto, e basta chiederglielo.
 
-<a id="L33_P"></a>
+<a id="l33_p"></a>
 ### Prova a indovinare
 
-<a id="P-L33-01"></a>
+<a id="p-l33-01"></a>
 **Prova a indovinare · P-L33-01** · *previsione*
 
 Su `SW-CENTRALE` chiedi l'elenco dei vicini. Chi ti aspetti che compaia?
@@ -54,7 +54,7 @@ Su `SW-CENTRALE` chiedi l'elenco dei vicini. Chi ti aspetti che compaia?
 - **C.** Solo quelli a cui lo switch riesce a fare ping.
 - **D.** Tutti i PC degli ospiti.
 
-<a id="P-L33-02"></a>
+<a id="p-l33-02"></a>
 **Prova a indovinare · P-L33-02** · *previsione*
 
 Su una porta è collegato uno switch di un'altra marca, acceso e funzionante. `show cdp neighbors` non lo mostra. Qual è la spiegazione più probabile?
@@ -66,10 +66,10 @@ Su una porta è collegato uno switch di un'altra marca, acceso e funzionante. `s
 
 Le risposte arriveranno nei paragrafi 33.2 e 33.4.
 
-<a id="L33_R"></a>
+<a id="l33_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L33-01"></a>
+<a id="r-l33-01"></a>
 **Controllo lampo · R-L33-01**
 
 Come fa un telefono IP a sapere qual è la VLAN voce, se nessuno gliel'ha configurata?
@@ -77,11 +77,11 @@ Come fa un telefono IP a sapere qual è la VLAN voce, se nessuno gliel'ha config
 <details>
 <summary>Riscontro</summary>
 
-Glielo dice lo **switch**, con CDP (telefoni Cisco) o con LLDP-MED (gli altri). Oggi vedi da vicino quei due protocolli. Rileggi [29.4 in L29](L29_bordo_rete.md#L29_4).
+Glielo dice lo **switch**, con CDP (telefoni Cisco) o con LLDP-MED (gli altri). Oggi vedi da vicino quei due protocolli. Rileggi [29.4 in L29](L29_bordo_rete.md#l29_4).
 
 </details>
 
-<a id="R-L33-02"></a>
+<a id="r-l33-02"></a>
 **Controllo lampo · R-L33-02**
 
 Un frame multicast, per uno switch senza funzioni particolari, dove va?
@@ -89,13 +89,13 @@ Un frame multicast, per uno switch senza funzioni particolari, dove va?
 <details>
 <summary>Riscontro</summary>
 
-Viene **inondato** come un broadcast, su tutte le porte della VLAN tranne quella di ingresso. Alcuni indirizzi multicast, però, sono riservati ai protocolli fra apparati, e lo switch che li conosce li **legge** e non li inoltra: è ciò che succede con le BPDU di L30, e oggi con CDP e LLDP. Rileggi [11.4 in L11](L11_ethernet_frame_mac.md#L11_4).
+Viene **inondato** come un broadcast, su tutte le porte della VLAN tranne quella di ingresso. Alcuni indirizzi multicast, però, sono riservati ai protocolli fra apparati, e lo switch che li conosce li **legge** e non li inoltra: è ciò che succede con le BPDU di L30, e oggi con CDP e LLDP. Rileggi [11.4 in L11](L11_ethernet_frame_mac.md#l11_4).
 
 </details>
 
 ---
 
-<a id="L33_2"></a>
+<a id="l33_2"></a>
 ## 33.2 Vicini che si presentano
 
 **CDP** (*Cisco Discovery Protocol*) è un protocollo di livello 2 **di proprietà di Cisco**. L'idea è quella di un condominio educato: ogni tanto ciascuno suona al vicino di porta e si presenta. Un apparato con CDP attivo manda da ogni porta accesa, ogni **60 secondi**, un piccolo annuncio: come mi chiamo, che modello sono, da quale porta ti sto parlando, che indirizzo ho. Chi lo riceve lo scrive in una tabella e lo tiene per **180 secondi** (*holdtime*, tempo di conservazione). Se entro quel tempo non arriva un altro annuncio, la riga sparisce.
@@ -110,7 +110,7 @@ Ecco la risposta a **P-L33-01**: è la **B**. CDP non attraversa gli apparati Ci
 
 **LLDP** (*Link Layer Discovery Protocol*) fa lo stesso mestiere, ma è uno **standard**, IEEE 802.1AB: lo parlano switch, access point, telefoni e server di quasi tutte le marche. Annuncia ogni **30 secondi**, con un tempo di conservazione di **120 secondi**, verso il multicast `0180.c200.000e`. Le informazioni viaggiano in piccoli blocchi «tipo, lunghezza, valore», i **TLV** (*Type, Length, Value*). Un'estensione, **LLDP-MED** (*Media Endpoint Discovery*), aggiunge ciò che serve ai telefoni: la VLAN voce e i dettagli del PoE.
 
-<a id="T-L33-02"></a>
+<a id="t-l33-02"></a>
 **Tabella 33.2 · T-L33-02** · CDP e LLDP a confronto
 
 | | CDP | LLDP |
@@ -126,14 +126,14 @@ Ecco la risposta a **P-L33-01**: è la **B**. CDP non attraversa gli apparati Ci
 
 I valori sono quelli predefiniti degli switch Catalyst; su altri modelli e versioni controlla con `show cdp` e `show lldp`. I due protocolli possono stare accesi insieme. C'è un'eccezione: sulle porte PoE dove la potenza si negozia con CDP, Cisco chiede di spegnere LLDP, o almeno la sua parte sulla potenza (`no lldp tlv-select power-management`).
 
-<a id="F-L33-01"></a>
+<a id="f-l33-01"></a>
 **Figura 33.1**
 
 ![Tre switch collegati in fila si scambiano annunci CDP. Ogni annuncio si ferma al primo apparato che lo riceve. Lo switch centrale conosce quindi solo quello del primo piano, e quello del primo piano conosce sia il centrale sia quello del secondo. Se un vicino tace, dopo 180 secondi senza annunci la sua riga viene cancellata.](../figure/L33/F-L33-01.svg)
 
 Ogni switch si presenta solo a chi sta all'altro capo del cavo: l'annuncio non va oltre.
 
-<a id="Q-L33-01"></a>
+<a id="q-l33-01"></a>
 **Ferma e prova · Q-L33-01** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
@@ -159,7 +159,7 @@ Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L33_3"></a>
+<a id="l33_3"></a>
 ## 33.3 Leggere i vicini
 
 Prima di affrontare l'albergo, facciamo pratica dove conosciamo la risposta: il banco di prova dell'Officina Rossi. Su `SW1-UFFICIO` (estratto: telefoni e altri dispositivi sono omessi):
@@ -176,7 +176,7 @@ SW2-MAGAZZINO    Gig 0/2           163              S I   WS-C2960- Gig 0/2
 SW3-OFFICINA     Fas 0/23          137              S I   WS-C2960- Gig 0/1
 ```
 
-<a id="T-L33-03"></a>
+<a id="t-l33-03"></a>
 **Tabella 33.3 · T-L33-03** · le colonne di `show cdp neighbors`
 
 | Colonna | Significato |
@@ -218,7 +218,7 @@ Le novità sono preziose: l'**indirizzo IP** di gestione del vicino (con cui puo
 
 > **Sotto il cofano · Il nome con il cognome.** Su alcuni apparati il *Device ID* comprende anche un nome di dominio, come quello che in L25 serviva per SSH: per esempio `SW2-MAGAZZINO.officinarossi.example`. È lungo, e il resto della riga può andare a capo. Non è un altro apparato: è lo stesso, con il cognome.
 
-<a id="Q-L33-02"></a>
+<a id="q-l33-02"></a>
 **Ferma e prova · Q-L33-02** · *lettura di un output*
 
 Sei su `SW3-OFFICINA`:
@@ -242,12 +242,12 @@ SW2-MAGAZZINO    Gig 0/2           121              S I   WS-C2960- Fas 0/23
 
 ---
 
-<a id="L33_4"></a>
+<a id="l33_4"></a>
 ## 33.4 Lo schema dell'albergo, messo alla prova
 
 Torniamo al Belvedere. Il metodo è sempre lo stesso: **un apparato alla volta, un collegamento alla volta**, con lo schema in una mano e l'output nell'altra.
 
-<a id="ES-L33-01"></a>
+<a id="es-l33-01"></a>
 **Esempio svolto · ES-L33-01** · primo controllo, da `SW-CENTRALE`
 
 ```
@@ -269,7 +269,7 @@ R-ALBERGO        Fas 0/24          172             R S I  ISR4331/K Gig 0/0/1
 
 **Il ragionamento in breve:** una riga confermata si spunta; una riga senza riscontro è una domanda, non ancora una risposta.
 
-<a id="CG-L33-01"></a>
+<a id="cg-l33-01"></a>
 **Caso guidato · CG-L33-01** · secondo controllo, da `SW-PIANO1`
 
 `show cdp neighbors detail` ti ha dato l'indirizzo di `SW-PIANO1`. Ci entri in SSH:
@@ -333,14 +333,14 @@ L'access point c'è, dove lo schema diceva. E sulla `Gi0/2` c'è uno switch che 
 
 Gli altri switch dell'albergo non compaiono in LLDP perché lì `lldp run` non è ancora stato dato: **ogni apparato annuncia solo con i protocolli che ha accesi**.
 
-<a id="F-L33-02"></a>
+<a id="f-l33-02"></a>
 **Figura 33.2**
 
 ![Confronto fra schema e realtà. Nello schema lo switch centrale è collegato direttamente agli switch del primo e del secondo piano. Nella realtà il secondo piano è collegato al primo, e sulla porta Gi0/2 del centrale si trova uno switch del bar di un'altra marca, assente dallo schema. Router, access point e collegamento con il primo piano sono confermati.](../figure/L33/F-L33-02.svg)
 
 Lo schema appeso e la rete vera: un collegamento inesistente, uno switch mai disegnato e una fila al posto della stella.
 
-<a id="Q-L33-03"></a>
+<a id="q-l33-03"></a>
 **Ferma e prova · Q-L33-03** · *scelta singola*
 
 Hai dato `lldp run` su `SW-CENTRALE` e vedi `SW-BAR`, ma non `SW-PIANO1`, che invece compare in CDP. Perché?
@@ -366,12 +366,12 @@ Hai dato `lldp run` su `SW-CENTRALE` e vedi `SW-BAR`, ma non `SW-PIANO1`, che in
 
 ---
 
-<a id="L33_5"></a>
+<a id="l33_5"></a>
 ## 33.5 Dal sospetto allo schema corretto
 
 Validare uno schema non vuol dire dare un'occhiata a un output. Vuol dire passare **ogni riga** e scrivere un esito.
 
-<a id="T-L33-04"></a>
+<a id="t-l33-04"></a>
 **Tabella 33.4 · T-L33-04** · il metodo, in cinque passi
 
 | Passo | Che cosa fai | Con che cosa |
@@ -397,7 +397,7 @@ E all'Officina Rossi? Dopo L32 il tecnico ti chiede la tabella dei collegamenti,
 
 Marta la appende nell'armadio. In fondo c'è la data.
 
-<a id="Q-L33-04"></a>
+<a id="q-l33-04"></a>
 **Ferma e prova · Q-L33-04** · *scelta singola*
 
 Nello schema la porta `Fa0/8` è «PC della reception». Né CDP né LLDP mostrano vicini, ma la tabella MAC ha **nove** indirizzi su quella porta. Che cosa scrivi?
@@ -421,7 +421,7 @@ Nello schema la porta `Fa0/8` è «PC della reception». Né CDP né LLDP mostra
 
 ---
 
-<a id="L33_6"></a>
+<a id="l33_6"></a>
 ## 33.6 Quanto è bene far sapere
 
 Rileggi l'output di `detail` con gli occhi di un estraneo: nome, modello, versione esatta del software, indirizzo di gestione, VLAN nativa. Viaggia **in chiaro**, senza autenticazione, da ogni porta accesa. Chi collega un portatile a una presa e ascolta per un minuto sa già quale apparato ha davanti, e può cercare le vulnerabilità note di quella versione (L53).
@@ -454,7 +454,7 @@ LLDP ha **due** interruttori per porta, trasmettere e ricevere: si può ascoltar
 
 > **All'esame.** L'obiettivo 2.3 chiede di verificare la documentazione. Aspettati uno schema e un output, con la domanda «quale collegamento è sbagliato?». Confronta quattro cose per ogni riga: nome del vicino, porta locale, porta remota, tipo di apparato.
 
-<a id="Q-L33-05"></a>
+<a id="q-l33-05"></a>
 **Ferma e prova · Q-L33-05** · *abbinamento*
 
 Abbina l'obiettivo al comando.
@@ -475,10 +475,10 @@ Abbina l'obiettivo al comando.
 
 ---
 
-<a id="L33_7"></a>
+<a id="l33_7"></a>
 ## 33.7 CDP e LLDP nel laboratorio
 
-<a id="A-L33-01"></a>
+<a id="a-l33-01"></a>
 **Attività · A-L33-01** · la tabella dei collegamenti del banco di prova
 
 Apri `L32_etherchannel.pkt`.
@@ -503,7 +503,7 @@ Apri `L32_etherchannel.pkt`.
 
 </details>
 
-<a id="A-L33-02"></a>
+<a id="a-l33-02"></a>
 **Attività · A-L33-02** · variante senza istruzioni: lo schema di qualcun altro
 
 Questa riesce meglio in due. Uno prepara una copia del file (`L33_bugia.pkt`) spostando **un** cavo fra switch su un'altra porta (configurata come trunk) e aggiungendo un quarto switch da qualche parte. L'altro riceve la tabella di 33.5 e deve trovare tutte le differenze **senza guardare i cavi nell'area di lavoro**, solo dalla riga di comando. Se sei solo, fai le modifiche oggi e la caccia fra una settimana.
@@ -515,7 +515,7 @@ Il cavo spostato si vede subito: cambiano *Local Intrfce* o *Port ID* di una rig
 
 </details>
 
-<a id="CT-L33-01"></a>
+<a id="ct-l33-01"></a>
 **Caso tuo · CT-L33-01** · ricostruisci lo schema
 
 *Caso inventato.* Di una piccola cooperativa non esiste nessuno schema. Hai accesso a due switch soltanto:
@@ -556,10 +556,10 @@ Una buona risposta separa ciò che hai **visto** da ciò che **supponi**.
 
 ---
 
-<a id="L33_8"></a>
+<a id="l33_8"></a>
 ## 33.8 Spiegalo con parole tue
 
-<a id="E-L33-01"></a>
+<a id="e-l33-01"></a>
 **Spiegalo con parole tue · E-L33-01** · *risposta aperta*
 
 Scrivi al direttore dell'albergo, in 5–7 righe: perché si è spento anche il secondo piano, come l'avete scoperto senza aprire i muri, e che cosa proponi. Usa le parole schema, vicino e collegamento.
@@ -579,7 +579,7 @@ Scrivi al direttore dell'albergo, in 5–7 righe: perché si è spento anche il 
 
 ---
 
-<a id="L33_R2"></a>
+<a id="l33_r2"></a>
 ## Riepilogo
 
 - **CDP** (Cisco) e **LLDP** (IEEE 802.1AB) sono protocolli di livello 2 con cui gli apparati si presentano ai **vicini diretti**. Non hanno bisogno dell'IP; CDP mostra il vicino anche dietro una porta bloccata da STP.
@@ -592,12 +592,12 @@ Scrivi al direttore dell'albergo, in 5–7 righe: perché si è spento anche il 
 
 ---
 
-<a id="L33_V"></a>
+<a id="l33_v"></a>
 ## 33.9 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L28, L29, L31 e L32. Annota la sicurezza, poi controlla nel paragrafo 33.10.
 
-<a id="V-L33-01"></a>
+<a id="v-l33-01"></a>
 ### V-L33-01 · scelta singola
 
 In `show cdp neighbors`, che cosa indica la colonna *Port ID*?
@@ -607,7 +607,7 @@ In `show cdp neighbors`, che cosa indica la colonna *Port ID*?
 - **C.** Il numero della porta TCP usata da CDP.
 - **D.** Il port ID di Spanning Tree.
 
-<a id="V-L33-02"></a>
+<a id="v-l33-02"></a>
 ### V-L33-02 · scelta singola
 
 Quali sono i tempi predefiniti di LLDP sugli switch Cisco?
@@ -617,7 +617,7 @@ Quali sono i tempi predefiniti di LLDP sugli switch Cisco?
 - **C.** Annuncio ogni 30 s, valido 120 s
 - **D.** Annuncio ogni 30 s, valido 180 s
 
-<a id="V-L33-03"></a>
+<a id="v-l33-03"></a>
 ### V-L33-03 · lettura di un output
 
 Lo schema dice: «`SW-NORD` `Gi0/1` – `SW-SUD` `Gi0/1`». Su `SW-NORD` leggi:
@@ -629,12 +629,12 @@ SW-SUD           Gig 0/2           147              S I   WS-C2960- Gig 0/1
 
 Che cosa è giusto e che cosa va corretto nello schema?
 
-<a id="V-L33-04"></a>
+<a id="v-l33-04"></a>
 ### V-L33-04 · vero o falso, con motivazione
 
 «Se `show cdp neighbors` non mostra niente sulla `Fa0/7`, su quella porta non è collegato nulla.»
 
-<a id="V-L33-05"></a>
+<a id="v-l33-05"></a>
 ### V-L33-05 · trova l'errore
 
 Un collega vuole che lo switch smetta di annunciarsi con CDP sulla **sola** porta verso il provider, e scrive:
@@ -647,7 +647,7 @@ SW-UFFICI(config)# no cdp run
 
 Che cosa ha fatto davvero? Scrivi i comandi giusti.
 
-<a id="V-L33-06"></a>
+<a id="v-l33-06"></a>
 ### V-L33-06 · riordino
 
 Metti in ordine i passi per controllare lo schema di una rete che non conosci, partendo da uno switch a cui hai accesso.
@@ -658,7 +658,7 @@ Metti in ordine i passi per controllare lo schema di una rete che non conosci, p
 - **D.** Trovare l'indirizzo del vicino con `show cdp neighbors detail`.
 - **E.** Elencare i vicini con `show cdp neighbors` e `show lldp neighbors`.
 
-<a id="V-L33-07"></a>
+<a id="v-l33-07"></a>
 ### V-L33-07 · scelta singola
 
 Quale informazione **non** trovi in `show cdp neighbors detail`?
@@ -668,12 +668,12 @@ Quale informazione **non** trovi in `show cdp neighbors detail`?
 - **C.** La VLAN nativa del vicino
 - **D.** L'indirizzo IP di gestione del vicino
 
-<a id="V-L33-08"></a>
+<a id="v-l33-08"></a>
 ### V-L33-08 · scenario
 
 Una rete ha switch Cisco e switch di un'altra marca. Vuoi un unico comando, uguale su tutti gli switch Cisco, che mostri **tutti** gli switch vicini. Che cosa accendi, dove, e perché non basta CDP?
 
-<a id="V-L33-09"></a>
+<a id="v-l33-09"></a>
 ### V-L33-09 · ripasso L29 · scelta singola
 
 Un telefono IP di una marca diversa da Cisco non prende la VLAN voce. La porta è configurata bene, LLDP è spento sullo switch. Qual è il primo rimedio da provare?
@@ -683,12 +683,12 @@ Un telefono IP di una marca diversa da Cisco non prende la VLAN voce. La porta �
 - **C.** Spegnere il PoE sulla porta.
 - **D.** Accendere LLDP sullo switch.
 
-<a id="V-L33-10"></a>
+<a id="v-l33-10"></a>
 ### V-L33-10 · ripasso L28 · scenario
 
 Sulla console compare `%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (999), with SW-SUD GigabitEthernet0/1 (1).` Quale dei due lati ha la VLAN nativa sbagliata, se il progetto prevede la 999? Come si corregge? E perché spegnere CDP non è una soluzione?
 
-<a id="V-L33-11"></a>
+<a id="v-l33-11"></a>
 ### V-L33-11 · ripasso L31 · scelta singola
 
 Colleghi uno switch Cisco a una porta con PortFast e BPDU Guard. Perché, dopo qualche secondo, `show cdp neighbors` non lo mostra?
@@ -698,7 +698,7 @@ Colleghi uno switch Cisco a una porta con PortFast e BPDU Guard. Perché, dopo q
 - **C.** BPDU Guard scarta gli annunci CDP e lascia la porta accesa.
 - **D.** CDP richiede che la porta sia un trunk.
 
-<a id="V-L33-12"></a>
+<a id="v-l33-12"></a>
 ### V-L33-12 · ripasso L32 · lettura di un output
 
 `show etherchannel summary` su `SW-EST` mostra `Po1(SU)` con `Gi0/1(P)` e `Gi0/2(I)`. Poi:
@@ -715,10 +715,10 @@ Perché la `Gi0/2` non entra nel canale?
 
 ---
 
-<a id="L33_S"></a>
+<a id="l33_s"></a>
 ## 33.10 Soluzioni ragionate
 
-<a id="S-V-L33-01"></a>
+<a id="s-v-l33-01"></a>
 ### Soluzione V-L33-01
 
 **Risposta corretta: A.**
@@ -728,9 +728,9 @@ Perché la `Gi0/2` non entra nel canale?
 - **C.** CDP non usa TCP: viaggia nei frame, al livello 2.
 - **D.** Il port ID di STP è un'altra cosa (`128.25`, L30), e qui non compare.
 
-Rileggi [33.3](#L33_3).
+Rileggi [33.3](#l33_3).
 
-<a id="S-V-L33-02"></a>
+<a id="s-v-l33-02"></a>
 ### Soluzione V-L33-02
 
 **Risposta corretta: C.**
@@ -740,17 +740,17 @@ Rileggi [33.3](#L33_3).
 - **C.** Corretta.
 - **D.** Mescola l'annuncio di LLDP con la durata di CDP.
 
-<a id="S-V-L33-03"></a>
+<a id="s-v-l33-03"></a>
 ### Soluzione V-L33-03
 
-Giusti: il vicino (`SW-SUD`) e la **sua** porta, `Gi0/1` (*Port ID*). Da correggere: la porta di `SW-NORD`, che è la **`Gi0/2`** (*Local Intrfce*), non la `Gi0/1`. La riga corretta è «`SW-NORD` `Gi0/2` – `SW-SUD` `Gi0/1`». Rileggi [33.3](#L33_3).
+Giusti: il vicino (`SW-SUD`) e la **sua** porta, `Gi0/1` (*Port ID*). Da correggere: la porta di `SW-NORD`, che è la **`Gi0/2`** (*Local Intrfce*), non la `Gi0/1`. La riga corretta è «`SW-NORD` `Gi0/2` – `SW-SUD` `Gi0/1`». Rileggi [33.3](#l33_3).
 
-<a id="S-V-L33-04"></a>
+<a id="s-v-l33-04"></a>
 ### Soluzione V-L33-04
 
-**Falso.** Il dispositivo può non parlare CDP (un PC, uno switch di un'altra marca), oppure averlo spento. Si controllano `show lldp neighbors`, `show interfaces status` e la tabella MAC. Rileggi [33.5](#L33_5).
+**Falso.** Il dispositivo può non parlare CDP (un PC, uno switch di un'altra marca), oppure averlo spento. Si controllano `show lldp neighbors`, `show interfaces status` e la tabella MAC. Rileggi [33.5](#l33_5).
 
-<a id="S-V-L33-05"></a>
+<a id="s-v-l33-05"></a>
 ### Soluzione V-L33-05
 
 `no cdp run` è un comando **globale**: ha spento CDP su **tutto** lo switch. Prima si riaccende, poi si spegne sulla porta:
@@ -761,14 +761,14 @@ SW-UFFICI(config)# interface gigabitEthernet0/2
 SW-UFFICI(config-if)# no cdp enable
 ```
 
-Se è acceso anche LLDP, sulla stessa porta servono `no lldp transmit` e `no lldp receive`. Rileggi [33.6](#L33_6).
+Se è acceso anche LLDP, sulla stessa porta servono `no lldp transmit` e `no lldp receive`. Rileggi [33.6](#l33_6).
 
-<a id="S-V-L33-06"></a>
+<a id="s-v-l33-06"></a>
 ### Soluzione V-L33-06
 
 **Ordine corretto: E, B, D, A, C.** Prima i vicini, poi il confronto, poi ci si sposta; il documento si chiude alla fine, quando non compaiono più apparati nuovi.
 
-<a id="S-V-L33-07"></a>
+<a id="s-v-l33-07"></a>
 ### Soluzione V-L33-07
 
 **Risposta corretta: B.**
@@ -778,12 +778,12 @@ Se è acceso anche LLDP, sulla stessa porta servono `no lldp transmit` e `no lld
 - **C.** C'è, e serve a scoprire i trunk con native diverse.
 - **D.** C'è, se il vicino ha un indirizzo configurato.
 
-<a id="S-V-L33-08"></a>
+<a id="s-v-l33-08"></a>
 ### Soluzione V-L33-08
 
 Accendi **LLDP** (`lldp run`) su tutti gli switch Cisco e controlla che sia attivo anche sugli altri; poi `show lldp neighbors`. CDP non basta perché è proprietario: gli switch di altre marche di solito non lo parlano. CDP può restare acceso accanto a LLDP.
 
-<a id="S-V-L33-09"></a>
+<a id="s-v-l33-09"></a>
 ### Soluzione V-L33-09
 
 **Risposta corretta: D.**
@@ -793,14 +793,14 @@ Accendi **LLDP** (`lldp run`) su tutti gli switch Cisco e controlla che sia atti
 - **C.** Toglieresti la corrente al telefono.
 - **D.** Corretta: un telefono che non parla CDP impara la VLAN dallo switch con **LLDP-MED**, e lo switch deve avere LLDP acceso. (Su alcuni modelli la VLAN si può anche impostare a mano o ricevere via DHCP, ma il primo rimedio è questo.)
 
-Rileggi [29.4 in L29](L29_bordo_rete.md#L29_4).
+Rileggi [29.4 in L29](L29_bordo_rete.md#l29_4).
 
-<a id="S-V-L33-10"></a>
+<a id="s-v-l33-10"></a>
 ### Soluzione V-L33-10
 
-Sbagliato è il lato di **SW-SUD**, che ha la nativa 1. Si corregge sulla sua `Gi0/1` con `switchport trunk native vlan 999`. Spegnere CDP farebbe sparire il **messaggio**, non il problema: il traffico senza etichetta continuerebbe a finire nella VLAN sbagliata. Rileggi [28.4 in L28](L28_trunk.md#L28_4).
+Sbagliato è il lato di **SW-SUD**, che ha la nativa 1. Si corregge sulla sua `Gi0/1` con `switchport trunk native vlan 999`. Spegnere CDP farebbe sparire il **messaggio**, non il problema: il traffico senza etichetta continuerebbe a finire nella VLAN sbagliata. Rileggi [28.4 in L28](L28_trunk.md#l28_4).
 
-<a id="S-V-L33-11"></a>
+<a id="s-v-l33-11"></a>
 ### Soluzione V-L33-11
 
 **Risposta corretta: B.**
@@ -810,16 +810,16 @@ Sbagliato è il lato di **SW-SUD**, che ha la nativa 1. Si corregge sulla sua `G
 - **C.** BPDU Guard non filtra: spegne la porta.
 - **D.** CDP funziona anche sulle porte di accesso.
 
-Rileggi [31.6 in L31](L31_rapid_pvst.md#L31_6).
+Rileggi [31.6 in L31](L31_rapid_pvst.md#l31_6).
 
-<a id="S-V-L33-12"></a>
+<a id="s-v-l33-12"></a>
 ### Soluzione V-L33-12
 
-Il cavo della `Gi0/2` non va a `SW-OVEST`: va a **`SW-MENSA`**. Un canale collega gli **stessi due** apparati, quindi la porta resta da sola, `(I)`. La configurazione può essere perfetta: è sbagliato il **cablaggio**, e senza CDP l'avresti cercato a lungo. Rileggi [32.5 in L32](L32_etherchannel.md#L32_5).
+Il cavo della `Gi0/2` non va a `SW-OVEST`: va a **`SW-MENSA`**. Un canale collega gli **stessi due** apparati, quindi la porta resta da sola, `(I)`. La configurazione può essere perfetta: è sbagliato il **cablaggio**, e senza CDP l'avresti cercato a lungo. Rileggi [32.5 in L32](L32_etherchannel.md#l32_5).
 
 ---
 
-<a id="L33_K"></a>
+<a id="l33_k"></a>
 ## 33.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -837,7 +837,7 @@ Il cavo della `Gi0/2` non va a `SW-OVEST`: va a **`SW-MENSA`**. Un canale colleg
 
 ---
 
-<a id="L33_F"></a>
+<a id="l33_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.1AB-2016, *Station and Media Access Control Connectivity Discovery* (LLDP: TLV, indirizzo multicast, tempi), sostituita nel novembre 2026 dalla IEEE Std 802.1AB-2026.

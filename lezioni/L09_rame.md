@@ -1,4 +1,4 @@
-<a id="L09"></a>
+<a id="l09"></a>
 # Lezione 9 · Il rame: segnali, cavi e connettori
 
 *Parte II · Come viaggiano i messaggi*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L09_1"></a>
+<a id="l09_1"></a>
 ## 9.1 Il problema di oggi: il cavo che funziona a metà
 
 Ricordi il gestionale lento, il secondo problema di Marta? Oggi troviamo almeno una parte della risposta.
@@ -29,10 +29,10 @@ Guardando lo stato della scheda di rete dei tre PC (vedremo fra poco come si fa)
 
 Il cavo funziona: il gestionale si apre, la rete c'è. Ma funziona «a metà». Perché?
 
-<a id="L09_P"></a>
+<a id="l09_p"></a>
 ### Prova a indovinare
 
-<a id="P-L09-01"></a>
+<a id="p-l09-01"></a>
 **Prova a indovinare · P-L09-01** · *previsione*
 
 Perché un cavo schiacciato fa lavorare il collegamento proprio a 100 Mbit/s, e non a una velocità qualsiasi o a zero?
@@ -42,7 +42,7 @@ Perché un cavo schiacciato fa lavorare il collegamento proprio a 100 Mbit/s, e 
 - **C.** Perché il provider limita la velocità dei PC con il cavo vecchio.
 - **D.** Perché Windows sbaglia a misurare.
 
-<a id="P-L09-02"></a>
+<a id="p-l09-02"></a>
 **Prova a indovinare · P-L09-02** · *previsione*
 
 Qual è la lunghezza massima di un collegamento Ethernet su cavo di rame a coppie intrecciate?
@@ -54,10 +54,10 @@ Qual è la lunghezza massima di un collegamento Ethernet su cavo di rame a coppi
 
 Le risposte arriveranno nei paragrafi 9.3 e 9.6.
 
-<a id="L09_R"></a>
+<a id="l09_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L09-01"></a>
+<a id="r-l09-01"></a>
 **Controllo lampo · R-L09-01**
 
 A quale livello OSI appartengono cavi, connettori e segnali?
@@ -65,11 +65,11 @@ A quale livello OSI appartengono cavi, connettori e segnali?
 <details>
 <summary>Riscontro</summary>
 
-Al **livello 1**, il fisico. Tutta questa lezione e la prossima vivono lì. Rileggi [7.5 in L07](L07_protocolli_e_livelli.md#L07_5).
+Al **livello 1**, il fisico. Tutta questa lezione e la prossima vivono lì. Rileggi [7.5 in L07](L07_protocolli_e_livelli.md#l07_5).
 
 </details>
 
-<a id="R-L09-02"></a>
+<a id="r-l09-02"></a>
 **Controllo lampo · R-L09-02**
 
 Come si chiamano le generazioni di Ethernet da 100 Mbit/s e da 1 Gbit/s?
@@ -77,13 +77,13 @@ Come si chiamano le generazioni di Ethernet da 100 Mbit/s e da 1 Gbit/s?
 <details>
 <summary>Riscontro</summary>
 
-**Fast Ethernet** (100 Mbit/s) e **Gigabit Ethernet** (1 Gbit/s = 1.000 Mbit/s). Rileggi [6.4 in L06](L06_velocita_e_misure.md#L06_4).
+**Fast Ethernet** (100 Mbit/s) e **Gigabit Ethernet** (1 Gbit/s = 1.000 Mbit/s). Rileggi [6.4 in L06](L06_velocita_e_misure.md#l06_4).
 
 </details>
 
 ---
 
-<a id="L09_2"></a>
+<a id="l09_2"></a>
 ## 9.2 Bit sul rame, e i nemici del segnale
 
 Su un cavo di rame i bit viaggiano come **variazioni di tensione**: livelli e cambi di livello che la scheda all'altro capo interpreta come 0 e 1. (Le codifiche reali sono più raffinate di «alto = 1, basso = 0», ma l'idea è questa.)
@@ -95,14 +95,14 @@ Il segnale ha due nemici.
 
 La soluzione, inventata più di cent'anni fa per i telefoni, è semplice e geniale: **intrecciare i fili a coppie**. Ogni coppia trasporta il segnale in modo **differenziale**: un filo porta il segnale, l'altro la sua immagine rovesciata. Un disturbo esterno colpisce i due fili quasi allo stesso modo; il ricevitore guarda solo la **differenza** fra i due, e il disturbo si annulla. L'intreccio fa sì che i due fili siano davvero esposti allo stesso modo, alternando continuamente le loro posizioni. E coppie diverse hanno passi di intreccio diversi, per ridurre la diafonia fra loro.
 
-<a id="F-L09-01"></a>
+<a id="f-l09-01"></a>
 **Figura 9.1**
 
 ![Una coppia di fili intrecciati porta un segnale e il suo opposto. Un disturbo esterno si somma allo stesso modo su entrambi i fili; il ricevitore calcola la differenza e il disturbo scompare. Con fili non intrecciati il disturbo è diverso sui due fili e non si annulla.](../figure/L09/F-L09-01.svg)
 
 In una coppia intrecciata i due fili portano il segnale e la sua immagine rovesciata: un disturbo che li colpisce entrambi si annulla quando il ricevitore ne fa la differenza.
 
-<a id="Q-L09-01"></a>
+<a id="q-l09-01"></a>
 **Ferma e prova · Q-L09-01** · *scelta singola*
 
 Perché i fili di un cavo di rete sono intrecciati a coppie?
@@ -126,7 +126,7 @@ Perché i fili di un cavo di rete sono intrecciati a coppie?
 
 ---
 
-<a id="L09_3"></a>
+<a id="l09_3"></a>
 ## 9.3 Il cavo UTP e le sue categorie
 
 Il cavo di rete più comune si chiama **UTP** (*Unshielded Twisted Pair*, coppie intrecciate non schermate). Dentro la guaina ci sono **8 fili** in **4 coppie**, ciascuna con un colore: **arancione**, **verde**, **blu** e **marrone**. In ogni coppia un filo è del colore pieno, l'altro bianco con una striscia di quel colore.
@@ -135,7 +135,7 @@ Esistono anche cavi **schermati**, con un foglio metallico intorno alle coppie o
 
 I cavi sono classificati in **categorie** (*Cat*), secondo le frequenze che sopportano e quindi le velocità a cui possono lavorare.
 
-<a id="T-L09-01"></a>
+<a id="t-l09-01"></a>
 **Tabella 9.1 · T-L09-01** · le categorie più comuni
 
 | Categoria | Velocità tipica | Distanza massima a quella velocità | Dove la trovi |
@@ -151,14 +151,14 @@ Ecco la risposta a **P-L09-02**: è la **B**, **100 metri**. È il limite per tu
 
 ---
 
-<a id="L09_4"></a>
+<a id="l09_4"></a>
 ## 9.4 Il connettore RJ-45 e i colori
 
 Il connettore dei cavi di rete si chiama comunemente **RJ-45** (il nome tecnico è 8P8C: 8 posizioni, 8 contatti). Appoggia il connettore sul tavolo con la linguetta di plastica verso il basso, i contatti dorati verso l'alto e il cavo che viene verso di te: i piedini si numerano da **1** a **8**, da sinistra a destra.
 
 In quale ordine vanno i colori? Esistono due sequenze standard, entrambe valide: **T568A** e **T568B**.
 
-<a id="T-L09-02"></a>
+<a id="t-l09-02"></a>
 **Tabella 9.2 · T-L09-02** · le due sequenze dei colori
 
 | Piedino | T568A | T568B |
@@ -176,14 +176,14 @@ Il trucco per ricordarle: **le due sequenze sono identiche, tranne che arancione
 
 Quale usare? In un impianto, **la stessa** a tutte e due le estremità di ogni cavo, e possibilmente la stessa in tutto l'edificio. Entrambe sono diffuse: quello che conta è la coerenza.
 
-<a id="F-L09-02"></a>
+<a id="f-l09-02"></a>
 **Figura 9.2**
 
 ![Due connettori RJ-45 con i piedini numerati da 1 a 8. Nella sequenza T568A: bianco-verde, verde, bianco-arancione, blu, bianco-blu, arancione, bianco-marrone, marrone. Nella T568B arancione e verde sono scambiati: bianco-arancione, arancione, bianco-verde, blu, bianco-blu, verde, bianco-marrone, marrone.](../figure/L09/F-L09-02.svg)
 
 Il connettore RJ-45 visto dai contatti, con i piedini da 1 a 8: a sinistra T568A, a destra T568B. Cambiano solo le coppie arancione e verde.
 
-<a id="CG-L09-01"></a>
+<a id="cg-l09-01"></a>
 **Caso guidato · CG-L09-01** · ricostruire la T568B
 
 Senza guardare la tabella, completa la sequenza T568B. Ti aiutano tre regole: blu e marrone non cambiano mai posto; nella T568B la coppia arancione sta in 1-2; il bianco-striato viene prima del colore pieno, tranne per il blu.
@@ -207,7 +207,7 @@ La coppia verde è «spezzata»: il bianco-verde al 3, il verde al 6, con la cop
 
 ---
 
-<a id="L09_5"></a>
+<a id="l09_5"></a>
 ## 9.5 Dritto o incrociato?
 
 Con Fast Ethernet (100 Mbit/s) servono solo **due coppie**: una per trasmettere e una per ricevere. Sono quelle sui piedini **1-2** e **3-6**. E qui nasce un problema: se un apparato **trasmette** su 1-2, quello dall'altra parte deve **ricevere** su 1-2.
@@ -224,7 +224,7 @@ Da qui la regola:
 - fra apparati di **famiglie diverse** (PC ↔ switch, router ↔ switch) basta un cavo **dritto** (*straight-through*): stessa sequenza, per esempio T568B, ai due capi;
 - fra apparati della **stessa famiglia** (switch ↔ switch, PC ↔ PC, router ↔ router, PC ↔ router) serve un cavo **incrociato** (*crossover*): T568A da un capo e T568B dall'altro, così le coppie 1-2 e 3-6 si scambiano.
 
-<a id="F-L09-03"></a>
+<a id="f-l09-03"></a>
 **Figura 9.3**
 
 ![Un PC e uno switch con un cavo dritto: ciò che il PC trasmette sui piedini 1 e 2 arriva ai piedini dove lo switch riceve. Due switch con un cavo incrociato: le coppie 1-2 e 3-6 si scambiano, così la trasmissione di uno arriva alla ricezione dell'altro.](../figure/L09/F-L09-03.svg)
@@ -237,7 +237,7 @@ Allora perché studiare la regola? Perché la incontri ancora su apparati vecchi
 
 > **All'esame.** Una domanda tipica mostra due apparati e chiede quale cavo serve «senza Auto-MDIX». Ragiona sulle famiglie: **stessa famiglia → incrociato; famiglie diverse → dritto**. Ricorda il caso che inganna: PC ↔ router è **stessa famiglia** (entrambi MDI), quindi incrociato.
 
-<a id="Q-L09-02"></a>
+<a id="q-l09-02"></a>
 **Ferma e prova · Q-L09-02** · *scelta multipla (più risposte giuste)*
 
 Senza Auto-MDIX, quali collegamenti richiedono un cavo **incrociato**? Seleziona tutte le risposte corrette.
@@ -263,7 +263,7 @@ Senza Auto-MDIX, quali collegamenti richiedono un cavo **incrociato**? Seleziona
 
 ---
 
-<a id="L09_6"></a>
+<a id="l09_6"></a>
 ## 9.6 I nomi dello standard, e la risposta al cavo schiacciato
 
 Gli standard Ethernet su rame hanno nomi che sembrano sigle d'aereo ma si leggono facilmente: **velocità + BASE + tipo di mezzo**. «BASE» vuol dire che il cavo trasporta un solo segnale (*baseband*); la «T» finale indica le coppie intrecciate (*twisted pair*).
@@ -283,10 +283,10 @@ Ha senso per il gestionale lento? In parte: con 100 Mbit/s invece di 1.000, chi 
 
 ---
 
-<a id="L09_7"></a>
+<a id="l09_7"></a>
 ## 9.7 Controlla la velocità del tuo collegamento
 
-<a id="A-L09-01"></a>
+<a id="a-l09-01"></a>
 **Attività · A-L09-01** · a che velocità lavora la tua scheda?
 
 Se il tuo PC è collegato con il cavo, controlla a che velocità lavora il collegamento. Sono comandi che **osservano** soltanto.
@@ -308,7 +308,7 @@ Su Linux, se la scheda è scollegata, il file può dare `-1` o un errore: è nor
 
 </details>
 
-<a id="ES-L09-01"></a>
+<a id="es-l09-01"></a>
 **Esempio svolto · ES-L09-01** · scegliere il cavo giusto
 
 Ragioniamo su quattro situazioni dell'officina, chiedendoci ogni volta: **velocità**, **distanza**, **ambiente**, **apparati alle due estremità**.
@@ -322,7 +322,7 @@ Ragioniamo su quattro situazioni dell'officina, chiedendoci ogni volta: **veloci
 
 **Il ragionamento in breve:** velocità e distanza scelgono la categoria; l'ambiente sceglie la schermatura; gli apparati alle estremità scelgono dritto o incrociato (se manca l'Auto-MDIX).
 
-<a id="CT-L09-01"></a>
+<a id="ct-l09-01"></a>
 **Caso tuo · CT-L09-01** · il magazzino lontano
 
 Marta vuole un PC nel fondo del magazzino. La scatoletta del provider, con le sue porte di switch, è a **120 m** di percorso di cavo, attraverso il cortile. Il collegamento deve andare a 1 Gbit/s. Che cosa proponi? Indica almeno due soluzioni e il loro limite.
@@ -344,10 +344,10 @@ Una buona risposta riconosce il limite dei 100 m e propone almeno una soluzione 
 
 ---
 
-<a id="L09_8"></a>
+<a id="l09_8"></a>
 ## 9.8 Spiegalo con parole tue
 
-<a id="E-L09-01"></a>
+<a id="e-l09-01"></a>
 **Spiegalo con parole tue · E-L09-01** · *risposta aperta*
 
 Spiega a Marta, in 4–6 righe, perché il cavo schiacciato del PC del gestionale «funziona a metà» e che cosa farai. Usa le parole coppie, Gigabit e 100 Mbit/s.
@@ -367,7 +367,7 @@ Spiega a Marta, in 4–6 righe, perché il cavo schiacciato del PC del gestional
 
 ---
 
-<a id="L09_R2"></a>
+<a id="l09_r2"></a>
 ## Riepilogo
 
 - Sul rame i bit sono **variazioni di tensione**. Nemici: **interferenze esterne** (EMI) e **diafonia**.
@@ -381,12 +381,12 @@ Spiega a Marta, in 4–6 righe, perché il cavo schiacciato del PC del gestional
 
 ---
 
-<a id="L09_V"></a>
+<a id="l09_v"></a>
 ## 9.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L06, L07 e L08. Annota la sicurezza, poi controlla nel paragrafo 9.10.
 
-<a id="V-L09-01"></a>
+<a id="v-l09-01"></a>
 ### V-L09-01 · scelta singola
 
 Quale categoria scegli per un collegamento a 10 Gbit/s lungo 90 m?
@@ -396,7 +396,7 @@ Quale categoria scegli per un collegamento a 10 Gbit/s lungo 90 m?
 - **C.** Cat6a
 - **D.** Qualunque, se il cavo è schermato
 
-<a id="V-L09-02"></a>
+<a id="v-l09-02"></a>
 ### V-L09-02 · riordino
 
 Metti in ordine, dal piedino 1 all'8, i colori della sequenza **T568A**.
@@ -410,22 +410,22 @@ Metti in ordine, dal piedino 1 all'8, i colori della sequenza **T568A**.
 
 *(bianco-marrone e marrone sono già ai piedini 7 e 8.)*
 
-<a id="V-L09-03"></a>
+<a id="v-l09-03"></a>
 ### V-L09-03 · scenario
 
 Colleghi un vecchio router, con la porta già accesa, direttamente alla porta Ethernet di un vecchio PC con un cavo dritto. Nessuno dei due ha Auto-MDIX e il collegamento non si attiva. Il cavo è in buono stato. Che cosa cambi, e perché?
 
-<a id="V-L09-04"></a>
+<a id="v-l09-04"></a>
 ### V-L09-04 · vero o falso, con motivazione
 
 «Un cavo Cat6a di ottima qualità può portare un collegamento a 1 Gbit/s fino a 150 metri.»
 
-<a id="V-L09-05"></a>
+<a id="v-l09-05"></a>
 ### V-L09-05 · trova l'errore
 
 Un collega monta un cavo per collegare un PC a uno switch: da un capo usa T568A, dall'altro T568B, «perché sono tutte e due standard». Senza Auto-MDIX, che cosa succede, e qual era l'errore?
 
-<a id="V-L09-06"></a>
+<a id="v-l09-06"></a>
 ### V-L09-06 · scelta singola
 
 Quante coppie di fili usa 1000BASE-T?
@@ -435,12 +435,12 @@ Quante coppie di fili usa 1000BASE-T?
 - **C.** 4
 - **D.** 8
 
-<a id="V-L09-07"></a>
+<a id="v-l09-07"></a>
 ### V-L09-07 · risposta aperta
 
 Spiega con parole tue perché un disturbo esterno che colpisce una coppia intrecciata non arriva al ricevitore.
 
-<a id="V-L09-08"></a>
+<a id="v-l09-08"></a>
 ### V-L09-08 · ripasso L08 · scelta singola
 
 In un campus a tre livelli, a quale livello è più probabile trovare un collegamento a 10 Gbit/s su fibra o su Cat6a, invece che a 1 Gbit/s?
@@ -450,7 +450,7 @@ In un campus a tre livelli, a quale livello è più probabile trovare un collega
 - **C.** Fra un PC e la sua presa a muro.
 - **D.** Fra il telefono IP e il PC.
 
-<a id="V-L09-09"></a>
+<a id="v-l09-09"></a>
 ### V-L09-09 · ripasso L07 · scelta singola
 
 Un connettore montato male è un problema di quale livello OSI?
@@ -460,17 +460,17 @@ Un connettore montato male è un problema di quale livello OSI?
 - **C.** 3
 - **D.** 7
 
-<a id="V-L09-10"></a>
+<a id="v-l09-10"></a>
 ### V-L09-10 · ripasso L06 · calcolo
 
 Il PC del gestionale lavorava a 100 Mbit/s invece che a 1 Gbit/s. Quanto tempo serviva per copiare da lì un archivio da 500 MB, idealmente, nei due casi?
 
 ---
 
-<a id="L09_S"></a>
+<a id="l09_s"></a>
 ## 9.10 Soluzioni ragionate
 
-<a id="S-V-L09-01"></a>
+<a id="s-v-l09-01"></a>
 ### Soluzione V-L09-01
 
 **Risposta corretta: C.**
@@ -480,29 +480,29 @@ Il PC del gestionale lavorava a 100 Mbit/s invece che a 1 Gbit/s. Quanto tempo s
 - **C.** Corretta: Cat6a porta 10 Gbit/s fino a 100 m.
 - **D.** La schermatura protegge dai disturbi, ma non cambia la categoria.
 
-<a id="S-V-L09-02"></a>
+<a id="s-v-l09-02"></a>
 ### Soluzione V-L09-02
 
 **Ordine corretto: C, E, D, B, F, A**: bianco-verde, verde, bianco-arancione, blu, bianco-blu, arancione (poi bianco-marrone, marrone). È la T568B con arancione e verde scambiati.
 
-<a id="S-V-L09-03"></a>
+<a id="s-v-l09-03"></a>
 ### Soluzione V-L09-03
 
 Serve un cavo **incrociato** (in Packet Tracer, *Copper Cross-Over*). Router e PC sono entrambi **MDI**: trasmettono sugli stessi piedini, e con un cavo dritto la trasmissione di uno arriva sulla trasmissione dell'altro. Anche in Packet Tracer segui questa regola quando scegli il cavo a mano: con un cavo sbagliato gli indicatori possono restare rossi, anche se la reazione può dipendere dalla versione. Con il cavo automatico di L02 non devi scegliere tu: Packet Tracer mette quello giusto.
 
 Attenzione, però: le porte di un router Cisco nascono **spente**. In Packet Tracer, su un router appena aggiunto, gli indicatori restano rossi anche con il cavo giusto, finché non accendi la porta con il comando `no shutdown` (lo imparerai in L35).
 
-<a id="S-V-L09-04"></a>
+<a id="s-v-l09-04"></a>
 ### Soluzione V-L09-04
 
 **Falso.** Il limite dei **100 m** vale per Ethernet su rame a coppie intrecciate, qualunque sia la categoria e anche a velocità più basse. La categoria migliore permette velocità più alte entro i 100 m, non distanze maggiori.
 
-<a id="S-V-L09-05"></a>
+<a id="s-v-l09-05"></a>
 ### Soluzione V-L09-05
 
 Ha montato un cavo **incrociato** (A da un capo, B dall'altro) per collegare apparati di **famiglie diverse** (PC MDI, switch MDI-X), che richiedono un cavo **dritto**. Senza Auto-MDIX il collegamento non funziona: lo switch (MDI-X) ha già «scambiato» trasmissione e ricezione al suo interno; il cavo incrociato le scambia una seconda volta, e così la trasmissione del PC arriva sui piedini dove anche lo switch trasmette. L'errore: le due sequenze sono entrambe standard, ma in un cavo dritto va usata **la stessa** ai due capi.
 
-<a id="S-V-L09-06"></a>
+<a id="s-v-l09-06"></a>
 ### Soluzione V-L09-06
 
 **Risposta corretta: C.**
@@ -512,12 +512,12 @@ Ha montato un cavo **incrociato** (A da un capo, B dall'altro) per collegare app
 - **C.** Corretta: tutte e 4.
 - **D.** 8 sono i **fili**, non le coppie.
 
-<a id="S-V-L09-07"></a>
+<a id="s-v-l09-07"></a>
 ### Soluzione V-L09-07
 
 I due fili della coppia portano il segnale e la sua **immagine rovesciata**. Il disturbo, grazie all'intreccio, colpisce **entrambi allo stesso modo**. Il ricevitore guarda solo la **differenza** fra i due fili: il segnale (che è opposto sui due) si rafforza, il disturbo (che è uguale) si annulla. Una buona risposta cita la differenza e l'esposizione uguale dei due fili.
 
-<a id="S-V-L09-08"></a>
+<a id="s-v-l09-08"></a>
 ### Soluzione V-L09-08
 
 **Risposta corretta: B.**
@@ -527,9 +527,9 @@ I due fili della coppia portano il segnale e la sua **immagine rovesciata**. Il 
 - **C.** Un singolo PC lavora di solito a 1 Gbit/s.
 - **D.** Il telefono IP ha bisogno di pochissima banda.
 
-Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#L08_5).
+Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#l08_5).
 
-<a id="S-V-L09-09"></a>
+<a id="s-v-l09-09"></a>
 ### Soluzione V-L09-09
 
 **Risposta corretta: A.**
@@ -539,9 +539,9 @@ Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#L08_5).
 - **C.** Il livello 3 riguarda IP e strade.
 - **D.** Il livello 7 riguarda le applicazioni.
 
-Rileggi [7.5 in L07](L07_protocolli_e_livelli.md#L07_5).
+Rileggi [7.5 in L07](L07_protocolli_e_livelli.md#l07_5).
 
-<a id="S-V-L09-10"></a>
+<a id="s-v-l09-10"></a>
 ### Soluzione V-L09-10
 
 500 MB × 8 = 4.000 Mbit.
@@ -549,11 +549,11 @@ Rileggi [7.5 in L07](L07_protocolli_e_livelli.md#L07_5).
 - A **100 Mbit/s**: 4.000 : 100 = **40 secondi**.
 - A **1 Gbit/s**: 4.000 : 1.000 = **4 secondi**.
 
-Dieci volte tanto: ecco perché, per chi lavora sul gestionale, il cavo schiacciato si sentiva. Rileggi [6.6 in L06](L06_velocita_e_misure.md#L06_6).
+Dieci volte tanto: ecco perché, per chi lavora sul gestionale, il cavo schiacciato si sentiva. Rileggi [6.6 in L06](L06_velocita_e_misure.md#l06_6).
 
 ---
 
-<a id="L09_K"></a>
+<a id="l09_k"></a>
 ## 9.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -569,7 +569,7 @@ Dieci volte tanto: ecco perché, per chi lavora sul gestionale, il cavo schiacci
 
 ---
 
-<a id="L09_F"></a>
+<a id="l09_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.3-2022, *IEEE Standard for Ethernet*: clausole 25 (100BASE-TX), 40 (1000BASE-T), 55 (10GBASE-T), Auto-MDIX, lunghezza massima di 100 m.

@@ -1,4 +1,4 @@
-<a id="L71"></a>
+<a id="l71"></a>
 # Lezione 71 · QoS: dare priorità
 
 *Parte XI · Oltre l'esame*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore. La pausa naturale è dopo il paragrafo 71.5. |
 | **Ti serve** | Quaderno, il terminale del tuo computer e Packet Tracer (file `L71_qos_wan.pkt`). |
-| **Prima di questa lezione** | [L22 TCP e UDP](L22_tcp_udp.md#L22) (chi soffre quando la linea è piena) e [L29 Il bordo della rete](L29_bordo_rete.md#L29) (voice VLAN e PCP). Utili anche [L06](L06_velocita_e_misure.md#L06) e [L56](L56_acl_estese.md#L56). |
+| **Prima di questa lezione** | [L22 TCP e UDP](L22_tcp_udp.md#l22) (chi soffre quando la linea è piena) e [L29 Il bordo della rete](L29_bordo_rete.md#l29) (voice VLAN e PCP). Utili anche [L06](L06_velocita_e_misure.md#l06) e [L56](L56_acl_estese.md#l56). |
 | **Esame CCNA v2.0** | **Oltre l'esame.** La QoS non è un obiettivo del programma; nel lavoro la incontri ovunque ci siano telefoni. |
 
 **Alla fine di questa lezione saprai:**
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L71_1"></a>
+<a id="l71_1"></a>
 ## 71.1 Il problema di oggi: «la sento a scatti»
 
 Da quando il centralino sta su Internet, i telefoni dell'officina funzionano bene. Quasi sempre. Da un paio di settimane, la mattina, qualche cliente interrompe Marta:
@@ -30,16 +30,16 @@ Da quando il centralino sta su Internet, i telefoni dell'officina funzionano ben
 
 Marta, dall'altra parte, sente **benissimo**. E le capita sempre fra le nove e le undici.
 
-Tu hai già un sospetto, perché il sintomo è lo specchio di quello di [22.6](L22_tcp_udp.md#L22_6): là soffriva ciò che **arrivava**, qui soffre ciò che **parte**. Guardi i grafici dell'interfaccia di `R1-OFFICINA` verso il provider (L47) e trovi la conferma: in quella fascia l'upload è inchiodato a **20 Mbit/s**, il massimo della linea.
+Tu hai già un sospetto, perché il sintomo è lo specchio di quello di [22.6](L22_tcp_udp.md#l22_6): là soffriva ciò che **arrivava**, qui soffre ciò che **parte**. Guardi i grafici dell'interfaccia di `R1-OFFICINA` verso il provider (L47) e trovi la conferma: in quella fascia l'upload è inchiodato a **20 Mbit/s**, il massimo della linea.
 
 Chi lo riempie? Luca. Ogni mattina la carrozzeria carica sul portale dell'assicurazione i video delle auto da riparare, e la carrozzeria esce su Internet attraverso R1. Luca non sta facendo niente di male: è il suo lavoro.
 
 «Spostiamo i video alla sera?» «No: il perito li guarda alle undici.» E la seconda linea di L70 è una riserva: il giorno in cui servisse, l'ingorgo si sposterebbe lì. Questa volta bisogna decidere **chi passa prima**.
 
-<a id="L71_P"></a>
+<a id="l71_p"></a>
 ### Prova a indovinare
 
-<a id="P-L71-01"></a>
+<a id="p-l71-01"></a>
 **Prova a indovinare · P-L71-01** · *previsione*
 
 Su R1 attivi una politica che dà la precedenza alla voce. Che cosa succede ai video di Luca, mentre Marta telefona?
@@ -49,7 +49,7 @@ Su R1 attivi una politica che dà la precedenza alla voce. Che cosa succede ai v
 - **C.** Vanno alla stessa velocità di prima: la QoS aumenta la banda disponibile.
 - **D.** Arrivano con qualche pezzo mancante.
 
-<a id="P-L71-02"></a>
+<a id="p-l71-02"></a>
 **Prova a indovinare · P-L71-02** · *previsione*
 
 Un altro giorno è il **download** a essere pieno, e la voce del cliente arriva a Marta a scatti. Dove si trova la coda in cui i pacchetti della voce restano bloccati?
@@ -61,10 +61,10 @@ Un altro giorno è il **download** a essere pieno, e la voce del cliente arriva 
 
 Le risposte arriveranno nei paragrafi 71.6 e 71.9.
 
-<a id="L71_R"></a>
+<a id="l71_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L71-01"></a>
+<a id="r-l71-01"></a>
 **Controllo lampo · R-L71-01**
 
 La linea è piena e qualche pacchetto viene scartato. Come reagisce TCP? E un flusso UDP come la voce?
@@ -72,11 +72,11 @@ La linea è piena e qualche pacchetto viene scartato. Come reagisce TCP? E un fl
 <details>
 <summary>Riscontro</summary>
 
-TCP **rispedisce** ciò che manca e **rallenta**. UDP non fa nessuna delle due cose: il pezzo perso resta perso e il flusso continua alla stessa velocità. Rileggi [22.6 in L22](L22_tcp_udp.md#L22_6).
+TCP **rispedisce** ciò che manca e **rallenta**. UDP non fa nessuna delle due cose: il pezzo perso resta perso e il flusso continua alla stessa velocità. Rileggi [22.6 in L22](L22_tcp_udp.md#l22_6).
 
 </details>
 
-<a id="R-L71-02"></a>
+<a id="r-l71-02"></a>
 **Controllo lampo · R-L71-02**
 
 Sulla porta di una scrivania, con che cosa il telefono segnala allo switch che i suoi frame sono importanti?
@@ -84,11 +84,11 @@ Sulla porta di una scrivania, con che cosa il telefono segnala allo switch che i
 <details>
 <summary>Riscontro</summary>
 
-Con il campo **PCP** dell'etichetta 802.1Q, di solito al valore **5**. Il telefono etichetta i frame con la VLAN voce; il PC no. Rileggi [29.4 in L29](L29_bordo_rete.md#L29_4).
+Con il campo **PCP** dell'etichetta 802.1Q, di solito al valore **5**. Il telefono etichetta i frame con la VLAN voce; il PC no. Rileggi [29.4 in L29](L29_bordo_rete.md#l29_4).
 
 </details>
 
-<a id="R-L71-03"></a>
+<a id="r-l71-03"></a>
 **Controllo lampo · R-L71-03**
 
 Che differenza c'è fra banda e latenza? Che cosa succede alla latenza quando il tubo è pieno?
@@ -96,13 +96,13 @@ Che differenza c'è fra banda e latenza? Che cosa succede alla latenza quando il
 <details>
 <summary>Riscontro</summary>
 
-La banda è quanti bit passano al secondo, la latenza quanto tempo impiega un messaggio. Quando il collegamento è pieno i pacchetti fanno la **coda**, e il tempo in coda si aggiunge alla latenza. Rileggi [6.5 in L06](L06_velocita_e_misure.md#L06_5).
+La banda è quanti bit passano al secondo, la latenza quanto tempo impiega un messaggio. Quando il collegamento è pieno i pacchetti fanno la **coda**, e il tempo in coda si aggiunge alla latenza. Rileggi [6.5 in L06](L06_velocita_e_misure.md#l06_5).
 
 </details>
 
 ---
 
-<a id="L71_2"></a>
+<a id="l71_2"></a>
 ## 71.2 Di che cosa soffre una telefonata
 
 Un telefono IP taglia la voce in fettine da **20 millisecondi** e ne spedisce una per pacchetto: 50 pacchetti al secondo, in UDP (il protocollo si chiama **RTP**). Dall'altra parte il telefono le ricuce. Tre cose possono rovinare il risultato.
@@ -111,7 +111,7 @@ Un telefono IP taglia la voce in fettine da **20 millisecondi** e ne spedisce un
 - **Jitter**: quanto **varia** il ritardo da un pacchetto all'altro. Se le fettine partono ogni 20 ms ma arrivano a ondate, il telefono non sa più quando suonarle. Per difendersi tiene una piccola scorta (il *jitter buffer*), che però aggiunge ritardo.
 - **Perdita** (*loss*): le fettine che non arrivano, o che arrivano troppo tardi per essere suonate. Una ogni tanto si maschera, molte si sentono come «scatti».
 
-<a id="T-L71-01"></a>
+<a id="t-l71-01"></a>
 **Tabella 71.1 · T-L71-01** · obiettivi per la voce, in **una** direzione
 
 | Grandezza | Obiettivo | Da dove viene |
@@ -128,7 +128,7 @@ Attenzione: il ping misura **andata e ritorno**. Un ping da 200 ms corrisponde, 
 
 Su una linea da 20 Mbit/s è meno dello **0,5%**. La voce non chiede spazio: chiede di **non aspettare**.
 
-<a id="ES-L71-01"></a>
+<a id="es-l71-01"></a>
 **Esempio svolto · ES-L71-01** · quanto aspetta una fettina di voce
 
 Alle 9:30 nella coda in uscita ci sono già 500 pacchetti dei video di Luca, da 1500 byte l'uno. Arriva una fettina della voce di Marta e si mette in fondo. La linea va a 20 Mbit/s.
@@ -143,7 +143,7 @@ Da 300 a 0,6 millisecondi, con la **stessa** linea.
 
 **Il ragionamento in breve:** ritardo in coda = bit che hai davanti ÷ velocità della linea. Per la voce non si allarga la strada: si cambia il posto in fila.
 
-<a id="Q-L71-01"></a>
+<a id="q-l71-01"></a>
 **Ferma e prova · Q-L71-01** · *scelta singola*
 
 Le fettine partono ogni 20 ms. Al telefono di destinazione arrivano a distanza di 20, 21, 70, 3 e 6 ms l'una dall'altra; nessuna manca. Di che cosa soffre soprattutto questa telefonata?
@@ -167,7 +167,7 @@ Le fettine partono ogni 20 ms. Al telefono di destinazione arrivano a distanza d
 
 ---
 
-<a id="L71_3"></a>
+<a id="l71_3"></a>
 ## 71.3 Che cosa fa la QoS, e che cosa non fa
 
 La **qualità del servizio** (*Quality of Service*, **QoS**) è l'insieme delle tecniche con cui un apparato tratta **diversamente** traffici diversi. Entra in gioco solo quando c'è una **coda**: se la linea è libera, ogni pacchetto parte subito e non c'è niente da decidere.
@@ -187,17 +187,17 @@ Il lavoro si fa in quattro mosse, che sono anche l'indice delle prossime pagine:
 
 ---
 
-<a id="L71_4"></a>
+<a id="l71_4"></a>
 ## 71.4 Classificare e marcare
 
 **Classificare** vuol dire guardare il pacchetto e rispondere: «questo che cos'è?». Si può decidere dalla VLAN, dagli indirizzi, dalle porte TCP e UDP, da un'ACL, o dal contenuto riconosciuto da una funzione apposita (su Cisco si chiama **NBAR**). È un lavoro che costa, quindi si fa **una volta sola**, il più vicino possibile a chi manda. Poi si **marca**.
 
 La marca può stare in due posti.
 
-- **Nel frame**, livello 2: sono i 3 bit **PCP** dell'etichetta 802.1Q, che conosci da [28.3](L28_trunk.md#L28_3). In QoS si chiamano **CoS** (*Class of Service*), da 0 a 7. Limite: esistono solo dove c'è l'etichetta, e spariscono quando un router toglie il frame.
+- **Nel frame**, livello 2: sono i 3 bit **PCP** dell'etichetta 802.1Q, che conosci da [28.3](L28_trunk.md#l28_3). In QoS si chiamano **CoS** (*Class of Service*), da 0 a 7. Limite: esistono solo dove c'è l'etichetta, e spariscono quando un router toglie il frame.
 - **Nel pacchetto IP**, livello 3: sono i 6 bit **DSCP** (*Differentiated Services Code Point*), da 0 a 63, nell'intestazione. Viaggiano con il pacchetto **attraverso i router**. È la marca che conta.
 
-<a id="F-L71-01"></a>
+<a id="f-l71-01"></a>
 **Figura 71.1**
 
 ![Frame Ethernet con etichetta 802.1Q. Nell'etichetta tre bit, il CoS, valgono 5. Nell'intestazione IP sei bit, il DSCP, valgono 46. Dopo il passaggio in un router l'etichetta non c'è più, il DSCP sì.](../figure/L71/F-L71-01.svg)
@@ -208,7 +208,7 @@ Due marche in due posti: il CoS nell'etichetta del frame, il DSCP nell'intestazi
 
 Nessuno usa i numeri nudi: i valori hanno dei nomi, che dicono come trattare il pacchetto.
 
-<a id="T-L71-02"></a>
+<a id="t-l71-02"></a>
 **Tabella 71.2 · T-L71-02** · i valori DSCP da conoscere
 
 | Nome | DSCP | Bit | Uso tipico |
@@ -230,7 +230,7 @@ Due regole per ricostruirli:
 
 La voce è marcata in due modi coerenti: **CoS 5** nel frame, **DSCP EF** nel pacchetto.
 
-<a id="CG-L71-01"></a>
+<a id="cg-l71-01"></a>
 **Caso guidato · CG-L71-01** · dal nome al numero
 
 Completa, usando le due regole.
@@ -250,7 +250,7 @@ Completa, usando le due regole.
 
 </details>
 
-<a id="Q-L71-02"></a>
+<a id="q-l71-02"></a>
 **Ferma e prova · Q-L71-02** · *scelta singola*
 
 Immagina che in carrozzeria ci sia un telefono IP, e che un telefono dell'ufficio lo chiami. Il pacchetto attraversa `R1-OFFICINA` e `R-CARROZZERIA`. Quale marca legge ancora R-CARROZZERIA?
@@ -274,7 +274,7 @@ Immagina che in carrozzeria ci sia un telefono IP, e che un telefono dell'uffici
 
 ---
 
-<a id="L71_5"></a>
+<a id="l71_5"></a>
 ## 71.5 Di chi ti fidi?
 
 Se bastasse scrivere 46 per passare davanti, chiunque lo scriverebbe. Un programma sul PC può marcare i propri download come voce. Per questo si decide dove sta il **confine di fiducia** (*trust boundary*): il punto oltre il quale le marche si credono, e prima del quale si **riscrivono**.
@@ -304,7 +304,7 @@ L'ultima riga è meno ovvia. Quando si fida del CoS, lo switch **riscrive** anch
 
 Sugli switch Catalyst recenti, con IOS XE, il comportamento è **rovesciato**: le marche si credono per impostazione predefinita, e la fiducia si restringe con le politiche che vedrai in 71.8. Il comando `auto qos voip cisco-phone` sulla porta scrive una configurazione completa consigliata da Cisco. Prima di toccare uno switch vero, controlla sempre di quale delle due famiglie fa parte: `SW1-UFFICIO` nella storia è della seconda, nel simulatore della prima.
 
-<a id="Q-L71-03"></a>
+<a id="q-l71-03"></a>
 **Ferma e prova · Q-L71-03** · *scenario*
 
 Su uno switch della famiglia 2960 un collega scrive `mls qos` in configurazione globale e nient'altro. Il giorno dopo le telefonate, che prima andavano bene, sono a scatti nelle ore di punta. Perché? Che cosa manca?
@@ -320,7 +320,7 @@ Con `mls qos` attivo ogni porta è **non fidata**: il CoS 5 e il DSCP 46 dei tel
 
 ---
 
-<a id="L71_6"></a>
+<a id="l71_6"></a>
 ## 71.6 Le code: LLQ e CBWFQ
 
 Una porta che ha più pacchetti di quanti riesca a spedire li mette in coda. Con una **coda unica** (**FIFO**, *first in, first out*), chi arriva prima parte prima: è la fila di ES-L71-01, dove la voce aspetta 300 ms.
@@ -333,7 +333,7 @@ Si può fare di meglio, con **più code**, una per classe, e un vigile che scegl
 
 Ecco la risposta a **P-L71-01**: è la **B**. Durante una telefonata la voce usa 87 kbit/s su 20 Mbit/s: ai video resta più del 99% della linea, quindi rallentano di un soffio e arrivano interi, perché viaggiano su TCP. Non si fermano (**A**): la coda della voce è quasi sempre vuota, e appena lo è si servono le altre. La banda non aumenta (**C**): la QoS la distribuisce. E TCP ripara le perdite, quindi nessun video arriva con i buchi (**D**).
 
-<a id="F-L71-02"></a>
+<a id="f-l71-02"></a>
 **Figura 71.2**
 
 ![Confronto fra una coda unica e tre code per classe sulla stessa linea da 20 Mbit/s. Nella coda unica la voce aspetta 300 millisecondi dietro ai video. Con una coda a priorità parte dopo al massimo 0,6 millisecondi. La coda a priorità ha un tetto, oltre il quale i pacchetti vengono scartati.](../figure/L71/F-L71-02.svg)
@@ -342,7 +342,7 @@ La stessa linea con una coda sola e con le code per classe: la voce non aspetta 
 
 **Quanto tetto dare alla voce?** Si contano le telefonate contemporanee e si lascia un margine; la regola pratica è non superare **un terzo** della linea in tutto. Una coda a priorità troppo larga non è più una corsia preferenziale.
 
-<a id="Q-L71-04"></a>
+<a id="q-l71-04"></a>
 **Ferma e prova · Q-L71-04** · *scelta singola*
 
 Un amministratore mette nella coda LLQ la voce, le videochiamate, il gestionale e il backup, «perché sono tutti importanti». Che cosa ottiene?
@@ -366,10 +366,10 @@ Un amministratore mette nella coda LLQ la voce, le videochiamate, il gestionale 
 
 ---
 
-<a id="L71_7"></a>
+<a id="l71_7"></a>
 ## 71.7 Due modi di mettere un tetto: policing e shaping
 
-<a id="T-L71-03"></a>
+<a id="t-l71-03"></a>
 **Tabella 71.3 · T-L71-03** · policing e shaping
 
 | | **Policing** | **Shaping** |
@@ -388,7 +388,7 @@ Il trucco è **spostare l'ingorgo in casa tua**: dici a R1 di non superare i 19 
 
 > **Errore tipico · LLQ senza shaping.** È una delle cause più comuni delle configurazioni QoS «che non fanno niente»: code perfette su una porta gigabit, davanti a una linea lenta. Se `show policy-map interface` mostra la coda sempre vuota mentre gli utenti si lamentano, l'ingorgo è **altrove**.
 
-<a id="Q-L71-05"></a>
+<a id="q-l71-05"></a>
 **Ferma e prova · Q-L71-05** · *vero o falso, con motivazione*
 
 «Su R1, per limitare il traffico che **arriva** dal provider, si usa lo shaping in ingresso su G0/0/0.»
@@ -402,7 +402,7 @@ Il trucco è **spostare l'ingorgo in casa tua**: dici a R1 di non superare i 19 
 
 ---
 
-<a id="L71_8"></a>
+<a id="l71_8"></a>
 ## 71.8 La politica dell'officina: tre comandi
 
 Su IOS la QoS si scrive sempre con lo stesso schema, la **MQC** (*Modular QoS CLI*), in tre passi:
@@ -547,7 +547,7 @@ Che cosa leggere, nell'ordine:
 
 Marta richiama il cliente: «Mi sente?». «Benissimo, signora.» Il perito ha i suoi video alle undici.
 
-<a id="Q-L71-06"></a>
+<a id="q-l71-06"></a>
 **Ferma e prova · Q-L71-06** · *lettura di un output*
 
 Dopo una settimana trovi nella classe VOCE: `0 packets, 0 bytes`, mentre i telefoni lavorano tutto il giorno. La classe `class-default` ha milioni di pacchetti. Dov'è il problema, e dov'è la voce?
@@ -561,10 +561,10 @@ La voce arriva a R1 **senza** la marca EF, quindi finisce in `class-default` ins
 
 ---
 
-<a id="L71_9"></a>
+<a id="l71_9"></a>
 ## 71.9 E in download? La promessa di L22
 
-Finora hai messo ordine in ciò che **esce**. In [22.6](L22_tcp_udp.md#L22_6) ti avevamo promesso l'altra metà.
+Finora hai messo ordine in ciò che **esce**. In [22.6](L22_tcp_udp.md#l22_6) ti avevamo promesso l'altra metà.
 
 Ecco la risposta a **P-L71-02**: è la **C**. Quando il download è pieno, la coda sta nell'apparato del **provider**, a monte della linea: è lì che un flusso enorme si deve infilare in 100 Mbit/s. R1 (**A**) e lo switch (**B**) ricevono i pacchetti **dopo** la strozzatura, e li girano su porte più veloci della linea: da loro non c'è coda. Il telefono (**D**) è la vittima, non l'ingorgo.
 
@@ -620,7 +620,7 @@ Circa l'1% scartato basta a tenere il server sotto il tetto.
 
 I limiti vanno detti. Il rimedio funziona con traffico che **si adatta**, come TCP. Un flusso UDP che non ascolta nessuno, o un attacco, riempie la linea lo stesso: scartarlo in R1 non libera niente, ed è di nuovo un lavoro per il provider.
 
-<a id="Q-L71-07"></a>
+<a id="q-l71-07"></a>
 **Ferma e prova · Q-L71-07** · *riordino*
 
 Metti in ordine gli effetti di un policing in ingresso su un download TCP che riempie la linea.
@@ -641,10 +641,10 @@ Scarto, conferme mancanti, rallentamento, coda vuota. Senza il terzo passaggio, 
 
 ---
 
-<a id="L71_10"></a>
+<a id="l71_10"></a>
 ## 71.10 Dal vivo
 
-<a id="A-L71-01"></a>
+<a id="a-l71-01"></a>
 **Attività · A-L71-01** · la coda di casa tua
 
 Serve solo il tuo computer. Scegli un momento in cui non disturbi nessuno.
@@ -661,7 +661,7 @@ A linea libera i valori sono stabili, spesso fra 5 e 30 ms. Con l'upload pieno m
 
 </details>
 
-<a id="A-L71-02"></a>
+<a id="a-l71-02"></a>
 **Attività · A-L71-02** · la politica in Packet Tracer
 
 Costruisci `L71_qos_wan.pkt`: un telefono IP e un PC su un 2960, un router ISR4331 (`R1-OFFICINA`: G0/0/1 verso lo switch, G0/0/0 verso l'esterno), un secondo router che fa da provider e un server dietro di lui. Indirizzi a tua scelta, come in L35.
@@ -696,7 +696,7 @@ Variante: `ip access-list extended PROVA-PING`, `permit icmp any any`; `class-ma
 
 </details>
 
-<a id="CT-L71-01"></a>
+<a id="ct-l71-01"></a>
 **Caso tuo · CT-L71-01** · lo studio legale
 
 Lo Studio Legale Morandi (inventato) ha una linea 50/10 Mbit/s, otto telefoni IP verso un centralino su Internet e un programma che ogni sera, dalle 18, copia i documenti nel cloud. Alle 18:30 gli avvocati sono spesso al telefono, e chi li ascolta li sente a scatti.
@@ -718,10 +718,10 @@ Lo Studio Legale Morandi (inventato) ha una linea 50/10 Mbit/s, otto telefoni IP
 
 ---
 
-<a id="L71_11"></a>
+<a id="l71_11"></a>
 ## 71.11 Spiegalo con parole tue
 
-<a id="E-L71-01"></a>
+<a id="e-l71-01"></a>
 **Spiegalo con parole tue · E-L71-01** · *risposta aperta*
 
 Luca è preoccupato: «Mi avete rallentato i video per far telefonare Marta?». Rispondigli in 5–7 righe, con sincerità. Usa le parole coda, precedenza e banda.
@@ -742,7 +742,7 @@ Luca è preoccupato: «Mi avete rallentato i video per far telefonare Marta?». 
 
 ---
 
-<a id="L71_R2"></a>
+<a id="l71_r2"></a>
 ## Riepilogo
 
 - La voce soffre **ritardo** (obiettivo ≤ 150 ms in una direzione, ITU-T G.114), **jitter** (≤ 30 ms circa) e **perdita** (≤ 1% circa). Chiede pochissima banda: circa 87 kbit/s a telefonata con G.711.
@@ -756,17 +756,17 @@ Luca è preoccupato: «Mi avete rallentato i video per far telefonare Marta?». 
 
 ---
 
-<a id="L71_V"></a>
+<a id="l71_v"></a>
 ## 71.12 Verifica della lezione
 
 Undici domande; le ultime quattro ripassano L29, L56, L22 e L06. Annota la sicurezza, poi controlla nel paragrafo 71.13.
 
-<a id="V-L71-01"></a>
+<a id="v-l71-01"></a>
 ### V-L71-01 · calcolo
 
 In coda, davanti a un pacchetto di voce, ci sono 100 pacchetti da 1500 byte. La linea va a 10 Mbit/s. Quanto aspetta? Da solo, questo ritardo supera l'obiettivo di 150 ms?
 
-<a id="V-L71-02"></a>
+<a id="v-l71-02"></a>
 ### V-L71-02 · scelta singola
 
 Che valore numerico ha il DSCP AF31?
@@ -776,7 +776,7 @@ Che valore numerico ha il DSCP AF31?
 - **C.** 46
 - **D.** 26
 
-<a id="V-L71-03"></a>
+<a id="v-l71-03"></a>
 ### V-L71-03 · trova l'errore
 
 ```
@@ -792,7 +792,7 @@ interface GigabitEthernet0/0/0
 
 La linea dopo il router va a 20 Mbit/s. La voce è marcata e riconosciuta, ma va ancora a scatti. Trova **due** difetti.
 
-<a id="V-L71-04"></a>
+<a id="v-l71-04"></a>
 ### V-L71-04 · scelta singola
 
 Una ditta vuole limitare a 30 Mbit/s il traffico **in uscita** verso una sede, **senza** scartare pacchetti se non quando la coda è piena. Che cosa usa?
@@ -802,7 +802,7 @@ Una ditta vuole limitare a 30 Mbit/s il traffico **in uscita** verso una sede, *
 - **C.** Shaping in uscita
 - **D.** Una route floating
 
-<a id="V-L71-05"></a>
+<a id="v-l71-05"></a>
 ### V-L71-05 · abbinamento
 
 Abbina il comando alla domanda a cui risponde.
@@ -814,7 +814,7 @@ Abbina il comando alla domanda a cui risponde.
 | 3. `service-policy` | c. Ha funzionato? Quanti pacchetti per classe? |
 | 4. `show policy-map interface` | d. Come lo tratto? |
 
-<a id="V-L71-06"></a>
+<a id="v-l71-06"></a>
 ### V-L71-06 · scelta multipla (più risposte giuste)
 
 Quali affermazioni sulla coda LLQ sono vere? Seleziona tutte le risposte corrette.
@@ -825,12 +825,12 @@ Quali affermazioni sulla coda LLQ sono vere? Seleziona tutte le risposte corrett
 - **D.** Se è vuota, la linea resta a disposizione delle altre classi.
 - **E.** Funziona anche se la congestione si forma in un apparato più a valle.
 
-<a id="V-L71-07"></a>
+<a id="v-l71-07"></a>
 ### V-L71-07 · risposta aperta
 
 Spiega in tre righe perché un policing in ingresso aiuta contro un grosso download TCP ma non contro un flusso UDP che ignora le perdite.
 
-<a id="V-L71-08"></a>
+<a id="v-l71-08"></a>
 ### V-L71-08 · ripasso L29 · scelta singola
 
 Perché la voce sta in una VLAN sua, oltre ad avere una marca?
@@ -840,32 +840,32 @@ Perché la voce sta in una VLAN sua, oltre ad avere una marca?
 - **C.** Perché i telefoni non sanno usare il DSCP.
 - **D.** Perché una VLAN aumenta la banda della porta.
 
-<a id="V-L71-09"></a>
+<a id="v-l71-09"></a>
 ### V-L71-09 · ripasso L56 · trova l'errore
 
 Per classificare le videochiamate **dell'ufficio** (`192.168.10.160/27`) un collega scrive: `permit tcp 192.168.10.160 255.255.255.224 any range 3478 3481`. Trova due errori e correggi.
 
-<a id="V-L71-10"></a>
+<a id="v-l71-10"></a>
 ### V-L71-10 · ripasso L22 · vero o falso, con motivazione
 
 «Se la voce viaggiasse su TCP, i pacchetti persi verrebbero rispediti e la telefonata sarebbe perfetta.»
 
-<a id="V-L71-11"></a>
+<a id="v-l71-11"></a>
 ### V-L71-11 · ripasso L06 · calcolo
 
 Luca carica un video da 1,2 GB (1200 MB) su una linea da 20 Mbit/s. Quanto impiega, nel caso ideale? E se lo shaping la limita a 19 Mbit/s?
 
 ---
 
-<a id="L71_S"></a>
+<a id="l71_s"></a>
 ## 71.13 Soluzioni ragionate
 
-<a id="S-V-L71-01"></a>
+<a id="s-v-l71-01"></a>
 ### Soluzione V-L71-01
 
-100 × 1500 × 8 = 1 200 000 bit; ÷ 10 000 000 = 0,12 s = **120 ms**. Da solo non supera 150 ms, ma ne lascia appena 30 per tutto il resto del viaggio: in pratica l'obiettivo è quasi perso. Rileggi [ES-L71-01](#ES-L71-01).
+100 × 1500 × 8 = 1 200 000 bit; ÷ 10 000 000 = 0,12 s = **120 ms**. Da solo non supera 150 ms, ma ne lascia appena 30 per tutto il resto del viaggio: in pratica l'obiettivo è quasi perso. Rileggi [ES-L71-01](#es-l71-01).
 
-<a id="S-V-L71-02"></a>
+<a id="s-v-l71-02"></a>
 ### Soluzione V-L71-02
 
 **Risposta corretta: D.**
@@ -875,14 +875,14 @@ Luca carica un video da 1,2 GB (1200 MB) su una linea da 20 Mbit/s. Quanto impie
 - **C.** 46 è EF.
 - **D.** Corretta: 8 × 3 + 2 × 1 = 26.
 
-Rileggi [71.4](#L71_4).
+Rileggi [71.4](#l71_4).
 
-<a id="S-V-L71-03"></a>
+<a id="s-v-l71-03"></a>
 ### Soluzione V-L71-03
 
-(1) `bandwidth` garantisce una quota, ma **non** dà la precedenza: per la voce serve `priority percent 10`. (2) Manca lo **shaping**: la porta è gigabit e la linea va a 20 Mbit/s, quindi la coda si forma dopo il router e la politica non ha niente da ordinare. Serve una politica genitore con `shape average 19000000` che contenga `USCITA`. Rileggi [71.6](#L71_6) e [71.7](#L71_7).
+(1) `bandwidth` garantisce una quota, ma **non** dà la precedenza: per la voce serve `priority percent 10`. (2) Manca lo **shaping**: la porta è gigabit e la linea va a 20 Mbit/s, quindi la coda si forma dopo il router e la politica non ha niente da ordinare. Serve una politica genitore con `shape average 19000000` che contenga `USCITA`. Rileggi [71.6](#l71_6) e [71.7](#l71_7).
 
-<a id="S-V-L71-04"></a>
+<a id="s-v-l71-04"></a>
 ### Soluzione V-L71-04
 
 **Risposta corretta: C.**
@@ -892,14 +892,14 @@ Rileggi [71.4](#L71_4).
 - **C.** Corretta: lo shaping mette l'eccesso in coda e lo spedisce poco dopo.
 - **D.** Sceglie una strada, non limita la velocità.
 
-Rileggi [71.7](#L71_7).
+Rileggi [71.7](#l71_7).
 
-<a id="S-V-L71-05"></a>
+<a id="s-v-l71-05"></a>
 ### Soluzione V-L71-05
 
-**1–b, 2–d, 3–a, 4–c.** Rileggi [71.8](#L71_8).
+**1–b, 2–d, 3–a, 4–c.** Rileggi [71.8](#l71_8).
 
-<a id="S-V-L71-06"></a>
+<a id="s-v-l71-06"></a>
 ### Soluzione V-L71-06
 
 **Risposte corrette: A, B, D.**
@@ -910,14 +910,14 @@ Rileggi [71.7](#L71_7).
 - **D.** Corretta: la quota non usata non va sprecata.
 - **E.** Ordina solo le code del **proprio** apparato: se l'ingorgo è altrove, serve lo shaping.
 
-Rileggi [71.6](#L71_6).
+Rileggi [71.6](#l71_6).
 
-<a id="S-V-L71-07"></a>
+<a id="s-v-l71-07"></a>
 ### Soluzione V-L71-07
 
-Il policing scarta pacchetti **già arrivati**, quindi da solo non libera la linea. TCP però interpreta le perdite come congestione e **rallenta**: il mittente manda meno, e la coda del provider si svuota. Un flusso UDP che non reagisce continua a mandare alla stessa velocità e a riempire la linea: serve che lo fermi il provider. Rileggi [71.9](#L71_9).
+Il policing scarta pacchetti **già arrivati**, quindi da solo non libera la linea. TCP però interpreta le perdite come congestione e **rallenta**: il mittente manda meno, e la coda del provider si svuota. Un flusso UDP che non reagisce continua a mandare alla stessa velocità e a riempire la linea: serve che lo fermi il provider. Rileggi [71.9](#l71_9).
 
-<a id="S-V-L71-08"></a>
+<a id="s-v-l71-08"></a>
 ### Soluzione V-L71-08
 
 **Risposta corretta: A.**
@@ -927,26 +927,26 @@ Il policing scarta pacchetti **già arrivati**, quindi da solo non libera la lin
 - **C.** Marcano tranquillamente sia il CoS sia il DSCP.
 - **D.** La banda della porta è la stessa.
 
-Rileggi [29.4 in L29](L29_bordo_rete.md#L29_4).
+Rileggi [29.4 in L29](L29_bordo_rete.md#l29_4).
 
-<a id="S-V-L71-09"></a>
+<a id="s-v-l71-09"></a>
 ### Soluzione V-L71-09
 
-(1) `255.255.255.224` è la maschera: nell'ACL serve la **wildcard**, `0.0.0.31`. (2) Le videochiamate usano **UDP**, non TCP. Corretta: `permit udp 192.168.10.160 0.0.0.31 any range 3478 3481`. Rileggi [56.2 in L56](L56_acl_estese.md#L56_2) e [56.3](L56_acl_estese.md#L56_3).
+(1) `255.255.255.224` è la maschera: nell'ACL serve la **wildcard**, `0.0.0.31`. (2) Le videochiamate usano **UDP**, non TCP. Corretta: `permit udp 192.168.10.160 0.0.0.31 any range 3478 3481`. Rileggi [56.2 in L56](L56_acl_estese.md#l56_2) e [56.3](L56_acl_estese.md#l56_3).
 
-<a id="S-V-L71-10"></a>
+<a id="s-v-l71-10"></a>
 ### Soluzione V-L71-10
 
-**Falso.** La copia arriverebbe dopo almeno un'altra andata e ritorno, quando quella fettina andava già suonata. Intanto TCP terrebbe fermi i pacchetti successivi, per consegnarli in ordine: pause invece di piccoli scatti. Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+**Falso.** La copia arriverebbe dopo almeno un'altra andata e ritorno, quando quella fettina andava già suonata. Intanto TCP terrebbe fermi i pacchetti successivi, per consegnarli in ordine: pause invece di piccoli scatti. Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
-<a id="S-V-L71-11"></a>
+<a id="s-v-l71-11"></a>
 ### Soluzione V-L71-11
 
-1200 MB × 8 = 9600 Mbit. A 20 Mbit/s: 9600 ÷ 20 = **480 s**, 8 minuti. A 19 Mbit/s: 9600 ÷ 19 ≈ **505 s**, circa 25 secondi in più. È il prezzo della voce pulita. Rileggi [6.6 in L06](L06_velocita_e_misure.md#L06_6).
+1200 MB × 8 = 9600 Mbit. A 20 Mbit/s: 9600 ÷ 20 = **480 s**, 8 minuti. A 19 Mbit/s: 9600 ÷ 19 ≈ **505 s**, circa 25 secondi in più. È il prezzo della voce pulita. Rileggi [6.6 in L06](L06_velocita_e_misure.md#l06_6).
 
 ---
 
-<a id="L71_K"></a>
+<a id="l71_k"></a>
 ## 71.14 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -965,7 +965,7 @@ Rileggi [29.4 in L29](L29_bordo_rete.md#L29_4).
 
 ---
 
-<a id="L71_F"></a>
+<a id="l71_f"></a>
 ## Fonti della lezione
 
 - ITU-T, Raccomandazione G.114, *One-way transmission time*, 05/2003: limite di 400 ms per la pianificazione; la soglia di 150 ms viene dalle edizioni precedenti, richiamate nel testo.

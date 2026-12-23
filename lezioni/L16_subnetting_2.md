@@ -1,4 +1,4 @@
-<a id="L16"></a>
+<a id="l16"></a>
 # Lezione 16 · Subnetting 2: dividere una rete
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L16_1"></a>
+<a id="l16_1"></a>
 ## 16.1 Il problema di oggi: quattro reti per l'officina
 
 L'officina cresce. Oggi nella rete `192.168.10.0/24` c'è tutto: i PC dell'ufficio, il server del gestionale, la stazione di diagnosi, il tablet e l'etichettatrice del magazzino, la stampante, il telefono di Marta. E Marta vuole aggiungere il Wi-Fi per i clienti in sala d'attesa.
@@ -31,10 +31,10 @@ Il tecnico non è tranquillo:
 
 Lo switch gestito arriverà più avanti (Parte IV): da lì, passo dopo passo, le reti diventeranno vere. Oggi le progettiamo **sulla carta**: quattro reti, ricavate da `192.168.10.0/24`, che non si sovrappongano.
 
-<a id="L16_P"></a>
+<a id="l16_p"></a>
 ### Prova a indovinare
 
-<a id="P-L16-01"></a>
+<a id="p-l16-01"></a>
 **Prova a indovinare · P-L16-01** · *previsione*
 
 Se dividi `192.168.10.0/24` in **quattro** reti uguali, che prefisso avranno?
@@ -44,7 +44,7 @@ Se dividi `192.168.10.0/24` in **quattro** reti uguali, che prefisso avranno?
 - **C.** `/26`
 - **D.** `/28`
 
-<a id="P-L16-02"></a>
+<a id="p-l16-02"></a>
 **Prova a indovinare · P-L16-02** · *previsione*
 
 Dividere una rete in più pezzi fa **perdere** qualche indirizzo utilizzabile per i dispositivi?
@@ -56,10 +56,10 @@ Dividere una rete in più pezzi fa **perdere** qualche indirizzo utilizzabile pe
 
 Le risposte arriveranno nei paragrafi 16.2 e 16.3.
 
-<a id="L16_R"></a>
+<a id="l16_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L16-01"></a>
+<a id="r-l16-01"></a>
 **Controllo lampo · R-L16-01**
 
 Quanti indirizzi ha un blocco `/27`, e quanti sono assegnabili?
@@ -67,11 +67,11 @@ Quanti indirizzi ha un blocco `/27`, e quanti sono assegnabili?
 <details>
 <summary>Riscontro</summary>
 
-h = 32 − 27 = 5 bit host: 2⁵ = **32** indirizzi, **30** assegnabili (si tolgono rete e broadcast). Rileggi [15.3 in L15](L15_subnetting_1.md#L15_3).
+h = 32 − 27 = 5 bit host: 2⁵ = **32** indirizzi, **30** assegnabili (si tolgono rete e broadcast). Rileggi [15.3 in L15](L15_subnetting_1.md#l15_3).
 
 </details>
 
-<a id="R-L16-02"></a>
+<a id="r-l16-02"></a>
 **Controllo lampo · R-L16-02**
 
 Con maschera 255.255.255.224, qual è la dimensione del blocco?
@@ -79,20 +79,20 @@ Con maschera 255.255.255.224, qual è la dimensione del blocco?
 <details>
 <summary>Riscontro</summary>
 
-256 − 224 = **32**. Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6).
+256 − 224 = **32**. Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6).
 
 </details>
 
 ---
 
-<a id="L16_2"></a>
+<a id="l16_2"></a>
 ## 16.2 Prendere in prestito bit
 
 In `192.168.10.0/24` ci sono 24 bit di rete e 8 bit di host. Per dividere la rete in più sottoreti, il trucco è **allungare il prefisso**: alcuni bit che erano di host diventano di rete. Si dice che li **prendi in prestito** (*borrow*).
 
 Ogni bit preso in prestito **raddoppia** il numero di sottoreti e **dimezza** la grandezza di ciascuna:
 
-<a id="T-L16-01"></a>
+<a id="t-l16-01"></a>
 **Tabella 16.1 · T-L16-01** · dividere un `/24`
 
 | Bit presi in prestito | Nuovo prefisso | Sottoreti | Indirizzi per sottorete | Host per sottorete | Maschera |
@@ -112,14 +112,14 @@ Le due formule da ricordare, con **n** bit presi in prestito e **h** bit di host
 
 Ecco la risposta a **P-L16-01**: è la **C**, **`/26`**. Quattro sottoreti = 2², quindi 2 bit in prestito: 24 + 2 = 26. Il `/4` (**A**) è il numero di reti scambiato per un prefisso. Il `/25` (**B**) dà solo due reti. Il `/28` (**D**) ne dà sedici: va bene se ne servono di più, ma ogni rete avrebbe solo 14 host.
 
-<a id="F-L16-01"></a>
+<a id="f-l16-01"></a>
 **Figura 16.1**
 
 ![La retta da 0 a 255 divisa una volta in due blocchi da 128, poi in quattro da 64, poi in otto da 32: ogni bit preso in prestito dimezza i blocchi e ne raddoppia il numero.](../figure/L16/F-L16-01.svg)
 
 Ogni bit preso in prestito spezza ogni blocco in due: un `/24` diventa due `/25`, poi quattro `/26`, poi otto `/27`.
 
-<a id="Q-L16-01"></a>
+<a id="q-l16-01"></a>
 **Ferma e prova · Q-L16-01** · *calcolo*
 
 Dividi `192.168.10.0/24` prendendo in prestito **3** bit. Quante sottoreti ottieni, con che prefisso, e quanti host ha ciascuna?
@@ -133,17 +133,17 @@ Dividi `192.168.10.0/24` prendendo in prestito **3** bit. Quante sottoreti ottie
 
 ---
 
-<a id="L16_3"></a>
+<a id="l16_3"></a>
 ## 16.3 Elencare le sottoreti
 
 Una volta deciso il prefisso, le sottoreti si elencano con il metodo dei blocchi di L15: la prima parte dall'indirizzo di rete di partenza, e ognuna successiva comincia **una dimensione di blocco** più avanti.
 
-<a id="ES-L16-01"></a>
+<a id="es-l16-01"></a>
 **Esempio svolto · ES-L16-01** · le quattro reti dell'officina
 
 `192.168.10.0/24` diviso in `/26`. Dimensione del blocco: 256 − 192 = **64**. Inizi: 0, 64, 128, 192.
 
-<a id="T-L16-02"></a>
+<a id="t-l16-02"></a>
 **Tabella 16.2 · T-L16-02** · le quattro reti dell'officina, sulla carta
 
 | Rete | Sottorete | Primo host | Ultimo host | Broadcast |
@@ -159,7 +159,7 @@ Ecco la risposta a **P-L16-02**: è la **B**. Prima c'erano 254 host. Ora ogni `
 
 > **Nel mondo reale · E gli indirizzi di oggi?** Con questo piano, il tablet (`.200`) e l'etichettatrice (`.210`) finirebbero nella rete degli ospiti, e la stazione di diagnosi (`.40`) in quella dell'ufficio. Quando le reti diventeranno vere, molti dispositivi cambieranno indirizzo. Si fa una volta, con calma, seguendo il piano: è proprio per questo che il piano si scrive prima.
 
-<a id="CG-L16-01"></a>
+<a id="cg-l16-01"></a>
 **Caso guidato · CG-L16-01** · otto reti
 
 Dividi `172.16.5.0/24` in **8** sottoreti uguali. Completa.
@@ -195,7 +195,7 @@ Controllo: l'ottava comincia a 7 × 32 = 224 e finisce a 255, il broadcast del `
 
 ---
 
-<a id="L16_4"></a>
+<a id="l16_4"></a>
 ## 16.4 Scegliere il prefisso: quante reti, quanti host
 
 Nella pratica nessuno ti dice «prendi 3 bit». Ti dicono: «servono **tante reti**» oppure «ogni rete deve avere **tanti host**». Il prefisso si sceglie dai requisiti.
@@ -206,7 +206,7 @@ Nella pratica nessuno ti dice «prendi 3 bit». Ti dicono: «servono **tante ret
 
 Spesso valgono **entrambi** i vincoli, e bisogna controllare che stiano insieme.
 
-<a id="ES-L16-02"></a>
+<a id="es-l16-02"></a>
 **Esempio svolto · ES-L16-02** · sei reti da almeno 25 host
 
 Da `192.168.50.0/24` servono **6 reti**, ognuna con **almeno 25 host**.
@@ -220,7 +220,7 @@ E se servissero 6 reti da almeno **40** host? Con `/27` gli host sono 30: troppo
 
 **Il ragionamento in breve:** dai requisiti ricavi n (reti) e h (host); n + h non può superare i bit di host del blocco di partenza. Se li supera, il blocco è troppo piccolo.
 
-<a id="Q-L16-02"></a>
+<a id="q-l16-02"></a>
 **Ferma e prova · Q-L16-02** · *scelta singola*
 
 Da `10.1.1.0/24` servono reti con almeno **100 host** ciascuna. Qual è il prefisso più lungo (le reti più piccole) che va bene, e quante reti ottieni?
@@ -246,12 +246,12 @@ Da `10.1.1.0/24` servono reti con almeno **100 host** ciascuna. Qual è il prefi
 
 ---
 
-<a id="L16_5"></a>
+<a id="l16_5"></a>
 ## 16.5 Quando il confine cade nel terzo ottetto
 
 Con blocchi più grandi, come quelli delle aziende con il `10.`, le sottoreti possono essere più grandi di 256 indirizzi. Allora l'ottetto interessante è il **terzo**, e il quarto varia per intero.
 
-<a id="ES-L16-03"></a>
+<a id="es-l16-03"></a>
 **Esempio svolto · ES-L16-03** · `10.20.0.0/16` in sedici reti
 
 1. **Reti:** 16 = 2⁴ → **4 bit** in prestito → `/20`.
@@ -271,7 +271,7 @@ Nota la forma: il terzo ottetto va a salti di 16; nel broadcast il terzo ottetto
 
 > **Errore tipico · «L'ultimo host di `10.20.0.0/20` è `10.20.0.254`».** No: quella sottorete non finisce nel terzo ottetto 0, ma nel 15. Ci sono dentro `10.20.1.x`, `10.20.2.x`… fino a `10.20.15.x`. Quando l'ottetto interessante è il terzo, dentro ogni sottorete il quarto ottetto fa il giro completo da 0 a 255 più volte, tante quanto è grande il blocco nel terzo ottetto: qui, con `/20`, sedici.
 
-<a id="Q-L16-03"></a>
+<a id="q-l16-03"></a>
 **Ferma e prova · Q-L16-03** · *calcolo*
 
 L'host `10.20.37.200` appartiene a una delle sottoreti `/20` di ES-L16-03. Quale? Qual è il suo broadcast?
@@ -285,7 +285,7 @@ Nel terzo ottetto, il più grande multiplo di 16 che non supera 37 è **32**. So
 
 ---
 
-<a id="L16_6"></a>
+<a id="l16_6"></a>
 ## 16.6 Due note per l'esame
 
 **La sottorete zero e quella «tutta a uno».** In alcuni libri vecchi si legge che la **prima** sottorete (quella con i bit presi in prestito tutti a 0, come `192.168.10.0/26`) e l'**ultima** (bit tutti a 1, come `192.168.10.192/26`) «non si usano», e che le sottoreti sono quindi 2ⁿ − 2. Era una regola degli anni '80. Da decenni si usano entrambe, e gli apparati Cisco le accettano senza configurazioni speciali. All'esame e in questo libro: **sottoreti = 2ⁿ**.
@@ -294,10 +294,10 @@ Nel terzo ottetto, il più grande multiplo di 16 che non supera 37 è **32**. So
 
 ---
 
-<a id="L16_7"></a>
+<a id="l16_7"></a>
 ## 16.7 Due sottoreti su uno switch
 
-<a id="A-L16-01"></a>
+<a id="a-l16-01"></a>
 **Attività · A-L16-01** · vicini di switch, non di rete
 
 1. Apri `L02_primo_lab.pkt`. Modifica gli indirizzi così (maschera 255.255.255.128 per tutti):
@@ -317,7 +317,7 @@ Anche nell'officina, quando le quattro reti saranno vere, per farle parlare serv
 
 </details>
 
-<a id="CT-L16-01"></a>
+<a id="ct-l16-01"></a>
 **Caso tuo · CT-L16-01** · la scuola
 
 Una scuola ha ricevuto `172.20.64.0/18` e vuole una rete per ogni aula, **40 aule**, con almeno **200 dispositivi** per aula (studenti, tablet, telefoni sul Wi-Fi). Proponi un prefisso, verifica i due vincoli e scrivi la prima, la seconda e l'ultima sottorete.
@@ -338,10 +338,10 @@ Se hai scelto `/23` (510 host) hai rispettato il requisito degli host, ma non qu
 
 ---
 
-<a id="L16_8"></a>
+<a id="l16_8"></a>
 ## 16.8 Spiegalo con parole tue
 
-<a id="E-L16-01"></a>
+<a id="e-l16-01"></a>
 **Spiegalo con parole tue · E-L16-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, perché il tecnico vuole dividere la rete in quattro e che cosa si «paga» dividendola. Usa le parole broadcast, sicurezza e indirizzi.
@@ -361,7 +361,7 @@ Spiega a Marta, in 5–7 righe, perché il tecnico vuole dividere la rete in qua
 
 ---
 
-<a id="L16_R2"></a>
+<a id="l16_r2"></a>
 ## Riepilogo
 
 - Dividere una rete = **prendere in prestito** bit di host: il prefisso si allunga.
@@ -374,17 +374,17 @@ Spiega a Marta, in 5–7 righe, perché il tecnico vuole dividere la rete in qua
 
 ---
 
-<a id="L16_V"></a>
+<a id="l16_v"></a>
 ## 16.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L12, L13 e L15. Annota la sicurezza, poi controlla nel paragrafo 16.10.
 
-<a id="V-L16-01"></a>
+<a id="v-l16-01"></a>
 ### V-L16-01 · calcolo
 
 Quante sottoreti e quanti host per sottorete ottieni dividendo un `/24` in `/29`?
 
-<a id="V-L16-02"></a>
+<a id="v-l16-02"></a>
 ### V-L16-02 · scelta singola
 
 Servono **12 reti** da un `/24`. Qual è il prefisso con più host per rete che le permette?
@@ -394,42 +394,42 @@ Servono **12 reti** da un `/24`. Qual è il prefisso con più host per rete che 
 - **C.** `/28`
 - **D.** `/29`
 
-<a id="V-L16-03"></a>
+<a id="v-l16-03"></a>
 ### V-L16-03 · calcolo
 
 Elenca tutte le sottoreti `/26` di `10.8.3.0/24`, con il loro broadcast.
 
-<a id="V-L16-04"></a>
+<a id="v-l16-04"></a>
 ### V-L16-04 · trova l'errore
 
 Un collega divide `192.168.7.0/24` in `/27` e scrive: «Seconda sottorete: `192.168.7.32/27`, primo host .33, ultimo host .63, broadcast .64». Correggi.
 
-<a id="V-L16-05"></a>
+<a id="v-l16-05"></a>
 ### V-L16-05 · scenario
 
 Da `192.168.100.0/24` servono 3 reti: una da **100 host**, due da **50 host**. Si può fare con sottoreti tutte uguali? Motiva.
 
-<a id="V-L16-06"></a>
+<a id="v-l16-06"></a>
 ### V-L16-06 · calcolo
 
 `172.16.0.0/16` è diviso in `/22`. Quante sottoreti ci sono? Qual è la quinta sottorete, e qual è il suo broadcast?
 
-<a id="V-L16-07"></a>
+<a id="v-l16-07"></a>
 ### V-L16-07 · vero o falso, con motivazione
 
 «Dividendo un `/24` in quattro `/26`, la prima sottorete (`.0/26`) non si può usare.»
 
-<a id="V-L16-08"></a>
+<a id="v-l16-08"></a>
 ### V-L16-08 · ripasso L15 · calcolo
 
 Rete, broadcast, primo e ultimo host di `192.168.10.140/27`.
 
-<a id="V-L16-09"></a>
+<a id="v-l16-09"></a>
 ### V-L16-09 · ripasso L13 · scenario
 
 Il PC `192.168.10.20/26` (ufficio, nel piano dell'officina) vuole raggiungere la stazione di diagnosi spostata a `192.168.10.70/26`. È locale o remota? Che cosa serve?
 
-<a id="V-L16-10"></a>
+<a id="v-l16-10"></a>
 ### V-L16-10 · ripasso L12 · scelta singola
 
 Perché dividere una rete grande in più reti riduce il «rumore» dei broadcast?
@@ -441,15 +441,15 @@ Perché dividere una rete grande in più reti riduce il «rumore» dei broadcast
 
 ---
 
-<a id="L16_S"></a>
+<a id="l16_s"></a>
 ## 16.10 Soluzioni ragionate
 
-<a id="S-V-L16-01"></a>
+<a id="s-v-l16-01"></a>
 ### Soluzione V-L16-01
 
 Da `/24` a `/29`: 5 bit in prestito → 2⁵ = **32 sottoreti**; restano 3 bit di host → 2³ − 2 = **6 host**.
 
-<a id="S-V-L16-02"></a>
+<a id="s-v-l16-02"></a>
 ### Soluzione V-L16-02
 
 **Risposta corretta: C.**
@@ -459,7 +459,7 @@ Da `/24` a `/29`: 5 bit in prestito → 2⁵ = **32 sottoreti**; restano 3 bit d
 - **C.** Corretta: 2⁴ = 16 ≥ 12, con 14 host ciascuna.
 - **D.** `/29` dà 32 reti, ma solo 6 host: va bene come numero di reti, ma non è quella con più host.
 
-<a id="S-V-L16-03"></a>
+<a id="s-v-l16-03"></a>
 ### Soluzione V-L16-03
 
 Blocco 64.
@@ -471,37 +471,37 @@ Blocco 64.
 | `10.8.3.128/26` | 10.8.3.191 |
 | `10.8.3.192/26` | 10.8.3.255 |
 
-<a id="S-V-L16-04"></a>
+<a id="s-v-l16-04"></a>
 ### Soluzione V-L16-04
 
 Il blocco è 32: la seconda sottorete va da .32 a .63. **Broadcast .63**, **ultimo host .62**. Il .64 è l'indirizzo di rete della **terza** sottorete. L'errore tipico: contare 32 indirizzi a partire da .33 invece che da .32.
 
-<a id="S-V-L16-05"></a>
+<a id="s-v-l16-05"></a>
 ### Soluzione V-L16-05
 
 **No.** La rete più grande vuole 100 host → `/25` (126 host); ma con `/25` le reti uguali sono solo **2**. Con `/26` le reti sono 4, ma da 62 host: la rete da 100 non ci sta. Con reti di grandezza diversa (un `/25` e due `/26`) invece ci sta: è il VLSM di L17.
 
-<a id="S-V-L16-06"></a>
+<a id="s-v-l16-06"></a>
 ### Soluzione V-L16-06
 
 Da `/16` a `/22`: 6 bit → **64 sottoreti**. Maschera 255.255.**252**.0: blocco 4 nel terzo ottetto. La quinta comincia a 4 × 4 = 16: **`172.16.16.0/22`**, broadcast **`172.16.19.255`**.
 
-<a id="S-V-L16-07"></a>
+<a id="s-v-l16-07"></a>
 ### Soluzione V-L16-07
 
 **Falso.** La regola della «sottorete zero» è storica: oggi la prima e l'ultima sottorete si usano normalmente, e i quattro `/26` sono tutti utilizzabili.
 
-<a id="S-V-L16-08"></a>
+<a id="s-v-l16-08"></a>
 ### Soluzione V-L16-08
 
-Blocco 32; il più grande multiplo che non supera 140 è 128. Rete **`192.168.10.128`**, broadcast **`192.168.10.159`**, host da **.129** a **.158**. Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6).
+Blocco 32; il più grande multiplo che non supera 140 è 128. Rete **`192.168.10.128`**, broadcast **`192.168.10.159`**, host da **.129** a **.158**. Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6).
 
-<a id="S-V-L16-09"></a>
+<a id="s-v-l16-09"></a>
 ### Soluzione V-L16-09
 
-`192.168.10.20/26` è nella rete `.0/26` (0–63); `.70` è nella rete `.64/26` (64–127). **Remota**: serve un **gateway**, cioè un router che colleghi le due reti, e ciascuna rete avrà il proprio indirizzo di gateway (per esempio `.1` e `.65`). Lo realizzerai nella Parte V. Rileggi [13.5 in L13](L13_ipv4.md#L13_5).
+`192.168.10.20/26` è nella rete `.0/26` (0–63); `.70` è nella rete `.64/26` (64–127). **Remota**: serve un **gateway**, cioè un router che colleghi le due reti, e ciascuna rete avrà il proprio indirizzo di gateway (per esempio `.1` e `.65`). Lo realizzerai nella Parte V. Rileggi [13.5 in L13](L13_ipv4.md#l13_5).
 
-<a id="S-V-L16-10"></a>
+<a id="s-v-l16-10"></a>
 ### Soluzione V-L16-10
 
 **Risposta corretta: B.**
@@ -511,11 +511,11 @@ Blocco 32; il più grande multiplo che non supera 140 è 128. Rete **`192.168.10
 - **C.** Gli switch inondano i broadcast, qualunque sia la grandezza della rete.
 - **D.** Si usano in tutte le reti.
 
-Rileggi [12.6 in L12](L12_switch.md#L12_6).
+Rileggi [12.6 in L12](L12_switch.md#l12_6).
 
 ---
 
-<a id="L16_K"></a>
+<a id="l16_k"></a>
 ## 16.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -531,7 +531,7 @@ Rileggi [12.6 in L12](L12_switch.md#L12_6).
 
 ---
 
-<a id="L16_F"></a>
+<a id="l16_f"></a>
 ## Fonti della lezione
 
 - J. Mogul, J. Postel, *Internet Standard Subnetting Procedure*, RFC 950, 1985 (anche la regola storica della sottorete zero).

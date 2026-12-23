@@ -1,4 +1,4 @@
-<a id="L12"></a>
+<a id="l12"></a>
 # Lezione 12 · Come uno switch impara e inoltra
 
 *Parte II · Come viaggiano i messaggi*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L12_1"></a>
+<a id="l12_1"></a>
 ## 12.1 Il problema di oggi: il nuovo switch in ufficio
 
 La scatoletta del provider ha **quattro porte** per i cavi. Tre sono occupate dai PC dell'ufficio. La quarta, da qualche settimana, dalla **stazione di diagnosi** dell'officina, il computer che legge le centraline delle auto e scarica gli aggiornamenti. Ora arriva l'**etichettatrice** per il magazzino, anche lei con il cavo. Le porte sono finite.
@@ -33,10 +33,10 @@ Marta, che da qualche lezione fa domande sempre più precise, chiede:
 
 Domanda giustissima. Oggi la risposta.
 
-<a id="L12_P"></a>
+<a id="l12_p"></a>
 ### Prova a indovinare
 
-<a id="P-L12-01"></a>
+<a id="p-l12-01"></a>
 **Prova a indovinare · P-L12-01** · *previsione*
 
 Lo switch è appena acceso e non sa nulla. Il PC di Marta manda un frame al PC del gestionale. Che cosa fa lo switch?
@@ -46,7 +46,7 @@ Lo switch è appena acceso e non sa nulla. Il PC di Marta manda un frame al PC d
 - **C.** Lo manda su tutte le porte, tranne quella da cui è arrivato.
 - **D.** Lo rimanda indietro al PC di Marta con un errore.
 
-<a id="P-L12-02"></a>
+<a id="p-l12-02"></a>
 **Prova a indovinare · P-L12-02** · *previsione*
 
 Per capire dove si trova un dispositivo, lo switch guarda il MAC…
@@ -58,10 +58,10 @@ Per capire dove si trova un dispositivo, lo switch guarda il MAC…
 
 Le risposte arriveranno nei paragrafi 12.2 e 12.3.
 
-<a id="L12_R"></a>
+<a id="l12_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L12-01"></a>
+<a id="r-l12-01"></a>
 **Controllo lampo · R-L12-01**
 
 Nel frame Ethernet viene prima il MAC di destinazione o quello di origine?
@@ -69,11 +69,11 @@ Nel frame Ethernet viene prima il MAC di destinazione o quello di origine?
 <details>
 <summary>Riscontro</summary>
 
-Prima la **destinazione**, poi l'**origine**. Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#L11_2).
+Prima la **destinazione**, poi l'**origine**. Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#l11_2).
 
 </details>
 
-<a id="R-L12-02"></a>
+<a id="r-l12-02"></a>
 **Controllo lampo · R-L12-02**
 
 Chi riceve un frame con destinazione `ff:ff:ff:ff:ff:ff`?
@@ -81,13 +81,13 @@ Chi riceve un frame con destinazione `ff:ff:ff:ff:ff:ff`?
 <details>
 <summary>Riscontro</summary>
 
-**Tutti** i dispositivi della rete locale: è il **broadcast**. Rileggi [11.4 in L11](L11_ethernet_frame_mac.md#L11_4).
+**Tutti** i dispositivi della rete locale: è il **broadcast**. Rileggi [11.4 in L11](L11_ethernet_frame_mac.md#l11_4).
 
 </details>
 
 ---
 
-<a id="L12_2"></a>
+<a id="l12_2"></a>
 ## 12.2 Imparare: il MAC di origine
 
 Uno switch ha una piccola rubrica interna, la **tabella MAC** (Cisco la chiama anche *CAM table*, dal tipo di memoria in cui è conservata). Ogni riga dice: «il MAC tal dei tali si trova dietro la porta tal dei tali».
@@ -103,7 +103,7 @@ Ecco la risposta a **P-L12-02**: è la **B**, il MAC di **origine**. Il MAC di d
 
 **Dimenticare.** Una riga che non viene rinfrescata per un certo tempo viene **cancellata**: il dispositivo potrebbe essere stato spento o spostato. Sugli switch Cisco questo tempo (*aging time*) è di **300 secondi**, cioè 5 minuti, se non lo si cambia. Così la tabella resta aggiornata e non si riempie di dispositivi che non ci sono più.
 
-<a id="Q-L12-01"></a>
+<a id="q-l12-01"></a>
 **Ferma e prova · Q-L12-01** · *scelta singola*
 
 Un frame entra dalla porta 5 con origine `aa:aa:aa:00:00:05` e destinazione `bb:bb:bb:00:00:01`. Che cosa impara lo switch?
@@ -127,12 +127,12 @@ Un frame entra dalla porta 5 con origine `aa:aa:aa:00:00:05` e destinazione `bb:
 
 ---
 
-<a id="L12_3"></a>
+<a id="l12_3"></a>
 ## 12.3 Decidere: inoltrare, filtrare, inondare
 
 Dopo aver imparato, lo switch deve decidere che cosa fare del frame. Guarda il **MAC di destinazione** e consulta la tabella. I casi sono tre.
 
-<a id="T-L12-01"></a>
+<a id="t-l12-01"></a>
 **Tabella 12.1 · T-L12-01** · le decisioni dello switch
 
 | Destinazione | Che cosa fa lo switch | Nome |
@@ -149,14 +149,14 @@ Il caso del **filtraggio** sembra strano: come fa un destinatario a stare sulla 
 
 > **Errore tipico · «Il flooding vuol dire che c'è un problema».** No: è il comportamento normale con un destinatario sconosciuto o con un broadcast. Diventa un problema solo se è continuo, per esempio perché la tabella è troppo piccola o perché c'è un anello di cavi fra switch (L30).
 
-<a id="F-L12-01"></a>
+<a id="f-l12-01"></a>
 **Figura 12.1**
 
 ![Uno switch con quattro dispositivi e la tabella MAC vuota. Il primo frame dal PC di Marta al gestionale fa imparare allo switch la posizione di Marta e viene inviato su tutte le altre porte. La risposta del gestionale fa imparare la sua posizione e va solo verso Marta. Da quel momento i frame fra i due vanno solo sulle porte giuste. Un broadcast viene sempre inviato su tutte le porte tranne quella di ingresso.](../figure/L12/F-L12-01.svg)
 
 La tabella MAC si riempie frame dopo frame: il primo frame viene inondato, la risposta insegna allo switch dove sta il destinatario, i frame successivi vanno dritti.
 
-<a id="Q-L12-02"></a>
+<a id="q-l12-02"></a>
 **Ferma e prova · Q-L12-02** · *scelta singola*
 
 La tabella di uno switch è **piena e aggiornata**. Arriva un frame con destinazione `ff:ff:ff:ff:ff:ff`. Che cosa fa lo switch?
@@ -182,10 +182,10 @@ La tabella di uno switch è **piena e aggiornata**. Arriva un frame con destinaz
 
 ---
 
-<a id="L12_4"></a>
+<a id="l12_4"></a>
 ## 12.4 Passo passo: la tabella che si riempie
 
-<a id="ES-L12-01"></a>
+<a id="es-l12-01"></a>
 **Esempio svolto · ES-L12-01** · quattro frame nel nuovo switch
 
 Il nuovo switch è appena acceso. Per semplicità abbreviamo i MAC con le ultime due cifre.
@@ -219,7 +219,7 @@ Il nuovo switch è appena acceso. Per semplicità abbreviamo i MAC con le ultime
 
 **Il ragionamento in breve:** per ogni frame, due mosse nell'ordine. Prima **impara** (origine + porta), poi **decide** (destinazione: nota → inoltra o filtra; ignota o broadcast → inonda).
 
-<a id="CG-L12-01"></a>
+<a id="cg-l12-01"></a>
 **Caso guidato · CG-L12-01** · continua tu
 
 Riparti dalla tabella dopo il frame 4: {5e→1, 0c→2, e7→3}. Completa.
@@ -245,7 +245,7 @@ Quando la stampante risponderà, il suo frame arriverà allo switch dalla **port
 
 </details>
 
-<a id="CT-L12-01"></a>
+<a id="ct-l12-01"></a>
 **Caso tuo · CT-L12-01** · il PC che cambia scrivania
 
 Marta stacca il suo PC dalla porta 1 e lo collega alla porta 6, perché ha cambiato scrivania. Subito dopo, il PC del gestionale le manda un frame. Che cosa succede, e quando la situazione si sistema da sola? Descrivi lo stato della tabella in ogni momento.
@@ -264,7 +264,7 @@ Una buona risposta cita l'aggiornamento della riga quando il PC parla dalla nuov
 
 ---
 
-<a id="L12_5"></a>
+<a id="l12_5"></a>
 ## 12.5 Prima dello switch: l'hub
 
 Prima degli switch, nelle reti locali c'era l'**hub**. Un hub è un **ripetitore a più porte**: tutto ciò che entra da una porta viene ripetuto su **tutte** le altre, sempre, come segnale elettrico. Non legge i MAC, non ha tabelle: lavora al livello 1.
@@ -277,7 +277,7 @@ Le conseguenze:
 
 Lo switch ha cambiato tutto. Ogni porta è un collegamento **separato**, e il frame va solo dove serve. Con un dispositivo per porta e il **full duplex** (trasmettere e ricevere insieme, su coppie diverse del cavo o con tecniche apposite), le collisioni **spariscono**. Ogni porta da 1 Gbit/s ha il suo gigabit in ciascuna direzione.
 
-<a id="T-L12-02"></a>
+<a id="t-l12-02"></a>
 **Tabella 12.2 · T-L12-02** · hub e switch a confronto
 
 | | Hub | Switch |
@@ -291,7 +291,7 @@ Lo switch ha cambiato tutto. Ogni porta è un collegamento **separato**, e il fr
 
 Un'ultima parola di quel vocabolario: il **dominio di collisione** è l'insieme dei dispositivi le cui trasmissioni possono scontrarsi fra loro. Tutti i dispositivi collegati a un hub formano **un solo** dominio di collisione; ogni porta di uno switch è invece un dominio **a sé**, perché lo switch separa i collegamenti. La regola per contarli: **ogni cavo collegato a una porta di switch o di router è un dominio di collisione; un hub, con tutto ciò che ha attaccato, è un dominio solo.** Conta i cavi, non le porte: un cavo fra due switch, o fra uno switch e un router, occupa due porte ma è un dominio solo. E il cavo fra uno switch e un hub fa già parte del dominio dell'hub.
 
-<a id="Q-L12-05"></a>
+<a id="q-l12-05"></a>
 **Ferma e prova · Q-L12-05** · *calcolo*
 
 Uno switch ha 5 porte usate: su quattro c'è un PC, sulla quinta un vecchio hub con 3 PC. Quanti domini di collisione ci sono?
@@ -305,7 +305,7 @@ Uno switch ha 5 porte usate: su quattro c'è un PC, sulla quinta un vecchio hub 
 
 Perché parlarne, se gli hub non ci sono più? Perché all'esame e nelle discussioni tecniche torna il loro vocabolario: **collisione**, **half duplex**, **dominio di collisione**. E perché a volte un problema di **duplex** sbagliato (una parte in full, l'altra in half) produce sintomi da hub su una rete moderna: lo vedrai in L26.
 
-<a id="Q-L12-03"></a>
+<a id="q-l12-03"></a>
 **Ferma e prova · Q-L12-03** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
@@ -331,7 +331,7 @@ Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
 
 ---
 
-<a id="L12_6"></a>
+<a id="l12_6"></a>
 ## 12.6 Il dominio di broadcast
 
 Un broadcast inondato da uno switch arriva a tutte le porte. Se dietro una porta c'è un altro switch, lui lo inonda a sua volta su tutte le sue porte. E così via: il broadcast raggiunge **ogni** dispositivo collegato, attraverso qualunque numero di switch.
@@ -342,14 +342,14 @@ Perché è importante? Perché ogni broadcast disturba **tutti**: ogni dispositi
 
 > **All'esame · Contare i domini.** Una domanda classica mostra uno schema con switch e router e chiede quanti domini di broadcast ci sono. Regola: con un solo router, i domini sono tanti quante le sue **interfacce usate**. Con più router, non sommare le interfacce: il collegamento fra due router occupa un'interfaccia su ciascuno, ma è **un dominio solo**. Per esempio, due router collegati fra loro, ognuno con uno switch, fanno **tre** domini, non quattro. Gli switch (senza VLAN) non dividono nulla. Due switch collegati fra loro e a un'unica porta di router formano **un** dominio.
 
-<a id="F-L12-02"></a>
+<a id="f-l12-02"></a>
 **Figura 12.2**
 
 ![Un router separa due gruppi di switch e PC. Un broadcast inviato da un PC del primo gruppo raggiunge tutti i dispositivi del primo gruppo, attraversando entrambi gli switch, ma si ferma al router e non raggiunge il secondo gruppo.](../figure/L12/F-L12-02.svg)
 
 Il broadcast attraversa gli switch ma si ferma al router: ogni porta di questo router sta in un dominio di broadcast diverso.
 
-<a id="Q-L12-04"></a>
+<a id="q-l12-04"></a>
 **Ferma e prova · Q-L12-04** · *calcolo*
 
 Un router ha **tre** interfacce in uso. Sulla prima ci sono due switch collegati fra loro; sulla seconda un solo switch; sulla terza un collegamento diretto a un altro router. Quanti domini di broadcast vedi? (Nessuna VLAN.)
@@ -363,12 +363,12 @@ Un router ha **tre** interfacce in uso. Sulla prima ci sono due switch collegati
 
 ---
 
-<a id="L12_7"></a>
+<a id="l12_7"></a>
 ## 12.7 La tabella MAC in Packet Tracer
 
 Sugli switch Cisco la tabella MAC si legge con il comando **`show mac address-table`**. È il tuo primo comando su un apparato Cisco: in L24 imparerai per bene come funziona la riga di comando; qui basta sapere dove scriverlo.
 
-<a id="A-L12-01"></a>
+<a id="a-l12-01"></a>
 **Attività · A-L12-01** · guardare lo switch che impara
 
 1. Apri `L02_primo_lab.pkt`. Ci sono PC0, PC1 e PC2 collegati allo switch (se nella tua versione del file manca PC2, va bene lo stesso). Qui supponiamo che sia un 2960, come suggerito in L02; con un altro modello i nomi delle porte possono cambiare.
@@ -407,10 +407,10 @@ Se aspetti più di 5 minuti senza traffico e ripeti il comando, le righe possono
 
 ---
 
-<a id="L12_8"></a>
+<a id="l12_8"></a>
 ## 12.8 Spiegalo con parole tue
 
-<a id="E-L12-01"></a>
+<a id="e-l12-01"></a>
 **Spiegalo con parole tue · E-L12-01** · *risposta aperta*
 
 Rispondi alla domanda di Marta in 5–7 righe: «Come fa lo switch a sapere dove sta la stampante e dove sta il PC del gestionale, se nessuno gliel'ha detto?». Usa le parole origine, tabella e inonda.
@@ -430,7 +430,7 @@ Rispondi alla domanda di Marta in 5–7 righe: «Come fa lo switch a sapere dove
 
 ---
 
-<a id="L12_R2"></a>
+<a id="l12_r2"></a>
 ## Riepilogo
 
 - Lo switch **impara** dal **MAC di origine** e dalla porta di ingresso; costruisce la **tabella MAC** (o CAM). Le righe non rinfrescate scadono dopo **300 s** (predefinito Cisco).
@@ -445,12 +445,12 @@ Rispondi alla domanda di Marta in 5–7 righe: «Come fa lo switch a sapere dove
 
 ---
 
-<a id="L12_V"></a>
+<a id="l12_v"></a>
 ## 12.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L08, L10 e L11. Annota la sicurezza, poi controlla nel paragrafo 12.10.
 
-<a id="V-L12-01"></a>
+<a id="v-l12-01"></a>
 ### V-L12-01 · scelta singola
 
 Che cosa usa lo switch per **riempire** la tabella MAC?
@@ -460,17 +460,17 @@ Che cosa usa lo switch per **riempire** la tabella MAC?
 - **C.** L'indirizzo IP di origine.
 - **D.** Il campo Tipo del frame.
 
-<a id="V-L12-02"></a>
+<a id="v-l12-02"></a>
 ### V-L12-02 · scenario
 
 Tabella di uno switch: {`…:11` → Fa0/1, `…:22` → Fa0/2}. Arriva da Fa0/3 un frame con origine `…:33` e destinazione `…:44`. Che cosa impara lo switch, e su quali porte invia il frame? (Lo switch ha 4 porte con un cavo collegato: Fa0/1–Fa0/4.)
 
-<a id="V-L12-03"></a>
+<a id="v-l12-03"></a>
 ### V-L12-03 · scenario
 
 Stessa tabella, dopo il frame di V-L12-02. Arriva da Fa0/1 un frame con origine `…:11` e destinazione `…:22`. Che cosa fa lo switch?
 
-<a id="V-L12-04"></a>
+<a id="v-l12-04"></a>
 ### V-L12-04 · riordino
 
 Metti in ordine le operazioni dello switch quando riceve un frame.
@@ -480,12 +480,12 @@ Metti in ordine le operazioni dello switch quando riceve un frame.
 - **C.** Inoltra, filtra o inonda.
 - **D.** Aggiunge o rinfresca la riga del MAC di origine.
 
-<a id="V-L12-05"></a>
+<a id="v-l12-05"></a>
 ### V-L12-05 · vero o falso, con motivazione
 
 «Uno switch appena acceso, con la tabella vuota, non riesce a consegnare frame finché il tecnico non lo configura.»
 
-<a id="V-L12-06"></a>
+<a id="v-l12-06"></a>
 ### V-L12-06 · lettura di un output
 
 Il tecnico ha ricostruito l'ufficio in Packet Tracer, con uno switch 2960 al posto dello switchino, e legge questa tabella:
@@ -500,12 +500,12 @@ Vlan    Mac Address       Type        Ports
 
 Due MAC diversi sono sulla stessa porta Gi0/1. Che cosa c'è, probabilmente, dietro quella porta? Che cosa sono i primi due indirizzi, se li confronti con l'Officina Rossi (L05 e L11)?
 
-<a id="V-L12-07"></a>
+<a id="v-l12-07"></a>
 ### V-L12-07 · calcolo
 
 Due switch sono collegati fra loro, e uno dei due è collegato a una porta di un router. Sull'altra porta del router c'è un terzo switch. Quanti domini di broadcast ci sono? (Nessuna VLAN.)
 
-<a id="V-L12-08"></a>
+<a id="v-l12-08"></a>
 ### V-L12-08 · ripasso L11 · scelta singola
 
 Quale MAC **non** può mai comparire nella tabella di uno switch come indirizzo imparato?
@@ -515,7 +515,7 @@ Quale MAC **non** può mai comparire nella tabella di uno switch come indirizzo 
 - **C.** `ff:ff:ff:ff:ff:ff`
 - **D.** `a4:5e:60:0b:3c:9f`
 
-<a id="V-L12-09"></a>
+<a id="v-l12-09"></a>
 ### V-L12-09 · ripasso L10 · scelta singola
 
 Lo switch gestito che l'officina comprerà più avanti avrà due porte SFP. Per collegarci il magazzino a 120 m, a 1 Gbit/s su multimodale, che moduli servono?
@@ -525,7 +525,7 @@ Lo switch gestito che l'officina comprerà più avanti avrà due porte SFP. Per 
 - **C.** Un SFP 1000BASE-SX e un 1000BASE-LX.
 - **D.** Nessuno: le porte SFP accettano direttamente l'RJ-45.
 
-<a id="V-L12-10"></a>
+<a id="v-l12-10"></a>
 ### V-L12-10 · ripasso L08 · scelta singola
 
 In un campus a tre livelli, a quale livello sono collegati gli switch come quello dell'officina, a cui arrivano i PC?
@@ -537,10 +537,10 @@ In un campus a tre livelli, a quale livello sono collegati gli switch come quell
 
 ---
 
-<a id="L12_S"></a>
+<a id="l12_s"></a>
 ## 12.10 Soluzioni ragionate
 
-<a id="S-V-L12-01"></a>
+<a id="s-v-l12-01"></a>
 ### Soluzione V-L12-01
 
 **Risposta corretta: B.**
@@ -550,37 +550,37 @@ In un campus a tre livelli, a quale livello sono collegati gli switch come quell
 - **C.** Lo switch lavora con i MAC, al livello 2; non guarda gli IP per imparare.
 - **D.** Il Tipo dice che cosa c'è dentro, non chi l'ha mandato.
 
-<a id="S-V-L12-02"></a>
+<a id="s-v-l12-02"></a>
 ### Soluzione V-L12-02
 
 *Impara* `…:33` → Fa0/3. *Decide*: `…:44` è sconosciuto → **flooding** su **Fa0/1, Fa0/2, Fa0/4** (tutte tranne Fa0/3). Tabella: {11→Fa0/1, 22→Fa0/2, 33→Fa0/3}.
 
-<a id="S-V-L12-03"></a>
+<a id="s-v-l12-03"></a>
 ### Soluzione V-L12-03
 
 *Impara*: rinfresca `…:11` → Fa0/1. *Decide*: `…:22` è noto su **Fa0/2**, diversa dalla porta di ingresso → **inoltro** solo su Fa0/2.
 
-<a id="S-V-L12-04"></a>
+<a id="s-v-l12-04"></a>
 ### Soluzione V-L12-04
 
 **Ordine corretto: B, D, A, C**: riceve, impara dall'origine, cerca la destinazione, decide.
 
-<a id="S-V-L12-05"></a>
+<a id="s-v-l12-05"></a>
 ### Soluzione V-L12-05
 
 **Falso.** Con la tabella vuota lo switch **inonda** i frame con destinazione sconosciuta: arrivano comunque a destinazione. Intanto impara dai MAC di origine. Nessuna configurazione è necessaria perché uno switch faccia il suo lavoro di base: è ciò che è successo al tecnico in 12.1.
 
-<a id="S-V-L12-06"></a>
+<a id="s-v-l12-06"></a>
 ### Soluzione V-L12-06
 
 Dietro Gi0/1 ci sono **più dispositivi**: con ogni probabilità un altro apparato che ne raccoglie diversi, per esempio la scatoletta del provider con il suo Wi-Fi. I primi due MAC sono infatti quelli della **stampante** (`a4:5e:60:0b:3c:9f`, l'etichetta di L05) e del **telefono di Marta** (`3e:91:c2:57:08:1d`, il MAC casuale di ES-L11-01), entrambi sul Wi-Fi della scatoletta. Lo switch li vede «dietro» la porta che lo collega alla scatoletta.
 
-<a id="S-V-L12-07"></a>
+<a id="s-v-l12-07"></a>
 ### Soluzione V-L12-07
 
 **Due.** I due switch collegati fra loro e alla prima porta del router formano un dominio; il terzo switch, sull'altra porta del router, ne forma un secondo.
 
-<a id="S-V-L12-08"></a>
+<a id="s-v-l12-08"></a>
 ### Soluzione V-L12-08
 
 **Risposta corretta: C.**
@@ -590,9 +590,9 @@ Dietro Gi0/1 ci sono **più dispositivi**: con ogni probabilità un altro appara
 - **C.** Corretta: la tabella si riempie con i MAC di **origine**, e il broadcast non è mai un'origine (L11).
 - **D.** Il MAC della stampante: può comparire.
 
-Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
+Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#l11_6).
 
-<a id="S-V-L12-09"></a>
+<a id="s-v-l12-09"></a>
 ### Soluzione V-L12-09
 
 **Risposta corretta: A.**
@@ -602,9 +602,9 @@ Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
 - **C.** I due capi devono combaciare.
 - **D.** Le porte SFP richiedono un modulo; esistono moduli SFP con RJ-45, ma per il rame, e il magazzino è a 120 m.
 
-Rileggi [10.6 in L10](L10_fibra_e_moduli.md#L10_6).
+Rileggi [10.6 in L10](L10_fibra_e_moduli.md#l10_6).
 
-<a id="S-V-L12-10"></a>
+<a id="s-v-l12-10"></a>
 ### Soluzione V-L12-10
 
 **Risposta corretta: C.**
@@ -614,11 +614,11 @@ Rileggi [10.6 in L10](L10_fibra_e_moduli.md#L10_6).
 - **C.** Corretta: gli switch a cui si collegano i dispositivi sono di accesso.
 - **D.** Spine è un termine delle architetture spine-leaf dei data center.
 
-Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#L08_5).
+Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#l08_5).
 
 ---
 
-<a id="L12_K"></a>
+<a id="l12_k"></a>
 ## 12.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -636,7 +636,7 @@ Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#L08_5).
 
 ---
 
-<a id="L12_F"></a>
+<a id="l12_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.1Q-2022, *Bridges and Bridged Networks*, clausola 8: apprendimento, inoltro, filtraggio, invecchiamento.

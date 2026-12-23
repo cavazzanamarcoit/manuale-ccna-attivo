@@ -1,4 +1,4 @@
-<a id="L28"></a>
+<a id="l28"></a>
 # Lezione 28 · Trunk 802.1Q
 
 *Parte IV · Le mani sugli apparati*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore. La pausa naturale è dopo il paragrafo 28.5. |
 | **Ti serve** | Quaderno e Packet Tracer, con il file `L27_vlan.pkt` del laboratorio precedente. |
-| **Prima di questa lezione** | [L27 VLAN e porte di accesso](L27_vlan.md) (creare VLAN, porte di accesso, `show vlan brief`). Utili anche [11.2 in L11](L11_ethernet_frame_mac.md#L11_2) (i campi del frame) e [25.7 in L25](L25_configurazione_base_ssh.md#L25_7) (configurazione di base di uno switch). |
+| **Prima di questa lezione** | [L27 VLAN e porte di accesso](L27_vlan.md) (creare VLAN, porte di accesso, `show vlan brief`). Utili anche [11.2 in L11](L11_ethernet_frame_mac.md#l11_2) (i campi del frame) e [25.7 in L25](L25_configurazione_base_ssh.md#l25_7) (configurazione di base di uno switch). |
 | **Esame CCNA v2.0** | 2.1.b: configurare e verificare i trunk 802.1Q fra switch: VLAN nativa, VLAN ammesse, DTP. Gli stessi trunk tornano verso il router (L36), gli access point e gli hypervisor (L29). |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L28_1"></a>
+<a id="l28_1"></a>
 ## 28.1 Il problema di oggi: il secondo switch
 
 È arrivato il secondo switch, `SW2-MAGAZZINO`, un Catalyst compatto. Il tecnico l'ha messo sul banco di prova accanto a `SW1-UFFICIO`, gli ha dato il nome e l'indirizzo di gestione come avete fatto in L25 (`192.168.10.227/28` sull'interfaccia `Vlan99`), ha creato le stesse VLAN di L27 e ha messo le porte Fa0/1–Fa0/8 nella VLAN 20 del magazzino. Poi ha collegato i due switch con un cavo, dalla `Gi0/1` di SW1 alla `Gi0/1` di SW2.
@@ -33,10 +33,10 @@ Le due domande hanno la stessa risposta: il cavo fra due switch deve diventare u
 
 > Nella storia `SW2-MAGAZZINO` è un Catalyst compatto con nomi di porta diversi; nel laboratorio è un 2960 di Packet Tracer come SW1, collegato con `Gi0/1` ↔ `Gi0/1`. Nel testo usiamo i nomi di Packet Tracer.
 
-<a id="L28_P"></a>
+<a id="l28_p"></a>
 ### Prova a indovinare
 
-<a id="P-L28-01"></a>
+<a id="p-l28-01"></a>
 **Prova a indovinare · P-L28-01** · *previsione*
 
 Le due porte `Gi0/1` non sono state configurate: sono nel loro modo predefinito, che su questi switch si chiama *dynamic auto*. Che cosa diventa il collegamento?
@@ -46,7 +46,7 @@ Le due porte `Gi0/1` non sono state configurate: sono nel loro modo predefinito,
 - **C.** Un collegamento spento, finché non lo configuri.
 - **D.** Un collegamento di accesso nella VLAN 1: nessuno dei due lati chiede il trunk.
 
-<a id="P-L28-02"></a>
+<a id="p-l28-02"></a>
 **Prova a indovinare · P-L28-02** · *previsione*
 
 Su un trunk, ogni frame porta scritto a quale VLAN appartiene. Dove pensi che si scriva questa informazione?
@@ -58,10 +58,10 @@ Su un trunk, ogni frame porta scritto a quale VLAN appartiene. Dove pensi che si
 
 Le risposte arriveranno nei paragrafi 28.3 e 28.6.
 
-<a id="L28_R"></a>
+<a id="l28_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L28-01"></a>
+<a id="r-l28-01"></a>
 **Controllo lampo · R-L28-01**
 
 Che cos'è una porta di accesso? Il PC collegato sa in quale VLAN si trova?
@@ -69,11 +69,11 @@ Che cos'è una porta di accesso? Il PC collegato sa in quale VLAN si trova?
 <details>
 <summary>Riscontro</summary>
 
-Una porta che appartiene a **una sola** VLAN. Il PC **non** lo sa: manda frame normali; è lo switch a sapere la VLAN della porta. Rileggi [27.4 in L27](L27_vlan.md#L27_4).
+Una porta che appartiene a **una sola** VLAN. Il PC **non** lo sa: manda frame normali; è lo switch a sapere la VLAN della porta. Rileggi [27.4 in L27](L27_vlan.md#l27_4).
 
 </details>
 
-<a id="R-L28-02"></a>
+<a id="r-l28-02"></a>
 **Controllo lampo · R-L28-02**
 
 In che ordine stanno i campi di un frame Ethernet, dal MAC di destinazione all'FCS? Quanto è lungo, al massimo, un frame?
@@ -81,11 +81,11 @@ In che ordine stanno i campi di un frame Ethernet, dal MAC di destinazione all'F
 <details>
 <summary>Riscontro</summary>
 
-MAC di destinazione (6 byte), MAC di origine (6), Tipo (2), dati (46–1.500), FCS (4): al massimo **1.518 byte**. Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#L11_2).
+MAC di destinazione (6 byte), MAC di origine (6), Tipo (2), dati (46–1.500), FCS (4): al massimo **1.518 byte**. Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#l11_2).
 
 </details>
 
-<a id="R-L28-03"></a>
+<a id="r-l28-03"></a>
 **Controllo lampo · R-L28-03**
 
 L'interfaccia `Vlan99` di uno switch è `up` / `down`. Che cosa le manca, di solito?
@@ -93,13 +93,13 @@ L'interfaccia `Vlan99` di uno switch è `up` / `down`. Che cosa le manca, di sol
 <details>
 <summary>Riscontro</summary>
 
-Una porta attiva che appartenga alla VLAN 99 o che la trasporti: finché nessuna porta accesa porta la VLAN 99, la SVI resta giù. Rileggi [27.5 in L27](L27_vlan.md#L27_5).
+Una porta attiva che appartenga alla VLAN 99 o che la trasporti: finché nessuna porta accesa porta la VLAN 99, la SVI resta giù. Rileggi [27.5 in L27](L27_vlan.md#l27_5).
 
 </details>
 
 ---
 
-<a id="L28_2"></a>
+<a id="l28_2"></a>
 ## 28.2 Un cavo, molte VLAN
 
 Fra `SW1-UFFICIO` e `SW2-MAGAZZINO` devono passare almeno quattro VLAN: ufficio (10), magazzino (20), officina (30) e gestione (99), e presto gli ospiti (40). Che cosa si potrebbe fare?
@@ -110,7 +110,7 @@ Fra `SW1-UFFICIO` e `SW2-MAGAZZINO` devono passare almeno quattro VLAN: ufficio 
 
 Torna l'analogia del condominio di L27: il trunk è l'ascensore di servizio fra due palazzi gemelli. Ogni pacco che sale porta un cartellino con il numero dell'appartamento; all'arrivo il portiere legge il cartellino, lo stacca e consegna il pacco solo nell'appartamento giusto.
 
-<a id="T-L28-01"></a>
+<a id="t-l28-01"></a>
 **Tabella 28.1 · T-L28-01** · porta di accesso e porta trunk
 
 | | Porta di accesso | Porta trunk |
@@ -121,14 +121,14 @@ Torna l'analogia del condominio di L27: il trunk è l'ascensore di servizio fra 
 | Comando | `switchport mode access` | `switchport mode trunk` |
 | Dove la vedi | `show vlan brief` | `show interfaces trunk` |
 
-<a id="F-L28-01"></a>
+<a id="f-l28-01"></a>
 **Figura 28.1**
 
 ![Due switch collegati da un trunk. Un frame del magazzino entra in SW1 senza etichetta, riceve l'etichetta della VLAN 20, attraversa il trunk e in SW2 perde l'etichetta, arrivando solo al PC del magazzino. Lo stesso accade a un frame dell'ufficio con l'etichetta della VLAN 10.](../figure/L28/F-L28-01.svg)
 
 Il tag che entra ed esce dal trunk: SW1 aggiunge l'etichetta della VLAN, SW2 la legge, la toglie e consegna il frame solo nella VLAN giusta.
 
-<a id="Q-L28-01"></a>
+<a id="q-l28-01"></a>
 **Ferma e prova · Q-L28-01** · *scelta singola*
 
 Su quale collegamento serve un trunk?
@@ -152,14 +152,14 @@ Su quale collegamento serve un trunk?
 
 ---
 
-<a id="L28_3"></a>
+<a id="l28_3"></a>
 ## 28.3 L'etichetta 802.1Q
 
 Lo standard delle etichette di VLAN è **IEEE 802.1Q** (in breve *dot1q*, come lo chiama IOS). L'etichetta è lunga **4 byte** e viene **inserita** nel frame fra il **MAC di origine** e il campo **Tipo**.
 
 Ecco la risposta a **P-L28-02**: è la **B**. I MAC restano al loro posto, in testa al frame, così ogni switch può leggerli subito come sempre (L11); subito dopo arrivano i 4 byte dell'etichetta, e poi il Tipo originale, i dati e l'FCS. Prima del MAC di destinazione (**A**) l'etichetta spingerebbe in avanti proprio i campi che lo switch deve leggere per primi. In fondo, dopo l'FCS (**C**), lo switch la leggerebbe solo alla fine del frame. E l'intestazione IP (**D**) è di livello 3: le VLAN sono un affare del livello 2, e un frame può anche non portare IP (per esempio ARP).
 
-<a id="T-L28-02"></a>
+<a id="t-l28-02"></a>
 **Tabella 28.2 · T-L28-02** · i campi dell'etichetta 802.1Q
 
 | Campo | Bit | Che cosa contiene |
@@ -175,7 +175,7 @@ Il TPID spiega il trucco: ricordi in L11 che `0x8100` nel campo Tipo voleva dire
 
 **Che cosa cambia nelle dimensioni.** Il frame più grande passa da 1.518 a **1.522 byte** (1.518 + 4). I dati restano al massimo 1.500 byte: l'MTU non cambia. E poiché il contenuto del frame cambia, lo switch che aggiunge o toglie l'etichetta **ricalcola l'FCS**.
 
-<a id="F-L28-02"></a>
+<a id="f-l28-02"></a>
 **Figura 28.2**
 
 ![Confronto fra un frame Ethernet normale e uno con l'etichetta 802.1Q. L'etichetta di 4 byte si inserisce fra il MAC di origine e il campo tipo e contiene il TPID 0x8100 su 16 bit, la priorità su 3 bit, il bit DEI e il numero della VLAN su 12 bit. L'FCS viene ricalcolato e il frame massimo passa da 1.518 a 1.522 byte.](../figure/L28/F-L28-02.svg)
@@ -184,7 +184,7 @@ L'etichetta 802.1Q, 4 byte, si inserisce fra il MAC di origine e il Tipo; dentro
 
 > **Sotto il cofano · ISL, il vecchio concorrente.** Prima che 802.1Q si imponesse, Cisco usava un suo metodo, **ISL** (*Inter-Switch Link*), che invece di inserire un'etichetta **incapsulava** tutto il frame in un'intestazione nuova di 26 byte più un FCS di 4. È obsoleto: gli switch attuali conoscono solo 802.1Q. Alcuni switch più vecchi, che conoscono entrambi, vogliono che tu scelga prima l'incapsulamento (lo vedi in 28.5).
 
-<a id="Q-L28-02"></a>
+<a id="q-l28-02"></a>
 **Ferma e prova · Q-L28-02** · *calcolo*
 
 Un frame trasporta 1.000 byte di dati e attraversa un trunk nella VLAN 20, con l'etichetta. Quanto è lungo sul trunk, dal MAC di destinazione all'FCS? E quanto è lungo quando esce dalla porta di accesso verso il PC?
@@ -196,7 +196,7 @@ Sul trunk: 1.000 + 18 + 4 = **1.022 byte**. Verso il PC l'etichetta viene tolta:
 
 </details>
 
-<a id="Q-L28-03"></a>
+<a id="q-l28-03"></a>
 **Ferma e prova · Q-L28-03** · *scelta singola*
 
 In un'etichetta 802.1Q, quale campo dice a quale VLAN appartiene il frame?
@@ -220,7 +220,7 @@ In un'etichetta 802.1Q, quale campo dice a quale VLAN appartiene il frame?
 
 ---
 
-<a id="L28_4"></a>
+<a id="l28_4"></a>
 ## 28.4 La VLAN nativa: i frame senza etichetta
 
 Su un trunk quasi tutti i frame hanno l'etichetta. **Quasi**: lo standard prevede che una VLAN viaggi **senza** etichetta. Si chiama **VLAN nativa** (*native VLAN*). Le regole sono due:
@@ -242,7 +242,7 @@ Per questo nel piano la **VLAN 999 NATIVA** ha un nome e nessuna rete IP: esiste
 
 > **Nel mondo reale · Etichettare anche la nativa.** Molti switch Cisco permettono di etichettare anche la VLAN nativa con il comando globale `vlan dot1q tag native`: così sul trunk non viaggia più niente senza etichetta. È una difesa in più contro la doppia etichetta, ma va usata su tutti gli switch della rete e non tutti i modelli (né Packet Tracer) la supportano. All'officina basta la 999 senza host.
 
-<a id="Q-L28-04"></a>
+<a id="q-l28-04"></a>
 **Ferma e prova · Q-L28-04** · *scelta singola*
 
 Su un trunk con VLAN nativa 999, arriva un frame **senza etichetta**. In quale VLAN lo mette lo switch?
@@ -266,7 +266,7 @@ Su un trunk con VLAN nativa 999, arriva un frame **senza etichetta**. In quale V
 
 ---
 
-<a id="L28_5"></a>
+<a id="l28_5"></a>
 ## 28.5 Configurare il trunk
 
 Su un 2960 (e sugli switch Catalyst attuali, che conoscono solo 802.1Q) bastano pochi comandi sull'interfaccia:
@@ -280,7 +280,7 @@ Su un 2960 (e sugli switch Catalyst attuali, che conoscono solo 802.1Q) bastano 
 
 **Le VLAN ammesse.** Per impostazione predefinita un trunk porta **tutte** le VLAN (1–4094). Con `switchport trunk allowed vlan` ne scegli un elenco: le altre vengono scartate su quel trunk. È una buona pratica: su un trunk passa solo ciò che serve. All'officina l'elenco è 10, 20, 30, 40, 99 più la nativa 999, che è prassi comune lasciare fra le ammesse.
 
-<a id="ES-L28-01"></a>
+<a id="es-l28-01"></a>
 **Esempio svolto · ES-L28-01** · il trunk fra `SW1-UFFICIO` e `SW2-MAGAZZINO`
 
 Su **SW1**, prima la VLAN nativa, poi l'interfaccia:
@@ -369,7 +369,7 @@ Il primo punto è la richiesta ARP (L20); poi tutto risponde. L'interfaccia `Vla
 
 > **All'esame · `switchport trunk encapsulation dot1q`.** Alcuni switch (per esempio i Catalyst 3560 e 3750, anche in Packet Tracer) conoscono sia ISL sia 802.1Q. Lì `switchport mode trunk` viene rifiutato con un messaggio come `Command rejected: An interface whose trunk encapsulation is "Auto" can not be configured to "trunk" mode.` Bisogna prima scegliere: `switchport trunk encapsulation dot1q`. Sul 2960 e sui Catalyst con IOS XE di oggi il comando non serve (spesso non esiste nemmeno).
 
-<a id="Q-L28-05"></a>
+<a id="q-l28-05"></a>
 **Ferma e prova · Q-L28-05** · *scelta singola*
 
 Il trunk di SW1 ammette le VLAN 10,20,30,40,99,999. Il tecnico deve aggiungere la VLAN 50. Quale comando usa?
@@ -395,7 +395,7 @@ Il trunk di SW1 ammette le VLAN 10,20,30,40,99,999. Il tecnico deve aggiungere l
 
 ---
 
-<a id="L28_6"></a>
+<a id="l28_6"></a>
 ## 28.6 DTP: quando gli switch si mettono d'accordo da soli
 
 Gli switch Cisco possono **negoziare** da soli se un collegamento deve diventare un trunk, con un protocollo proprietario: **DTP** (*Dynamic Trunking Protocol*). Una porta può stare in quattro modi:
@@ -409,7 +409,7 @@ Gli switch Cisco possono **negoziare** da soli se un collegamento deve diventare
 
 Il modo predefinito dipende dal modello: sul 2960 e su molti Catalyst attuali è *dynamic auto*; su altri, per esempio i Catalyst 6500, è *dynamic desirable*. Verificalo con `show interfaces … switchport` (riga `Administrative Mode`).
 
-<a id="T-L28-03"></a>
+<a id="t-l28-03"></a>
 **Tabella 28.3 · T-L28-03** · che cosa diventa il collegamento
 
 | Lato A ↓ · Lato B → | access | dynamic auto | dynamic desirable | trunk |
@@ -437,7 +437,7 @@ Dopo, `show interfaces gigabitEthernet 0/1 switchport` mostra `Negotiation of Tr
 
 > **Errore tipico · `nonegotiate` da un lato solo, con l'altro in modo dinamico.** Se SW1 è `trunk` con `nonegotiate` e SW2 è rimasto `dynamic auto`, SW2 non riceve più nessuna richiesta e resta in **accesso**: è la casella «non funziona» della tabella. Con `nonegotiate` l'altro lato deve essere configurato esplicitamente `trunk`. Configura prima `switchport mode trunk` su entrambi gli switch, poi `nonegotiate`.
 
-<a id="Q-L28-06"></a>
+<a id="q-l28-06"></a>
 **Ferma e prova · Q-L28-06** · *scelta singola*
 
 SW-A ha la porta in *dynamic desirable*, SW-B in *dynamic auto*. Che cosa diventa il collegamento?
@@ -461,7 +461,7 @@ SW-A ha la porta in *dynamic desirable*, SW-B in *dynamic auto*. Che cosa divent
 
 ---
 
-<a id="L28_7"></a>
+<a id="l28_7"></a>
 ## 28.7 Quando il trunk non porta quello che dovrebbe
 
 I guasti tipici di un trunk sono quattro. Tutti si vedono confrontando `show interfaces trunk` **sui due capi**.
@@ -471,7 +471,7 @@ I guasti tipici di un trunk sono quattro. Tutti si vedono confrontando `show int
 3. **VLAN non creata** su uno switch. È ammessa, ma manca nella riga *allowed and active in management domain* di quello switch: lo switch scarta i frame di una VLAN che per lui non esiste. Rimedio: crearla (`vlan 30`, `name OFFICINA`).
 4. **Modi incompatibili.** Un lato è trunk, l'altro accesso (o *dynamic auto* con un `nonegotiate` dall'altra parte): su un lato `show interfaces trunk` non mostra la porta. Rimedio: `switchport mode trunk` su entrambi.
 
-<a id="CG-L28-01"></a>
+<a id="cg-l28-01"></a>
 **Caso guidato · CG-L28-01** · due switch, due versioni
 
 Dopo una modifica, PC-UFF1 (VLAN 10, su SW1) e PC-UFF3 (VLAN 10, su SW2) si parlano, ma i PC del magazzino no, e sulla console compaiono messaggi CDP. Ecco gli estratti.
@@ -515,7 +515,7 @@ Prima di toccare, verifica che la VLAN 20 esista su SW2 (`show vlan brief`): se 
 
 </details>
 
-<a id="Q-L28-07"></a>
+<a id="q-l28-07"></a>
 **Ferma e prova · Q-L28-07** · *lettura di un output*
 
 Su SW2 leggi:
@@ -549,10 +549,10 @@ Che cosa non va?
 
 ---
 
-<a id="L28_8"></a>
+<a id="l28_8"></a>
 ## 28.8 Laboratorio: il trunk del banco di prova
 
-<a id="A-L28-01"></a>
+<a id="a-l28-01"></a>
 **Attività · A-L28-01** · collegare `SW2-MAGAZZINO`
 
 1. **Il secondo switch.** Parti da `L27_vlan.pkt` e salvalo subito come `L28_trunk.pkt`. Aggiungi un 2960 e chiamalo `SW2-MAGAZZINO`. Dagli la configurazione di base di ES-L25-01, ma senza la porta Fa0/22, che qui non serve, e con un altro indirizzo sull'interfaccia di gestione: `interface vlan 99`, `ip address 192.168.10.227 255.255.255.240`, `no shutdown`.
@@ -577,7 +577,7 @@ Se il trunk non sale, segui i quattro guasti di 28.7 confrontando i due `show in
 
 </details>
 
-<a id="A-L28-02"></a>
+<a id="a-l28-02"></a>
 **Attività · A-L28-02** · variante senza istruzioni: guasti su ordinazione
 
 Nel file `L28_trunk.pkt` provoca un guasto alla volta, prevedi l'effetto **prima** di provarlo, poi verificalo e ripara:
@@ -599,7 +599,7 @@ Per ognuno, annota quale riga di quale `show` ti ha mostrato il problema.
 
 </details>
 
-<a id="CT-L28-01"></a>
+<a id="ct-l28-01"></a>
 **Caso tuo · CT-L28-01** · la ferramenta su due piani (caso inventato)
 
 La Ferramenta Bassi ha uno switch al piano terra (negozio, VLAN 10 CASSE e VLAN 20 MAGAZZINO) e uno al primo piano (VLAN 30 UFFICI). La gestione degli switch sta nella VLAN 90. I due switch sono collegati dalla porta `Gi0/1` di ciascuno. Scrivi la configurazione completa del trunk di **uno** dei due switch, seguendo le buone pratiche di questa lezione, e i due comandi con cui la verifichi. Quale VLAN nativa scegli, e perché?
@@ -629,10 +629,10 @@ Una buona risposta: ammette tutte e quattro le VLAN usate (comprese la 30, che a
 
 ---
 
-<a id="L28_9"></a>
+<a id="l28_9"></a>
 ## 28.9 Spiegalo con parole tue
 
-<a id="E-L28-01"></a>
+<a id="e-l28-01"></a>
 **Spiegalo con parole tue · E-L28-01** · *risposta aperta*
 
 Rispondi a Marta in 5–7 righe: «Con un solo cavo fra ufficio e magazzino, come fanno a passarci ufficio, magazzino, officina e gestione senza mescolarsi?». Usa le parole etichetta, trunk e VLAN nativa.
@@ -652,7 +652,7 @@ Rispondi a Marta in 5–7 righe: «Con un solo cavo fra ufficio e magazzino, com
 
 ---
 
-<a id="L28_R2"></a>
+<a id="l28_r2"></a>
 ## Riepilogo
 
 - Un **trunk** porta molte VLAN su un solo collegamento, distinguendole con un'**etichetta**; una porta di accesso ne porta una sola, senza etichetta.
@@ -664,12 +664,12 @@ Rispondi a Marta in 5–7 righe: «Con un solo cavo fra ufficio e magazzino, com
 
 ---
 
-<a id="L28_V"></a>
+<a id="l28_v"></a>
 ## 28.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L27, L11, L05 e L12. Annota la sicurezza, poi controlla nel paragrafo 28.11.
 
-<a id="V-L28-01"></a>
+<a id="v-l28-01"></a>
 ### V-L28-01 · scelta singola
 
 Quanto è lunga l'etichetta 802.1Q, e quanti bit ha il campo della VLAN?
@@ -679,7 +679,7 @@ Quanto è lunga l'etichetta 802.1Q, e quanti bit ha il campo della VLAN?
 - **C.** 4 byte; 16 bit
 - **D.** 26 byte; 15 bit
 
-<a id="V-L28-02"></a>
+<a id="v-l28-02"></a>
 ### V-L28-02 · scelta singola
 
 Due switch: SW-A con la porta in `switchport mode trunk`, SW-B con la porta in `switchport mode access`. Che cosa succede?
@@ -689,12 +689,12 @@ Due switch: SW-A con la porta in `switchport mode trunk`, SW-B con la porta in `
 - **C.** Il collegamento non funziona correttamente: un lato etichetta, l'altro no.
 - **D.** I due switch scelgono con DTP il modo migliore.
 
-<a id="V-L28-03"></a>
+<a id="v-l28-03"></a>
 ### V-L28-03 · trova l'errore
 
 Per aggiungere le VLAN 50 e 60 al trunk `Gi0/1`, che oggi porta 10,20,30,40,99,999, un collega scrive `switchport trunk allowed vlan 50,60`. Che cosa succede, e che cosa avrebbe dovuto scrivere?
 
-<a id="V-L28-04"></a>
+<a id="v-l28-04"></a>
 ### V-L28-04 · scelta multipla
 
 Un trunk 802.1Q ha la VLAN nativa 999 e le impostazioni predefinite per il resto. Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
@@ -705,7 +705,7 @@ Un trunk 802.1Q ha la VLAN nativa 999 e le impostazioni predefinite per il resto
 - **D.** Un frame che arriva senza etichetta viene messo nella VLAN 999.
 - **E.** Un frame che arriva senza etichetta viene scartato.
 
-<a id="V-L28-05"></a>
+<a id="v-l28-05"></a>
 ### V-L28-05 · lettura di un output
 
 ```
@@ -715,7 +715,7 @@ Gi0/1       auto         802.1q         trunking      1
 
 Che cosa ti dice questa riga, e che cosa cambieresti seguendo le buone pratiche dell'officina?
 
-<a id="V-L28-06"></a>
+<a id="v-l28-06"></a>
 ### V-L28-06 · riordino
 
 Metti in ordine i passi per creare il trunk fra SW1 e SW2 senza mai passare per la casella «non funziona» della tabella DTP.
@@ -726,17 +726,17 @@ Metti in ordine i passi per creare il trunk fra SW1 e SW2 senza mai passare per 
 - **D.** `switchport mode trunk` e `switchport trunk native vlan 999` su SW1.
 - **E.** Verificare con `show interfaces trunk` su entrambi.
 
-<a id="V-L28-07"></a>
+<a id="v-l28-07"></a>
 ### V-L28-07 · vero o falso, con motivazione
 
 «Se la VLAN nativa è diversa ai due capi, il trunk si spegne.»
 
-<a id="V-L28-08"></a>
+<a id="v-l28-08"></a>
 ### V-L28-08 · scenario
 
 Un portatile collegato a una presa dell'ufficio riesce a ricevere il traffico di tutte le VLAN. La porta era stata lasciata nella configurazione predefinita. Che cosa è probabilmente successo, e quali comandi lo avrebbero evitato?
 
-<a id="V-L28-09"></a>
+<a id="v-l28-09"></a>
 ### V-L28-09 · ripasso L27 · scelta singola
 
 La `Gi0/1` di SW1 è un trunk attivo. Quale comando ti mostra quali VLAN sono **ammesse** su quel trunk?
@@ -746,17 +746,17 @@ La `Gi0/1` di SW1 è un trunk attivo. Quale comando ti mostra quali VLAN sono **
 - **C.** `show interfaces trunk`
 - **D.** `show ip interface brief`
 
-<a id="V-L28-10"></a>
+<a id="v-l28-10"></a>
 ### V-L28-10 · ripasso L11 · calcolo
 
 Un frame trasporta il massimo dei dati (1.500 byte) su un trunk, con l'etichetta. Quanto è lungo dal MAC di destinazione all'FCS? E contando anche preambolo e SFD?
 
-<a id="V-L28-11"></a>
+<a id="v-l28-11"></a>
 ### V-L28-11 · ripasso L05 · calcolo
 
 Il TPID vale `0x8100`. Scrivilo in binario (16 bit) e in decimale.
 
-<a id="V-L28-12"></a>
+<a id="v-l28-12"></a>
 ### V-L28-12 · ripasso L12 · scelta singola
 
 Un frame della VLAN 20 con destinazione **sconosciuta** arriva a SW2 dal trunk. Su quali porte lo inonda SW2?
@@ -768,10 +768,10 @@ Un frame della VLAN 20 con destinazione **sconosciuta** arriva a SW2 dal trunk. 
 
 ---
 
-<a id="L28_S"></a>
+<a id="l28_s"></a>
 ## 28.11 Soluzioni ragionate
 
-<a id="S-V-L28-01"></a>
+<a id="s-v-l28-01"></a>
 ### Soluzione V-L28-01
 
 **Risposta corretta: A.**
@@ -781,9 +781,9 @@ Un frame della VLAN 20 con destinazione **sconosciuta** arriva a SW2 dal trunk. 
 - **C.** 16 bit è il TPID, o l'intero TCI; la VLAN ne usa 12.
 - **D.** 26 byte è l'intestazione di ISL, non di 802.1Q.
 
-Rileggi [28.3](#L28_3).
+Rileggi [28.3](#l28_3).
 
-<a id="S-V-L28-02"></a>
+<a id="s-v-l28-02"></a>
 ### Soluzione V-L28-02
 
 **Risposta corretta: C.**
@@ -793,14 +793,14 @@ Rileggi [28.3](#L28_3).
 - **C.** Corretta: SW-A manda frame etichettati che SW-B non si aspetta. È la casella «non funziona» di T-L28-03.
 - **D.** I modi sono fissi da entrambi i lati: non c'è niente da negoziare.
 
-Rileggi [28.6](#L28_6).
+Rileggi [28.6](#l28_6).
 
-<a id="S-V-L28-03"></a>
+<a id="s-v-l28-03"></a>
 ### Soluzione V-L28-03
 
-Il comando **sostituisce** l'elenco: il trunk porterà solo le VLAN 50 e 60, e ufficio, magazzino, officina, ospiti, gestione e nativa smettono di passare (e un'eventuale sessione SSH attraverso il trunk cade). Il comando giusto: `switchport trunk allowed vlan add 50,60`. Rileggi [28.5](#L28_5).
+Il comando **sostituisce** l'elenco: il trunk porterà solo le VLAN 50 e 60, e ufficio, magazzino, officina, ospiti, gestione e nativa smettono di passare (e un'eventuale sessione SSH attraverso il trunk cade). Il comando giusto: `switchport trunk allowed vlan add 50,60`. Rileggi [28.5](#l28_5).
 
-<a id="S-V-L28-04"></a>
+<a id="s-v-l28-04"></a>
 ### Soluzione V-L28-04
 
 **Risposte corrette: A, C, D.**
@@ -811,31 +811,31 @@ Il comando **sostituisce** l'elenco: il trunk porterà solo le VLAN 50 e 60, e u
 - **D.** Corretta: senza etichetta vuol dire VLAN nativa, anche in arrivo.
 - **E.** Non viene scartato: la nativa esiste proprio per questi frame.
 
-Rileggi [28.4](#L28_4).
+Rileggi [28.4](#l28_4).
 
-<a id="S-V-L28-05"></a>
+<a id="s-v-l28-05"></a>
 ### Soluzione V-L28-05
 
-La porta `Gi0/1` è un trunk attivo (`trunking`) ottenuto per **negoziazione**: il suo modo è *dynamic auto* e l'altro lato ha chiesto il trunk. La nativa è la predefinita, **1**. Seguendo le buone pratiche: `switchport mode trunk`, `switchport trunk native vlan 999` (uguale all'altro capo), `switchport trunk allowed vlan` con l'elenco necessario, `switchport nonegotiate`. Rileggi [28.6](#L28_6).
+La porta `Gi0/1` è un trunk attivo (`trunking`) ottenuto per **negoziazione**: il suo modo è *dynamic auto* e l'altro lato ha chiesto il trunk. La nativa è la predefinita, **1**. Seguendo le buone pratiche: `switchport mode trunk`, `switchport trunk native vlan 999` (uguale all'altro capo), `switchport trunk allowed vlan` con l'elenco necessario, `switchport nonegotiate`. Rileggi [28.6](#l28_6).
 
-<a id="S-V-L28-06"></a>
+<a id="s-v-l28-06"></a>
 ### Soluzione V-L28-06
 
 **Ordine corretto: B, D, C, A, E.** (Vale anche B, C, D, A, E: puoi cominciare dall'uno o dall'altro switch.)
 
 La VLAN nativa deve esistere prima. Con SW1 in `trunk` e SW2 ancora in *dynamic auto*, DTP fa salire il trunk (trunk + auto = trunk): non si passa mai da «non funziona». Il `nonegotiate` va **dopo**, quando entrambi sono `trunk`; messo prima su SW1, lascerebbe SW2 in accesso. Infine la verifica. Fra i passi D e C vedrai per poco il messaggio CDP di nativa diversa: è atteso.
 
-<a id="S-V-L28-07"></a>
+<a id="s-v-l28-07"></a>
 ### Soluzione V-L28-07
 
-**Falso.** Il trunk resta acceso e le VLAN con l'etichetta continuano a passare. Il problema riguarda il traffico **senza** etichetta, che finisce nella nativa sbagliata dall'altra parte; CDP lo segnala con `NATIVE_VLAN_MISMATCH` e lo Spanning Tree può bloccare le VLAN coinvolte (L31). Rileggi [28.4](#L28_4) e [28.7](#L28_7).
+**Falso.** Il trunk resta acceso e le VLAN con l'etichetta continuano a passare. Il problema riguarda il traffico **senza** etichetta, che finisce nella nativa sbagliata dall'altra parte; CDP lo segnala con `NATIVE_VLAN_MISMATCH` e lo Spanning Tree può bloccare le VLAN coinvolte (L31). Rileggi [28.4](#l28_4) e [28.7](#l28_7).
 
-<a id="S-V-L28-08"></a>
+<a id="s-v-l28-08"></a>
 ### Soluzione V-L28-08
 
-La porta era in modo dinamico (*dynamic auto* o *desirable*): il portatile, con un software apposito, si è finto uno switch e ha chiesto il trunk con **DTP**, ottenendolo (*switch spoofing*). Lo avrebbero evitato `switchport mode access` (con la VLAN giusta) sulla porta, e in generale `switchport nonegotiate` sui trunk. Le porte inutilizzate, poi, andrebbero spente (L29). Rileggi [28.6](#L28_6).
+La porta era in modo dinamico (*dynamic auto* o *desirable*): il portatile, con un software apposito, si è finto uno switch e ha chiesto il trunk con **DTP**, ottenendolo (*switch spoofing*). Lo avrebbero evitato `switchport mode access` (con la VLAN giusta) sulla porta, e in generale `switchport nonegotiate` sui trunk. Le porte inutilizzate, poi, andrebbero spente (L29). Rileggi [28.6](#l28_6).
 
-<a id="S-V-L28-09"></a>
+<a id="s-v-l28-09"></a>
 ### Soluzione V-L28-09
 
 **Risposta corretta: C.**
@@ -845,19 +845,19 @@ La porta era in modo dinamico (*dynamic auto* o *desirable*): il portatile, con 
 - **C.** Corretta: il secondo blocco, *Vlans allowed on trunk*, è l'elenco delle VLAN ammesse.
 - **D.** Mostra indirizzo IP e stato delle interfacce: di VLAN ammesse non parla.
 
-Rileggi [27.5 in L27](L27_vlan.md#L27_5) e [28.5](#L28_5).
+Rileggi [27.5 in L27](L27_vlan.md#l27_5) e [28.5](#l28_5).
 
-<a id="S-V-L28-10"></a>
+<a id="s-v-l28-10"></a>
 ### Soluzione V-L28-10
 
-1.500 + 18 + 4 = **1.522 byte**. Con preambolo (7) e SFD (1): 1.522 + 8 = **1.530 byte**. Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#L11_2).
+1.500 + 18 + 4 = **1.522 byte**. Con preambolo (7) e SFD (1): 1.522 + 8 = **1.530 byte**. Rileggi [11.2 in L11](L11_ethernet_frame_mac.md#l11_2).
 
-<a id="S-V-L28-11"></a>
+<a id="s-v-l28-11"></a>
 ### Soluzione V-L28-11
 
-Ogni cifra esadecimale vale 4 bit: 8 = `1000`, 1 = `0001`, 0 = `0000`, 0 = `0000`. Quindi **`1000 0001 0000 0000`**. In decimale: 8 × 4096 + 1 × 256 = 32.768 + 256 = **33.024**. Rileggi [5.4 in L05](L05_esadecimale.md#L05_4) e [5.6](L05_esadecimale.md#L05_6).
+Ogni cifra esadecimale vale 4 bit: 8 = `1000`, 1 = `0001`, 0 = `0000`, 0 = `0000`. Quindi **`1000 0001 0000 0000`**. In decimale: 8 × 4096 + 1 × 256 = 32.768 + 256 = **33.024**. Rileggi [5.4 in L05](L05_esadecimale.md#l05_4) e [5.6](L05_esadecimale.md#l05_6).
 
-<a id="S-V-L28-12"></a>
+<a id="s-v-l28-12"></a>
 ### Soluzione V-L28-12
 
 **Risposta corretta: A.**
@@ -867,11 +867,11 @@ Ogni cifra esadecimale vale 4 bit: 8 = `1000`, 1 = `0001`, 0 = `0000`, 0 = `0000
 - **C.** Uno switch non rimanda mai un frame dalla porta da cui è entrato.
 - **D.** I frame con destinazione sconosciuta si inondano (L12), non si scartano.
 
-Rileggi [12.3 in L12](L12_switch.md#L12_3).
+Rileggi [12.3 in L12](L12_switch.md#l12_3).
 
 ---
 
-<a id="L28_K"></a>
+<a id="l28_k"></a>
 ## 28.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -889,7 +889,7 @@ Rileggi [12.3 in L12](L12_switch.md#L12_3).
 
 ---
 
-<a id="L28_F"></a>
+<a id="l28_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.1Q-2022, *Bridges and Bridged Networks*: formato dell'etichetta (TPID `0x8100`, PCP, DEI, VID), VLAN nativa (PVID).

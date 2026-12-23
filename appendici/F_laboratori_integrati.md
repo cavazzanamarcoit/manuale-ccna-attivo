@@ -1,4 +1,4 @@
-<a id="F"></a>
+<a id="f"></a>
 
 # Appendice F · Laboratori integrati
 
@@ -6,19 +6,19 @@ Nelle lezioni ogni laboratorio allena un argomento. Una rete vera li chiede tutt
 
 I casi sono **inventati** e indipendenti fra loro e dall'Officina Rossi. Puoi farli nell'ordine che vuoi, purché tu abbia finito le lezioni indicate; l'ordine proposto è anche quello della difficoltà.
 
-<a id="T-F00-01"></a>
+<a id="t-f00-01"></a>
 **Tabella F.1 · T-F00-01** · gli otto laboratori
 
 | Laboratorio | Argomenti | Lezioni da aver finito | Difficoltà | Tempo | Aiuti |
 | --- | --- | --- | --- | --- | --- |
-| [F.1 Libreria Quinterno](#F_1) | switch, VLAN, trunk, SSH | L24–L28 | ●○○○○ | 1 h | tutti i passi, con i comandi |
-| [F.2 Ostello Tre Fontane](#F_2) | routing fra VLAN, DHCP con relay | L27–L28, L34–L37, L43 | ●●○○○ | 1 h 15 min | comandi con spazi da completare |
-| [F.3 Radio Controvento](#F_3) | Rapid PVST+, EtherChannel, porte di bordo | L27–L32 | ●●○○○ | 1 h 15 min | nomi dei comandi, senza i valori |
-| [F.4 Apicoltura Monte Rovere](#F_4) | route statiche, default e floating, IPv4 e IPv6 | L35, L37–L38 | ●●●○○ | 1 h 30 min | una tabella da riempire |
-| [F.5 Consorzio Valcupa](#F_5) | OSPF: costo, DR, default annunciata | L37, L39–L40 | ●●●○○ | 1 h 30 min | indizi a parte, da leggere se serve |
-| [F.6 Galleria Pervinca](#F_6) | NAT, PAT, ACL standard ed estese | L25, L36, L45, L55–L56 | ●●●●○ | 1 h 45 min | un solo consiglio di metodo |
-| [F.7 Scuola di musica Contrappunto](#F_7) | otto guasti in una rete già configurata | L26–L45, L55–L56, L65 | ●●●●○ | 2 h | solo le segnalazioni degli utenti |
-| [F.8 Acquario Punta Grecale](#F_8) | prova finale, dal piano di indirizzi al collaudo | L17, L24–L45, L55–L58, L67 | ●●●●● | 3–4 h | nessuno |
+| [F.1 Libreria Quinterno](#f_1) | switch, VLAN, trunk, SSH | L24–L28 | ●○○○○ | 1 h | tutti i passi, con i comandi |
+| [F.2 Ostello Tre Fontane](#f_2) | routing fra VLAN, DHCP con relay | L27–L28, L34–L37, L43 | ●●○○○ | 1 h 15 min | comandi con spazi da completare |
+| [F.3 Radio Controvento](#f_3) | Rapid PVST+, EtherChannel, porte di bordo | L27–L32 | ●●○○○ | 1 h 15 min | nomi dei comandi, senza i valori |
+| [F.4 Apicoltura Monte Rovere](#f_4) | route statiche, default e floating, IPv4 e IPv6 | L35, L37–L38 | ●●●○○ | 1 h 30 min | una tabella da riempire |
+| [F.5 Consorzio Valcupa](#f_5) | OSPF: costo, DR, default annunciata | L37, L39–L40 | ●●●○○ | 1 h 30 min | indizi a parte, da leggere se serve |
+| [F.6 Galleria Pervinca](#f_6) | NAT, PAT, ACL standard ed estese | L25, L36, L45, L55–L56 | ●●●●○ | 1 h 45 min | un solo consiglio di metodo |
+| [F.7 Scuola di musica Contrappunto](#f_7) | otto guasti in una rete già configurata | L26–L45, L55–L56, L65 | ●●●●○ | 2 h | solo le segnalazioni degli utenti |
+| [F.8 Acquario Punta Grecale](#f_8) | prova finale, dal piano di indirizzi al collaudo | L17, L24–L45, L55–L58, L67 | ●●●●● | 3–4 h | nessuno |
 
 I tempi sono stime per chi fa il laboratorio la prima volta, costruzione della topologia compresa. Se ti serve il doppio, va bene lo stesso.
 
@@ -28,7 +28,7 @@ I tempi sono stime per chi fa il laboratorio la prima volta, costruzione della t
 
 **Gli apparati.** Router **ISR4331** e switch **2960-24TT** in Packet Tracer. Se preferisci un 3650, cambiano i nomi delle porte (`GigabitEthernet1/0/1` e così via), non i comandi: il 3650 va anche alimentato con il suo modulo, dalla scheda *Physical*. In F.3 usa comunque i 2960: i costi STP del testo valgono per le loro porte a 100 Mbit/s.
 
-**La porta G0/0/2 dell'ISR4331**, nei nostri laboratori, è un alloggiamento SFP vuoto. Dove la tabella dei collegamenti la usa, monta prima un modulo **GLC-T** a router spento, come in [A-L35-02](../lezioni/L35_primo_router.md#A-L35-02). Se la porta non compare subito, salva, chiudi e riapri il file. Se invece la porta c'è ma il collegamento con la scheda di un PC resta spento, metti in mezzo uno switch 2960 con la configurazione di fabbrica (router sulla Gi0/1, PC sulla Fa0/1): indirizzi e comandi non cambiano.
+**La porta G0/0/2 dell'ISR4331**, nei nostri laboratori, è un alloggiamento SFP vuoto. Dove la tabella dei collegamenti la usa, monta prima un modulo **GLC-T** a router spento, come in [A-L35-02](../lezioni/L35_primo_router.md#a-l35-02). Se la porta non compare subito, salva, chiudi e riapri il file. Se invece la porta c'è ma il collegamento con la scheda di un PC resta spento, metti in mezzo uno switch 2960 con la configurazione di fabbrica (router sulla Gi0/1, PC sulla Fa0/1): indirizzi e comandi non cambiano.
 
 **I cavi.** Rame diritto fra dispositivi diversi (PC–switch, switch–router), incrociato fra dispositivi uguali e fra PC e router. Il cavo automatico di Packet Tracer sceglie il tipo giusto, ma a volte non la porta: controllala.
 
@@ -38,7 +38,7 @@ I tempi sono stime per chi fa il laboratorio la prima volta, costruzione della t
 
 ---
 
-<a id="F_1"></a>
+<a id="f_1"></a>
 
 ## F.1 Libreria Quinterno: due switch, tre VLAN e una porta chiusa a chiave
 
@@ -48,7 +48,7 @@ I tempi sono stime per chi fa il laboratorio la prima volta, costruzione della t
 
 **Scenario.** La Libreria Quinterno ha il negozio davanti e il retro con l'ufficio ordini. Nella sala c'è anche un angolo lettura con due PC per i clienti, uno davanti e uno nel retro. La titolare chiede due cose: i PC dei clienti non devono parlare con quelli del negozio, e nessun estraneo deve poter entrare negli switch. Il router arriverà più avanti: per ora le VLAN restano separate.
 
-<a id="T-F01-01"></a>
+<a id="t-f01-01"></a>
 **Tabella F.2 · T-F01-01** · collegamenti
 
 | Da | Porta | A | Porta |
@@ -60,14 +60,14 @@ I tempi sono stime per chi fa il laboratorio la prima volta, costruzione della t
 | PC-LETTURA2 | Fa0 | SW-RETRO | Fa0/11 |
 | PC-TECNICO | Fa0 | SW-RETRO | Fa0/22 |
 
-<a id="F-F01-01"></a>
+<a id="f-f01-01"></a>
 **Figura F.1**
 
 ![Due switch collegati da un trunk. A sinistra PC-CASSA nella VLAN 110 e PC-LETTURA1 nella VLAN 120; a destra PC-ORDINI nella 110, PC-LETTURA2 nella 120 e PC-TECNICO nella 190.](../figure/F/F-F01-01.svg)
 
 La Libreria Quinterno: due switch, un trunk e tre VLAN.
 
-<a id="T-F01-02"></a>
+<a id="t-f01-02"></a>
 **Tabella F.3 · T-F01-02** · indirizzi
 
 | Dispositivo | Interfaccia | VLAN | Indirizzo | Gateway |
@@ -380,15 +380,15 @@ La forma `crypto key generate rsa general-keys modulus 2048` fa in una riga ciò
 
 | Sintomo | Causa probabile | Rileggi |
 | --- | --- | --- |
-| I PC della stessa VLAN non si vedono fra i due switch | la VLAN manca su uno switch, o nell'elenco delle ammesse | [28.7](../lezioni/L28_trunk.md#L28_7) |
-| Messaggi `NATIVE_VLAN_MISMATCH` in console | nativa 900 su un solo lato | [28.4](../lezioni/L28_trunk.md#L28_4) |
-| `crypto key generate rsa` rifiutato | mancano il nome dell'apparato o il dominio | [25.6](../lezioni/L25_configurazione_base_ssh.md#L25_6) |
-| `Vlan190` resta `up/down` | nessuna porta attiva in VLAN 190: il trunk è giù o non la ammette | [25.5](../lezioni/L25_configurazione_base_ssh.md#L25_5) |
-| Dopo il riavvio non c'è più niente | configurazione non salvata | [24.6](../lezioni/L24_ios.md#L24_6) |
+| I PC della stessa VLAN non si vedono fra i due switch | la VLAN manca su uno switch, o nell'elenco delle ammesse | [28.7](../lezioni/L28_trunk.md#l28_7) |
+| Messaggi `NATIVE_VLAN_MISMATCH` in console | nativa 900 su un solo lato | [28.4](../lezioni/L28_trunk.md#l28_4) |
+| `crypto key generate rsa` rifiutato | mancano il nome dell'apparato o il dominio | [25.6](../lezioni/L25_configurazione_base_ssh.md#l25_6) |
+| `Vlan190` resta `up/down` | nessuna porta attiva in VLAN 190: il trunk è giù o non la ammette | [25.5](../lezioni/L25_configurazione_base_ssh.md#l25_5) |
+| Dopo il riavvio non c'è più niente | configurazione non salvata | [24.6](../lezioni/L24_ios.md#l24_6) |
 
 ---
 
-<a id="F_2"></a>
+<a id="f_2"></a>
 
 ## F.2 Ostello Tre Fontane: le VLAN si parlano e un server lontano dà gli indirizzi
 
@@ -398,7 +398,7 @@ La forma `crypto key generate rsa general-keys modulus 2048` fa in una riga ciò
 
 **Scenario.** L'Ostello Tre Fontane ha le prese di rete nelle camere, una reception e un piccolo locale tecnico. Il vecchio router non ha più una linea da servire, ma funziona ancora: farà da server DHCP per tutto l'ostello, `R-SERVIZI`. Il router nuovo, `R-OSTELLO`, collega le reti. La stampante della reception ha un indirizzo fisso, perché il gestionale la cerca sempre lì.
 
-<a id="T-F02-01"></a>
+<a id="t-f02-01"></a>
 **Tabella F.4 · T-F02-01** · collegamenti
 
 | Da | Porta | A | Porta |
@@ -411,14 +411,14 @@ La forma `crypto key generate rsa general-keys modulus 2048` fa in una riga ciò
 | STAMPANTE | Fa0 | SW-OSTELLO | Fa0/12 |
 | PC-CAMERA2 | Fa0 | SW-PIANO | Fa0/1 |
 
-<a id="F-F02-01"></a>
+<a id="f-f02-01"></a>
 **Figura F.2**
 
 ![R-OSTELLO in alto collegato allo switch SW-OSTELLO; a questo sono collegati SW-PIANO, un PC delle camere, la reception con la stampante e R-SERVIZI. La richiesta DHCP di una camera sale a R-OSTELLO in broadcast e ne riparte in unicast verso R-SERVIZI.](../figure/F/F-F02-01.svg)
 
 Il Discover di una camera arriva a R-SERVIZI solo perché R-OSTELLO lo trasforma in un messaggio unicast.
 
-<a id="T-F02-02"></a>
+<a id="t-f02-02"></a>
 **Tabella F.5 · T-F02-02** · indirizzi
 
 | Dispositivo | Interfaccia | VLAN | Indirizzo | Gateway |
@@ -511,7 +511,7 @@ R-OSTELLO# show ip interface GigabitEthernet0/0/1.210 | include Helper
 | `tracert 10.64.10.194` | due righe: `10.64.10.1`, poi `10.64.10.194` |
 | `ping 10.64.10.210` | risponde: gli switch hanno il gateway |
 
-Che un ospite possa raggiungere la gestione degli switch non va bene, ma è la rete che hai costruito: il routing fra VLAN apre **tutte** le strade. Chiuderle è il lavoro delle ACL, in [F.6](#F_6).
+Che un ospite possa raggiungere la gestione degli switch non va bene, ma è la rete che hai costruito: il routing fra VLAN apre **tutte** le strade. Chiuderle è il lavoro delle ACL, in [F.6](#f_6).
 
 <details>
 <summary>Soluzione completa</summary>
@@ -655,15 +655,15 @@ ip default-gateway 10.64.10.209
 
 | Sintomo | Causa probabile | Rileggi |
 | --- | --- | --- |
-| Le camere hanno `169.254.x.x`, la reception no | `ip helper-address` dimenticato sulla `.210` | [43.7](../lezioni/L43_dhcpv4.md#L43_7) |
-| Nessuno riceve un indirizzo, ma il ping dal router al server riesce | manca la route di ritorno su R-SERVIZI | [37.4](../lezioni/L37_statiche_ipv4.md#L37_4) |
-| Un PC riceve `10.64.10.135`, quello della stampante | intervallo escluso troppo corto | [43.5](../lezioni/L43_dhcpv4.md#L43_5) |
-| `ip address` rifiutato sulla sottointerfaccia | `encapsulation dot1Q` va scritto prima | [36.3](../lezioni/L36_inter_vlan.md#L36_3) |
-| Solo le camere del secondo switch sono isolate | la 210 non è ammessa fra i due switch | [36.7](../lezioni/L36_inter_vlan.md#L36_7) |
+| Le camere hanno `169.254.x.x`, la reception no | `ip helper-address` dimenticato sulla `.210` | [43.7](../lezioni/L43_dhcpv4.md#l43_7) |
+| Nessuno riceve un indirizzo, ma il ping dal router al server riesce | manca la route di ritorno su R-SERVIZI | [37.4](../lezioni/L37_statiche_ipv4.md#l37_4) |
+| Un PC riceve `10.64.10.135`, quello della stampante | intervallo escluso troppo corto | [43.5](../lezioni/L43_dhcpv4.md#l43_5) |
+| `ip address` rifiutato sulla sottointerfaccia | `encapsulation dot1Q` va scritto prima | [36.3](../lezioni/L36_inter_vlan.md#l36_3) |
+| Solo le camere del secondo switch sono isolate | la 210 non è ammessa fra i due switch | [36.7](../lezioni/L36_inter_vlan.md#l36_7) |
 
 ---
 
-<a id="F_3"></a>
+<a id="f_3"></a>
 
 ## F.3 Radio Controvento: due strade, nessun anello
 
@@ -673,7 +673,7 @@ ip default-gateway 10.64.10.209
 
 **Scenario.** Radio Controvento trasmette in diretta 24 ore su 24. Tre switch a triangolo: `SW-REGIA` e `SW-ONDA` nella sala apparati, uniti da due cavi Gigabit; `SW-REDAZIONE` al piano di sopra, con un cavo a 100 Mbit/s verso ciascuno. Il traffico della redazione deve appoggiarsi a SW-REGIA, quello audio a SW-ONDA; se un cavo si rompe, deve bastare l'altro.
 
-<a id="T-F03-01"></a>
+<a id="t-f03-01"></a>
 **Tabella F.6 · T-F03-01** · collegamenti
 
 | Da | Porta | A | Porta |
@@ -687,14 +687,14 @@ ip default-gateway 10.64.10.209
 | PC-MIX1 | Fa0 | SW-REDAZIONE | Fa0/11 |
 | PC-MIX2 | Fa0 | SW-REGIA | Fa0/11 |
 
-<a id="F-F03-01"></a>
+<a id="f-f03-01"></a>
 **Figura F.3**
 
 ![Tre switch a triangolo, disegnati due volte. Nella VLAN 310 la root è SW-REGIA e SW-REDAZIONE blocca la porta verso SW-ONDA; nella VLAN 320 la root è SW-ONDA e SW-REDAZIONE blocca la porta verso SW-REGIA.](../figure/F/F-F03-01.svg)
 
 Due alberi sullo stesso triangolo: la VLAN 310 ha la root in SW-REGIA, la 320 in SW-ONDA.
 
-<a id="T-F03-02"></a>
+<a id="t-f03-02"></a>
 **Tabella F.7 · T-F03-02** · indirizzi
 
 | Dispositivo | Interfaccia | VLAN | Indirizzo | Gateway |
@@ -757,7 +757,7 @@ Fa0/24              Altn BLK 19        128.24   P2p
 
 **3. Tutti i ruoli.**
 
-<a id="T-F03-03"></a>
+<a id="t-f03-03"></a>
 **Tabella F.8 · T-F03-03** · ruoli e costi attesi
 
 | Switch | VLAN 310: ruolo delle porte | Costo alla root | VLAN 320: ruolo delle porte | Costo alla root |
@@ -904,14 +904,14 @@ interface FastEthernet0/24
 
 | Sintomo | Causa probabile | Rileggi |
 | --- | --- | --- |
-| `Po1(SD)` con le porte `(I)` o `(s)`, secondo la versione | `passive` da entrambe le parti | [32.3](../lezioni/L32_etherchannel.md#L32_3) |
-| Una porta del canale è `(s)` | porte non gemelle: nativa o VLAN ammesse diverse | [32.4](../lezioni/L32_etherchannel.md#L32_4) |
-| Stessa root per tutte le VLAN | priorità scritta senza l'elenco giusto di VLAN | [31.4](../lezioni/L31_rapid_pvst.md#L31_4) |
-| Priorità rifiutata | non è un multiplo di 4096 | [30.4](../lezioni/L30_stp.md#L30_4) |
-| Una porta fra switch va in err-disabled | BPDU Guard messa anche sui trunk | [31.6](../lezioni/L31_rapid_pvst.md#L31_6) |
+| `Po1(SD)` con le porte `(I)` o `(s)`, secondo la versione | `passive` da entrambe le parti | [32.3](../lezioni/L32_etherchannel.md#l32_3) |
+| Una porta del canale è `(s)` | porte non gemelle: nativa o VLAN ammesse diverse | [32.4](../lezioni/L32_etherchannel.md#l32_4) |
+| Stessa root per tutte le VLAN | priorità scritta senza l'elenco giusto di VLAN | [31.4](../lezioni/L31_rapid_pvst.md#l31_4) |
+| Priorità rifiutata | non è un multiplo di 4096 | [30.4](../lezioni/L30_stp.md#l30_4) |
+| Una porta fra switch va in err-disabled | BPDU Guard messa anche sui trunk | [31.6](../lezioni/L31_rapid_pvst.md#l31_6) |
 
 ---
-<a id="F_4"></a>
+<a id="f_4"></a>
 
 ## F.4 Apicoltura Monte Rovere: tre sedi e una strada di riserva
 
@@ -923,7 +923,7 @@ interface FastEthernet0/24
 
 Per semplificare, qui il provider conosce le reti private dell'azienda (il NAT lo aggiungerai in F.6) e «Internet» è una rete sola, quella di SRV-WEB: `203.0.113.0/24` e `2001:db8:900d::/64`.
 
-<a id="T-F04-01"></a>
+<a id="t-f04-01"></a>
 **Tabella F.9 · T-F04-01** · collegamenti
 
 | Da | Porta | A | Porta |
@@ -940,14 +940,14 @@ Per semplificare, qui il provider conosce le reti private dell'azienda (il NAT l
 
 Serve un modulo GLC-T nella G0/0/2 di R-SEDE, R-SMIELATURA e R-NEGOZIO. `SW-SEDE` resta con la configurazione di fabbrica.
 
-<a id="F-F04-01"></a>
+<a id="f-f04-01"></a>
 **Figura F.4**
 
 ![Tre router a triangolo: R-SEDE, R-SMIELATURA e R-NEGOZIO. R-SEDE raggiunge Internet attraverso PROVIDER, che sta nella sua LAN. Fra le sedi ogni router ha una strada diretta e una di riserva che passa dal terzo; verso SRV-WEB, invece, R-SEDE ha solo la strada attraverso PROVIDER.](../figure/F/F-F04-01.svg)
 
 Il triangolo di Monte Rovere: le frecce piene sono le route principali; quella tratteggiata è la riserva (route floating) fra R-SMIELATURA e R-SEDE. Le altre due riserve passano allo stesso modo dal terzo router.
 
-<a id="T-F04-02"></a>
+<a id="t-f04-02"></a>
 **Tabella F.10 · T-F04-02** · indirizzi
 
 | Dispositivo | Interfaccia | IPv4 | IPv6 | Gateway |
@@ -1171,7 +1171,7 @@ ipv6 route 2001:db8:a41:2::/64 2001:db8:a41:f2::1 5
 - **La riga dimenticata** è `ipv6 unicast-routing`: senza, le interfacce hanno un indirizzo IPv6 ma il router non inoltra.
 - **Perché R-SEDE non ha una default.** Immagina `ip route 0.0.0.0 0.0.0.0 10.41.1.254` su R-SEDE, e il cavo verso la smielatura rotto. La route principale dice «per `10.41.2.0/24` vai da `10.41.255.2`». La rete connessa che portava a `10.41.255.2` è sparita, ma la default «porta» a qualunque indirizzo: la ricerca ricorsiva può trovare quella. Allora la principale **resta** in tabella, la riserva non entra, e i pacchetti per la smielatura vanno al provider, che li rimanda a R-SEDE, avanti e indietro. Senza default non c'è niente che possa ingannare la ricerca: caduto il cavo, il next hop non è più raggiungibile, la principale esce e la riserva entra.
 - **Perché sui due router periferici la default va bene.** Se si rompe il cavo fra loro, la route di R-SMIELATURA verso il negozio può davvero restare in tabella, risolta con la default. Ma la default porta a R-SEDE, che è proprio la strada di riserva: i pacchetti arrivano lo stesso. Su R-SEDE, invece, la default porta fuori dal triangolo.
-- **E in una rete vera?** R-SEDE una default verso Internet la vuole. Lì si scrivono porta **e** next hop, per esempio `ip route 10.41.2.0 255.255.255.0 GigabitEthernet0/0/0 10.41.255.2`: spenta la porta, la route esce di sicuro, default o non default ([37.6](../lezioni/L37_statiche_ipv4.md#L37_6)). Packet Tracer **non accetta** questa forma in IPv4: per questo qui si toglie la causa.
+- **E in una rete vera?** R-SEDE una default verso Internet la vuole. Lì si scrivono porta **e** next hop, per esempio `ip route 10.41.2.0 255.255.255.0 GigabitEthernet0/0/0 10.41.255.2`: spenta la porta, la route esce di sicuro, default o non default ([37.6](../lezioni/L37_statiche_ipv4.md#l37_6)). Packet Tracer **non accetta** questa forma in IPv4: per questo qui si toglie la causa.
 - **I link-local** come next hop andrebbero altrettanto bene, ma con loro la porta è obbligatoria. Qui i next hop sono globali, che si leggono meglio nelle tabelle e sono la forma più sicura nel simulatore.
 - **Il passo 5.** Con G0/0/0 di R-SEDE spenta cambia R-SEDE (la LAN della smielatura) e cambia R-SMIELATURA (la default passa a `[5/0]` via `10.41.255.10`; la LAN del negozio resta com'era). **R-NEGOZIO non cambia**: le sue route principali usano gli altri due cavi. La riserva funziona perché è scritta ai **due** capi del cavo rotto.
 
@@ -1183,15 +1183,15 @@ ipv6 route 2001:db8:a41:2::/64 2001:db8:a41:f2::1 5
 
 | Sintomo | Causa probabile | Rileggi |
 | --- | --- | --- |
-| Il ping parte da una sede e «non torna» | manca la route dall'altra parte | [37.4](../lezioni/L37_statiche_ipv4.md#L37_4) |
-| Le due route per la stessa rete compaiono insieme | distanza 5 dimenticata sulla riserva | [37.7](../lezioni/L37_statiche_ipv4.md#L37_7) |
-| Su R-SEDE, a cavo rotto, la route vecchia resta e il ping fallisce | una default su R-SEDE: in alcune versioni il next hop può risolversi attraverso di lei | [37.6](../lezioni/L37_statiche_ipv4.md#L37_6) |
-| In IPv6 risponde solo il proprio gateway | `ipv6 unicast-routing` mancante, o route solo IPv4 | [38.6](../lezioni/L38_statiche_ipv6.md#L38_6) |
-| I pacchetti girano fra due router fino a esaurire il TTL | una riserva punta a chi rimanda indietro | [37.4](../lezioni/L37_statiche_ipv4.md#L37_4) |
+| Il ping parte da una sede e «non torna» | manca la route dall'altra parte | [37.4](../lezioni/L37_statiche_ipv4.md#l37_4) |
+| Le due route per la stessa rete compaiono insieme | distanza 5 dimenticata sulla riserva | [37.7](../lezioni/L37_statiche_ipv4.md#l37_7) |
+| Su R-SEDE, a cavo rotto, la route vecchia resta e il ping fallisce | una default su R-SEDE: in alcune versioni il next hop può risolversi attraverso di lei | [37.6](../lezioni/L37_statiche_ipv4.md#l37_6) |
+| In IPv6 risponde solo il proprio gateway | `ipv6 unicast-routing` mancante, o route solo IPv4 | [38.6](../lezioni/L38_statiche_ipv6.md#l38_6) |
+| I pacchetti girano fra due router fino a esaurire il TTL | una riserva punta a chi rimanda indietro | [37.4](../lezioni/L37_statiche_ipv4.md#l37_4) |
 
 ---
 
-<a id="F_5"></a>
+<a id="f_5"></a>
 
 ## F.5 Consorzio Valcupa: OSPF sceglie, ma lo guidi tu
 
@@ -1201,7 +1201,7 @@ ipv6 route 2001:db8:a41:2::/64 2001:db8:a41:f2::1 5
 
 **Scenario.** Il Consorzio Valcupa gestisce gli acquedotti di una valle. Tre impianti si affacciano sullo stesso anello Gigabit del consorzio, qui rappresentato da uno switch. Fra l'impianto Nord e l'impianto Sud c'è anche un vecchio ponte radio da **100 Mbit/s**, che deve servire **solo** da riserva. Internet arriva al Centro.
 
-<a id="T-F05-01"></a>
+<a id="t-f05-01"></a>
 **Tabella F.11 · T-F05-01** · collegamenti
 
 | Da | Porta | A | Porta |
@@ -1220,14 +1220,14 @@ Serve un modulo GLC-T nella G0/0/2 dei tre router del consorzio. `SW-ANELLO` res
 
 **Una differenza dal vero.** Le porte Fa del 2960 e le schede dei PC vanno a 100 Mbit/s, e un router può calcolare il costo OSPF sulla velocità negoziata. Nello scenario, invece, l'anello e le LAN sono Gigabit. Per questo, dopo aver cambiato il riferimento, nelle consegne **fissi i costi** con `ip ospf cost`: valgono quelli dello scenario, qualunque velocità abbia il cavo del simulatore.
 
-<a id="F-F05-01"></a>
+<a id="f-f05-01"></a>
 **Figura F.5**
 
 ![Tre router collegati allo stesso switch: R-CENTRO è DR, R-NORD è BDR, R-SUD non partecipa all'elezione. R-NORD e R-SUD hanno anche un ponte radio diretto con costo 100. R-CENTRO è collegato al provider.](../figure/F/F-F05-01.svg)
 
 Il segmento condiviso con il suo DR e, sotto, il ponte radio di riserva fra Nord e Sud.
 
-<a id="T-F05-02"></a>
+<a id="t-f05-02"></a>
 **Tabella F.12 · T-F05-02** · indirizzi
 
 | Dispositivo | Interfaccia | Indirizzo | Gateway |
@@ -1279,21 +1279,21 @@ ip route 10.120.0.0 255.255.0.0 198.51.100.18
 <details>
 <summary>Indizio per il passo 2</summary>
 
-La wildcard è la maschera sottratta da `255.255.255.255`: con una /23 l'ottetto che «si muove» non è l'ultimo soltanto. Rileggi la tabella di [39.7](../lezioni/L39_ospf.md#L39_7).
+La wildcard è la maschera sottratta da `255.255.255.255`: con una /23 l'ottetto che «si muove» non è l'ultimo soltanto. Rileggi la tabella di [39.7](../lezioni/L39_ospf.md#l39_7).
 
 </details>
 
 <details>
 <summary>Indizio per il passo 3</summary>
 
-Le priorità cambiano l'elezione **successiva**, non quella già fatta. Se i ruoli sono già assegnati, serve `clear ip ospf process`, prima sul DR in carica e poi, se occorre, sul BDR: [40.4](../lezioni/L40_ospf_reti.md#L40_4).
+Le priorità cambiano l'elezione **successiva**, non quella già fatta. Se i ruoli sono già assegnati, serve `clear ip ospf process`, prima sul DR in carica e poi, se occorre, sul BDR: [40.4](../lezioni/L40_ospf_reti.md#l40_4).
 
 </details>
 
 <details>
 <summary>Indizio per il passo 5</summary>
 
-Con il riferimento predefinito, 100 Mbit/s e 1 Gbit/s hanno lo stesso costo. Si corregge su **tutti** i router, con un riferimento di 10 000. Il costo è riferimento diviso banda, e per lo scenario la banda dell'anello e delle LAN è 1000 Mbit/s: [39.5](../lezioni/L39_ospf.md#L39_5).
+Con il riferimento predefinito, 100 Mbit/s e 1 Gbit/s hanno lo stesso costo. Si corregge su **tutti** i router, con un riferimento di 10 000. Il costo è riferimento diviso banda, e per lo scenario la banda dell'anello e delle LAN è 1000 Mbit/s: [39.5](../lezioni/L39_ospf.md#l39_5).
 
 </details>
 
@@ -1470,16 +1470,16 @@ router ospf 1
 
 | Sintomo | Causa probabile | Rileggi |
 | --- | --- | --- |
-| Nessun vicino sul segmento | wildcard sbagliata, o G0/0/0 resa passiva per errore | [39.7](../lezioni/L39_ospf.md#L39_7) |
-| R-CENTRO non è DR nonostante la priorità 200 | l'elezione era già fatta | [40.4](../lezioni/L40_ospf_reti.md#L40_4) |
-| Sul ponte radio il vicino può anche essere `FULL`, ma a cavo rotto mancano le route | tipo di rete diverso ai due capi | [40.6](../lezioni/L40_ospf_reti.md#L40_6) |
-| Costi diversi da quelli attesi | riferimento cambiato solo su qualche router, o `ip ospf cost` dimenticato su una porta | [39.5](../lezioni/L39_ospf.md#L39_5) |
-| Il vicino sul ponte radio non torna dopo `point-to-point` | in Packet Tracer serve salvare e riavviare i due router | [40.9](../lezioni/L40_ospf_reti.md#L40_9) |
-| Nord e Sud senza `O*E2` | su R-CENTRO manca `default-information originate`, o la default statica | [39.7](../lezioni/L39_ospf.md#L39_7) |
+| Nessun vicino sul segmento | wildcard sbagliata, o G0/0/0 resa passiva per errore | [39.7](../lezioni/L39_ospf.md#l39_7) |
+| R-CENTRO non è DR nonostante la priorità 200 | l'elezione era già fatta | [40.4](../lezioni/L40_ospf_reti.md#l40_4) |
+| Sul ponte radio il vicino può anche essere `FULL`, ma a cavo rotto mancano le route | tipo di rete diverso ai due capi | [40.6](../lezioni/L40_ospf_reti.md#l40_6) |
+| Costi diversi da quelli attesi | riferimento cambiato solo su qualche router, o `ip ospf cost` dimenticato su una porta | [39.5](../lezioni/L39_ospf.md#l39_5) |
+| Il vicino sul ponte radio non torna dopo `point-to-point` | in Packet Tracer serve salvare e riavviare i due router | [40.9](../lezioni/L40_ospf_reti.md#l40_9) |
+| Nord e Sud senza `O*E2` | su R-CENTRO manca `default-information originate`, o la default statica | [39.7](../lezioni/L39_ospf.md#l39_7) |
 
 ---
 
-<a id="F_6"></a>
+<a id="f_6"></a>
 
 ## F.6 Galleria Pervinca: chi esce, chi entra, chi resta fuori
 
@@ -1489,7 +1489,7 @@ router ospf 1
 
 **Scenario.** La Galleria Pervinca ha tre reti: l'ufficio, le postazioni per i visitatori e un server con il catalogo delle opere, che dev'essere visibile anche da Internet. Una quarta VLAN serve a gestire lo switch. Il provider ha assegnato il blocco `203.0.113.0/29`: `.1` è suo, `.2` è del router della galleria, `.3` è per il catalogo.
 
-<a id="T-F06-01"></a>
+<a id="t-f06-01"></a>
 **Tabella F.13 · T-F06-01** · collegamenti
 
 | Da | Porta | A | Porta |
@@ -1504,14 +1504,14 @@ router ospf 1
 | SRV-ESTERNO | Fa0 | SW-INTERNET | Fa0/1 |
 | PC-ESTERNO | Fa0 | SW-INTERNET | Fa0/2 |
 
-<a id="F-F06-01"></a>
+<a id="f-f06-01"></a>
 **Figura F.6**
 
 ![Il router della galleria con quattro reti interne a sinistra e Internet a destra. Le reti di ufficio, visitatori e catalogo sono inside per il NAT, quella di gestione no. Un'ACL in ingresso filtra i visitatori, una in uscita protegge la gestione, una protegge le linee VTY del router e una, in ingresso dalla parte di Internet, lascia passare solo il catalogo e le risposte.](../figure/F/F-F06-01.svg)
 
 I quattro punti di controllo su R-GALLERIA: visitatori, gestione, linee VTY e Internet. Un'ACL 5 identica sta anche sulle linee VTY di SW-GALLERIA.
 
-<a id="T-F06-02"></a>
+<a id="t-f06-02"></a>
 **Tabella F.14 · T-F06-02** · indirizzi
 
 | Dispositivo | Interfaccia | VLAN | Indirizzo | Gateway |
@@ -1559,7 +1559,7 @@ interface GigabitEthernet0/0/1
 
 ### Verifiche
 
-<a id="T-F06-03"></a>
+<a id="t-f06-03"></a>
 **Tabella F.15 · T-F06-03** · il collaudo
 
 | N. | Da | Verso | Esito atteso |
@@ -1741,7 +1741,7 @@ line vty 0 15
 - **`VISITATORI-IN`, l'ordine.** I due permessi stretti stanno prima del divieto largo. La riga 30 copre in una volta `172.28.0.0`–`172.28.255.255`, quindi tutte le reti interne, anche quelle che verranno.
 - **`SOLO-UFFICIO` è in uscita** dalla `.690`: una standard conosce solo l'origine e va vicino alla destinazione. La riga 20 ripete il `deny` implicito, per avere un contatore.
 - **Effetto collaterale.** Un ping da PC-UFFICIO a PC-VISITA parte e arriva, ma la risposta entra dalla `.620` e trova la riga 30: per l'ufficio il PC dei visitatori sembra spento. È accettabile; basta saperlo.
-- **Che cosa manca.** Le risposte **UDP** (DNS, per esempio) non sono previste dalle consegne: con un DNS esterno servirebbe una riga come quella di [56.7](../lezioni/L56_acl_estese.md#L56_7). Anche SRV-OPERE risponde a chi lo chiama, ma non può aprire connessioni verso Internet: le risposte tornerebbero a `203.0.113.3` su una porta diversa dalla 80. Se gli servono aggiornamenti, aggiungi `permit tcp any host 203.0.113.3 established`.
+- **Che cosa manca.** Le risposte **UDP** (DNS, per esempio) non sono previste dalle consegne: con un DNS esterno servirebbe una riga come quella di [56.7](../lezioni/L56_acl_estese.md#l56_7). Anche SRV-OPERE risponde a chi lo chiama, ma non può aprire connessioni verso Internet: le risposte tornerebbero a `203.0.113.3` su una porta diversa dalla 80. Se gli servono aggiornamenti, aggiungi `permit tcp any host 203.0.113.3 established`.
 - Dall'interno il catalogo si apre con l'indirizzo **privato**. Con `http://203.0.113.3` da PC-UFFICIO, su questa configurazione, di solito non funziona: il NAT lavora fra inside e outside.
 
 **In Packet Tracer**, secondo la sua guida, `access-class` è accettato anche sullo switch, e il router accetta `established` ed `echo-reply`. Se li rifiutasse dentro l'ACL nominata, riscrivi `INTERNET-IN` come ACL numerata, per esempio `access-list 110 …`: righe e ordine non cambiano. I contatori compaiono come `(9 match(es))`.
@@ -1752,15 +1752,15 @@ line vty 0 15
 
 | Sintomo | Causa probabile | Rileggi |
 | --- | --- | --- |
-| Una sola VLAN non naviga | manca `ip nat inside`, o la rete non è nell'ACL 1 | [45.8](../lezioni/L45_nat.md#L45_8) |
-| Da Internet il catalogo non si apre | `INTERNET-IN` cita l'indirizzo privato | [56.7](../lezioni/L56_acl_estese.md#L56_7) |
-| L'ufficio non naviga più dopo `INTERNET-IN` | mancano le risposte: `established` | [56.7](../lezioni/L56_acl_estese.md#L56_7) |
-| I visitatori non aprono il catalogo | il divieto largo sta prima del permesso | [55.2](../lezioni/L55_acl_standard.md#L55_2) |
-| Nessuno raggiunge la gestione, nemmeno l'ufficio | ACL applicata in ingresso invece che in uscita | [55.5](../lezioni/L55_acl_standard.md#L55_5) |
-| Ti sei chiuso fuori da SSH | `access-class` con l'host sbagliato: entra dalla console | [55.8](../lezioni/L55_acl_standard.md#L55_8) |
+| Una sola VLAN non naviga | manca `ip nat inside`, o la rete non è nell'ACL 1 | [45.8](../lezioni/L45_nat.md#l45_8) |
+| Da Internet il catalogo non si apre | `INTERNET-IN` cita l'indirizzo privato | [56.7](../lezioni/L56_acl_estese.md#l56_7) |
+| L'ufficio non naviga più dopo `INTERNET-IN` | mancano le risposte: `established` | [56.7](../lezioni/L56_acl_estese.md#l56_7) |
+| I visitatori non aprono il catalogo | il divieto largo sta prima del permesso | [55.2](../lezioni/L55_acl_standard.md#l55_2) |
+| Nessuno raggiunge la gestione, nemmeno l'ufficio | ACL applicata in ingresso invece che in uscita | [55.5](../lezioni/L55_acl_standard.md#l55_5) |
+| Ti sei chiuso fuori da SSH | `access-class` con l'host sbagliato: entra dalla console | [55.8](../lezioni/L55_acl_standard.md#l55_8) |
 
 ---
-<a id="F_7"></a>
+<a id="f_7"></a>
 
 ## F.7 Scuola di musica Contrappunto: otto guasti
 
@@ -1770,7 +1770,7 @@ line vty 0 15
 
 **Scenario.** La Scuola di musica Contrappunto ha due ali di aule nello stesso edificio e un auditorium dall'altra parte della strada. Chi ha configurato la rete ha lasciato il piano degli indirizzi, giusto, e una configurazione che contiene **otto errori**, tutti di configurazione: cavi, porte e apparati sono sani. Lunedì mattina la segretaria ti gira i messaggi.
 
-<a id="T-F07-01"></a>
+<a id="t-f07-01"></a>
 **Tabella F.16 · T-F07-01** · collegamenti
 
 | Da | Porta | A | Porta |
@@ -1790,14 +1790,14 @@ line vty 0 15
 
 La G0/0/2 di R-MUSICA vuole il modulo GLC-T.
 
-<a id="F-F07-01"></a>
+<a id="f-f07-01"></a>
 **Figura F.7**
 
 ![R-MUSICA collegato al provider, a R-SALA e allo switch SW-AULE1. Due cavi uniscono SW-AULE1 e SW-AULE2. Ogni switch ha un PC allievo nella VLAN 710 e un PC docente nella 720; il server SRV-SPARTITI è nella VLAN 720.](../figure/F/F-F07-01.svg)
 
 La rete della scuola come dovrebbe essere. Gli otto guasti non sono segnati: li segni tu.
 
-<a id="T-F07-02"></a>
+<a id="t-f07-02"></a>
 **Tabella F.17 · T-F07-02** · il piano, **giusto**
 
 | Dispositivo | Interfaccia | VLAN | Indirizzo | Gateway |
@@ -2049,7 +2049,7 @@ Sei segnalazioni, otto guasti: due si nascondono dietro altri, e li vedrai solo 
 
 ### Consegne
 
-Per ogni guasto scrivi una riga: **sintomo, ipotesi, comando che la conferma, correzione, verifica**. Correggi una cosa alla volta e, dopo ogni correzione, ripeti la prova che falliva. Non partire da `show running-config`: comincia dagli `show` del livello che sospetti ([65.4](../lezioni/L65_troubleshooting.md#L65_4)).
+Per ogni guasto scrivi una riga: **sintomo, ipotesi, comando che la conferma, correzione, verifica**. Correggi una cosa alla volta e, dopo ogni correzione, ripeti la prova che falliva. Non partire da `show running-config`: comincia dagli `show` del livello che sospetti ([65.4](../lezioni/L65_troubleshooting.md#l65_4)).
 
 ### Verifiche
 
@@ -2112,7 +2112,7 @@ SW-AULE2# show etherchannel summary
   no vlan 702
   ```
 
-- **Rileggi** [27.5](../lezioni/L27_vlan.md#L27_5).
+- **Rileggi** [27.5](../lezioni/L27_vlan.md#l27_5).
 
 **Guasto 2 · la porta dimenticata spenta** (segnalazione 2)
 
@@ -2133,7 +2133,7 @@ SW-AULE2# show etherchannel summary
   ```
 
 - **Verifica:** due `(P)` nel canale. Poi stacca il primo cavo: l'ala 2 continua a lavorare. Rimettilo.
-- **Rileggi** [26.3](../lezioni/L26_interfacce.md#L26_3) e [32.5](../lezioni/L32_etherchannel.md#L32_5).
+- **Rileggi** [26.3](../lezioni/L26_interfacce.md#l26_3) e [32.5](../lezioni/L32_etherchannel.md#l32_5).
 
 **Guasto 3 · la VLAN di gestione che non passa** (segnalazione 3)
 
@@ -2148,7 +2148,7 @@ SW-AULE2# show etherchannel summary
   ```
 
   Controlla con `show running-config` che la modifica sia arrivata anche alle due Gi; se no, ripetila lì, altrimenti i membri non sono più gemelli del canale.
-- **Rileggi** [28.7](../lezioni/L28_trunk.md#L28_7) e [36.7](../lezioni/L36_inter_vlan.md#L36_7).
+- **Rileggi** [28.7](../lezioni/L28_trunk.md#l28_7) e [36.7](../lezioni/L36_inter_vlan.md#l36_7).
 
 **Guasto 4 · un gateway che non esiste** (segnalazione 4)
 
@@ -2163,7 +2163,7 @@ SW-AULE2# show etherchannel summary
   ```
 
   Poi i PC devono chiedere di nuovo l'indirizzo: hanno ancora in mano i parametri vecchi. Se `show running-config` mostra due gateway, togli il vecchio con `no default-router 10.77.10.254` e riscrivi quello giusto.
-- **Rileggi** [43.6](../lezioni/L43_dhcpv4.md#L43_6).
+- **Rileggi** [43.6](../lezioni/L43_dhcpv4.md#l43_6).
 
 **Guasto 5 · la regola mai raggiunta** (nascosto dietro il 4)
 
@@ -2178,7 +2178,7 @@ SW-AULE2# show etherchannel summary
    5 permit tcp 10.77.10.0 0.0.0.255 host 10.77.20.10 eq www
   ```
 
-- **Rileggi** [55.2](../lezioni/L55_acl_standard.md#L55_2) e [56.6](../lezioni/L56_acl_estese.md#L56_6).
+- **Rileggi** [55.2](../lezioni/L55_acl_standard.md#l55_2) e [56.6](../lezioni/L56_acl_estese.md#l56_6).
 
 **Guasto 6 · mezza rete senza NAT** (segnalazione 5)
 
@@ -2194,7 +2194,7 @@ SW-AULE2# show etherchannel summary
   ```
 
   Se la tua versione non accetta la modifica per riga, cancella l'ACL 1 e riscrivi le tre righe.
-- **Rileggi** [45.8](../lezioni/L45_nat.md#L45_8) e [55.3](../lezioni/L55_acl_standard.md#L55_3).
+- **Rileggi** [45.8](../lezioni/L45_nat.md#l45_8) e [55.3](../lezioni/L55_acl_standard.md#l55_3).
 
 **Guasto 7 · due aree sullo stesso cavo** (segnalazione 6)
 
@@ -2209,7 +2209,7 @@ SW-AULE2# show etherchannel summary
    network 10.77.255.0 0.0.0.3 area 0
   ```
 
-- **Rileggi** [40.6](../lezioni/L40_ospf_reti.md#L40_6).
+- **Rileggi** [40.6](../lezioni/L40_ospf_reti.md#l40_6).
 
 **Guasto 8 · la default mai annunciata** (nascosto dietro il 7)
 
@@ -2237,7 +2237,7 @@ SW-AULE2# show etherchannel summary
   O        10.77.90.0/28 [110/2] via 10.77.255.1, 00:04:02, GigabitEthernet0/0/0
   ```
 
-- **Rileggi** [39.7](../lezioni/L39_ospf.md#L39_7).
+- **Rileggi** [39.7](../lezioni/L39_ospf.md#l39_7).
 
 **In Packet Tracer.** Il guasto 1 crea la VLAN 702 da solo, con un messaggio. Se incolli la configurazione di SW-AULE2 prima di quella di SW-AULE1, aspetta un minuto prima di guardare il canale.
 
@@ -2247,14 +2247,14 @@ SW-AULE2# show etherchannel summary
 
 | Errore | Perché costa tempo | Rileggi |
 | --- | --- | --- |
-| Correggere due cose insieme | non sai quale delle due ha funzionato | [65.2](../lezioni/L65_troubleshooting.md#L65_2) |
-| Fermarsi alla prima correzione | due guasti si nascondono dietro altri: la prova va rifatta dopo ogni correzione | [65.2](../lezioni/L65_troubleshooting.md#L65_2) |
-| Leggere la configurazione dall'inizio alla fine | su cinque apparati, il comando giusto è più rapido | [65.3](../lezioni/L65_troubleshooting.md#L65_3) |
-| Guardare un lato solo di un collegamento | trunk, canali e OSPF si fanno in due | [65.4](../lezioni/L65_troubleshooting.md#L65_4) |
+| Correggere due cose insieme | non sai quale delle due ha funzionato | [65.2](../lezioni/L65_troubleshooting.md#l65_2) |
+| Fermarsi alla prima correzione | due guasti si nascondono dietro altri: la prova va rifatta dopo ogni correzione | [65.2](../lezioni/L65_troubleshooting.md#l65_2) |
+| Leggere la configurazione dall'inizio alla fine | su cinque apparati, il comando giusto è più rapido | [65.3](../lezioni/L65_troubleshooting.md#l65_3) |
+| Guardare un lato solo di un collegamento | trunk, canali e OSPF si fanno in due | [65.4](../lezioni/L65_troubleshooting.md#l65_4) |
 
 ---
 
-<a id="F_8"></a>
+<a id="f_8"></a>
 
 ## F.8 Acquario Punta Grecale: la prova finale
 
@@ -2264,7 +2264,7 @@ SW-AULE2# show etherchannel summary
 
 **Scenario.** L'Acquario Punta Grecale ha la sede con le vasche e i laboratori, e una biglietteria al porto con una sala per il pubblico. Le due sedi sono unite da un collegamento Gigabit. Internet arriva in sede. Un server mostra le immagini in diretta delle vasche: le guardano i visitatori nella sala e chiunque da Internet.
 
-<a id="T-F08-01"></a>
+<a id="t-f08-01"></a>
 **Tabella F.18 · T-F08-01** · collegamenti
 
 | Da | Porta | A | Porta |
@@ -2285,7 +2285,7 @@ SW-AULE2# show etherchannel summary
 
 La G0/0/2 di R-ACQUARIO vuole il modulo GLC-T.
 
-<a id="F-F08-01"></a>
+<a id="f-f08-01"></a>
 **Figura F.8**
 
 ![Due sedi collegate fra loro. In sede un router, due switch uniti da due cavi, due PC della ricerca, un PC di gestione e un server; al porto un router, uno switch, un PC per il pubblico e uno per la biglietteria. Il router della sede è collegato al provider.](../figure/F/F-F08-01.svg)
@@ -2339,7 +2339,7 @@ interface GigabitEthernet0/0/1
 
 Gli esiti non dipendono dagli indirizzi che hai scelto. Una riga della griglia va controllata **prima** di applicare i filtri di R7: che tutte le VLAN si raggiungano. Fai quei ping quando hai finito R4, e segnati l'esito. Le prove da 1 a 11 vanno fatte **prima** di accendere lo snooping di R8; dopo, controllalo con `show ip dhcp snooping` e fai la prova 12. Prima di scambiare i PC, fai un ping da PC-BIGLIETTI: lo switch impara il suo MAC solo quando riceve un frame. Alla fine salva di nuovo tutto.
 
-<a id="T-F08-02"></a>
+<a id="t-f08-02"></a>
 **Tabella F.19 · T-F08-02** · le prove finali
 
 | N. | Prova | Esito atteso |
@@ -2361,7 +2361,7 @@ Gli esiti non dipendono dagli indirizzi che hai scelto. Una riga della griglia v
 
 Assegna i punti di una riga **solo** se l'hai verificata, non se «dovrebbe andare».
 
-<a id="T-F08-03"></a>
+<a id="t-f08-03"></a>
 **Tabella F.20 · T-F08-03** · 100 punti
 
 | Requisito | Che cosa controlli | Punti |
@@ -2409,7 +2409,7 @@ Assegna i punti di una riga **solo** se l'hai verificata, non se «dovrebbe anda
 
 Resta libero da `172.19.97.196` a `172.19.99.255`. Nel collegamento R-ACQUARIO è `.193`, R-PORTO `.194`. BIGLIETTERIA e GESTIONE hanno lo stesso prefisso: scambiarle è altrettanto giusto.
 
-<a id="T-F08-04"></a>
+<a id="t-f08-04"></a>
 **Tabella F.21 · T-F08-04** · indirizzi della soluzione
 
 | Dispositivo | Interfaccia | VLAN | Indirizzo | Gateway |
@@ -2830,15 +2830,15 @@ line vty 0 15
 
 | Se hai perso punti in | Rileggi |
 | --- | --- |
-| R1 | [17.2](../lezioni/L17_subnetting_3.md#L17_2), [17.3](../lezioni/L17_subnetting_3.md#L17_3) |
-| R2 | [28.5](../lezioni/L28_trunk.md#L28_5), [31.5](../lezioni/L31_rapid_pvst.md#L31_5), [32.5](../lezioni/L32_etherchannel.md#L32_5) |
-| R3 | [36.3](../lezioni/L36_inter_vlan.md#L36_3), [43.7](../lezioni/L43_dhcpv4.md#L43_7) |
-| R4 | [39.7](../lezioni/L39_ospf.md#L39_7), [40.4](../lezioni/L40_ospf_reti.md#L40_4) |
-| R5 | [41.3](../lezioni/L41_ospfv3.md#L41_3), [41.7](../lezioni/L41_ospfv3.md#L41_7) |
-| R6 | [45.5](../lezioni/L45_nat.md#L45_5), [45.7](../lezioni/L45_nat.md#L45_7) |
-| R7 | [56.5](../lezioni/L56_acl_estese.md#L56_5), [56.7](../lezioni/L56_acl_estese.md#L56_7), [56.8](../lezioni/L56_acl_estese.md#L56_8), [55.8](../lezioni/L55_acl_standard.md#L55_8) |
-| R8 | [58.3](../lezioni/L58_snooping_dai.md#L58_3), [57.4](../lezioni/L57_port_security.md#L57_4), [57.6](../lezioni/L57_port_security.md#L57_6) |
-| R9 | [67.3](../lezioni/L67_documentazione.md#L67_3), [67.4](../lezioni/L67_documentazione.md#L67_4) |
+| R1 | [17.2](../lezioni/L17_subnetting_3.md#l17_2), [17.3](../lezioni/L17_subnetting_3.md#l17_3) |
+| R2 | [28.5](../lezioni/L28_trunk.md#l28_5), [31.5](../lezioni/L31_rapid_pvst.md#l31_5), [32.5](../lezioni/L32_etherchannel.md#l32_5) |
+| R3 | [36.3](../lezioni/L36_inter_vlan.md#l36_3), [43.7](../lezioni/L43_dhcpv4.md#l43_7) |
+| R4 | [39.7](../lezioni/L39_ospf.md#l39_7), [40.4](../lezioni/L40_ospf_reti.md#l40_4) |
+| R5 | [41.3](../lezioni/L41_ospfv3.md#l41_3), [41.7](../lezioni/L41_ospfv3.md#l41_7) |
+| R6 | [45.5](../lezioni/L45_nat.md#l45_5), [45.7](../lezioni/L45_nat.md#l45_7) |
+| R7 | [56.5](../lezioni/L56_acl_estese.md#l56_5), [56.7](../lezioni/L56_acl_estese.md#l56_7), [56.8](../lezioni/L56_acl_estese.md#l56_8), [55.8](../lezioni/L55_acl_standard.md#l55_8) |
+| R8 | [58.3](../lezioni/L58_snooping_dai.md#l58_3), [57.4](../lezioni/L57_port_security.md#l57_4), [57.6](../lezioni/L57_port_security.md#l57_6) |
+| R9 | [67.3](../lezioni/L67_documentazione.md#l67_3), [67.4](../lezioni/L67_documentazione.md#l67_4) |
 
 **E dopo?** Prendi uno di questi file, fallo rompere da un amico in tre punti e trova i guasti a tempo. È l'allenamento più vicino al lavoro vero, e la rete la conosci già.
 

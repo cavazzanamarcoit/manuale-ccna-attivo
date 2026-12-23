@@ -1,4 +1,4 @@
-<a id="L54"></a>
+<a id="l54"></a>
 # Lezione 54 · AAA con TACACS+ e RADIUS
 
 *Parte VIII · Difendere la rete*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore, laboratorio compreso. La pausa naturale è dopo il paragrafo 54.4. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio 54.8. |
-| **Prima di questa lezione** | [L25 Configurazione di base e accesso SSH](L25_configurazione_base_ssh.md#L25) (utenti locali, `secret`, linee VTY, SSH) e [L53 Pensare la sicurezza](L53_sicurezza_concetti.md) (privilegio minimo, registrazione degli accessi). |
+| **Prima di questa lezione** | [L25 Configurazione di base e accesso SSH](L25_configurazione_base_ssh.md#l25) (utenti locali, `secret`, linee VTY, SSH) e [L53 Pensare la sicurezza](L53_sicurezza_concetti.md) (privilegio minimo, registrazione degli accessi). |
 | **Esame CCNA v2.0** | 4.1: controllo dell'accesso agli apparati con utenti locali e **AAA**; confronto fra **TACACS+** e **RADIUS** (porte, cifratura, separazione delle funzioni, uso tipico). |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L54_1"></a>
+<a id="l54_1"></a>
 ## 54.1 Il problema di oggi: l'officina assume un tecnico esterno
 
 Dopo l'e-mail sospetta di L53, Marta ha firmato un contratto di assistenza con una ditta esterna: per le emergenze del sabato e gli interventi fuori orario, quando il tecnico non c'è. Il loro **consulente** comincerà il mese prossimo. Lavorerà in sede, con il suo portatile collegato a una **porta di servizio** della **VLAN 99** (gestione), con l'indirizzo `192.168.10.235`.
@@ -37,10 +37,10 @@ Il tecnico conta sulle dita: `SW1-UFFICIO`, `SW2-MAGAZZINO`, `SW3-OFFICINA`, `R1
 
 È **AAA**, e il posto solo è `SRV-GESTIONE` (`192.168.10.234`, sulla Fa0/9 di `SW1-UFFICIO`, VLAN 99), che già raccoglie i messaggi syslog (L46) e risponde alle richieste RADIUS del Wi-Fi dei dipendenti (L51).
 
-<a id="L54_P"></a>
+<a id="l54_p"></a>
 ### Prova a indovinare
 
-<a id="P-L54-01"></a>
+<a id="p-l54-01"></a>
 **Prova a indovinare · P-L54-01** · *previsione*
 
 Il router è configurato così: «per il login chiedi prima al server di gestione; se non va, usa gli utenti locali». Un sabato il server è spento per un guasto. Il tecnico prova a entrare nel router. Che cosa succede?
@@ -50,7 +50,7 @@ Il router è configurato così: «per il login chiedi prima al server di gestion
 - **C.** Il router, dopo un'attesa, controlla gli utenti locali.
 - **D.** Il router si riavvia per ritrovare il server.
 
-<a id="P-L54-02"></a>
+<a id="p-l54-02"></a>
 **Prova a indovinare · P-L54-02** · *previsione*
 
 Stessa configurazione, ma il server **funziona**. Il consulente sbaglia la password e il server risponde «rifiutato». Il router prova allora gli utenti locali?
@@ -62,10 +62,10 @@ Stessa configurazione, ma il server **funziona**. Il consulente sbaglia la passw
 
 Le risposte arriveranno nel paragrafo 54.5.
 
-<a id="L54_R"></a>
+<a id="l54_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L54-01"></a>
+<a id="r-l54-01"></a>
 **Controllo lampo · R-L54-01**
 
 Come si crea, su un apparato Cisco, un utente locale con la password salvata come hash? E che cosa si scrive sulle linee VTY perché chiedano nome utente e password locali?
@@ -73,11 +73,11 @@ Come si crea, su un apparato Cisco, un utente locale con la password salvata com
 <details>
 <summary>Riscontro</summary>
 
-`username tecnico secret …` (con `secret`, non `password`) in configurazione globale, e `login local` sotto `line vty`. Con `transport input ssh` le linee accettano solo SSH. Rileggi [25.4](L25_configurazione_base_ssh.md#L25_4) e [25.6 in L25](L25_configurazione_base_ssh.md#L25_6).
+`username tecnico secret …` (con `secret`, non `password`) in configurazione globale, e `login local` sotto `line vty`. Con `transport input ssh` le linee accettano solo SSH. Rileggi [25.4](L25_configurazione_base_ssh.md#l25_4) e [25.6 in L25](L25_configurazione_base_ssh.md#l25_6).
 
 </details>
 
-<a id="R-L54-02"></a>
+<a id="r-l54-02"></a>
 **Controllo lampo · R-L54-02**
 
 Che cosa offre TCP che UDP non offre? Basta una risposta di una riga.
@@ -85,11 +85,11 @@ Che cosa offre TCP che UDP non offre? Basta una risposta di una riga.
 <details>
 <summary>Riscontro</summary>
 
-Una **connessione** aperta con la stretta di mano in tre passi, conferme e ritrasmissione dei pezzi persi, ordine. UDP spedisce e basta. Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+Una **connessione** aperta con la stretta di mano in tre passi, conferme e ritrasmissione dei pezzi persi, ordine. UDP spedisce e basta. Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
 </details>
 
-<a id="R-L54-03"></a>
+<a id="r-l54-03"></a>
 **Controllo lampo · R-L54-03**
 
 Che cosa dice il principio del **privilegio minimo**?
@@ -97,13 +97,13 @@ Che cosa dice il principio del **privilegio minimo**?
 <details>
 <summary>Riscontro</summary>
 
-Ognuno ha solo gli accessi che gli servono per il suo lavoro, e solo per il tempo che servono. Rileggi [53.6 in L53](L53_sicurezza_concetti.md#L53_6).
+Ognuno ha solo gli accessi che gli servono per il suo lavoro, e solo per il tempo che servono. Rileggi [53.6 in L53](L53_sicurezza_concetti.md#l53_6).
 
 </details>
 
 ---
 
-<a id="L54_2"></a>
+<a id="l54_2"></a>
 ## 54.2 Le tre A
 
 Pensa a un albergo.
@@ -114,7 +114,7 @@ Pensa a un albergo.
 
 Le iniziali formano **AAA**, che si legge «tripla A». Sugli apparati di rete le tre A diventano:
 
-<a id="T-L54-01"></a>
+<a id="t-l54-01"></a>
 **Tabella 54.1 · T-L54-01** · le tre A su un apparato di rete
 
 | A | Domanda | Sul router dell'officina |
@@ -127,7 +127,7 @@ L'ordine conta: non puoi autorizzare qualcuno che non hai ancora riconosciuto, e
 
 > **Errore tipico · Autenticazione e autorizzazione.** Le due parole si somigliano e vengono scambiate di continuo. Un trucco: aut**ent**icazione è l'**ent**rata (chi sei, alla porta); aut**oriz**zazione è l'**oriz**zonte di ciò che puoi fare una volta dentro.
 
-<a id="Q-L54-01"></a>
+<a id="q-l54-01"></a>
 **Ferma e prova · Q-L54-01** · *abbinamento*
 
 Abbina ogni fatto alla A giusta.
@@ -147,14 +147,14 @@ Abbina ogni fatto alla A giusta.
 
 ---
 
-<a id="L54_3"></a>
+<a id="l54_3"></a>
 ## 54.3 Utenti locali o un server centrale
 
 Con gli **utenti locali** di L25 ogni apparato tiene il suo elenco. È semplice e funziona sempre, anche quando la rete è giù. Ma con sei apparati e tre persone hai diciotto righe da tenere allineate, e nessuna traccia centrale di chi ha fatto che cosa.
 
 Con **AAA centralizzato** gli apparati diventano **client AAA** (nel gergo di RADIUS si chiamano **NAS**, *Network Access Server*): quando qualcuno prova a entrare, l'apparato **chiede** al **server AAA**. Gli utenti stanno in un posto solo.
 
-<a id="T-L54-02"></a>
+<a id="t-l54-02"></a>
 **Tabella 54.2 · T-L54-02** · utenti locali e server AAA a confronto
 
 | | Utenti locali (L25) | Server AAA |
@@ -167,14 +167,14 @@ Con **AAA centralizzato** gli apparati diventano **client AAA** (nel gergo di RA
 
 L'ultima riga è il motivo per cui gli utenti locali **non spariscono**: restano come **riserva** (*fallback*), per il giorno in cui il server non risponde. Lo vedrai in 54.5.
 
-<a id="F-L54-01"></a>
+<a id="f-l54-01"></a>
 **Figura 54.1**
 
 ![Il portatile del consulente apre una sessione SSH verso il router. Il router chiede al server TACACS+ di verificare utente e password, poi di dire quale livello di privilegio dargli; il server risponde positivamente e il consulente entra in modalità privilegiata. Ogni comando viene poi registrato sul server con l'accounting.](../figure/L54/F-L54-01.svg)
 
 Il flusso di AAA: il consulente si collega al router con SSH; il router chiede al server di gestione chi è, che cosa può fare, e gli comunica che cosa ha fatto.
 
-<a id="Q-L54-02"></a>
+<a id="q-l54-02"></a>
 **Ferma e prova · Q-L54-02** · *scelta singola*
 
 Il contratto del consulente finisce. Con AAA centralizzato, che cosa basta fare perché non possa più entrare in nessuno dei sei apparati?
@@ -198,7 +198,7 @@ Il contratto del consulente finisce. Con AAA centralizzato, che cosa basta fare 
 
 ---
 
-<a id="L54_4"></a>
+<a id="l54_4"></a>
 ## 54.4 Due protocolli: TACACS+ e RADIUS
 
 Router e server AAA devono parlarsi con un protocollo. Ce ne sono due, e l'esame chiede di confrontarli.
@@ -217,7 +217,7 @@ Router e server AAA devono parlarsi con un protocollo. Ce ne sono due, e l'esame
 - **unisce** autenticazione e autorizzazione: la stessa risposta che dice «accetto» (*Access-Accept*) contiene anche che cosa l'utente può fare (per esempio, in quale VLAN metterlo);
 - è la scelta tipica per l'**accesso di rete** (*network access*): il Wi-Fi aziendale con 802.1X (L51), le porte degli switch con 802.1X, le VPN di accesso remoto.
 
-<a id="T-L54-03"></a>
+<a id="t-l54-03"></a>
 **Tabella 54.3 · T-L54-03** · TACACS+ e RADIUS a confronto
 
 | | TACACS+ | RADIUS |
@@ -231,7 +231,7 @@ Router e server AAA devono parlarsi con un protocollo. Ce ne sono due, e l'esame
 
 Nell'officina, quindi: TACACS+ per chi entra negli apparati (il tecnico, tu, il consulente); RADIUS per i dipendenti che entrano nel Wi-Fi `Rossi-Staff`, come in L51. Lo stesso `SRV-GESTIONE` fa tutte e due le cose.
 
-<a id="F-L54-02"></a>
+<a id="f-l54-02"></a>
 **Figura 54.2**
 
 ![Confronto fra un messaggio TACACS+, in cui solo l'intestazione è leggibile e tutto il resto è cifrato, e un messaggio RADIUS, in cui nome utente e altri attributi sono leggibili e solo la password è nascosta.](../figure/L54/F-L54-02.svg)
@@ -242,7 +242,7 @@ Che cosa vede chi intercetta: in TACACS+ tutto il corpo è illeggibile; in RADIU
 
 > **All'esame.** La tabella T-L54-03 va saputa a memoria, soprattutto quattro coppie: **TCP 49** contro **UDP 1812/1813**; **tutto il corpo** contro **solo la password**; **tre A separate** contro **autenticazione e autorizzazione unite**; **gestione degli apparati** contro **accesso alla rete**.
 
-<a id="Q-L54-03"></a>
+<a id="q-l54-03"></a>
 **Ferma e prova · Q-L54-03** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni valgono per **TACACS+**? Seleziona tutte le risposte corrette.
@@ -270,7 +270,7 @@ Quali affermazioni valgono per **TACACS+**? Seleziona tutte le risposte corrette
 
 ---
 
-<a id="L54_5"></a>
+<a id="l54_5"></a>
 ## 54.5 Le liste di metodi e il fallback
 
 Su IOS, AAA si accende con un comando solo, in configurazione globale:
@@ -302,7 +302,7 @@ Ecco la risposta a **P-L54-01**: è la **C**. Il server spento **non risponde**:
 
 Ecco la risposta a **P-L54-02**: è la **A**. Il server **ha risposto**, con un rifiuto: la decisione è presa e `local` non viene consultato. Se il router provasse comunque gli utenti locali (**B**), un attaccante avrebbe due possibilità di indovinare invece di una. La console non cambia la regola (**C**). E il blocco dopo troppi tentativi (**D**) esiste, ma si configura a parte, non è un effetto della lista.
 
-<a id="ES-L54-01"></a>
+<a id="es-l54-01"></a>
 **Esempio svolto · ES-L54-01** · l'utente d'emergenza
 
 Su `R1-OFFICINA` esiste l'utente locale `emergenza` (la password è in una busta chiusa nella cassaforte di Marta). Il server conosce `tecnico` e `consulente`, **non** `emergenza`. La lista è `group GESTIONE-TACACS local`. Chi entra?
@@ -317,7 +317,7 @@ Su `R1-OFFICINA` esiste l'utente locale `emergenza` (la password è in una busta
 
 **Il ragionamento in breve:** prima chiediti se il server **risponde**. Se risponde, decide lui. Solo se tace decide il metodo successivo. L'utente d'emergenza funziona **solo** quando il server non risponde: è proprio ciò che vuoi.
 
-<a id="Q-L54-04"></a>
+<a id="q-l54-04"></a>
 **Ferma e prova · Q-L54-04** · *scelta singola*
 
 Su uno switch c'è la lista `aaa authentication login default group GESTIONE-TACACS none`. Il server è spento, e una persona senza credenziali apre una sessione SSH verso lo switch. Che cosa rischi?
@@ -343,7 +343,7 @@ Su uno switch c'è la lista `aaa authentication login default group GESTIONE-TAC
 
 ---
 
-<a id="L54_6"></a>
+<a id="l54_6"></a>
 ## 54.6 Configurare il client AAA su IOS XE
 
 Ora configuri `R1-OFFICINA`. Il tecnico ha già preparato `SRV-GESTIONE`: il servizio TACACS+ è attivo, conosce gli utenti `tecnico`, `allievo` (il tuo, L25) e `consulente` (con livello 15, attivo solo per la durata del contratto) e ha registrato fra i suoi client `R1-OFFICINA` con l'indirizzo `192.168.10.237` e la chiave condivisa. Come si fa sul server dipende dal prodotto (Cisco ISE, o programmi liberi come `tac_plus`): qui ci interessa l'apparato.
@@ -501,7 +501,7 @@ Il consulente è entrato **direttamente** con il prompt `#`: il livello 15 gliel
 
 Nota che manca `show privilege`, che il consulente ha dato appena entrato: come molti comandi `show` è di livello 1, e la riga `aaa accounting commands 15` registra solo i comandi di livello 15 (fra cui `show running-config`). Per registrare anche gli altri serve `aaa accounting commands 1 …`.
 
-<a id="Q-L54-05"></a>
+<a id="q-l54-05"></a>
 **Ferma e prova · Q-L54-05** · *lettura di un output*
 
 Dopo un intervento sul server, il tecnico lancia `show tacacs` due volte, a un minuto di distanza, mentre tu provi a entrare. Fra le due volte vedi: Socket opens da 6 a 6, Failed Connect Attempts da 0 a 2, Total Packets Recv da 14 a 14. Tu sei entrato con `emergenza`. Che cosa è successo?
@@ -525,7 +525,7 @@ Dopo un intervento sul server, il tecnico lancia `show tacacs` due volte, a un m
 
 ---
 
-<a id="L54_7"></a>
+<a id="l54_7"></a>
 ## 54.7 Non chiuderti fuori
 
 AAA è uno dei pochi argomenti in cui un errore di configurazione può lasciarti **fuori dal tuo stesso apparato**. I casi tipici:
@@ -540,7 +540,7 @@ Se ti chiudi fuori da remoto, resta la console. Se ti chiudi fuori anche dalla c
 
 > **Nel mondo reale · La rete di sicurezza `reload in`.** Prima di una modifica rischiosa da remoto, alcuni tecnici scrivono `reload in 15`: se entro 15 minuti non annullano con `reload cancel`, l'apparato si riavvia con la configurazione **salvata**, cioè quella di prima. Funziona solo se non hai ancora salvato con `copy running-config startup-config`. E un riavvio interrompe il traffico: in produzione si usa con giudizio, in un orario concordato con Marta.
 
-<a id="CG-L54-01"></a>
+<a id="cg-l54-01"></a>
 **Caso guidato · CG-L54-01** · la notte del venerdì
 
 Un altro tecnico, su `SW3-OFFICINA`, ha scritto questa configurazione e ha salvato. Il sabato mattina `SRV-GESTIONE` è spento per la manutenzione del disco.
@@ -582,10 +582,10 @@ Così, con il server spento, SSH funziona con `emergenza` dopo l'attesa, e la co
 
 ---
 
-<a id="L54_8"></a>
+<a id="l54_8"></a>
 ## 54.8 Laboratorio: il consulente entra, e il server si spegne
 
-<a id="A-L54-01"></a>
+<a id="a-l54-01"></a>
 **Attività · A-L54-01** · AAA con TACACS+ in Packet Tracer
 
 Apri la rete di L53 e salvala come `L54_aaa.pkt`. Aggiungi un portatile in più, `PORTATILE-CONS`, nella VLAN 99 (`192.168.10.235/28`, gateway `.225`). Senza HSRP, `R1-OFFICINA` ha l'indirizzo `192.168.10.225` nella VLAN 99. Attiva SSH sul router, come in L25, con una *enable secret* d'esempio, `Esempio-Solo-Lab-1`.
@@ -611,7 +611,7 @@ Rimetti il servizio AAA su *On* alla fine.
 
 </details>
 
-<a id="A-L54-02"></a>
+<a id="a-l54-02"></a>
 **Attività · A-L54-02** · variante senza istruzioni
 
 Nello stesso file aggiungi un secondo router ISR4331, `R2-OFFICINA`: G0/0/1 `192.168.10.238/28`, collegata a una porta libera di `SW1-UFFICIO` in accesso nella VLAN 99, con SSH come in L25. Fai entrare il consulente anche lì, questa volta con **RADIUS** invece di TACACS+. Ti servono: un secondo client sul server (con il tipo giusto), la riga `radius-server host …` sul router e una lista che usi il gruppo `radius` con il fallback locale. (Con uno switch vero i comandi sarebbero gli stessi; il 2960 di Packet Tracer può non accettarli.)
@@ -623,7 +623,7 @@ Sul server: client `R2-OFFICINA`, IP `192.168.10.238`, *ServerType* **Radius**, 
 
 </details>
 
-<a id="CT-L54-01"></a>
+<a id="ct-l54-01"></a>
 **Caso tuo · CT-L54-01** · la falegnameria Conti
 
 *(Caso indipendente; gli indirizzi sono inventati.)* La falegnameria Conti di L10 ha ora quattro switch IOS XE, gestiti dalla rete `10.10.99.0/24`. Il loro server AAA è `10.10.99.20` e parla **TACACS+**. Il titolare chiede:
@@ -660,10 +660,10 @@ Ordine sicuro: (1) restare collegati in console o con una seconda sessione apert
 
 ---
 
-<a id="L54_9"></a>
+<a id="l54_9"></a>
 ## 54.9 Spiegalo con parole tue
 
-<a id="E-L54-01"></a>
+<a id="e-l54-01"></a>
 **Spiegalo con parole tue · E-L54-01** · *risposta aperta*
 
 Marta chiede: «Perché tutta questa fatica? Bastava dare al consulente la password del tecnico». Rispondile in 5–7 righe. Usa le parole autenticazione, autorizzazione, accounting e riserva.
@@ -684,7 +684,7 @@ Marta chiede: «Perché tutta questa fatica? Bastava dare al consulente la passw
 
 ---
 
-<a id="L54_R2"></a>
+<a id="l54_r2"></a>
 ## Riepilogo
 
 - **AAA:** **autenticazione** (chi sei), **autorizzazione** (che cosa puoi fare), **accounting** (che cosa hai fatto). Gli apparati sono **client AAA** (NAS) e chiedono a un **server AAA**.
@@ -696,12 +696,12 @@ Marta chiede: «Perché tutta questa fatica? Bastava dare al consulente la passw
 
 ---
 
-<a id="L54_V"></a>
+<a id="l54_v"></a>
 ## 54.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L25, L22, L53 e L15. Annota la sicurezza, poi controlla nel paragrafo 54.11.
 
-<a id="V-L54-01"></a>
+<a id="v-l54-01"></a>
 ### V-L54-01 · scelta singola
 
 Quale funzione di AAA registra i comandi eseguiti da un utente?
@@ -711,7 +711,7 @@ Quale funzione di AAA registra i comandi eseguiti da un utente?
 - **C.** L'accounting.
 - **D.** Il fallback.
 
-<a id="V-L54-02"></a>
+<a id="v-l54-02"></a>
 ### V-L54-02 · abbinamento
 
 Abbina ogni caratteristica al protocollo.
@@ -724,7 +724,7 @@ Abbina ogni caratteristica al protocollo.
 | 4. TCP 49 | |
 | 5. Unisce autenticazione e autorizzazione | |
 
-<a id="V-L54-03"></a>
+<a id="v-l54-03"></a>
 ### V-L54-03 · scelta singola
 
 Quale riga crea una lista di autenticazione che usa i server TACACS+ del gruppo `GESTIONE-TACACS` e, se non rispondono, gli utenti locali?
@@ -734,12 +734,12 @@ Quale riga crea una lista di autenticazione che usa i server TACACS+ del gruppo 
 - **C.** `aaa authorization exec default group GESTIONE-TACACS local`
 - **D.** `aaa authentication login default group GESTIONE-TACACS local`
 
-<a id="V-L54-04"></a>
+<a id="v-l54-04"></a>
 ### V-L54-04 · scenario
 
 Su `R2-OFFICINA` la lista è `group GESTIONE-TACACS local`. Il server è acceso. Il tecnico prova a entrare con l'utente locale `emergenza`, che il server non conosce. Entra? Perché? E se il server fosse spento?
 
-<a id="V-L54-05"></a>
+<a id="v-l54-05"></a>
 ### V-L54-05 · trova l'errore
 
 Un collega propone questa configurazione per `SW2-MAGAZZINO` e vuole salvarla subito:
@@ -756,12 +756,12 @@ aaa authentication login default group GESTIONE-TACACS
 
 Sullo switch non c'è nessun `username`. Che cosa rischia, e che cosa aggiungeresti?
 
-<a id="V-L54-06"></a>
+<a id="v-l54-06"></a>
 ### V-L54-06 · vero o falso, con motivazione
 
 «RADIUS cifra l'intero messaggio fra l'apparato e il server, come TACACS+.»
 
-<a id="V-L54-07"></a>
+<a id="v-l54-07"></a>
 ### V-L54-07 · riordino
 
 Metti in ordine i passi per attivare AAA su un apparato **senza rischiare di chiuderti fuori**.
@@ -772,7 +772,7 @@ Metti in ordine i passi per attivare AAA su un apparato **senza rischiare di chi
 - **D.** Provare l'accesso da una seconda sessione, con il server acceso e spento, poi salvare.
 - **E.** Definire il server TACACS+ e il gruppo di server.
 
-<a id="V-L54-08"></a>
+<a id="v-l54-08"></a>
 ### V-L54-08 · scelta multipla (più risposte giuste)
 
 Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
@@ -783,7 +783,7 @@ Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
 - **D.** Se il server risponde «rifiuto», il router prova il metodo successivo.
 - **E.** Il server AAA deve avere registrato il client con il suo indirizzo e la stessa chiave.
 
-<a id="V-L54-09"></a>
+<a id="v-l54-09"></a>
 ### V-L54-09 · ripasso L25 · scelta singola
 
 Quale comando crea un utente locale con la password salvata come hash?
@@ -793,7 +793,7 @@ Quale comando crea un utente locale con la password salvata come hash?
 - **C.** `enable password Esempio-Solo-Lab-8`
 - **D.** `username emergenza secret Esempio-Solo-Lab-8`
 
-<a id="V-L54-10"></a>
+<a id="v-l54-10"></a>
 ### V-L54-10 · ripasso L22 · scelta singola
 
 TACACS+ usa TCP. Che vantaggio dà al router, rispetto a un protocollo su UDP, quando il computer del server è acceso ma il servizio TACACS+ è fermo?
@@ -803,7 +803,7 @@ TACACS+ usa TCP. Che vantaggio dà al router, rispetto a un protocollo su UDP, q
 - **C.** TCP accende il server da remoto.
 - **D.** TCP cifra i dati, UDP no.
 
-<a id="V-L54-11"></a>
+<a id="v-l54-11"></a>
 ### V-L54-11 · ripasso L53 · scelta singola
 
 Dare al consulente un utente personale che scade alla fine del contratto applica soprattutto il principio di…
@@ -813,17 +813,17 @@ Dare al consulente un utente personale che scade alla fine del contratto applica
 - **C.** disponibilità.
 - **D.** segmentazione.
 
-<a id="V-L54-12"></a>
+<a id="v-l54-12"></a>
 ### V-L54-12 · ripasso L15 · calcolo
 
 `SRV-GESTIONE` è `192.168.10.234/28`. Il portatile del consulente è `192.168.10.235` e `R1-OFFICINA` ha `192.168.10.237` nella stessa VLAN. Qual è l'intervallo di indirizzi della rete? I tre indirizzi ci stanno tutti?
 
 ---
 
-<a id="L54_S"></a>
+<a id="l54_s"></a>
 ## 54.11 Soluzioni ragionate
 
-<a id="S-V-L54-01"></a>
+<a id="s-v-l54-01"></a>
 ### Soluzione V-L54-01
 
 **Risposta corretta: C.**
@@ -833,14 +833,14 @@ Dare al consulente un utente personale che scade alla fine del contratto applica
 - **C.** Corretta: l'accounting registra sessioni e comandi.
 - **D.** Il fallback non è una delle tre A: è il passaggio al metodo successivo di una lista.
 
-Rileggi [54.2](#L54_2).
+Rileggi [54.2](#l54_2).
 
-<a id="S-V-L54-02"></a>
+<a id="s-v-l54-02"></a>
 ### Soluzione V-L54-02
 
-**1–b, 2–a, 3–b, 4–a, 5–b.** Rileggi [54.4](#L54_4) e la tabella T-L54-03.
+**1–b, 2–a, 3–b, 4–a, 5–b.** Rileggi [54.4](#l54_4) e la tabella T-L54-03.
 
-<a id="S-V-L54-03"></a>
+<a id="s-v-l54-03"></a>
 ### Soluzione V-L54-03
 
 **Risposta corretta: D.**
@@ -850,29 +850,29 @@ Rileggi [54.2](#L54_2).
 - **C.** È una lista di **autorizzazione**, non di autenticazione.
 - **D.** Corretta: prima il gruppo, poi `local` come riserva.
 
-Rileggi [54.5](#L54_5).
+Rileggi [54.5](#l54_5).
 
-<a id="S-V-L54-04"></a>
+<a id="s-v-l54-04"></a>
 ### Soluzione V-L54-04
 
-Con il server acceso **non entra**: il server **risponde** con un rifiuto (per lui `emergenza` non esiste) e il router non prova `local`. Con il server spento **entra**, dopo l'attesa: il gruppo va in errore e il router passa agli utenti locali. Rileggi [54.5](#L54_5) e l'esempio ES-L54-01.
+Con il server acceso **non entra**: il server **risponde** con un rifiuto (per lui `emergenza` non esiste) e il router non prova `local`. Con il server spento **entra**, dopo l'attesa: il gruppo va in errore e il router passa agli utenti locali. Rileggi [54.5](#l54_5) e l'esempio ES-L54-01.
 
-<a id="S-V-L54-05"></a>
+<a id="s-v-l54-05"></a>
 ### Soluzione V-L54-05
 
-Rischia di **chiudersi fuori**: la lista non ha riserva, e non esistono utenti locali. Se il server non risponde (spento, irraggiungibile, chiave sbagliata), nessuno entra né da SSH né dalla **console**, che senza una lista sua usa la `default`. Bisognerebbe prima sistemare il server (riaccenderlo, ripristinare il collegamento o correggere lì la chiave); se non è possibile, resta il recupero della password davanti allo switch. Da aggiungere prima di salvare: `username emergenza privilege 15 secret …`, `local` in fondo alla lista `default`, una lista `CONSOLE` solo locale assegnata a `line console 0`. E provare con il server spento. Rileggi [54.7](#L54_7).
+Rischia di **chiudersi fuori**: la lista non ha riserva, e non esistono utenti locali. Se il server non risponde (spento, irraggiungibile, chiave sbagliata), nessuno entra né da SSH né dalla **console**, che senza una lista sua usa la `default`. Bisognerebbe prima sistemare il server (riaccenderlo, ripristinare il collegamento o correggere lì la chiave); se non è possibile, resta il recupero della password davanti allo switch. Da aggiungere prima di salvare: `username emergenza privilege 15 secret …`, `local` in fondo alla lista `default`, una lista `CONSOLE` solo locale assegnata a `line console 0`. E provare con il server spento. Rileggi [54.7](#l54_7).
 
-<a id="S-V-L54-06"></a>
+<a id="s-v-l54-06"></a>
 ### Soluzione V-L54-06
 
-**Falso.** RADIUS nasconde **solo la password** (l'attributo *User-Password*); nome utente e altri attributi viaggiano leggibili. TACACS+ cifra tutto il corpo del messaggio. Rileggi [54.4](#L54_4).
+**Falso.** RADIUS nasconde **solo la password** (l'attributo *User-Password*); nome utente e altri attributi viaggiano leggibili. TACACS+ cifra tutto il corpo del messaggio. Rileggi [54.4](#l54_4).
 
-<a id="S-V-L54-07"></a>
+<a id="s-v-l54-07"></a>
 ### Soluzione V-L54-07
 
-**Ordine corretto: B, C, E, A, D.** Prima l'utente locale (la riserva deve esistere prima che AAA cominci a decidere), poi `aaa new-model`, poi server e gruppo (la lista deve puntare a qualcosa che esiste), poi la lista, infine la prova completa e il salvataggio. Rileggi [54.6](#L54_6) e [54.7](#L54_7).
+**Ordine corretto: B, C, E, A, D.** Prima l'utente locale (la riserva deve esistere prima che AAA cominci a decidere), poi `aaa new-model`, poi server e gruppo (la lista deve puntare a qualcosa che esiste), poi la lista, infine la prova completa e il salvataggio. Rileggi [54.6](#l54_6) e [54.7](#l54_7).
 
-<a id="S-V-L54-08"></a>
+<a id="s-v-l54-08"></a>
 ### Soluzione V-L54-08
 
 **Risposte corrette: A, C, E.**
@@ -883,9 +883,9 @@ Rischia di **chiudersi fuori**: la lista non ha riserva, e non esistono utenti l
 - **D.** Un rifiuto è una risposta: la decisione è presa, il metodo successivo non viene provato.
 - **E.** Corretta: senza il client registrato (indirizzo giusto, chiave uguale) il server non risponde o non riesce a leggere i messaggi.
 
-Rileggi [54.5](#L54_5) e [54.6](#L54_6).
+Rileggi [54.5](#l54_5) e [54.6](#l54_6).
 
-<a id="S-V-L54-09"></a>
+<a id="s-v-l54-09"></a>
 ### Soluzione V-L54-09
 
 **Risposta corretta: D.**
@@ -895,9 +895,9 @@ Rileggi [54.5](#L54_5) e [54.6](#L54_6).
 - **C.** `enable password` protegge l'ingresso in modalità privilegiata, non crea utenti, ed è in chiaro.
 - **D.** Corretta: `secret` la salva come hash.
 
-Rileggi [25.4 in L25](L25_configurazione_base_ssh.md#L25_4).
+Rileggi [25.4 in L25](L25_configurazione_base_ssh.md#l25_4).
 
-<a id="S-V-L54-10"></a>
+<a id="s-v-l54-10"></a>
 ### Soluzione V-L54-10
 
 **Risposta corretta: B.**
@@ -907,9 +907,9 @@ Rileggi [25.4 in L25](L25_configurazione_base_ssh.md#L25_4).
 - **C.** Nessun protocollo di trasporto accende un server.
 - **D.** TCP non cifra niente: la cifratura di TACACS+ è del protocollo stesso.
 
-Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
-<a id="S-V-L54-11"></a>
+<a id="s-v-l54-11"></a>
 ### Soluzione V-L54-11
 
 **Risposta corretta: A.**
@@ -919,16 +919,16 @@ Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
 - **C.** La disponibilità è una proprietà da proteggere, non un principio per assegnare gli accessi.
 - **D.** La segmentazione divide la rete in zone.
 
-Rileggi [53.6 in L53](L53_sicurezza_concetti.md#L53_6).
+Rileggi [53.6 in L53](L53_sicurezza_concetti.md#l53_6).
 
-<a id="S-V-L54-12"></a>
+<a id="s-v-l54-12"></a>
 ### Soluzione V-L54-12
 
-Il /28 ha blocchi di 16 indirizzi: 224, 240… `.234` sta nel blocco **192.168.10.224–192.168.10.239** (rete `.224`, broadcast `.239`, host da `.225` a `.238`). `.235` e `.237` ci stanno: tutti e tre sono nella stessa rete, la VLAN 99. Rileggi [15.6 in L15](L15_subnetting_1.md#L15_6).
+Il /28 ha blocchi di 16 indirizzi: 224, 240… `.234` sta nel blocco **192.168.10.224–192.168.10.239** (rete `.224`, broadcast `.239`, host da `.225` a `.238`). `.235` e `.237` ci stanno: tutti e tre sono nella stessa rete, la VLAN 99. Rileggi [15.6 in L15](L15_subnetting_1.md#l15_6).
 
 ---
 
-<a id="L54_K"></a>
+<a id="l54_k"></a>
 ## 54.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -946,7 +946,7 @@ Il /28 ha blocchi di 16 indirizzi: 224, 240… `.234` sta nel blocco **192.168.1
 
 ---
 
-<a id="L54_F"></a>
+<a id="l54_f"></a>
 ## Fonti della lezione
 
 - T. Dahm e altri, *The Terminal Access Controller Access-Control System Plus (TACACS+) Protocol*, RFC 8907, 2020.

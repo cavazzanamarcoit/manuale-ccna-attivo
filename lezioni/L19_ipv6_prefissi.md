@@ -1,4 +1,4 @@
-<a id="L19"></a>
+<a id="l19"></a>
 # Lezione 19 · IPv6: prefissi e assegnazione
 
 *Parte III · Indirizzi e destinazioni*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L19_1"></a>
+<a id="l19_1"></a>
 ## 19.1 Il problema di oggi: i /64 dell'officina
 
 Il piano di indirizzi IPv4 di L17 è pronto: ospiti, seconda sede, ufficio, magazzino, officina, gestione. Ora che il provider dà anche IPv6, il tecnico vuole il piano gemello. Nella pagina della scatoletta c'è scritto:
@@ -34,10 +34,10 @@ Il piano di indirizzi IPv4 di L17 è pronto: ospiti, seconda sede, ufficio, maga
 
 Due domande che portano dritte al modo di pensare IPv6: **le reti si contano a `/64`**, e non si risparmia mai dentro una rete.
 
-<a id="L19_P"></a>
+<a id="l19_p"></a>
 ### Prova a indovinare
 
-<a id="P-L19-01"></a>
+<a id="p-l19-01"></a>
 **Prova a indovinare · P-L19-01** · *previsione*
 
 Quante reti `/64` ci sono nel prefisso `/56` dell'officina?
@@ -47,7 +47,7 @@ Quante reti `/64` ci sono nel prefisso `/56` dell'officina?
 - **C.** 256
 - **D.** 2⁶⁴
 
-<a id="P-L19-02"></a>
+<a id="p-l19-02"></a>
 **Prova a indovinare · P-L19-02** · *previsione*
 
 Il PC di Marta si è dato da solo un indirizzo globale IPv6, senza alcun server DHCP. Come ha saputo il prefisso?
@@ -59,10 +59,10 @@ Il PC di Marta si è dato da solo un indirizzo globale IPv6, senza alcun server 
 
 Le risposte arriveranno nei paragrafi 19.2 e 19.4.
 
-<a id="L19_R"></a>
+<a id="l19_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L19-01"></a>
+<a id="r-l19-01"></a>
 **Controllo lampo · R-L19-01**
 
 In una rete locale IPv6, quanti bit ha il prefisso e quanti l'identificativo di interfaccia?
@@ -70,11 +70,11 @@ In una rete locale IPv6, quanti bit ha il prefisso e quanti l'identificativo di 
 <details>
 <summary>Riscontro</summary>
 
-**64 e 64.** Rileggi [18.4 in L18](L18_ipv6.md#L18_4).
+**64 e 64.** Rileggi [18.4 in L18](L18_ipv6.md#l18_4).
 
 </details>
 
-<a id="R-L19-02"></a>
+<a id="r-l19-02"></a>
 **Controllo lampo · R-L19-02**
 
 Nel primo byte di un MAC, quale bit dice se l'indirizzo è universale o locale, e quanto «pesa»?
@@ -82,13 +82,13 @@ Nel primo byte di un MAC, quale bit dice se l'indirizzo è universale o locale, 
 <details>
 <summary>Riscontro</summary>
 
-Il bit **U/L**, quello da **2** (il penultimo a destra). 0 = universale, 1 = locale. Oggi lo userai di nuovo. Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
+Il bit **U/L**, quello da **2** (il penultimo a destra). 0 = universale, 1 = locale. Oggi lo userai di nuovo. Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#l11_6).
 
 </details>
 
 ---
 
-<a id="L19_2"></a>
+<a id="l19_2"></a>
 ## 19.2 Contare le reti: /48, /56, /64
 
 In IPv4 dividevamo un blocco in sottoreti prendendo bit in prestito. In IPv6 è uguale, con una differenza di misura: **la rete locale ha sempre 64 bit di prefisso**, e i bit fra il prefisso ricevuto e il 64 servono a numerare le reti.
@@ -106,12 +106,12 @@ Ecco la risposta a **P-L19-01**: è la **C**, **256**. Il `/56` lascia 8 bit pri
 
 Per questo la scatoletta ha usato `1010`: è una delle 256 reti, scelta dal suo software. Il tecnico può decidere il resto.
 
-<a id="ES-L19-01"></a>
+<a id="es-l19-01"></a>
 **Esempio svolto · ES-L19-01** · il piano IPv6 dell'officina
 
 Una buona abitudine: numerare le reti in modo che si **leggano**. Il tecnico usa la terza cifra del quarto gruppo come «numero della rete», nell'ordine del primo piano IPv4, quello di L16 (ufficio, officina, magazzino, ospiti), con la gestione in fondo:
 
-<a id="T-L19-01"></a>
+<a id="t-l19-01"></a>
 **Tabella 19.1 · T-L19-01** · il piano IPv6 dell'officina (bozza)
 
 | Rete | Prefisso IPv6 | Router (gateway) | Nel piano IPv4 (L17) |
@@ -126,7 +126,7 @@ Niente calcoli di capienza: ogni `/64` contiene 2⁶⁴ indirizzi, per ospiti o 
 
 **Il ragionamento in breve:** prefisso ricevuto → bit fino a 64 → quante reti; numera le reti in modo leggibile; ogni rete locale è un `/64`, e il gateway prende `::1` per convenzione.
 
-<a id="Q-L19-01"></a>
+<a id="q-l19-01"></a>
 **Ferma e prova · Q-L19-01** · *calcolo*
 
 Un'azienda riceve `2001:db8:ab00::/48`.
@@ -146,7 +146,7 @@ Un'azienda riceve `2001:db8:ab00::/48`.
 
 ---
 
-<a id="L19_3"></a>
+<a id="l19_3"></a>
 ## 19.3 L'identificativo di interfaccia: EUI-64 modificato
 
 Il prefisso lo dà la rete. E gli altri 64 bit? Un dispositivo può sceglierli in tre modi:
@@ -157,7 +157,7 @@ Il prefisso lo dà la rete. E gli altri 64 bit? Un dispositivo può sceglierli i
 
 Oggi i computer e i telefoni usano quasi sempre il terzo modo. Ma l'**EUI-64** è usato dagli apparati Cisco (per esempio per costruire il link-local delle interfacce dei router) ed è un classico dell'esame. Funziona in tre passi.
 
-<a id="ES-L19-02"></a>
+<a id="es-l19-02"></a>
 **Esempio svolto · ES-L19-02** · l'EUI-64 della stampante
 
 MAC della stampante dell'officina: `a4:5e:60:0b:3c:9f` (L05).
@@ -184,14 +184,14 @@ Perché invertire quel bit? È una convenzione di IPv6, il «modificato» del no
 
 > **Come riconoscerlo al volo.** Un identificativo EUI-64 ha sempre **`ff:fe`** al centro: `…xxff:fexx…`. Se lo vedi, quasi certamente deriva da un MAC (in un numero casuale capita una volta su 65.536), e puoi risalire al MAC al contrario.
 
-<a id="F-L19-01"></a>
+<a id="f-l19-01"></a>
 **Figura 19.1**
 
 ![Il MAC a4:5e:60:0b:3c:9f viene diviso a metà, al centro si inserisce fffe, e nel primo byte si inverte il bit di peso 2, che trasforma a4 in a6. Si ottiene l'identificativo a65e:60ff:fe0b:3c9f.](../figure/L19/F-L19-01.svg)
 
 L'EUI-64 modificato in tre passi: dividere il MAC, inserire `fffe`, invertire il bit U/L.
 
-<a id="CG-L19-01"></a>
+<a id="cg-l19-01"></a>
 **Caso guidato · CG-L19-01** · altri due MAC
 
 Completa.
@@ -217,7 +217,7 @@ Il secondo inganna: il MAC contiene già un `ff`, e dopo l'inserimento compare `
 
 ---
 
-<a id="L19_4"></a>
+<a id="l19_4"></a>
 ## 19.4 SLAAC: l'indirizzo fai da te
 
 In IPv4 un PC appena acceso non ha indirizzo e lo chiede a un server DHCP (L43). In IPv6 c'è un'alternativa più semplice, che non ha bisogno di nessun server: **SLAAC** (*Stateless Address Autoconfiguration*, configurazione automatica senza stato).
@@ -235,7 +235,7 @@ Ecco la risposta a **P-L19-02**: è la **B**. Il prefisso glielo ha **annunciato
 
 **Per questo le reti locali sono `/64`.** SLAAC funziona solo se restano 64 bit per l'identificativo: con un `/65` o un `/80` i dispositivi non riuscirebbero a costruirsi l'indirizzo. È uno dei motivi per cui in IPv6 non si «risparmia» dentro le reti.
 
-<a id="F-L19-02"></a>
+<a id="f-l19-02"></a>
 **Figura 19.2**
 
 ![Il PC si crea un indirizzo link-local, chiede gli annunci del router, riceve un annuncio con il prefisso della rete, unisce il prefisso al proprio identificativo e ottiene l'indirizzo globale; come gateway usa il link-local del router.](../figure/L19/F-L19-02.svg)
@@ -244,12 +244,12 @@ SLAAC: il PC si crea il link-local, ascolta l'annuncio del router con il prefiss
 
 ---
 
-<a id="L19_5"></a>
+<a id="l19_5"></a>
 ## 19.5 SLAAC, DHCPv6 senza stato, DHCPv6 con stato
 
 SLAAC dà l'indirizzo e il gateway. Ma un PC ha bisogno anche d'altro, per esempio dell'indirizzo del server **DNS** (L44). E alcune organizzazioni vogliono **sapere e decidere** quale indirizzo ha ogni dispositivo, come con il DHCP di IPv4. Per questo esistono tre modi, e il router dice quale usare con due «bandierine» nei suoi annunci:
 
-<a id="T-L19-02"></a>
+<a id="t-l19-02"></a>
 **Tabella 19.2 · T-L19-02** · tre modi di assegnare gli indirizzi IPv6
 
 | Modo | Chi decide l'indirizzo | Chi dà il DNS e le altre informazioni | Bandierine nell'annuncio |
@@ -264,7 +264,7 @@ Una differenza importante con IPv4: **anche con DHCPv6 con stato, il gateway lo 
 
 > **Nel mondo reale · Il telefono che non prende l'indirizzo.** Alcuni sistemi operativi, per scelta dei loro progettisti, non chiedono il proprio indirizzo a un server DHCPv6: il caso più noto è Android (dal 2025 sa chiedere con DHCPv6 un intero prefisso, ma non un singolo indirizzo). In una rete che assegna gli indirizzi **solo** con DHCPv6 con stato, uno per dispositivo, quei telefoni restano senza indirizzo globale. Per questo le reti con ospiti, come quella della sala d'attesa dell'officina, usano quasi sempre SLAAC.
 
-<a id="Q-L19-02"></a>
+<a id="q-l19-02"></a>
 **Ferma e prova · Q-L19-02** · *scelta singola*
 
 Un router annuncia il prefisso `2001:db8:4f2a:1040::/64` con M = 0 e O = 1. Come ottiene un PC l'indirizzo e il DNS?
@@ -286,7 +286,7 @@ Un router annuncia il prefisso `2001:db8:4f2a:1040::/64` con M = 0 e O = 1. Come
 
 </details>
 
-<a id="CT-L19-01"></a>
+<a id="ct-l19-01"></a>
 **Caso tuo · CT-L19-01** · che modo scegli?
 
 Per ciascuna rete del piano dell'officina, scegli fra solo SLAAC, SLAAC + DHCPv6 senza stato, DHCPv6 con stato e indirizzi scritti a mano, e motiva.
@@ -308,7 +308,7 @@ Più risposte sono difendibili; una buona risposta motiva con la compatibilità 
 
 ---
 
-<a id="L19_6"></a>
+<a id="l19_6"></a>
 ## 19.6 Tutto insieme: dal provider al PC
 
 Ricapitoliamo il viaggio del prefisso nell'officina:
@@ -321,10 +321,10 @@ Quando arriveranno lo switch gestito e il router (Parti IV e V), le altre reti d
 
 ---
 
-<a id="L19_7"></a>
+<a id="l19_7"></a>
 ## 19.7 Il tuo identificativo: EUI-64 o casuale?
 
-<a id="A-L19-01"></a>
+<a id="a-l19-01"></a>
 **Attività · A-L19-01** · da dove viene il tuo indirizzo
 
 1. Con il comando di A-L18-01 leggi gli indirizzi IPv6 della tua scheda e il suo MAC (A-L05-01).
@@ -341,10 +341,10 @@ Su Windows, macOS e sui telefoni recenti molto probabilmente **non** trovi `ff:f
 
 ---
 
-<a id="L19_8"></a>
+<a id="l19_8"></a>
 ## 19.8 Spiegalo con parole tue
 
-<a id="E-L19-01"></a>
+<a id="e-l19-01"></a>
 **Spiegalo con parole tue · E-L19-01** · *risposta aperta*
 
 Spiega a Marta, in 5–7 righe, come fa il suo PC a darsi da solo un indirizzo IPv6 senza nessun server. Usa le parole annuncio, prefisso e identificativo.
@@ -364,7 +364,7 @@ Spiega a Marta, in 5–7 righe, come fa il suo PC a darsi da solo un indirizzo I
 
 ---
 
-<a id="L19_R2"></a>
+<a id="l19_r2"></a>
 ## Riepilogo
 
 - Le reti locali IPv6 sono **`/64`**. Da un prefisso `/p` si ricavano **2^(64 − p)** reti: `/48` → 65.536, `/56` → 256, `/60` → 16.
@@ -376,27 +376,27 @@ Spiega a Marta, in 5–7 righe, come fa il suo PC a darsi da solo un indirizzo I
 
 ---
 
-<a id="L19_V"></a>
+<a id="l19_v"></a>
 ## 19.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L11, L17 e L18. Annota la sicurezza, poi controlla nel paragrafo 19.10.
 
-<a id="V-L19-01"></a>
+<a id="v-l19-01"></a>
 ### V-L19-01 · calcolo
 
 Quante reti `/64` contiene un `/52`? E un `/60`?
 
-<a id="V-L19-02"></a>
+<a id="v-l19-02"></a>
 ### V-L19-02 · calcolo
 
 Costruisci l'identificativo EUI-64 modificato del MAC `02:00:4c:4f:4f:50`.
 
-<a id="V-L19-03"></a>
+<a id="v-l19-03"></a>
 ### V-L19-03 · scenario
 
 L'identificativo di un'interfaccia è `021a:2bff:fe3c:4d5e`. Da quale MAC deriva? Spiega i passaggi.
 
-<a id="V-L19-04"></a>
+<a id="v-l19-04"></a>
 ### V-L19-04 · scelta singola
 
 Con SLAAC, quale indirizzo usa un PC come gateway predefinito?
@@ -406,12 +406,12 @@ Con SLAAC, quale indirizzo usa un PC come gateway predefinito?
 - **C.** Quello indicato dal server DHCPv6.
 - **D.** `ff02::2`.
 
-<a id="V-L19-05"></a>
+<a id="v-l19-05"></a>
 ### V-L19-05 · vero o falso, con motivazione
 
 «Per risparmiare indirizzi, la rete degli ospiti dell'officina si può configurare come `/120`, con 256 indirizzi, e i telefoni useranno SLAAC.»
 
-<a id="V-L19-06"></a>
+<a id="v-l19-06"></a>
 ### V-L19-06 · abbinamento
 
 Abbina le bandierine dell'annuncio al modo di assegnazione.
@@ -422,17 +422,17 @@ Abbina le bandierine dell'annuncio al modo di assegnazione.
 | 2. M = 0, O = 1 | b. Solo SLAAC |
 | 3. M = 1 | c. SLAAC + DHCPv6 senza stato |
 
-<a id="V-L19-07"></a>
+<a id="v-l19-07"></a>
 ### V-L19-07 · risposta aperta
 
 Perché i sistemi operativi moderni evitano l'EUI-64 negli indirizzi globali?
 
-<a id="V-L19-08"></a>
+<a id="v-l19-08"></a>
 ### V-L19-08 · ripasso L18 · calcolo
 
 Abbrevia `2001:0db8:4f2a:1030:0000:0000:0000:0001` e dì di quale rete del piano T-L19-01 fa parte.
 
-<a id="V-L19-09"></a>
+<a id="v-l19-09"></a>
 ### V-L19-09 · ripasso L17 · scelta singola
 
 Nel piano IPv4 dell'officina la rete degli ospiti è un `/25` da 126 host. Nel piano IPv6 è un `/64`. Perché in IPv6 non si fa VLSM per risparmiare indirizzi nelle reti locali?
@@ -442,7 +442,7 @@ Nel piano IPv4 dell'officina la rete degli ospiti è un `/25` da 126 host. Nel p
 - **C.** Perché in IPv6 non esistono sottoreti.
 - **D.** Perché il VLSM è vietato dall'esame.
 
-<a id="V-L19-10"></a>
+<a id="v-l19-10"></a>
 ### V-L19-10 · ripasso L11 · scelta singola
 
 Nel MAC `a4:5e:60:0b:3c:9f`, il bit U/L vale 0. Che cosa significa?
@@ -454,27 +454,27 @@ Nel MAC `a4:5e:60:0b:3c:9f`, il bit U/L vale 0. Che cosa significa?
 
 ---
 
-<a id="L19_S"></a>
+<a id="l19_s"></a>
 ## 19.10 Soluzioni ragionate
 
-<a id="S-V-L19-01"></a>
+<a id="s-v-l19-01"></a>
 ### Soluzione V-L19-01
 
 `/52`: 64 − 52 = 12 bit → 2¹² = **4.096** reti. `/60`: 4 bit → **16** reti.
 
-<a id="S-V-L19-02"></a>
+<a id="s-v-l19-02"></a>
 ### Soluzione V-L19-02
 
 Dividi: `02004c` | `4f4f50`. Inserisci `fffe`: `0200:4cff:fe4f:4f50`. Inverti il bit U/L del primo byte: `02` = `0000 0010` → `0000 0000` = `00`. Identificativo: **`0000:4cff:fe4f:4f50`**, che si abbrevia **`0:4cff:fe4f:4f50`**. Qui il MAC era **locale** (U/L = 1), e l'inversione porta il bit a 0.
 
-<a id="S-V-L19-03"></a>
+<a id="s-v-l19-03"></a>
 ### Soluzione V-L19-03
 
 1. Togli `ff:fe` dal centro: `021a:2b` | `3c:4d5e` → `02 1a 2b 3c 4d 5e`.
 2. Reinverti il bit U/L del primo byte: `02` → `00`.
 3. MAC: **`00:1a:2b:3c:4d:5e`** (il PC di Marta, L11).
 
-<a id="S-V-L19-04"></a>
+<a id="s-v-l19-04"></a>
 ### Soluzione V-L19-04
 
 **Risposta corretta: B.**
@@ -484,27 +484,27 @@ Dividi: `02004c` | `4f4f50`. Inserisci `fffe`: `0200:4cff:fe4f:4f50`. Inverti il
 - **C.** Il DHCPv6 non dà il gateway.
 - **D.** È il gruppo multicast dei router, non un gateway.
 
-<a id="S-V-L19-05"></a>
+<a id="s-v-l19-05"></a>
 ### Soluzione V-L19-05
 
 **Falso.** SLAAC funziona solo con prefissi **`/64`**: con un `/120` i telefoni non riescono a costruirsi l'indirizzo. E non c'è niente da risparmiare: l'officina ha 256 reti `/64`, ciascuna con 2⁶⁴ indirizzi.
 
-<a id="S-V-L19-06"></a>
+<a id="s-v-l19-06"></a>
 ### Soluzione V-L19-06
 
 **1–b, 2–c, 3–a.**
 
-<a id="S-V-L19-07"></a>
+<a id="s-v-l19-07"></a>
 ### Soluzione V-L19-07
 
 Perché l'EUI-64 contiene il **MAC**, e il MAC di fabbrica di una scheda resta sempre lo stesso: un dispositivo sarebbe riconoscibile ovunque si colleghi, in qualunque rete del mondo, dagli ultimi 64 bit del suo indirizzo. Gli identificativi casuali (temporanei, o stabili per rete ma diversi da rete a rete) proteggono la **privacy**.
 
-<a id="S-V-L19-08"></a>
+<a id="s-v-l19-08"></a>
 ### Soluzione V-L19-08
 
-**`2001:db8:4f2a:1030::1`**: è il gateway della rete del **magazzino**, `2001:db8:4f2a:1030::/64`. Rileggi [18.3 in L18](L18_ipv6.md#L18_3).
+**`2001:db8:4f2a:1030::1`**: è il gateway della rete del **magazzino**, `2001:db8:4f2a:1030::/64`. Rileggi [18.3 in L18](L18_ipv6.md#l18_3).
 
-<a id="S-V-L19-09"></a>
+<a id="s-v-l19-09"></a>
 ### Soluzione V-L19-09
 
 **Risposta corretta: B.**
@@ -514,9 +514,9 @@ Perché l'EUI-64 contiene il **MAC**, e il MAC di fabbrica di una scheda resta s
 - **C.** Le sottoreti esistono: ogni `/64` lo è.
 - **D.** Il VLSM è materia d'esame per IPv4.
 
-Rileggi [17.2 in L17](L17_subnetting_3.md#L17_2).
+Rileggi [17.2 in L17](L17_subnetting_3.md#l17_2).
 
-<a id="S-V-L19-10"></a>
+<a id="s-v-l19-10"></a>
 ### Soluzione V-L19-10
 
 **Risposta corretta: B.**
@@ -526,11 +526,11 @@ Rileggi [17.2 in L17](L17_subnetting_3.md#L17_2).
 - **C.** Sarebbe U/L = 1.
 - **D.** Il broadcast ha tutti i bit a 1.
 
-Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
+Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#l11_6).
 
 ---
 
-<a id="L19_K"></a>
+<a id="l19_k"></a>
 ## 19.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -546,7 +546,7 @@ Rileggi [11.6 in L11](L11_ethernet_frame_mac.md#L11_6).
 
 ---
 
-<a id="L19_F"></a>
+<a id="l19_f"></a>
 ## Fonti della lezione
 
 - Android Developers Blog, *Simplifying advanced networking with DHCPv6 Prefix Delegation*, settembre 2025: <https://android-developers.googleblog.com/2025/09/simplifying-advanced-networking-with.html>.

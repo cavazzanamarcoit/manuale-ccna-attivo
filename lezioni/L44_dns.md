@@ -1,4 +1,4 @@
-<a id="L44"></a>
+<a id="l44"></a>
 # Lezione 44 · DNS
 
 *Parte VI · Servizi che fanno funzionare tutto*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L44_1"></a>
+<a id="l44_1"></a>
 ## 44.1 Il problema di oggi: il sito e la posta
 
 Marta ha fatto le cose in grande. Ha registrato il dominio **`officinarossi.example`** presso il provider, che le gestisce anche la posta; un'agenzia le ha preparato il sito, `www.officinarossi.example`, ospitato da un fornitore esterno. Mercoledì mattina ti lascia sulla scrivania un foglio con tre righe:
@@ -31,10 +31,10 @@ Marta ha fatto le cose in grande. Ha registrato il dominio **`officinarossi.exam
 
 Tre problemi diversi, un solo protocollo: il **DNS** (*Domain Name System*), il servizio che traduce i nomi in indirizzi. L'hai incontrato molte volte come «quello che, se non va, i nomi non funzionano» (L21, L23). Oggi guardi dentro.
 
-<a id="L44_P"></a>
+<a id="l44_p"></a>
 ### Prova a indovinare
 
-<a id="P-L44-01"></a>
+<a id="p-l44-01"></a>
 **Prova a indovinare · P-L44-01** · *previsione*
 
 Il PC di Marta chiede al suo server DNS l'indirizzo di `www.officinarossi.example`, un nome che il server non ha mai sentito. Per trovare la risposta bisogna interrogare diversi server sparsi per Internet. Chi fa questo «giro»?
@@ -44,7 +44,7 @@ Il PC di Marta chiede al suo server DNS l'indirizzo di `www.officinarossi.exampl
 - **C.** Il server DNS a cui il PC si è rivolto, o uno a cui quello inoltra.
 - **D.** Il server del sito, che risponde a chi lo cerca.
 
-<a id="P-L44-02"></a>
+<a id="p-l44-02"></a>
 **Prova a indovinare · P-L44-02** · *previsione*
 
 Il sito di Marta funziona, la casella `info@` esiste, ma le email inviate dai clienti tornano indietro. Che cosa manca, molto probabilmente, nel DNS di `officinarossi.example`?
@@ -56,10 +56,10 @@ Il sito di Marta funziona, la casella `info@` esiste, ma le email inviate dai cl
 
 Le risposte arriveranno nei paragrafi 44.3 e 44.5.
 
-<a id="L44_R"></a>
+<a id="l44_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L44-01"></a>
+<a id="r-l44-01"></a>
 **Controllo lampo · R-L44-01**
 
 Su quale porta lavora il DNS, e con quale protocollo di trasporto, di solito?
@@ -67,11 +67,11 @@ Su quale porta lavora il DNS, e con quale protocollo di trasporto, di solito?
 <details>
 <summary>Riscontro</summary>
 
-Porta **53**, di solito su **UDP** (domande e risposte brevi); su TCP per le risposte grandi. Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Porta **53**, di solito su **UDP** (domande e risposte brevi); su TCP per le risposte grandi. Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
 </details>
 
-<a id="R-L44-02"></a>
+<a id="r-l44-02"></a>
 **Controllo lampo · R-L44-02**
 
 `ping 1.1.1.1` risponde, `ping www.fornitore.example` dà «Impossibile trovare l'host». Dov'è il problema?
@@ -79,11 +79,11 @@ Porta **53**, di solito su **UDP** (domande e risposte brevi); su TCP per le ris
 <details>
 <summary>Riscontro</summary>
 
-Nel **DNS**: la rete funziona (l'indirizzo risponde), è la traduzione del nome che fallisce. Rileggi [21.3 in L21](L21_icmp_ping_traceroute.md#L21_3) e la scaletta di [23.6 in L23](L23_client.md#L23_6).
+Nel **DNS**: la rete funziona (l'indirizzo risponde), è la traduzione del nome che fallisce. Rileggi [21.3 in L21](L21_icmp_ping_traceroute.md#l21_3) e la scaletta di [23.6 in L23](L23_client.md#l23_6).
 
 </details>
 
-<a id="R-L44-03"></a>
+<a id="r-l44-03"></a>
 **Controllo lampo · R-L44-03**
 
 Su un PC Windows, con quale comando leggi quale server DNS sta usando? E su Linux?
@@ -91,13 +91,13 @@ Su un PC Windows, con quale comando leggi quale server DNS sta usando? E su Linu
 <details>
 <summary>Riscontro</summary>
 
-`ipconfig /all` (riga «Server DNS») su Windows; `resolvectl status` su Linux. Rileggi [23.3](L23_client.md#L23_3) e [23.4 in L23](L23_client.md#L23_4).
+`ipconfig /all` (riga «Server DNS») su Windows; `resolvectl status` su Linux. Rileggi [23.3](L23_client.md#l23_3) e [23.4 in L23](L23_client.md#l23_4).
 
 </details>
 
 ---
 
-<a id="L44_2"></a>
+<a id="l44_2"></a>
 ## 44.2 Un albero di nomi
 
 Un nome come `www.officinarossi.example` si legge **da destra a sinistra**, dal generale al particolare, come un indirizzo postale scritto al contrario:
@@ -113,14 +113,14 @@ Nessun server conosce tutti i nomi. L'albero è diviso in **zone**, e ogni zona 
 
 > **Nel mondo reale · `.example`.** Il dominio `.example` è riservato agli esempi e **non esiste** su Internet, come gli indirizzi `203.0.113.0/24`. Nella storia fai finta che esista; nel tuo laboratorio di casa usa nomi veri solo per leggere, mai per configurare.
 
-<a id="F-L44-01"></a>
+<a id="f-l44-01"></a>
 **Figura 44.1**
 
 ![Albero dei nomi a dominio: la radice in cima, sotto i domini di primo livello come it, com ed example, sotto example i domini officinarossi e provider, sotto officinarossi i nomi www e prenota, sotto provider i nomi ns1, ns2 e mail. Quattro riquadri segnano le zone: radice, example, officinarossi.example e provider.example. Ogni zona è gestita dai suoi server autorevoli.](../figure/L44/F-L44-01.svg)
 
 Lo spazio dei nomi è un albero: la radice delega i TLD, i TLD delegano i domini, e ogni zona ha i suoi server autorevoli.
 
-<a id="Q-L44-01"></a>
+<a id="q-l44-01"></a>
 **Ferma e prova · Q-L44-01** · *scelta singola*
 
 Nel nome `mail.provider.example`, qual è il dominio di primo livello?
@@ -144,7 +144,7 @@ Nel nome `mail.provider.example`, qual è il dominio di primo livello?
 
 ---
 
-<a id="L44_3"></a>
+<a id="l44_3"></a>
 ## 44.3 La risoluzione: ricorsiva e iterativa
 
 Nella risoluzione di un nome lavorano due tipi di attori.
@@ -157,7 +157,7 @@ E due modi di chiedere:
 - una domanda **ricorsiva**: «dammi **la risposta**, quale che sia il lavoro necessario». È quella che il client fa al suo server;
 - una domanda **iterativa**: «dimmi ciò che sai». Il server interrogato risponde con la risposta, se è autorevole, oppure con un **rimando** (*referral*): «io non lo so, ma chiedi a questi». È così che il server ricorsivo interroga la radice, il TLD e i server autorevoli.
 
-<a id="ES-L44-01"></a>
+<a id="es-l44-01"></a>
 **Esempio svolto · ES-L44-01** · il giro di `www.officinarossi.example`
 
 Il PC di Marta chiede il nome a `R1-OFFICINA` (dopo questa lezione sarà lui il server DNS dell'officina). R1 non fa il giro da sé: è un semplice **inoltratore** (*forwarder*), e passa la domanda al server DNS del provider, `203.0.113.53`, che è un server ricorsivo. Nessuno ha il nome in memoria.
@@ -173,7 +173,7 @@ Il PC di Marta chiede il nome a `R1-OFFICINA` (dopo questa lezione sarà lui il 
 
 Ecco la risposta a **P-L44-01**: è la **C**. Il giro lo fa il **server ricorsivo**: qui quello del provider, a cui R1 inoltra la domanda. Il PC (**A**) fa una domanda sola. Nessun server conosce tutti i nomi (**B**): la radice conosce solo i TLD. E il server del sito (**D**) non partecipa: il DNS sa dov'è il sito, il sito non sa niente del DNS.
 
-<a id="F-L44-02"></a>
+<a id="f-l44-02"></a>
 **Figura 44.2**
 
 ![Il PC fa una domanda ricorsiva a R1, che la inoltra al server del provider. Il server del provider interroga in modo iterativo la radice, che rimanda ai server di .example, che rimandano ai server autorevoli del dominio. Il server autorevole risponde con l'indirizzo e il TTL. La risposta torna al PC e viene conservata nelle cache.](../figure/L44/F-L44-02.svg)
@@ -182,7 +182,7 @@ La risoluzione: una domanda ricorsiva dal PC al server, poi domande iterative da
 
 **UDP o TCP?** Domande e risposte normali sono piccole e viaggiano su **UDP, porta 53**: niente connessione da aprire, una domanda e una risposta. Se una domanda non riceve risposta, il resolver la ripete o prova un altro server. Il DNS usa invece **TCP, porta 53**, quando la risposta è troppo grande per un singolo messaggio UDP (il server la manda troncata con una bandierina, e il client richiede su TCP) e per i **trasferimenti di zona**, con cui un server autorevole secondario copia l'intera zona dal primario. Esistono anche versioni cifrate del DNS (su TLS, porta 853, o dentro HTTPS, porta 443): nascondono le domande a chi ascolta lungo la strada.
 
-<a id="Q-L44-02"></a>
+<a id="q-l44-02"></a>
 **Ferma e prova · Q-L44-02** · *scelta singola*
 
 Un server della radice riceve dal server del provider la domanda «indirizzo di `www.officinarossi.example`?». Che cosa risponde?
@@ -206,7 +206,7 @@ Un server della radice riceve dal server del provider la domanda «indirizzo di 
 
 ---
 
-<a id="L44_4"></a>
+<a id="l44_4"></a>
 ## 44.4 La cache e il TTL
 
 Rifare il giro della radice a ogni domanda sarebbe lento, e la radice sarebbe sommersa. Per questo ogni risposta viene **conservata** per un po' da chi l'ha ricevuta: è la **cache** DNS. È la stessa idea della tabella ARP di L20: prima di chiedere, si guarda in memoria; le righe vecchie scadono. Con una differenza importante: nella tabella ARP decide il dispositivo quanto tenere una riga; nel DNS lo decide **il proprietario del nome**.
@@ -226,7 +226,7 @@ Ora puoi rispondere alla **prima riga del foglio di Marta**. L'agenzia aveva mes
 
 Che cosa si può fare? Aspettare: entro le 24 ore dalla domanda di ieri mattina la riga scade, e tutto si sistema da solo. Svuotare la cache del PC serve a poco, se la risposta vecchia sta nella cache di un server che non è tuo. La lezione vera è per la prossima volta: **prima** di cambiare un indirizzo, si abbassa il TTL (per esempio a 300 secondi) con un giorno di anticipo; si fa il cambio; poi si rialza.
 
-<a id="Q-L44-03"></a>
+<a id="q-l44-03"></a>
 **Ferma e prova · Q-L44-03** · *scelta multipla (più risposte giuste)*
 
 Quali affermazioni sulla cache DNS sono vere? Seleziona tutte le risposte corrette.
@@ -252,12 +252,12 @@ Quali affermazioni sulla cache DNS sono vere? Seleziona tutte le risposte corret
 
 ---
 
-<a id="L44_5"></a>
+<a id="l44_5"></a>
 ## 44.5 I tipi di record
 
 Una zona è un elenco di **record** (*resource record*). Ogni record ha un nome, un TTL, un **tipo** e un valore.
 
-<a id="T-L44-01"></a>
+<a id="t-l44-01"></a>
 **Tabella 44.1 · T-L44-01** · i tipi di record da conoscere
 
 | Tipo | Che cosa dice | Esempio |
@@ -297,7 +297,7 @@ Ora la **seconda riga del foglio**. Prima di oggi, nella zona mancava la riga **
 
 Ecco la risposta a **P-L44-02**: è la **A**, il record **MX**. Il record IPv6 (**B**) riguarda il sito, che funziona. Il record inverso (**C**) conta per chi **spedisce** posta (molti server rifiutano mittenti senza PTR coerente), non per chi la riceve. E il DNS c'entra eccome (**D**): è il DNS a dire dove consegnare la posta di un dominio.
 
-<a id="Q-L44-04"></a>
+<a id="q-l44-04"></a>
 **Ferma e prova · Q-L44-04** · *scelta singola*
 
 Un dominio ha due record MX: `20 mx2.posta.example` e `10 mx1.posta.example`. Un server che deve consegnare un messaggio, a quale prova prima?
@@ -323,7 +323,7 @@ Un dominio ha due record MX: `20 mx2.posta.example` e `10 mx1.posta.example`. Un
 
 ---
 
-<a id="L44_6"></a>
+<a id="l44_6"></a>
 ## 44.6 Interrogare il DNS: nslookup, Resolve-DnsName, dig
 
 Per vedere che cosa risponde il DNS, senza passare dal browser, ci sono tre strumenti.
@@ -401,7 +401,7 @@ www.officinarossi.example. 5400 IN      A       203.0.113.150
 - **Query time: 2 msec:** risposta dalla cache, rapidissima;
 - **SERVER:** chi ha risposto, la scatoletta, su **UDP** porta 53.
 
-<a id="CG-L44-01"></a>
+<a id="cg-l44-01"></a>
 **Caso guidato · CG-L44-01** · leggere `dig` a casa di Marta
 
 Stamattina, prima di venire in officina, sei passato da casa di Marta e hai lanciato lo stesso comando dal tuo portatile, collegato alla sua rete. Ecco le righe importanti:
@@ -433,7 +433,7 @@ Completa.
 
 ---
 
-<a id="L44_7"></a>
+<a id="l44_7"></a>
 ## 44.7 Il DNS sugli apparati Cisco
 
 Un router Cisco può usare il DNS in due modi: come **client**, per risolvere i nomi che scrivi tu nella CLI (per esempio `ping www.officinarossi.example`), e come **server**, per rispondere ai PC.
@@ -494,7 +494,7 @@ R1-OFFICINA(config)# ip dns server
 
 Da quel momento R1 risponde alle domande DNS che riceve sui suoi indirizzi: per i nomi della sua tabella (`ip host`) risponde da sé; per tutti gli altri **inoltra** la domanda ai server di `ip name-server` e conserva la risposta in cache. Perché l'inoltro funzioni, la risoluzione dei nomi deve restare attiva (`ip domain-lookup`).
 
-<a id="ES-L44-02"></a>
+<a id="es-l44-02"></a>
 **Esempio svolto · ES-L44-02** · R1 diventa il DNS dell'officina
 
 È la **terza riga del foglio** di Marta, e c'è anche un buon motivo in più: il provider ha scritto che fra qualche settimana la scatoletta passerà in modalità ponte (L45) e smetterà di rispondere alle domande DNS. Meglio spostare il servizio adesso.
@@ -520,7 +520,7 @@ R1-OFFICINA(dhcp-config)# dns-server 192.168.10.189
 
 3. **La prova.** Dal PC di Marta, `nslookup gestionale.officinarossi.example` risponde `192.168.10.170`; `ping gestionale` (nome breve) funziona anche lui, perché il PC aggiunge il suffisso `officinarossi.example` ricevuto dal DHCP (L43).
 
-Perché l'indirizzo reale di R1 e non il VIP di HSRP? Il servizio DNS è configurato solo su R1, e il VIP è pensato per inoltrare il traffico, non per offrire servizi del router: affidargli il DNS non è garantito. La conseguenza è la stessa del DHCP (L43): se R1 si ferma, si ferma anche il DNS. Per i siti cambia poco, perché con R1 spento Internet è giù comunque (L42). Per il **gestionale** invece conta: attraverso R2 resta raggiungibile, ma solo scrivendo `192.168.10.170`; il nome non si traduce più. Per questo, per ora, il programma sui PC e sui tablet resta configurato con l'indirizzo, e il nome è una comodità per le persone. Il rimedio completo sarebbe fare anche di R2 un server DNS con la stessa riga `ip host`, e mettere nei pool due indirizzi, per esempio `dns-server 192.168.10.189 192.168.10.190`. Per ora è una proposta da fare a Marta: la metterete in pratica in [70.11](L70_bgp.md#L70_11), quando anche R2 avrà la sua linea.
+Perché l'indirizzo reale di R1 e non il VIP di HSRP? Il servizio DNS è configurato solo su R1, e il VIP è pensato per inoltrare il traffico, non per offrire servizi del router: affidargli il DNS non è garantito. La conseguenza è la stessa del DHCP (L43): se R1 si ferma, si ferma anche il DNS. Per i siti cambia poco, perché con R1 spento Internet è giù comunque (L42). Per il **gestionale** invece conta: attraverso R2 resta raggiungibile, ma solo scrivendo `192.168.10.170`; il nome non si traduce più. Per questo, per ora, il programma sui PC e sui tablet resta configurato con l'indirizzo, e il nome è una comodità per le persone. Il rimedio completo sarebbe fare anche di R2 un server DNS con la stessa riga `ip host`, e mettere nei pool due indirizzi, per esempio `dns-server 192.168.10.189 192.168.10.190`. Per ora è una proposta da fare a Marta: la metterete in pratica in [70.11](L70_bgp.md#l70_11), quando anche R2 avrà la sua linea.
 
 **Il ragionamento in breve:** il router risponde da sé per i nomi interni e inoltra il resto al provider; i client lo ricevono come DNS dal DHCP. Se R1 si ferma, si fermano anche i nomi.
 
@@ -530,10 +530,10 @@ Perché l'indirizzo reale di R1 e non il VIP di HSRP? Il servizio DNS è configu
 
 ---
 
-<a id="L44_8"></a>
+<a id="l44_8"></a>
 ## 44.8 Laboratorio: nomi veri e nomi dell'officina
 
-<a id="A-L44-01"></a>
+<a id="a-l44-01"></a>
 **Attività · A-L44-01** · il DNS dal tuo computer
 
 Sono comandi che **leggono** soltanto. Usa nomi veri di Internet.
@@ -555,7 +555,7 @@ I nomi e i valori reali cambiano nel tempo: conta il tipo di risposta, non il va
 
 </details>
 
-<a id="A-L44-02"></a>
+<a id="a-l44-02"></a>
 **Attività · A-L44-02** · un DNS per l'ufficio in Packet Tracer
 
 File proposto: `L44_dns.pkt`.
@@ -578,7 +578,7 @@ File proposto: `L44_dns.pkt`.
 
 </details>
 
-<a id="A-L44-03"></a>
+<a id="a-l44-03"></a>
 **Attività · A-L44-03** · variante senza istruzioni: il magazzino
 
 Riprendi il file di A-L44-02. Aggiungi la rete del magazzino, `192.168.10.192/28`, su G0/0/2 di R1 (con il modulo GLC-T e un secondo switch), con un PC che prende **tutto** dal DHCP di R1 (L43). Fai in modo che dal PC del magazzino `ping intranet.officinarossi.example` funzioni.
@@ -590,7 +590,7 @@ Servono: G0/0/2 con `192.168.10.193/28`; le esclusioni e un pool `MAGAZZINO` con
 
 </details>
 
-<a id="CT-L44-01"></a>
+<a id="ct-l44-01"></a>
 **Caso tuo · CT-L44-01** · la zona della pasticceria
 
 La **Pasticceria Bianchi** (un caso inventato) ha il dominio `pasticceriabianchi.example`. Ti chiede:
@@ -619,10 +619,10 @@ Il **CNAME** per `ordini` evita di inseguire gli indirizzi della piattaforma. I 
 
 ---
 
-<a id="L44_9"></a>
+<a id="l44_9"></a>
 ## 44.9 Spiegalo con parole tue
 
-<a id="E-L44-01"></a>
+<a id="e-l44-01"></a>
 **Spiegalo con parole tue · E-L44-01** · *risposta aperta*
 
 Rispondi a Marta, in 6–8 righe, sulle prime due righe del suo foglio: perché in officina vedeva il sito vecchio e perché la posta tornava indietro. Usa le parole elenco, memoria, scadenza e posta.
@@ -642,7 +642,7 @@ Rispondi a Marta, in 6–8 righe, sulle prime due righe del suo foglio: perché 
 
 ---
 
-<a id="L44_R2"></a>
+<a id="l44_r2"></a>
 ## Riepilogo
 
 - Il **DNS** traduce nomi in indirizzi (e altro). I nomi formano un **albero**: radice, **TLD**, dominio, nomi. Un **FQDN** si legge da destra a sinistra. Ogni **zona** ha i suoi server **autorevoli**; i livelli si collegano con **deleghe**.
@@ -655,12 +655,12 @@ Rispondi a Marta, in 6–8 righe, sulle prime due righe del suo foglio: perché 
 
 ---
 
-<a id="L44_V"></a>
+<a id="l44_v"></a>
 ## 44.10 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L43, L22, L21 e L23. Annota la sicurezza, poi controlla nel paragrafo 44.11.
 
-<a id="V-L44-01"></a>
+<a id="v-l44-01"></a>
 ### V-L44-01 · abbinamento
 
 Abbina il tipo di record alla sua funzione.
@@ -673,7 +673,7 @@ Abbina il tipo di record alla sua funzione.
 | 4. PTR | d. Indica i server autorevoli della zona |
 | 5. NS | e. Fa di un nome l'alias di un altro nome |
 
-<a id="V-L44-02"></a>
+<a id="v-l44-02"></a>
 ### V-L44-02 · scelta singola
 
 Quale nome si interroga per la risoluzione inversa di `192.168.10.170`?
@@ -683,7 +683,7 @@ Quale nome si interroga per la risoluzione inversa di `192.168.10.170`?
 - **C.** `170.10.168.192.ip6.arpa`
 - **D.** `in-addr.arpa.192.168.10.170`
 
-<a id="V-L44-03"></a>
+<a id="v-l44-03"></a>
 ### V-L44-03 · lettura di un output
 
 ```
@@ -695,17 +695,17 @@ officinarossi.example.  3600  IN  MX  10 mail.provider.example.
 
 Che tipo di record è stato chiesto? La risposta è autorevole? Che cosa ne deduci sul server `203.0.113.11`?
 
-<a id="V-L44-04"></a>
+<a id="v-l44-04"></a>
 ### V-L44-04 · vero o falso, con motivazione
 
 «Il DNS usa esclusivamente UDP, perché le domande sono brevi.»
 
-<a id="V-L44-05"></a>
+<a id="v-l44-05"></a>
 ### V-L44-05 · scenario
 
 Dal PC di Giorgio, `ping 192.168.10.170` risponde, `ping gestionale.officinarossi.example` dà «Impossibile trovare l'host». `ipconfig /all` mostra «Server DNS: 203.0.113.53». Qual è la causa più probabile, e dove la correggi?
 
-<a id="V-L44-06"></a>
+<a id="v-l44-06"></a>
 ### V-L44-06 · scelta singola
 
 Quale fra queste è una domanda **ricorsiva**?
@@ -715,7 +715,7 @@ Quale fra queste è una domanda **ricorsiva**?
 - **C.** Il server del provider chiede a `ns1.provider.example` il record di `www`.
 - **D.** Un server secondario copia la zona dal primario.
 
-<a id="V-L44-07"></a>
+<a id="v-l44-07"></a>
 ### V-L44-07 · trova l'errore
 
 Su un router con `no ip domain-lookup` (lasciato dal laboratorio) un collega aggiunge:
@@ -728,7 +728,7 @@ ip dns server
 
 I PC che usano il router come DNS risolvono `gestionale.officinarossi.example`, ma non i siti di Internet. Che cosa manca?
 
-<a id="V-L44-08"></a>
+<a id="v-l44-08"></a>
 ### V-L44-08 · scelta multipla (più risposte giuste)
 
 Un record ha TTL 86400. Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
@@ -739,7 +739,7 @@ Un record ha TTL 86400. Quali affermazioni sono vere? Seleziona tutte le rispost
 - **D.** `ipconfig /flushdns` sul PC svuota anche la cache del server DNS dell'azienda.
 - **E.** In `dig`, interrogando più volte un server che l'ha in cache, il TTL mostrato scende.
 
-<a id="V-L44-09"></a>
+<a id="v-l44-09"></a>
 ### V-L44-09 · ripasso L43 · scelta singola
 
 Hai cambiato `dns-server` nel pool DHCP. Quando lo ricevono i PC già accesi?
@@ -749,7 +749,7 @@ Hai cambiato `dns-server` nel pool DHCP. Quando lo ricevono i PC già accesi?
 - **C.** Al prossimo rinnovo del lease, oppure subito con un rinnovo forzato (`ipconfig /renew`).
 - **D.** Solo dopo il riavvio del router.
 
-<a id="V-L44-10"></a>
+<a id="v-l44-10"></a>
 ### V-L44-10 · ripasso L22 · scelta singola
 
 Porta e trasporto delle domande DNS normali, e porte di DHCP?
@@ -759,7 +759,7 @@ Porta e trasporto delle domande DNS normali, e porte di DHCP?
 - **C.** DNS UDP 67; DHCP UDP 53
 - **D.** DNS UDP 53; DHCP UDP 67/68
 
-<a id="V-L44-11"></a>
+<a id="v-l44-11"></a>
 ### V-L44-11 · ripasso L21 · scelta singola
 
 `ping www.officinarossi.example` dà «Richiesta scaduta.» quattro volte, ma la prima riga dice «Esecuzione di Ping www.officinarossi.example [203.0.113.200]». Che cosa sai del DNS?
@@ -769,7 +769,7 @@ Porta e trasporto delle domande DNS normali, e porte di DHCP?
 - **C.** Il DNS ha dato un indirizzo sbagliato, per forza.
 - **D.** Il DNS funziona solo in IPv6.
 
-<a id="V-L44-12"></a>
+<a id="v-l44-12"></a>
 ### V-L44-12 · ripasso L23 · scelta singola
 
 Sulla stazione di diagnosi (Linux), quale comando mostra il server DNS che il sistema sta usando davvero?
@@ -781,15 +781,15 @@ Sulla stazione di diagnosi (Linux), quale comando mostra il server DNS che il si
 
 ---
 
-<a id="L44_S"></a>
+<a id="l44_s"></a>
 ## 44.11 Soluzioni ragionate
 
-<a id="S-V-L44-01"></a>
+<a id="s-v-l44-01"></a>
 ### Soluzione V-L44-01
 
-**1–c, 2–e, 3–a, 4–b, 5–d.** Rileggi T-L44-01 in [44.5](#L44_5).
+**1–c, 2–e, 3–a, 4–b, 5–d.** Rileggi T-L44-01 in [44.5](#l44_5).
 
-<a id="S-V-L44-02"></a>
+<a id="s-v-l44-02"></a>
 ### Soluzione V-L44-02
 
 **Risposta corretta: B.**
@@ -799,24 +799,24 @@ Sulla stazione di diagnosi (Linux), quale comando mostra il server DNS che il si
 - **C.** `ip6.arpa` è per IPv6.
 - **D.** Il suffisso sta in fondo, come in ogni nome.
 
-Rileggi [44.5](#L44_5).
+Rileggi [44.5](#l44_5).
 
-<a id="S-V-L44-03"></a>
+<a id="s-v-l44-03"></a>
 ### Soluzione V-L44-03
 
-Record **MX** del dominio. La risposta è **autorevole**: c'è la bandierina **`aa`**, e il TTL è pieno (3600). Manca `ra`: il server non offre la ricorsione. È quindi un server **autorevole** per `officinarossi.example`, molto probabilmente uno dei server NS del provider (per esempio `ns1.provider.example`), non un server ricorsivo per i client. Rileggi [44.6](#L44_6).
+Record **MX** del dominio. La risposta è **autorevole**: c'è la bandierina **`aa`**, e il TTL è pieno (3600). Manca `ra`: il server non offre la ricorsione. È quindi un server **autorevole** per `officinarossi.example`, molto probabilmente uno dei server NS del provider (per esempio `ns1.provider.example`), non un server ricorsivo per i client. Rileggi [44.6](#l44_6).
 
-<a id="S-V-L44-04"></a>
+<a id="s-v-l44-04"></a>
 ### Soluzione V-L44-04
 
-**Falso.** Le domande normali usano UDP, ma il DNS usa anche **TCP, porta 53**: quando una risposta è troppo grande (arriva troncata e il client richiede su TCP) e per i trasferimenti di zona fra server autorevoli. Rileggi [44.3](#L44_3).
+**Falso.** Le domande normali usano UDP, ma il DNS usa anche **TCP, porta 53**: quando una risposta è troppo grande (arriva troncata e il client richiede su TCP) e per i trasferimenti di zona fra server autorevoli. Rileggi [44.3](#l44_3).
 
-<a id="S-V-L44-05"></a>
+<a id="s-v-l44-05"></a>
 ### Soluzione V-L44-05
 
-Il PC usa come DNS il server del **provider**, che non conosce il nome interno `gestionale.officinarossi.example` (lo conosce solo R1, con `ip host`). La rete funziona: è un problema di DNS. Se il PC è in DHCP, la correzione va nel **pool** (`dns-server` con l'indirizzo di R1 nella VLAN 20, `192.168.10.205`), poi `ipconfig /renew`; se il DNS è scritto a mano sul PC, si corregge sul PC. È l'errore tipico di [44.7](#L44_7).
+Il PC usa come DNS il server del **provider**, che non conosce il nome interno `gestionale.officinarossi.example` (lo conosce solo R1, con `ip host`). La rete funziona: è un problema di DNS. Se il PC è in DHCP, la correzione va nel **pool** (`dns-server` con l'indirizzo di R1 nella VLAN 20, `192.168.10.205`), poi `ipconfig /renew`; se il DNS è scritto a mano sul PC, si corregge sul PC. È l'errore tipico di [44.7](#l44_7).
 
-<a id="S-V-L44-06"></a>
+<a id="s-v-l44-06"></a>
 ### Soluzione V-L44-06
 
 **Risposta corretta: A.**
@@ -826,14 +826,14 @@ Il PC usa come DNS il server del **provider**, che non conosce il nome interno `
 - **C.** È iterativa anche questa: l'ultimo passo del giro, verso il server autorevole.
 - **D.** È un trasferimento di zona, su TCP: non una domanda di risoluzione.
 
-Rileggi [44.3](#L44_3).
+Rileggi [44.3](#l44_3).
 
-<a id="S-V-L44-07"></a>
+<a id="s-v-l44-07"></a>
 ### Soluzione V-L44-07
 
-Manca **`ip domain-lookup`**: con la risoluzione dei nomi spenta, il router risponde solo con i nomi della sua tabella (`ip host`) e non inoltra le altre domande a `203.0.113.53`. Correzione: `ip domain-lookup` (e, per evitare l'attesa dopo un comando sbagliato, `transport preferred none` sulle linee). Rileggi [44.7](#L44_7).
+Manca **`ip domain-lookup`**: con la risoluzione dei nomi spenta, il router risponde solo con i nomi della sua tabella (`ip host`) e non inoltra le altre domande a `203.0.113.53`. Correzione: `ip domain-lookup` (e, per evitare l'attesa dopo un comando sbagliato, `transport preferred none` sulle linee). Rileggi [44.7](#l44_7).
 
-<a id="S-V-L44-08"></a>
+<a id="s-v-l44-08"></a>
 ### Soluzione V-L44-08
 
 **Risposte corrette: A, C, E.**
@@ -844,9 +844,9 @@ Manca **`ip domain-lookup`**: con la risoluzione dei nomi spenta, il router risp
 - **D.** Ogni cache è indipendente.
 - **E.** Corretta: il TTL mostrato è quello **rimasto**.
 
-Rileggi [44.4](#L44_4).
+Rileggi [44.4](#l44_4).
 
-<a id="S-V-L44-09"></a>
+<a id="s-v-l44-09"></a>
 ### Soluzione V-L44-09
 
 **Risposta corretta: C.**
@@ -856,9 +856,9 @@ Rileggi [44.4](#L44_4).
 - **C.** Corretta: il nuovo valore arriva con l'Ack del rinnovo (T1) o di un rinnovo forzato.
 - **D.** Riavviare il router non manda niente ai client.
 
-Rileggi [43.4 in L43](L43_dhcpv4.md#L43_4).
+Rileggi [43.4 in L43](L43_dhcpv4.md#l43_4).
 
-<a id="S-V-L44-10"></a>
+<a id="s-v-l44-10"></a>
 ### Soluzione V-L44-10
 
 **Risposta corretta: D.**
@@ -868,9 +868,9 @@ Rileggi [43.4 in L43](L43_dhcpv4.md#L43_4).
 - **C.** I numeri sono scambiati.
 - **D.** Corretta.
 
-Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
-<a id="S-V-L44-11"></a>
+<a id="s-v-l44-11"></a>
 ### Soluzione V-L44-11
 
 **Risposta corretta: B.**
@@ -880,9 +880,9 @@ Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
 - **C.** Niente lo dice: `203.0.113.200` è proprio l'indirizzo del sito.
 - **D.** L'indirizzo tradotto è IPv4.
 
-Rileggi [21.3 in L21](L21_icmp_ping_traceroute.md#L21_3).
+Rileggi [21.3 in L21](L21_icmp_ping_traceroute.md#l21_3).
 
-<a id="S-V-L44-12"></a>
+<a id="s-v-l44-12"></a>
 ### Soluzione V-L44-12
 
 **Risposta corretta: D.**
@@ -892,11 +892,11 @@ Rileggi [21.3 in L21](L21_icmp_ping_traceroute.md#L21_3).
 - **C.** `ip neigh` mostra la tabella dei vicini (ARP).
 - **D.** Corretta: mostra il server DNS in uso per ogni interfaccia (in `/etc/resolv.conf` trovi spesso solo l'intermediario locale `127.0.0.53`).
 
-Rileggi [23.4 in L23](L23_client.md#L23_4).
+Rileggi [23.4 in L23](L23_client.md#l23_4).
 
 ---
 
-<a id="L44_K"></a>
+<a id="l44_k"></a>
 ## 44.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -914,7 +914,7 @@ Rileggi [23.4 in L23](L23_client.md#L23_4).
 
 ---
 
-<a id="L44_F"></a>
+<a id="l44_f"></a>
 ## Fonti della lezione
 
 - P. Mockapetris, *Domain Names: Concepts and Facilities*, RFC 1034, e *Domain Names: Implementation and Specification*, RFC 1035, 1987.

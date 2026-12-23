@@ -1,4 +1,4 @@
-<a id="L45"></a>
+<a id="l45"></a>
 # Lezione 45 · NAT e PAT
 
 *Parte VI · Servizi che fanno funzionare tutto*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore. La pausa naturale è dopo il paragrafo 45.5. |
 | **Ti serve** | Quaderno e Packet Tracer per il laboratorio 45.9. |
-| **Prima di questa lezione** | [L14 Pubblici, privati e speciali](L14_indirizzi_speciali.md) (indirizzi privati RFC 1918), [L22 TCP e UDP](L22_tcp_udp.md) (porte) e [L37 Route statiche IPv4](L37_statiche_ipv4.md#L37) (route di default). |
+| **Prima di questa lezione** | [L14 Pubblici, privati e speciali](L14_indirizzi_speciali.md) (indirizzi privati RFC 1918), [L22 TCP e UDP](L22_tcp_udp.md) (porte) e [L37 Route statiche IPv4](L37_statiche_ipv4.md#l37) (route di default). |
 | **Esame CCNA v2.0** | 4.3: configurare NAT e PAT sui router IOS XE. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L45_1"></a>
+<a id="l45_1"></a>
 ## 45.1 Il problema di oggi: la scatoletta in bridge
 
 Fino a ieri la strada verso Internet dell'officina passava per la **scatoletta** del provider. `R1-OFFICINA` le consegnava i pacchetti sul piccolo collegamento di transito `192.168.10.244/30`, e la scatoletta, come ha sempre fatto dal primo giorno (L14), sostituiva gli indirizzi privati con il suo indirizzo pubblico, `198.51.100.37`.
@@ -39,10 +39,10 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 7/8/10 ms
 
 Dal PC dell'ufficio, invece, niente: il sito del fornitore non si apre, e il ping verso `203.0.113.80` dà solo «Richiesta scaduta». Il gateway del PC risponde, il router raggiunge Internet, eppure il PC no.
 
-<a id="L45_P"></a>
+<a id="l45_p"></a>
 ### Prova a indovinare
 
-<a id="P-L45-01"></a>
+<a id="p-l45-01"></a>
 **Prova a indovinare · P-L45-01** · *previsione*
 
 Perché il router raggiunge `203.0.113.80` e il PC dell'ufficio no?
@@ -52,7 +52,7 @@ Perché il router raggiunge `203.0.113.80` e il PC dell'ufficio no?
 - **C.** Il provider blocca il ping che non arriva dal router.
 - **D.** Il router non sa come raggiungere le reti interne.
 
-<a id="P-L45-02"></a>
+<a id="p-l45-02"></a>
 **Prova a indovinare · P-L45-02** · *previsione*
 
 Nell'officina e nella carrozzeria ci sono una quarantina di dispositivi che, in certi momenti, navigano tutti insieme. Il provider ha dato **un solo** indirizzo pubblico. Quanti indirizzi pubblici servirebbero, come minimo, perché navighino contemporaneamente?
@@ -64,10 +64,10 @@ Nell'officina e nella carrozzeria ci sono una quarantina di dispositivi che, in 
 
 Le risposte arriveranno nei paragrafi 45.2 e 45.4.
 
-<a id="L45_R"></a>
+<a id="l45_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L45-01"></a>
+<a id="r-l45-01"></a>
 **Controllo lampo · R-L45-01**
 
 Quali sono i tre blocchi di indirizzi privati? Un router di Internet inoltra un pacchetto diretto a `192.168.10.175`?
@@ -75,11 +75,11 @@ Quali sono i tre blocchi di indirizzi privati? Un router di Internet inoltra un 
 <details>
 <summary>Riscontro</summary>
 
-`10.0.0.0/8`, `172.16.0.0/12` (da 172.16 a 172.31) e `192.168.0.0/16` (RFC 1918). **No**: nessun router di Internet ha una route per gli indirizzi privati, che valgono solo dentro una rete locale. Rileggi [14.3 in L14](L14_indirizzi_speciali.md#L14_3).
+`10.0.0.0/8`, `172.16.0.0/12` (da 172.16 a 172.31) e `192.168.0.0/16` (RFC 1918). **No**: nessun router di Internet ha una route per gli indirizzi privati, che valgono solo dentro una rete locale. Rileggi [14.3 in L14](L14_indirizzi_speciali.md#l14_3).
 
 </details>
 
-<a id="R-L45-02"></a>
+<a id="r-l45-02"></a>
 **Controllo lampo · R-L45-02**
 
 Il PC di Marta apre tre schede sullo stesso sito, e il browser usa una connessione per ciascuna. Quale valore distingue le tre connessioni?
@@ -87,11 +87,11 @@ Il PC di Marta apre tre schede sullo stesso sito, e il browser usa una connessio
 <details>
 <summary>Riscontro</summary>
 
-La **porta di origine**, temporanea, scelta dal sistema operativo per ogni connessione: gli altri quattro valori (IP di origine e destinazione, porta di destinazione, protocollo) sono uguali. Rileggi [22.2 in L22](L22_tcp_udp.md#L22_2).
+La **porta di origine**, temporanea, scelta dal sistema operativo per ogni connessione: gli altri quattro valori (IP di origine e destinazione, porta di destinazione, protocollo) sono uguali. Rileggi [22.2 in L22](L22_tcp_udp.md#l22_2).
 
 </details>
 
-<a id="R-L45-03"></a>
+<a id="r-l45-03"></a>
 **Controllo lampo · R-L45-03**
 
 Scrivi il comando che dà a `R1-OFFICINA` una route di default verso `198.51.100.38`.
@@ -99,13 +99,13 @@ Scrivi il comando che dà a `R1-OFFICINA` una route di default verso `198.51.100
 <details>
 <summary>Riscontro</summary>
 
-`ip route 0.0.0.0 0.0.0.0 198.51.100.38`, in modalità di configurazione globale. Rileggi [37.3 in L37](L37_statiche_ipv4.md#L37_3).
+`ip route 0.0.0.0 0.0.0.0 198.51.100.38`, in modalità di configurazione globale. Rileggi [37.3 in L37](L37_statiche_ipv4.md#l37_3).
 
 </details>
 
 ---
 
-<a id="L45_2"></a>
+<a id="l45_2"></a>
 ## 45.2 Che cosa fa il NAT
 
 Segui il pacchetto del PC dell'ufficio, `192.168.10.175`, verso il sito del fornitore.
@@ -128,14 +128,14 @@ Il NAT lavora con una **tabella delle traduzioni**:
 
 Il server del fornitore non saprà mai che dietro `198.51.100.37` c'è un PC con un indirizzo privato.
 
-<a id="F-L45-01"></a>
+<a id="f-l45-01"></a>
 **Figura 45.1**
 
 ![Un PC con indirizzo privato invia un pacchetto a un server su Internet. Il router di confine sostituisce l'indirizzo di origine privato con il proprio indirizzo pubblico e annota la sostituzione in una tabella. Quando arriva la risposta, indirizzata all'indirizzo pubblico, il router consulta la tabella e rimette l'indirizzo privato come destinazione.](../figure/L45/F-L45-01.svg)
 
 Il NAT sostituisce l'indirizzo di origine all'andata e l'indirizzo di destinazione al ritorno, aiutandosi con la tabella delle traduzioni.
 
-<a id="Q-L45-01"></a>
+<a id="q-l45-01"></a>
 **Ferma e prova · Q-L45-01** · *scelta singola*
 
 Un pacchetto di **risposta** arriva da Internet a `R1-OFFICINA`. Che cosa cambia il NAT?
@@ -159,7 +159,7 @@ Un pacchetto di **risposta** arriva da Internet a `R1-OFFICINA`. Che cosa cambia
 
 ---
 
-<a id="L45_3"></a>
+<a id="l45_3"></a>
 ## 45.3 Quattro nomi per un indirizzo
 
 Per parlare di NAT Cisco usa due coppie di parole, e conviene impararle subito, perché compaiono negli output e all'esame.
@@ -167,7 +167,7 @@ Per parlare di NAT Cisco usa due coppie di parole, e conviene impararle subito, 
 - **Inside** (dentro) e **outside** (fuori) dicono **di chi** è l'indirizzo: di un dispositivo della rete interna (il PC dell'ufficio) o di uno esterno (il server del fornitore).
 - **Local** (locale) e **global** (globale) dicono **da dove lo guardi**: come appare dentro la rete interna, o come appare fuori, su Internet.
 
-<a id="T-L45-01"></a>
+<a id="t-l45-01"></a>
 **Tabella 45.1 · T-L45-01** · i quattro indirizzi del NAT
 
 | Nome | Di chi | Visto da | Nell'esempio di 45.2 |
@@ -179,14 +179,14 @@ Per parlare di NAT Cisco usa due coppie di parole, e conviene impararle subito, 
 
 Nella quasi totalità dei casi l'**outside local** e l'**outside global** coincidono: il NAT traduce l'indirizzo del dispositivo interno e lascia stare quello esterno. Esistono configurazioni che traducono anche l'indirizzo esterno, ma sono oltre il programma.
 
-<a id="F-L45-02"></a>
+<a id="f-l45-02"></a>
 **Figura 45.2**
 
 ![Griglia con quattro caselle. Inside local 192.168.10.175 e inside global 198.51.100.37 sono il PC visto da dentro e da fuori; outside local e outside global sono entrambi 203.0.113.80, il server visto da dentro e da fuori.](../figure/L45/F-L45-02.svg)
 
 I quattro nomi del NAT su una griglia: le righe dicono di chi è l'indirizzo, le colonne da quale lato lo guardi.
 
-<a id="ES-L45-01"></a>
+<a id="es-l45-01"></a>
 **Esempio svolto · ES-L45-01** · i quattro indirizzi della stazione di diagnosi
 
 La stazione di diagnosi (`192.168.10.210`, VLAN 30) scarica gli aggiornamenti delle centraline da un server del costruttore, `203.0.113.160`. Il NAT di `R1-OFFICINA` usa `198.51.100.37`.
@@ -197,7 +197,7 @@ La stazione di diagnosi (`192.168.10.210`, VLAN 30) scarica gli aggiornamenti de
 
 **Il ragionamento in breve:** prima chiediti di chi è l'indirizzo (inside o outside), poi da quale lato lo stai guardando (local o global).
 
-<a id="Q-L45-02"></a>
+<a id="q-l45-02"></a>
 **Ferma e prova · Q-L45-02** · *scelta singola*
 
 Con quale nome il NAT chiama `198.51.100.37` quando rappresenta, su Internet, il tablet del magazzino?
@@ -223,7 +223,7 @@ Con quale nome il NAT chiama `198.51.100.37` quando rappresenta, su Internet, il
 
 ---
 
-<a id="L45_4"></a>
+<a id="l45_4"></a>
 ## 45.4 Tre modi di tradurre: statico, dinamico, PAT
 
 Il NAT si presenta in tre forme.
@@ -236,7 +236,7 @@ Il NAT si presenta in tre forme.
 
 Ecco la risposta a **P-L45-02**: è la **C**. Con il PAT basta **un** indirizzo pubblico: le connessioni si distinguono per porta, e le porte sono decine di migliaia per ogni protocollo. È così che lavora la scatoletta di casa tua, ed è così che lavorerà `R1-OFFICINA`. Uno per dispositivo (**A**) servirebbe con il NAT dinamico senza overload, o con il NAT statico. Uno per VLAN (**B**) o uno ogni 254 dispositivi (**D**) confondono il NAT con la divisione in sottoreti: il NAT non guarda le reti, guarda le connessioni.
 
-<a id="T-L45-02"></a>
+<a id="t-l45-02"></a>
 **Tabella 45.2 · T-L45-02** · le tre forme del NAT
 
 | | NAT statico | NAT dinamico | PAT (overload) |
@@ -247,14 +247,14 @@ Ecco la risposta a **P-L45-02**: è la **C**. Con il PAT basta **un** indirizzo 
 | Indirizzi pubblici necessari | uno per dispositivo esposto | tanti quanti i dispositivi che escono insieme | **uno** (o pochi) |
 | Uso tipico | server da esporre | oggi raro | uffici, case, quasi ovunque |
 
-<a id="F-L45-03"></a>
+<a id="f-l45-03"></a>
 **Figura 45.3**
 
 ![Tre PC con indirizzi privati inviano richieste a Internet, due allo stesso server e uno a un altro. Il router sostituisce l'indirizzo di origine di tutti con l'unico indirizzo pubblico 198.51.100.37 e tiene le porte di origine; quando due PC usano la stessa porta verso lo stesso server, ne assegna una diversa al secondo. Le risposte arrivano tutte all'indirizzo pubblico e il router le smista in base alla porta.](../figure/L45/F-L45-03.svg)
 
 Con il PAT tre dispositivi escono con lo stesso indirizzo pubblico; il router li distingue grazie alle porte.
 
-<a id="Q-L45-03"></a>
+<a id="q-l45-03"></a>
 **Ferma e prova · Q-L45-03** · *abbinamento*
 
 Abbina ogni esigenza alla forma di NAT più adatta.
@@ -276,7 +276,7 @@ Abbina ogni esigenza alla forma di NAT più adatta.
 
 ---
 
-<a id="L45_5"></a>
+<a id="l45_5"></a>
 ## 45.5 Configurare il PAT su IOS XE
 
 Configurare il NAT su un router Cisco richiede **tre** cose:
@@ -318,7 +318,7 @@ Le ultime due righe tolgono la vecchia route di default verso la scatoletta e me
 
 Prima di spegnere un indirizzo, chiediti sempre **chi lo usa ancora**. `192.168.10.246` era anche il DNS di tutta l'officina e della carrozzeria: se in L44 non avessi spostato su `R1-OFFICINA` i pool DHCP e i due indirizzi scritti a mano (la stazione di diagnosi e il PC di Luca), da oggi quei dispositivi non risolverebbero più nessun nome.
 
-**E `R2-OFFICINA`?** Verso Internet non fa niente, e non riceve nessun comando di NAT. La WAN arriva a una porta sola, `G0/0/0` di R1, e R2 non ha un'uscita sua (L42). Finché R1 è vivo è lui l'attivo dei gruppi HSRP, e tutto il traffico verso Internet passa da lui; se R1 si ferma, R2 tiene in piedi il traffico **fra le VLAN**, ma Internet resta giù, con il NAT o senza. Per un'uscita di riserva servirebbe una seconda linea ([70.11](L70_bgp.md#L70_11)).
+**E `R2-OFFICINA`?** Verso Internet non fa niente, e non riceve nessun comando di NAT. La WAN arriva a una porta sola, `G0/0/0` di R1, e R2 non ha un'uscita sua (L42). Finché R1 è vivo è lui l'attivo dei gruppi HSRP, e tutto il traffico verso Internet passa da lui; se R1 si ferma, R2 tiene in piedi il traffico **fra le VLAN**, ma Internet resta giù, con il NAT o senza. Per un'uscita di riserva servirebbe una seconda linea ([70.11](L70_bgp.md#l70_11)).
 
 ### Chi va tradotto: l'ACL standard come selettore
 
@@ -354,7 +354,7 @@ Senza la parola `overload`, la stessa regola sarebbe un NAT dinamico con un grup
 
 > **Sotto il cofano · Prima la strada, poi la traduzione.** Per un pacchetto che va da dentro a fuori, il router prima **instrada** (sceglie l'interfaccia d'uscita con la tabella di routing, usando la destinazione) e poi **traduce** l'origine. Per un pacchetto che arriva da fuori, prima **traduce** la destinazione e poi instrada verso l'interno. Per questo l'ACL del NAT descrive gli indirizzi **privati** (inside local), e per questo una route di default mancante blocca tutto anche con un NAT perfetto.
 
-<a id="Q-L45-04"></a>
+<a id="q-l45-04"></a>
 **Ferma e prova · Q-L45-04** · *scelta multipla (più risposte giuste)*
 
 Quali elementi **devono comparire** nella configurazione del router perché il PAT sull'interfaccia funzioni? Seleziona tutte le risposte corrette.
@@ -382,7 +382,7 @@ Quali elementi **devono comparire** nella configurazione del router perché il P
 
 ---
 
-<a id="L45_6"></a>
+<a id="l45_6"></a>
 ## 45.6 Verificare: la tabella delle traduzioni
 
 Configurato il PAT, il PC dell'ufficio apre il sito del fornitore al primo colpo. Il tecnico ti chiede di fargli vedere la prova, e tu apri la tabella delle traduzioni.
@@ -440,7 +440,7 @@ Cancella tutte le traduzioni **dinamiche** (le statiche restano, perché fanno p
 
 > **All'esame.** Saper leggere `show ip nat translations` è il cuore dell'obiettivo 4.3. Ricorda l'ordine delle colonne (inside global **prima** di inside local) e che nel PAT l'inside global si ripete su tutte le righe, con porte diverse. Packet Tracer mostra la stessa tabella, ma il suo `show ip nat statistics` è più corto, e le porte che sceglie possono essere diverse da quelle di un router vero.
 
-<a id="Q-L45-05"></a>
+<a id="q-l45-05"></a>
 **Ferma e prova · Q-L45-05** · *lettura di un output*
 
 In questa riga, qual è l'indirizzo **privato** del dispositivo, e a quale porta del router arriverà la risposta del server?
@@ -458,14 +458,14 @@ L'indirizzo privato è l'**inside local**, la **seconda** colonna: `192.168.10.2
 
 ---
 
-<a id="L45_7"></a>
+<a id="l45_7"></a>
 ## 45.7 NAT statico e dinamico: il laboratorio di analisi
 
 L'officina usa solo il PAT, ma all'esame, e nel lavoro, incontrerai anche le altre due forme. Le vediamo in un caso indipendente.
 
 Il **Laboratorio Analisi Bruni** ha una rete interna `10.1.1.0/24` e un router, `RT-BRUNI`. Il provider gli ha assegnato un piccolo blocco di indirizzi pubblici, `203.0.113.64/29`: sei indirizzi utilizzabili, da `.65` a `.70`.
 
-<a id="T-L45-03"></a>
+<a id="t-l45-03"></a>
 **Tabella 45.3 · T-L45-03** · gli indirizzi pubblici del laboratorio
 
 | Indirizzo | Uso |
@@ -531,7 +531,7 @@ RT-BRUNI(config)# ip nat inside source list 10 pool BRUNI overload
 
 > **Nel mondo reale · Port forwarding.** Con un solo indirizzo pubblico si può esporre anche **una sola porta**: `ip nat inside source static tcp 10.1.1.20 443 203.0.113.66 443` manda al server interno solo ciò che arriva alla porta 443 dell'indirizzo pubblico, e lascia libere le altre porte per il PAT. È il NAT statico con le porte, che nei modem-router di casa si chiama *port forwarding*. Esporre un servizio, però, vuol dire esporlo a tutta Internet: all'officina Marta raggiungerà il gestionale da casa con una VPN (L59), non così.
 
-<a id="CG-L45-01"></a>
+<a id="cg-l45-01"></a>
 **Caso guidato · CG-L45-01** · la stessa configurazione, in un'altra sede
 
 Il Laboratorio Bruni apre un punto prelievi con la rete interna `10.2.2.0/24`, il router `RT-PRELIEVI` (interno `G0/0/1`, verso il provider `G0/0/0`) e il blocco pubblico `198.51.100.80/29`, utilizzabili da `.81` a `.86`. Il gateway del provider è `.81`, il router ha `.82`, il server delle prenotazioni `10.2.2.15` va esposto con `.83`, e i PC escono **con PAT** sul gruppo `.84`–`.86`. Completa.
@@ -569,14 +569,14 @@ Controlli: nella regola statica viene **prima** l'indirizzo interno, poi quello 
 
 ---
 
-<a id="L45_8"></a>
+<a id="l45_8"></a>
 ## 45.8 Quando il NAT non funziona
 
 Lunedì mattina il telefono squilla alle 8:10. È Luca, dalla carrozzeria: «Qui Internet non va. Il gestionale dell'officina sì, ma i siti no». Nell'officina, invece, tutto funziona.
 
 Prima di leggere la soluzione, guarda la configurazione che hai scritto sabato in 45.5 e la lista delle interfacce di `show ip nat statistics` in 45.6. Ti manca qualcosa?
 
-<a id="CT-L45-01"></a>
+<a id="ct-l45-01"></a>
 **Caso tuo · CT-L45-01** · la carrozzeria senza Internet
 
 La carrozzeria (`192.168.10.128/27`) è collegata a `R1-OFFICINA` sull'interfaccia `G0/0/2`, con il collegamento punto-punto del provider (L37). Il gestionale `192.168.10.170` è raggiungibile, Internet no. L'ACL 1 è quella di 45.5. Trova la causa, scrivi la correzione e indica un comando per verificarla.
@@ -597,7 +597,7 @@ Verifica: `show ip nat statistics` deve elencare `GigabitEthernet0/0/2` fra le *
 
 Le cause di un NAT che non va sono poche, e conviene controllarle sempre nello stesso ordine.
 
-<a id="T-L45-04"></a>
+<a id="t-l45-04"></a>
 **Tabella 45.4 · T-L45-04** · errori tipici del NAT e come si vedono
 
 | Errore | Sintomo | Dove lo vedi |
@@ -614,10 +614,10 @@ Le cause di un NAT che non va sono poche, e conviene controllarle sempre nello s
 
 ---
 
-<a id="L45_9"></a>
+<a id="l45_9"></a>
 ## 45.9 Laboratorio: il PAT dell'officina
 
-<a id="A-L45-01"></a>
+<a id="a-l45-01"></a>
 **Attività · A-L45-01** · configurare e verificare il PAT
 
 Costruisci questa rete e salvala come `L45_nat.pkt`, con gli indirizzi configurati e senza NAT. La topologia è semplificata rispetto all'officina vera: al posto del trunk con le sottointerfacce, `R1-OFFICINA` (un ISR4331) ha la sola rete dell'ufficio su `G0/0/1`, `192.168.10.161/27`, con uno switch e due PC, `PC-UFFICIO1` (`192.168.10.175`) e `PC-UFFICIO2` (`192.168.10.176`), gateway `.161`. Su `G0/0/0` ha `198.51.100.37/30`, collegata al router `PROVIDER` (`198.51.100.38`), dietro il quale c'è il server `SITO-FORNITORE` `203.0.113.80` con il servizio web attivo. Il router `PROVIDER` **non** ha route verso le reti private, come un vero router di Internet.
@@ -644,7 +644,7 @@ Se in Packet Tracer il PC non esce subito dopo il punto 3 e la configurazione è
 
 </details>
 
-<a id="A-L45-02"></a>
+<a id="a-l45-02"></a>
 **Attività · A-L45-02** · variante senza istruzioni: il Laboratorio Bruni
 
 Costruisci e salva come `L45_nat_bruni.pkt` la rete di 45.7, con `RT-BRUNI`, il server dei referti `10.1.1.20`, quattro PC da `10.1.1.101` a `10.1.1.104`, il router del provider `203.0.113.65` e, dietro di lui, il PC `MEDICO` `198.51.100.77`. Configura gli indirizzi e, su `RT-BRUNI`, la route di default `ip route 0.0.0.0 0.0.0.0 203.0.113.65`; il router del provider non ha route verso `10.1.1.0/24`. Fermati prima del NAT.
@@ -669,10 +669,10 @@ La configurazione completa è quella di 45.7. Se il `MEDICO` non vede il server,
 
 ---
 
-<a id="L45_10"></a>
+<a id="l45_10"></a>
 ## 45.10 Spiegalo con parole tue
 
-<a id="E-L45-01"></a>
+<a id="e-l45-01"></a>
 **Spiegalo con parole tue · E-L45-01** · *risposta aperta*
 
 Marta ti chiede: «Prima lo faceva la scatoletta, adesso lo fa il router: ma che cosa fa, esattamente, questo PAT? E come fa a non confondere i computer?». Rispondi in 5–7 righe, usando le parole indirizzo pubblico, porta e tabella.
@@ -692,7 +692,7 @@ Marta ti chiede: «Prima lo faceva la scatoletta, adesso lo fa il router: ma che
 
 ---
 
-<a id="L45_R2"></a>
+<a id="l45_r2"></a>
 ## Riepilogo
 
 - Gli indirizzi **privati** non possono fare da indirizzo di risposta su Internet. Il **NAT** sul router di confine sostituisce l'origine all'andata, la destinazione al ritorno, e tiene una **tabella delle traduzioni**.
@@ -705,12 +705,12 @@ Marta ti chiede: «Prima lo faceva la scatoletta, adesso lo fa il router: ma che
 
 ---
 
-<a id="L45_V"></a>
+<a id="l45_v"></a>
 ## 45.11 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L14, L22, L37 e L20. Annota la sicurezza, poi controlla nel paragrafo 45.12.
 
-<a id="V-L45-01"></a>
+<a id="v-l45-01"></a>
 ### V-L45-01 · scelta singola
 
 Che cos'è l'**inside local**?
@@ -720,7 +720,7 @@ Che cos'è l'**inside local**?
 - **C.** L'indirizzo di un server di Internet visto dalla rete interna.
 - **D.** L'indirizzo di un dispositivo interno così come lo vede la rete interna.
 
-<a id="V-L45-02"></a>
+<a id="v-l45-02"></a>
 ### V-L45-02 · lettura di un output
 
 ```
@@ -730,7 +730,7 @@ udp  198.51.100.37:62001   192.168.10.196:62001  203.0.113.123:123     203.0.113
 
 Quale dispositivo interno ha aperto questa traduzione, con quale protocollo e verso quale servizio (aiutati con le porte note di L22)?
 
-<a id="V-L45-03"></a>
+<a id="v-l45-03"></a>
 ### V-L45-03 · trova l'errore
 
 Un collega ha configurato così il PAT e nessuno esce su Internet. `G0/0/0` va al provider, `G0/0/1` alla LAN `192.168.50.0/24`. Trova i due errori.
@@ -744,17 +744,17 @@ access-list 1 permit 192.168.50.0 255.255.255.0
 ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
 ```
 
-<a id="V-L45-04"></a>
+<a id="v-l45-04"></a>
 ### V-L45-04 · scenario
 
 Dopo una modifica, `show ip nat statistics` mostra `type generic, total addresses 4, allocated 4 (100%), misses 23`. Gli utenti dicono che «Internet va a qualcuno sì e a qualcuno no». Che forma di NAT è configurata, che cosa sta succedendo, e qual è la correzione più semplice?
 
-<a id="V-L45-05"></a>
+<a id="v-l45-05"></a>
 ### V-L45-05 · vero o falso, con motivazione
 
 «Le telecamere della VLAN 60 non sono scelte dall'ACL 1, quindi il router scarta i loro pacchetti diretti a Internet.»
 
-<a id="V-L45-06"></a>
+<a id="v-l45-06"></a>
 ### V-L45-06 · scelta singola
 
 Quale comando rende il server `10.0.0.25` raggiungibile da Internet sempre all'indirizzo `203.0.113.10`?
@@ -764,12 +764,12 @@ Quale comando rende il server `10.0.0.25` raggiungibile da Internet sempre all'i
 - **C.** `ip nat inside source static 10.0.0.25 203.0.113.10`
 - **D.** `ip nat inside source list 1 pool 203.0.113.10`
 
-<a id="V-L45-07"></a>
+<a id="v-l45-07"></a>
 ### V-L45-07 · calcolo
 
 Vuoi che l'ACL del NAT scelga **solo** l'ufficio, `192.168.10.160/27`. Scrivi la riga dell'ACL standard numero 2, e indica primo e ultimo indirizzo scelti.
 
-<a id="V-L45-08"></a>
+<a id="v-l45-08"></a>
 ### V-L45-08 · riordino
 
 Metti in ordine ciò che succede alla risposta di un server che torna verso un PC interno, in un router con PAT.
@@ -780,7 +780,7 @@ Metti in ordine ciò che succede alla risposta di un server che torna verso un P
 - **D.** Il router instrada il pacchetto verso l'interfaccia interna giusta.
 - **E.** Il router sostituisce la destinazione con `192.168.10.175:51734`.
 
-<a id="V-L45-09"></a>
+<a id="v-l45-09"></a>
 ### V-L45-09 · ripasso L14 · scelta singola
 
 Quale di questi indirizzi è **privato** e quindi, per uscire su Internet, ha bisogno del NAT?
@@ -790,7 +790,7 @@ Quale di questi indirizzi è **privato** e quindi, per uscire su Internet, ha bi
 - **C.** `100.64.4.10`
 - **D.** `192.0.2.10`
 
-<a id="V-L45-10"></a>
+<a id="v-l45-10"></a>
 ### V-L45-10 · ripasso L22 · scelta singola
 
 Con il PAT, due PC interni aprono una connessione verso lo stesso server web, sulla stessa porta 443. Che cosa permette al router di non confondere le risposte?
@@ -800,12 +800,12 @@ Con il PAT, due PC interni aprono una connessione verso lo stesso server web, su
 - **C.** Il numero di sequenza TCP.
 - **D.** Il TTL dei pacchetti.
 
-<a id="V-L45-11"></a>
+<a id="v-l45-11"></a>
 ### V-L45-11 · ripasso L37 · scenario
 
 Dopo il passaggio della scatoletta in bridge, il NAT è configurato correttamente ma `show ip nat translations` resta vuota e i PC non escono. In `show running-config` trovi ancora `ip route 0.0.0.0 0.0.0.0 192.168.10.246`. Perché non funziona, e come correggi?
 
-<a id="V-L45-12"></a>
+<a id="v-l45-12"></a>
 ### V-L45-12 · ripasso L20 · scelta singola
 
 Un pacchetto va dal PC `192.168.10.175` a `203.0.113.80` attraverso `R1-OFFICINA` (con PAT) e tre router del provider. Su quanti tratti il pacchetto ha come IP di **origine** `192.168.10.175`?
@@ -817,10 +817,10 @@ Un pacchetto va dal PC `192.168.10.175` a `203.0.113.80` attraverso `R1-OFFICINA
 
 ---
 
-<a id="L45_S"></a>
+<a id="l45_s"></a>
 ## 45.12 Soluzioni ragionate
 
-<a id="S-V-L45-01"></a>
+<a id="s-v-l45-01"></a>
 ### Soluzione V-L45-01
 
 **Risposta corretta: D.**
@@ -830,32 +830,32 @@ Un pacchetto va dal PC `192.168.10.175` a `203.0.113.80` attraverso `R1-OFFICINA
 - **C.** È l'**outside local**.
 - **D.** Corretta: inside = di un dispositivo interno; local = visto da dentro. Di solito è un indirizzo privato.
 
-Rileggi [45.3](#L45_3).
+Rileggi [45.3](#l45_3).
 
-<a id="S-V-L45-02"></a>
+<a id="s-v-l45-02"></a>
 ### Soluzione V-L45-02
 
-L'inside local, seconda colonna, è `192.168.10.196`: un dispositivo della VLAN 20 (magazzino), un tablet con un indirizzo del pool DHCP. Per ora tutti i tablet stanno lì, anche quelli dei meccanici (L42). Il protocollo è **UDP**, la porta di destinazione **123**: è **NTP**, la richiesta dell'ora a un server esterno (L46). Il dispositivo esce come `198.51.100.37:62001`. Rileggi [45.6](#L45_6) e [22.5 in L22](L22_tcp_udp.md#L22_5).
+L'inside local, seconda colonna, è `192.168.10.196`: un dispositivo della VLAN 20 (magazzino), un tablet con un indirizzo del pool DHCP. Per ora tutti i tablet stanno lì, anche quelli dei meccanici (L42). Il protocollo è **UDP**, la porta di destinazione **123**: è **NTP**, la richiesta dell'ora a un server esterno (L46). Il dispositivo esce come `198.51.100.37:62001`. Rileggi [45.6](#l45_6) e [22.5 in L22](L22_tcp_udp.md#l22_5).
 
-<a id="S-V-L45-03"></a>
+<a id="s-v-l45-03"></a>
 ### Soluzione V-L45-03
 
 1. **Inside e outside invertiti**: `G0/0/0`, verso il provider, deve essere `ip nat outside`; `G0/0/1`, verso la LAN, `ip nat inside`.
 2. **Wildcard sbagliata**: `255.255.255.0` è una maschera, non una wildcard. La riga giusta è `access-list 1 permit 192.168.50.0 0.0.0.255`.
 
-La regola `ip nat inside source …` è corretta. Rileggi [45.5](#L45_5) e la tabella [T-L45-04](#T-L45-04).
+La regola `ip nat inside source …` è corretta. Rileggi [45.5](#l45_5) e la tabella [T-L45-04](#t-l45-04).
 
-<a id="S-V-L45-04"></a>
+<a id="s-v-l45-04"></a>
 ### Soluzione V-L45-04
 
-È un **NAT dinamico con gruppo**, senza `overload`: lo dice la riga del pool, con 4 indirizzi tutti assegnati. I primi quattro dispositivi hanno preso un indirizzo a testa; gli altri chiedono e non ottengono niente (`misses 23`). La correzione più semplice è aggiungere **`overload`** alla regola (dopo `clear ip nat translation *`, se il router non permette di cambiarla): i quattro indirizzi diventano condivisibili con le porte. Rileggi [45.7](#L45_7).
+È un **NAT dinamico con gruppo**, senza `overload`: lo dice la riga del pool, con 4 indirizzi tutti assegnati. I primi quattro dispositivi hanno preso un indirizzo a testa; gli altri chiedono e non ottengono niente (`misses 23`). La correzione più semplice è aggiungere **`overload`** alla regola (dopo `clear ip nat translation *`, se il router non permette di cambiarla): i quattro indirizzi diventano condivisibili con le porte. Rileggi [45.7](#l45_7).
 
-<a id="S-V-L45-05"></a>
+<a id="s-v-l45-05"></a>
 ### Soluzione V-L45-05
 
-**Falso.** L'ACL del NAT **sceglie** chi tradurre, non filtra. I pacchetti delle telecamere escono **senza traduzione**, con origine `192.168.11.x`, e si perdono perché le risposte non possono tornare. Per scartarli davvero serve un'ACL che filtri (L55, L56). Rileggi [45.5](#L45_5).
+**Falso.** L'ACL del NAT **sceglie** chi tradurre, non filtra. I pacchetti delle telecamere escono **senza traduzione**, con origine `192.168.11.x`, e si perdono perché le risposte non possono tornare. Per scartarli davvero serve un'ACL che filtri (L55, L56). Rileggi [45.5](#l45_5).
 
-<a id="S-V-L45-06"></a>
+<a id="s-v-l45-06"></a>
 ### Soluzione V-L45-06
 
 **Risposta corretta: C.**
@@ -865,21 +865,21 @@ La regola `ip nat inside source …` è corretta. Rileggi [45.5](#L45_5) e la ta
 - **C.** Corretta.
 - **D.** È la forma della regola dinamica, e `pool` vuole il nome di un gruppo, non un indirizzo.
 
-Rileggi [45.7](#L45_7).
+Rileggi [45.7](#l45_7).
 
-<a id="S-V-L45-07"></a>
+<a id="s-v-l45-07"></a>
 ### Soluzione V-L45-07
 
-`access-list 2 permit 192.168.10.160 0.0.0.31`. Una /27 ha maschera `255.255.255.224`; la wildcard è il complemento, 255 − 224 = **31**. Sceglie da **`192.168.10.160`** a **`192.168.10.191`** (160 + 31). Rileggi [45.5](#L45_5).
+`access-list 2 permit 192.168.10.160 0.0.0.31`. Una /27 ha maschera `255.255.255.224`; la wildcard è il complemento, 255 − 224 = **31**. Sceglie da **`192.168.10.160`** a **`192.168.10.191`** (160 + 31). Rileggi [45.5](#l45_5).
 
-<a id="S-V-L45-08"></a>
+<a id="s-v-l45-08"></a>
 ### Soluzione V-L45-08
 
 **Ordine corretto: B, C, E, D, A.**
 
-Da fuori verso dentro il router prima **traduce** (cerca e sostituisce la destinazione) e poi **instrada**. Rileggi il riquadro «Prima la strada, poi la traduzione» in [45.5](#L45_5).
+Da fuori verso dentro il router prima **traduce** (cerca e sostituisce la destinazione) e poi **instrada**. Rileggi il riquadro «Prima la strada, poi la traduzione» in [45.5](#l45_5).
 
-<a id="S-V-L45-09"></a>
+<a id="s-v-l45-09"></a>
 ### Soluzione V-L45-09
 
 **Risposta corretta: B.**
@@ -889,9 +889,9 @@ Da fuori verso dentro il router prima **traduce** (cerca e sostituisce la destin
 - **C.** `100.64.0.0/10` è lo spazio condiviso dei provider (CGNAT), non un blocco RFC 1918.
 - **D.** `192.0.2.0/24` è un blocco di documentazione.
 
-Rileggi [14.3 in L14](L14_indirizzi_speciali.md#L14_3).
+Rileggi [14.3 in L14](L14_indirizzi_speciali.md#l14_3).
 
-<a id="S-V-L45-10"></a>
+<a id="s-v-l45-10"></a>
 ### Soluzione V-L45-10
 
 **Risposta corretta: A.**
@@ -901,14 +901,14 @@ Rileggi [14.3 in L14](L14_indirizzi_speciali.md#L14_3).
 - **C.** I numeri di sequenza servono a TCP per ordinare i byte, non al router per smistare.
 - **D.** Il TTL serve a evitare che i pacchetti girino per sempre.
 
-Rileggi [22.2 in L22](L22_tcp_udp.md#L22_2).
+Rileggi [22.2 in L22](L22_tcp_udp.md#l22_2).
 
-<a id="S-V-L45-11"></a>
+<a id="s-v-l45-11"></a>
 ### Soluzione V-L45-11
 
-La route di default punta ancora alla scatoletta (`192.168.10.246`), che in bridge non ha più quell'indirizzo e il transito non esiste più: il next hop non è raggiungibile e la route non viene usata. Senza una strada verso Internet il router non fa uscire i pacchetti e non crea traduzioni. Correzione: `no ip route 0.0.0.0 0.0.0.0 192.168.10.246` e `ip route 0.0.0.0 0.0.0.0 198.51.100.38`. Rileggi [37.3 in L37](L37_statiche_ipv4.md#L37_3).
+La route di default punta ancora alla scatoletta (`192.168.10.246`), che in bridge non ha più quell'indirizzo e il transito non esiste più: il next hop non è raggiungibile e la route non viene usata. Senza una strada verso Internet il router non fa uscire i pacchetti e non crea traduzioni. Correzione: `no ip route 0.0.0.0 0.0.0.0 192.168.10.246` e `ip route 0.0.0.0 0.0.0.0 198.51.100.38`. Rileggi [37.3 in L37](L37_statiche_ipv4.md#l37_3).
 
-<a id="S-V-L45-12"></a>
+<a id="s-v-l45-12"></a>
 ### Soluzione V-L45-12
 
 **Risposta corretta: B.**
@@ -918,11 +918,11 @@ La route di default punta ancora alla scatoletta (`192.168.10.246`), che in brid
 - **C.** Sarebbe vero senza NAT, che è proprio l'eccezione alla regola «gli IP restano».
 - **D.** La traduzione avviene al primo router, non all'ultimo.
 
-Rileggi [20.5 in L20](L20_arp.md#L20_5).
+Rileggi [20.5 in L20](L20_arp.md#l20_5).
 
 ---
 
-<a id="L45_K"></a>
+<a id="l45_k"></a>
 ## 45.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -940,7 +940,7 @@ Rileggi [20.5 in L20](L20_arp.md#L20_5).
 
 ---
 
-<a id="L45_F"></a>
+<a id="l45_f"></a>
 ## Fonti della lezione
 
 - P. Srisuresh, M. Holdrege, *IP Network Address Translator (NAT) Terminology and Considerations*, RFC 2663, 1999.

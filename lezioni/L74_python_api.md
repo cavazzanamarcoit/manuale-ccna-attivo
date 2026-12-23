@@ -1,4 +1,4 @@
-<a id="L74"></a>
+<a id="l74"></a>
 # Lezione 74 · Automazione con Python e API
 
 *Parte XI · Oltre l'esame*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa due ore e un quarto. La pausa naturale è dopo il paragrafo 74.4. |
 | **Ti serve** | Quaderno e la VM Linux di L60 (o il tuo PC) con Python 3. Non serve nessun apparato di rete, e nemmeno Packet Tracer. |
-| **Prima di questa lezione** | [L62 Ansible](L62_ansible.md#L62), in particolare JSON. Aiuta anche [L61](L61_gestione_rete.md#L61) (controller e API northbound). Non serve aver mai programmato. |
+| **Prima di questa lezione** | [L62 Ansible](L62_ansible.md#l62), in particolare JSON. Aiuta anche [L61](L61_gestione_rete.md#l61) (controller e API northbound). Non serve aver mai programmato. |
 | **Esame CCNA v2.0** | Oltre l'esame. La lezione continua due obiettivi d'esame: il 5.3, gli approcci alla gestione della rete, e il 5.5, l'automazione con Ansible. |
 
 **Alla fine di questa lezione saprai:**
@@ -21,7 +21,7 @@
 
 ---
 
-<a id="L74_1"></a>
+<a id="l74_1"></a>
 ## 74.1 Il caso di oggi: il report automatico
 
 Lunedì, ore 8. Il tecnico ti manda la fotografia di uno schermo: venti righe di una tabella, compilate a mano.
@@ -30,14 +30,14 @@ Lunedì, ore 8. Il tecnico ti manda la fotografia di uno schermo: venti righe di
 
 I **Supermercati Valli** sono il cliente (inventato) di L61 e L62: un magazzino centrale e cinque negozi, 20 switch in questa prima zona. Hanno un controller, e il controller **sa già tutto**. Il lavoro del lunedì è copiare dati da uno schermo a un altro: il genere di cosa che una persona fa male e un programma fa bene.
 
-In L61 hai visto la porta giusta, l'**API northbound** ([61.4](L61_gestione_rete.md#L61_4)). Oggi la apri: prima guardi come si parla con un'API, poi scrivi il programma.
+In L61 hai visto la porta giusta, l'**API northbound** ([61.4](L61_gestione_rete.md#l61_4)). Oggi la apri: prima guardi come si parla con un'API, poi scrivi il programma.
 
 «Non so programmare», dici. «Meglio», risponde lui. «Così lo leggi piano.»
 
-<a id="L74_P"></a>
+<a id="l74_p"></a>
 ### Prova a indovinare
 
-<a id="P-L74-01"></a>
+<a id="p-l74-01"></a>
 **Prova a indovinare · P-L74-01** · *previsione*
 
 Un programma chiede al controller i dati dello switch `sw-n99-1`, che non esiste. Che cosa riceve?
@@ -47,7 +47,7 @@ Un programma chiede al controller i dati dello switch `sw-n99-1`, che non esiste
 - **C.** Una pagina vuota, identica a quella di uno switch senza dati.
 - **D.** La connessione TCP viene rifiutata.
 
-<a id="P-L74-02"></a>
+<a id="p-l74-02"></a>
 **Prova a indovinare · P-L74-02** · *previsione*
 
 Il programma del report gira ogni lunedì alle 7, da solo. Un lunedì il controller è spento. Qual è il comportamento migliore?
@@ -59,10 +59,10 @@ Il programma del report gira ogni lunedì alle 7, da solo. Un lunedì il control
 
 Le risposte arriveranno nei paragrafi 74.3 e 74.6.
 
-<a id="L74_R"></a>
+<a id="l74_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L74-01"></a>
+<a id="r-l74-01"></a>
 **Controllo lampo · R-L74-01**
 
 Nel JSON di 62.3, quale valore indica `dati["apparati"][0]["nome"]`?
@@ -70,11 +70,11 @@ Nel JSON di 62.3, quale valore indica `dati["apparati"][0]["nome"]`?
 <details>
 <summary>Riscontro</summary>
 
-`sw-mag-1`. `dati["apparati"]` è la lista, `[0]` il **primo** elemento (i programmi contano da zero), `["nome"]` la chiave dentro quell'oggetto. Rileggi [62.3 in L62](L62_ansible.md#L62_3).
+`sw-mag-1`. `dati["apparati"]` è la lista, `[0]` il **primo** elemento (i programmi contano da zero), `["nome"]` la chiave dentro quell'oggetto. Rileggi [62.3 in L62](L62_ansible.md#l62_3).
 
 </details>
 
-<a id="R-L74-02"></a>
+<a id="r-l74-02"></a>
 **Controllo lampo · R-L74-02**
 
 Che cosa vuol dire che un'operazione è **idempotente**?
@@ -82,11 +82,11 @@ Che cosa vuol dire che un'operazione è **idempotente**?
 <details>
 <summary>Riscontro</summary>
 
-Che ripeterla più volte lascia lo stesso risultato che farla una volta sola. Oggi ritrovi la stessa idea nei metodi HTTP. Rileggi [62.8 in L62](L62_ansible.md#L62_8).
+Che ripeterla più volte lascia lo stesso risultato che farla una volta sola. Oggi ritrovi la stessa idea nei metodi HTTP. Rileggi [62.8 in L62](L62_ansible.md#l62_8).
 
 </details>
 
-<a id="R-L74-03"></a>
+<a id="r-l74-03"></a>
 **Controllo lampo · R-L74-03**
 
 Un'applicazione chiede dati al controller: sta usando l'API northbound o southbound? Su quale porta TCP, se usa HTTPS?
@@ -94,20 +94,20 @@ Un'applicazione chiede dati al controller: sta usando l'API northbound o southbo
 <details>
 <summary>Riscontro</summary>
 
-**Northbound**: il controller sta in mezzo, e le applicazioni gli parlano «dall'alto» ([61.4 in L61](L61_gestione_rete.md#L61_4)). HTTPS usa la porta **443** ([22.5 in L22](L22_tcp_udp.md#L22_5)).
+**Northbound**: il controller sta in mezzo, e le applicazioni gli parlano «dall'alto» ([61.4 in L61](L61_gestione_rete.md#l61_4)). HTTPS usa la porta **443** ([22.5 in L22](L22_tcp_udp.md#l22_5)).
 
 </details>
 
 ---
 
-<a id="L74_2"></a>
+<a id="l74_2"></a>
 ## 74.2 Una domanda, una risposta
 
 **HTTP** (*Hypertext Transfer Protocol*) è il protocollo del web: un client manda una **richiesta**, un server manda una **risposta**. Finora l'hai visto al lavoro per le pagine. Ma chi chiede può essere anche un programma, e la risposta può contenere **dati** invece di una pagina.
 
 Una richiesta ha quattro parti:
 
-<a id="T-L74-01"></a>
+<a id="t-l74-01"></a>
 **Tabella 74.1 · T-L74-01** · anatomia di una richiesta
 
 | Parte | Esempio | A che cosa serve |
@@ -138,7 +138,7 @@ Content-Length: 98
 
 `curl` è un programma che fa richieste HTTP da riga di comando. `-i` mostra anche le intestazioni della risposta, `-H` ne aggiunge una alla richiesta; la barra `\` in fondo a una riga dice che il comando continua sotto. `$CONTROLLER_TOKEN` sta per un codice segreto, il token: ne parliamo in 74.4. La riga vuota separa le intestazioni dal corpo. Il corpo è JSON, e lo sai leggere.
 
-<a id="F-L74-01"></a>
+<a id="f-l74-01"></a>
 **Figura 74.1**
 
 ![Un programma invia al controller una richiesta HTTP con metodo, indirizzo, intestazioni e corpo. Il controller risponde con un codice di stato, le intestazioni e i dati in JSON. Con un token sbagliato risponde 401, con una risorsa inesistente 404.](../figure/L74/F-L74-01.svg)
@@ -151,7 +151,7 @@ Un'**API REST** (*Representational State Transfer*) è un'API costruita con le r
 - le azioni sono poche e uguali per tutti, i **metodi** HTTP;
 - ogni richiesta è **completa da sola**: porta con sé le credenziali e tutto ciò che serve. Il server non deve ricordare la richiesta di prima.
 
-<a id="Q-L74-01"></a>
+<a id="q-l74-01"></a>
 **Ferma e prova · Q-L74-01** · *scelta singola*
 
 Nella risposta di `curl` qui sopra, che cosa dice che il contenuto va letto come JSON?
@@ -175,10 +175,10 @@ Nella risposta di `curl` qui sopra, che cosa dice che il contenuto va letto come
 
 ---
 
-<a id="L74_3"></a>
+<a id="l74_3"></a>
 ## 74.3 Cinque verbi e un numero
 
-<a id="T-L74-02"></a>
+<a id="t-l74-02"></a>
 **Tabella 74.2 · T-L74-02** · i metodi
 
 | Metodo | Che cosa fa | Idempotente? | Esempio |
@@ -195,7 +195,7 @@ Occhio alla differenza fra PUT e PATCH. Se con un PUT mandi solo `{"descrizione"
 
 La risposta comincia sempre con un numero di tre cifre. La prima cifra basta a orientarsi.
 
-<a id="T-L74-03"></a>
+<a id="t-l74-03"></a>
 **Tabella 74.3 · T-L74-03** · i codici di stato
 
 | Famiglia | Significato | Codici da riconoscere |
@@ -207,9 +207,9 @@ La risposta comincia sempre con un numero di tre cifre. La prima cifra basta a o
 
 Ecco la risposta a **P-L74-01**: è la **B**. Il controller risponde `404 Not Found`, spesso con una spiegazione nel corpo. Il silenzio (**A**) e il rifiuto della connessione (**D**) appartengono a un altro piano: lì la richiesta non ha raggiunto un'API. Qui TCP ha funzionato e l'API anche: è la **risorsa** che manca. E una risposta «vuota ma regolare» (**C**) sarebbe pericolosa, perché confonderebbe «non esiste» con «esiste e non ha dati»: il codice serve a distinguerli.
 
-> **Errore tipico · 401 e 403.** I nomi ingannano: `401 Unauthorized` riguarda l'**autenticazione** (credenziali mancanti o sbagliate), `403 Forbidden` l'**autorizzazione** (ti ho riconosciuto, ma questo non puoi farlo). È la prima distinzione di [54.2](L54_aaa.md#L54_2). Con un 401 controlli il token; con un 403 controlli i permessi, e un token nuovo non serve.
+> **Errore tipico · 401 e 403.** I nomi ingannano: `401 Unauthorized` riguarda l'**autenticazione** (credenziali mancanti o sbagliate), `403 Forbidden` l'**autorizzazione** (ti ho riconosciuto, ma questo non puoi farlo). È la prima distinzione di [54.2](L54_aaa.md#l54_2). Con un 401 controlli il token; con un 403 controlli i permessi, e un token nuovo non serve.
 
-<a id="Q-L74-02"></a>
+<a id="q-l74-02"></a>
 **Ferma e prova · Q-L74-02** · *abbinamento*
 
 | Situazione | Codice |
@@ -228,7 +228,7 @@ Ecco la risposta a **P-L74-01**: è la **B**. Il controller risponde `404 Not Fo
 
 ---
 
-<a id="L74_4"></a>
+<a id="l74_4"></a>
 ## 74.4 Il token è una password
 
 Il controller deve sapere chi chiede. I modi variano da prodotto a prodotto; uno molto comune è il **token**: una lunga stringa che il server ti consegna e che tu rimandi in ogni richiesta, nell'intestazione `Authorization: Bearer …`. *Bearer* vuol dire «portatore»: chi **porta** il token entra. Non c'è altro controllo. Come una banconota, vale per chi ce l'ha in mano.
@@ -236,22 +236,22 @@ Il controller deve sapere chi chiede. I modi variano da prodotto a prodotto; uno
 Da qui quattro regole:
 
 1. **Solo HTTPS**, e il certificato va **controllato**. Se il tuo programma non si fida del certificato del controller, la soluzione è dargli il certificato dell'autorità interna, non spegnere il controllo. Spegnerlo vuol dire consegnare il token a chiunque si metta in mezzo.
-2. **Mai nel codice.** Il codice finisce in Git, in un'e-mail, in una chat con un'AI ([63.4](L63_prompt_ai.md#L63_4)). Il token sta **fuori**: in una **variabile d'ambiente** (un valore che il sistema passa al programma all'avvio) o in un archivio di segreti.
-3. **Il minimo dei permessi.** Un account apposta per il report, di **sola lettura** ([53.6](L53_sicurezza_concetti.md#L53_6)).
+2. **Mai nel codice.** Il codice finisce in Git, in un'e-mail, in una chat con un'AI ([63.4](L63_prompt_ai.md#l63_4)). Il token sta **fuori**: in una **variabile d'ambiente** (un valore che il sistema passa al programma all'avvio) o in un archivio di segreti.
+3. **Il minimo dei permessi.** Un account apposta per il report, di **sola lettura** ([53.6](L53_sicurezza_concetti.md#l53_6)).
 4. **Una scadenza**, e un modo per revocarlo.
 
-> **Nel mondo reale · «L'ho cancellato subito».** Un segreto finito in un commit Git ci resta anche se la riga viene tolta nel commit dopo: la storia lo conserva ([61.7](L61_gestione_rete.md#L61_7)). L'unico rimedio è **revocare** il segreto e crearne uno nuovo.
+> **Nel mondo reale · «L'ho cancellato subito».** Un segreto finito in un commit Git ci resta anche se la riga viene tolta nel commit dopo: la storia lo conserva ([61.7](L61_gestione_rete.md#l61_7)). L'unico rimedio è **revocare** il segreto e crearne uno nuovo.
 
 > **Pausa.** Se ti serve, fermati qui. Quando riprendi, rispondi: quali sono le quattro parti di una richiesta? Che differenza c'è fra 401, 403 e 404?
 
 ---
 
-<a id="L74_5"></a>
+<a id="l74_5"></a>
 ## 74.5 Quanto basta di Python
 
 **Python** è un linguaggio di programmazione molto usato nell'automazione di rete: si legge quasi come un testo, e ha librerie pronte per tutto. Per capire il programma del report bastano sei idee.
 
-<a id="T-L74-04"></a>
+<a id="t-l74-04"></a>
 **Tabella 74.4 · T-L74-04** · sei idee di Python
 
 | Idea | Come si scrive | Che cosa fa |
@@ -265,7 +265,7 @@ Da qui quattro regole:
 
 Come in YAML, i **rientri contano**: dicono quali righe stanno «dentro» un ciclo o una funzione.
 
-<a id="ES-L74-01"></a>
+<a id="es-l74-01"></a>
 **Esempio svolto · ES-L74-01** · trovare gli switch che non rispondono
 
 **Domanda:** dalla lista `apparati`, vuoi i nomi di quelli non raggiungibili.
@@ -294,7 +294,7 @@ Si legge da destra: «per ogni `a` non raggiungibile, prendi il nome». Sono equ
 
 **Il ragionamento in breve:** prima la frase in italiano, poi il codice. Se non sai dirlo in italiano, il problema non è Python.
 
-<a id="Q-L74-03"></a>
+<a id="q-l74-03"></a>
 **Ferma e prova · Q-L74-03** · *scelta singola*
 
 Vuoi l'elenco dei nomi degli switch con software diverso da `17.12.04`. Quale riga è giusta?
@@ -318,7 +318,7 @@ Vuoi l'elenco dei nomi degli switch con software diverso da `17.12.04`. Quale ri
 
 ---
 
-<a id="L74_6"></a>
+<a id="l74_6"></a>
 ## 74.6 Il programma del report
 
 Ecco il programma intero. Leggilo una volta senza fermarti, poi torna alle spiegazioni.
@@ -388,7 +388,7 @@ E lo scopriresti comunque tardi, se nessuno leggesse gli errori. Alle 7 di luned
 
 > **Sotto il cofano · Un dato vecchio è ancora un dato?** Nel report `sw-n01-1` è «non raggiungibile» **e** «da aggiornare». Se non risponde, come fa il controller a conoscere la sua versione? È l'ultima che ha visto. Forse intanto qualcuno l'ha aggiornato sul posto. Un buon report lo direbbe. Il programma copia fedelmente; capire che cosa vuol dire il dato resta compito tuo.
 
-<a id="Q-L74-04"></a>
+<a id="q-l74-04"></a>
 **Ferma e prova · Q-L74-04** · *scelta multipla (più risposte giuste)*
 
 Un collega toglie `raise_for_status()` «perché tanto funziona». Il token scade. Il corpo della risposta 401 è `{"errore": "token mancante o sbagliato"}`. Che cosa succede? Seleziona tutte le risposte corrette.
@@ -414,7 +414,7 @@ Un collega toglie `raise_for_status()` «perché tanto funziona». Il token scad
 
 ---
 
-<a id="L74_7"></a>
+<a id="l74_7"></a>
 ## 74.7 Laboratorio: un controller finto, un programma vero
 
 Non hai un controller in casa, e non serve. Un secondo programma Python, qui sotto, finge di esserlo: ascolta sul **tuo** computer, conosce 20 switch, controlla il token e risponde con i codici giusti. Tutto ciò che leggi nei riscontri è stato eseguito davvero.
@@ -510,7 +510,7 @@ if __name__ == "__main__":
 
 Non devi capirlo tutto. Riconosci però `do_GET`, `do_POST` e `do_DELETE`, uno per metodo, e i codici 200, 201, 204, 400, 401, 404, 405 (*method not allowed*: quel metodo, su quella risorsa, non si usa) e 409 (*conflict*: esiste già). Ascolta solo su `127.0.0.1`, cioè solo da questo computer, e usa HTTP **senza** cifratura: va bene unicamente perché i dati non escono dalla macchina.
 
-<a id="A-L74-01"></a>
+<a id="a-l74-01"></a>
 **Attività · A-L74-01** · dalla richiesta a mano al report
 
 **Preparazione** (Linux; su Ubuntu o Debian può servire prima `sudo apt install python3-venv curl`). Un **ambiente virtuale** tiene le librerie di questo progetto separate dal resto:
@@ -563,7 +563,7 @@ Da aggiornare a 17.12.04: sw-mag-2, sw-n01-1, sw-n04-1, sw-n04-2, sw-n04-3
 
 </details>
 
-<a id="A-L74-02"></a>
+<a id="a-l74-02"></a>
 **Attività · A-L74-02** · variante senza istruzioni: il report per zona
 
 Il cliente chiede una riga in più per ogni zona (`mag`, `n01`…): quanti switch sono **da aggiornare** su quanti. Modifica solo `scrivi_report`. Il nome è sempre `sw-ZONA-NUMERO`, e `nome.split("-")` lo divide in una lista di tre pezzi.
@@ -599,7 +599,7 @@ Se vuoi provare un'API vera, Cisco offre ambienti gratuiti chiamati **DevNet San
 
 ---
 
-<a id="L74_8"></a>
+<a id="l74_8"></a>
 ## 74.8 Parlare direttamente con gli apparati: NETCONF e RESTCONF
 
 Il controller ha un'API, ma non tutte le reti hanno un controller. E l'apparato? Finora un programma che parlava con uno switch faceva finta di essere una persona: SSH, `show version`, e poi cercare le parole nel testo. Basta che una nuova versione sposti una colonna, e il programma legge sciocchezze.
@@ -610,7 +610,7 @@ L'idea è la stessa di oggi: **dati strutturati**, invece di testo per gli occhi
 
 Poi serve un protocollo per leggerli e scriverli.
 
-<a id="T-L74-05"></a>
+<a id="t-l74-05"></a>
 **Tabella 74.5 · T-L74-05** · due protocolli, gli stessi modelli
 
 | | **NETCONF** (RFC 6241) | **RESTCONF** (RFC 8040) |
@@ -641,11 +641,11 @@ Enter host password for user 'report':
 
 La prima riga mette in `BASE` la parte iniziale dell'indirizzo, solo per accorciare il comando. Il resto segue il modello: `ietf-interfaces` è il modulo YANG, `interfaces` il contenitore, `interface=…` la voce dell'elenco. `%2F` è la barra `/` scritta in modo che non sembri un separatore dell'indirizzo. `--cacert` indica il certificato dell'autorità interna del cliente: il controllo resta **acceso**.
 
-E l'utente `report`? Su IOS XE, se non si configura altro, può entrare solo un utente con privilegio 15, cioè un amministratore. Per lasciare a un account come `report` la sola lettura si aggiungono regole di accesso apposite (**NACM**, *NETCONF Access Control Model*, valide anche per RESTCONF). In ogni caso conviene limitare anche **da dove** si può arrivare a quella porta ([ES-L73-01](L73_sicurezza_avanzata.md#ES-L73-01)).
+E l'utente `report`? Su IOS XE, se non si configura altro, può entrare solo un utente con privilegio 15, cioè un amministratore. Per lasciare a un account come `report` la sola lettura si aggiungono regole di accesso apposite (**NACM**, *NETCONF Access Control Model*, valide anche per RESTCONF). In ogni caso conviene limitare anche **da dove** si può arrivare a quella porta ([ES-L73-01](L73_sicurezza_avanzata.md#es-l73-01)).
 
 **E Ansible?** Non è un concorrente. Per portare molti apparati in uno stato noto, Ansible ha già tutto: inventario, idempotenza, riepilogo. Per raccogliere dati, incrociarli, produrre qualcosa su misura, un programma Python è più comodo. Se dopo cento righe di Python ti accorgi di aver riscritto Ansible, torna indietro.
 
-<a id="CG-L74-01"></a>
+<a id="cg-l74-01"></a>
 **Caso guidato · CG-L74-01** · aggiungere una descrizione
 
 Vuoi cambiare **solo** la descrizione della `GigabitEthernet1/0/1` di `sw-n01-2` con RESTCONF. Completa.
@@ -661,11 +661,11 @@ Vuoi cambiare **solo** la descrizione della `GigabitEthernet1/0/1` di `sw-n01-2`
 1. **PATCH**; con **PUT** quello che non mandi può sparire.
 2. **`Content-Type`** (qui `application/yang-data+json`).
 3. **`204 No Content`**.
-4. **Non è detto**: dipende dall'apparato. Alcuni aggiornano da soli la configurazione di avvio, su altri il salvataggio è un'operazione a parte. Controlla quella di avvio e, se la modifica non c'è, **salvala** ([48.2 in L48](L48_configurazioni_software.md#L48_2)).
+4. **Non è detto**: dipende dall'apparato. Alcuni aggiornano da soli la configurazione di avvio, su altri il salvataggio è un'operazione a parte. Controlla quella di avvio e, se la modifica non c'è, **salvala** ([48.2 in L48](L48_configurazioni_software.md#l48_2)).
 
 </details>
 
-<a id="CT-L74-01"></a>
+<a id="ct-l74-01"></a>
 **Caso tuo · CT-L74-01** · il programma del magazzino Serra
 
 *(Caso inventato.)* La ditta Serra ha un programma di 30 righe che ogni notte legge l'elenco degli access point da un controller e spegne, con un POST, quelli senza client. Una mattina **tutti** gli access point risultano spenti. Leggendo il codice trovi: il token scritto nel file, con i permessi di amministratore; nessun `timeout`; nessun controllo del codice di stato; se manca l'elenco dei client, il programma lo considera vuoto.
@@ -685,10 +685,10 @@ Vuoi cambiare **solo** la descrizione della `GigabitEthernet1/0/1` di `sw-n01-2`
 
 ---
 
-<a id="L74_9"></a>
+<a id="l74_9"></a>
 ## 74.9 Spiegalo con parole tue
 
-<a id="E-L74-01"></a>
+<a id="e-l74-01"></a>
 **Spiegalo con parole tue · E-L74-01** · *risposta aperta*
 
 Marta ti chiede: «Perché il tecnico non si fa mandare il report dal controller, invece di scrivere un programma? E se il programma sbaglia?». Rispondi in 6–8 righe. Usa: richiesta, risposta, errore, sola lettura.
@@ -709,7 +709,7 @@ Marta ti chiede: «Perché il tecnico non si fa mandare il report dal controller
 
 ---
 
-<a id="L74_R2"></a>
+<a id="l74_r2"></a>
 ## Riepilogo
 
 - **Richiesta:** metodo, indirizzo, intestazioni, corpo. **Risposta:** codice, intestazioni, corpo.
@@ -722,12 +722,12 @@ Marta ti chiede: «Perché il tecnico non si fa mandare il report dal controller
 
 ---
 
-<a id="L74_V"></a>
+<a id="l74_v"></a>
 ## 74.10 Verifica della lezione
 
 Dieci domande; le ultime quattro ripassano L62, L61, L22 e L54. Annota la sicurezza, poi controlla nel paragrafo 74.11.
 
-<a id="V-L74-01"></a>
+<a id="v-l74-01"></a>
 ### V-L74-01 · scelta singola
 
 Quale metodo usi per leggere l'elenco delle VLAN, sapendo che non deve cambiare niente?
@@ -737,7 +737,7 @@ Quale metodo usi per leggere l'elenco delle VLAN, sapendo che non deve cambiare 
 - **C.** PUT
 - **D.** PATCH
 
-<a id="V-L74-02"></a>
+<a id="v-l74-02"></a>
 ### V-L74-02 · lettura di un output
 
 ```
@@ -749,7 +749,7 @@ Content-Type: application/json
 
 Il token è valido? La richiesta ha raggiunto il server? Rinnovare il token risolve?
 
-<a id="V-L74-03"></a>
+<a id="v-l74-03"></a>
 ### V-L74-03 · scelta singola
 
 Dopo un POST che crea uno switch, la connessione cade prima che arrivi la risposta. Che cosa conviene fare?
@@ -759,7 +759,7 @@ Dopo un POST che crea uno switch, la connessione cade prima che arrivi la rispos
 - **C.** Cancellare tutti gli switch recenti.
 - **D.** Controllare con una GET se lo switch esiste, poi decidere.
 
-<a id="V-L74-04"></a>
+<a id="v-l74-04"></a>
 ### V-L74-04 · trova l'errore
 
 Trova almeno tre problemi.
@@ -772,7 +772,7 @@ risposta = requests.get("https://controller.valli.example/api/apparati",
 print(len(risposta.json()["apparati"]), "switch, tutto bene")
 ```
 
-<a id="V-L74-05"></a>
+<a id="v-l74-05"></a>
 ### V-L74-05 · riordino
 
 Metti in ordine ciò che fa `report.py`.
@@ -783,12 +783,12 @@ Metti in ordine ciò che fa `report.py`.
 - **D.** Controlla il codice di stato.
 - **E.** Manda la GET.
 
-<a id="V-L74-06"></a>
+<a id="v-l74-06"></a>
 ### V-L74-06 · risposta aperta
 
 Perché confrontare `totale` con il numero di elementi ricevuti? Fai un esempio di report sbagliato che questo controllo evita.
 
-<a id="V-L74-07"></a>
+<a id="v-l74-07"></a>
 ### V-L74-07 · ripasso L62 · scelta singola
 
 In Ansible, un task già eseguito risponde `ok` e non `changed` alla seconda esecuzione. A quale metodo HTTP somiglia di più questo comportamento, se ripeti la richiesta con gli stessi dati?
@@ -798,7 +798,7 @@ In Ansible, un task già eseguito risponde `ok` e non `changed` alla seconda ese
 - **C.** nessuno: HTTP non ha l'idempotenza
 - **D.** tutti allo stesso modo
 
-<a id="V-L74-08"></a>
+<a id="v-l74-08"></a>
 ### V-L74-08 · ripasso L61 · scelta singola
 
 Il controller dei Valli si spegne. Che cosa succede alle casse dei negozi, che parlano con il server attraverso gli switch?
@@ -808,7 +808,7 @@ Il controller dei Valli si spegne. Che cosa succede alle casse dei negozi, che p
 - **C.** Continuano: il piano dei dati sta negli switch.
 - **D.** Continuano, ma il report automatico le sostituisce.
 
-<a id="V-L74-09"></a>
+<a id="v-l74-09"></a>
 ### V-L74-09 · ripasso L22 · scelta singola
 
 `Failed to establish a new connection`, con un rifiuto immediato. Che cosa è successo, con ogni probabilità?
@@ -818,17 +818,17 @@ Il controller dei Valli si spegne. Che cosa succede alle casse dei negozi, che p
 - **C.** La risorsa non esiste.
 - **D.** Il JSON non è valido.
 
-<a id="V-L74-10"></a>
+<a id="v-l74-10"></a>
 ### V-L74-10 · ripasso L54 · risposta breve
 
 Indica quali codici di stato corrispondono a un fallimento della prima A e della seconda A di AAA. Che cosa manca, in `report.py`, della terza?
 
 ---
 
-<a id="L74_S"></a>
+<a id="l74_s"></a>
 ## 74.11 Soluzioni ragionate
 
-<a id="S-V-L74-01"></a>
+<a id="s-v-l74-01"></a>
 ### Soluzione V-L74-01
 
 **Risposta corretta: B.**
@@ -838,14 +838,14 @@ Indica quali codici di stato corrispondono a un fallimento della prima A e della
 - **C.** PUT sostituisce il contenuto.
 - **D.** PATCH lo modifica in parte.
 
-Rileggi [74.3](#L74_3).
+Rileggi [74.3](#l74_3).
 
-<a id="S-V-L74-02"></a>
+<a id="s-v-l74-02"></a>
 ### Soluzione V-L74-02
 
-Il server ha risposto, quindi la richiesta è arrivata. Il token è valido: il server **sa** che sei `report`. Rinnovarlo non cambia niente, perché il nuovo avrebbe gli stessi permessi. O la richiesta è sbagliata (perché un report sta **modificando**?) o serve un account diverso. Rileggi [74.3](#L74_3).
+Il server ha risposto, quindi la richiesta è arrivata. Il token è valido: il server **sa** che sei `report`. Rinnovarlo non cambia niente, perché il nuovo avrebbe gli stessi permessi. O la richiesta è sbagliata (perché un report sta **modificando**?) o serve un account diverso. Rileggi [74.3](#l74_3).
 
-<a id="S-V-L74-03"></a>
+<a id="s-v-l74-03"></a>
 ### Soluzione V-L74-03
 
 **Risposta corretta: D.**
@@ -855,26 +855,26 @@ Il server ha risposto, quindi la richiesta è arrivata. Il token è valido: il s
 - **C.** Cancelleresti anche cose buone.
 - **D.** Corretta: GET non cambia niente e toglie il dubbio.
 
-Rileggi [74.3](#L74_3).
+Rileggi [74.3](#l74_3).
 
-<a id="S-V-L74-04"></a>
+<a id="s-v-l74-04"></a>
 ### Soluzione V-L74-04
 
-1. Il **token nel codice**. 2. **`verify=False`**: il certificato non viene controllato, e il token può finire a chi si mette in mezzo. 3. Nessun **`timeout`**. 4. Nessun controllo del **codice di stato**. 5. Nessun confronto con `totale`. 6. «Tutto bene» non lo dice nessuno: il programma ha solo **contato**. Rileggi [74.4](#L74_4) e [74.6](#L74_6).
+1. Il **token nel codice**. 2. **`verify=False`**: il certificato non viene controllato, e il token può finire a chi si mette in mezzo. 3. Nessun **`timeout`**. 4. Nessun controllo del **codice di stato**. 5. Nessun confronto con `totale`. 6. «Tutto bene» non lo dice nessuno: il programma ha solo **contato**. Rileggi [74.4](#l74_4) e [74.6](#l74_6).
 
-<a id="S-V-L74-05"></a>
+<a id="s-v-l74-05"></a>
 ### Soluzione V-L74-05
 
 **Ordine corretto: C, E, D, A, B.**
 
-Il codice di stato si controlla **prima** di leggere il corpo. Rileggi [74.6](#L74_6).
+Il codice di stato si controlla **prima** di leggere il corpo. Rileggi [74.6](#l74_6).
 
-<a id="S-V-L74-06"></a>
+<a id="s-v-l74-06"></a>
 ### Soluzione V-L74-06
 
-Perché molte API rispondono a pagine: senza accorgertene puoi leggere solo la prima. Esempio: 20 switch, pagine da 10. Il report dice «Apparati: 10» e segnala da aggiornare solo `sw-mag-2` e `sw-n01-1`; i tre switch vecchi del negozio 4 erano nella seconda pagina, e nessuno li aggiorna. Il controllo ferma il programma invece di far passare per completo un elenco a metà. Rileggi [74.6](#L74_6).
+Perché molte API rispondono a pagine: senza accorgertene puoi leggere solo la prima. Esempio: 20 switch, pagine da 10. Il report dice «Apparati: 10» e segnala da aggiornare solo `sw-mag-2` e `sw-n01-1`; i tre switch vecchi del negozio 4 erano nella seconda pagina, e nessuno li aggiorna. Il controllo ferma il programma invece di far passare per completo un elenco a metà. Rileggi [74.6](#l74_6).
 
-<a id="S-V-L74-07"></a>
+<a id="s-v-l74-07"></a>
 ### Soluzione V-L74-07
 
 **Risposta corretta: A.**
@@ -884,9 +884,9 @@ Perché molte API rispondono a pagine: senza accorgertene puoi leggere solo la p
 - **C.** L'idempotenza è una proprietà definita anche per i metodi HTTP.
 - **D.** POST non lo è, e PATCH non lo garantisce.
 
-Rileggi [62.8 in L62](L62_ansible.md#L62_8).
+Rileggi [62.8 in L62](L62_ansible.md#l62_8).
 
-<a id="S-V-L74-08"></a>
+<a id="s-v-l74-08"></a>
 ### Soluzione V-L74-08
 
 **Risposta corretta: C.**
@@ -896,9 +896,9 @@ Rileggi [62.8 in L62](L62_ansible.md#L62_8).
 - **C.** Corretta: si perde la gestione centrale, non l'inoltro.
 - **D.** Un report non trasporta pacchetti.
 
-Rileggi [61.4 in L61](L61_gestione_rete.md#L61_4).
+Rileggi [61.4 in L61](L61_gestione_rete.md#l61_4).
 
-<a id="S-V-L74-09"></a>
+<a id="s-v-l74-09"></a>
 ### Soluzione V-L74-09
 
 **Risposta corretta: B.**
@@ -908,16 +908,16 @@ Rileggi [61.4 in L61](L61_gestione_rete.md#L61_4).
 - **C.** Sarebbe un 404: di nuovo, una risposta.
 - **D.** Il JSON si legge molto dopo.
 
-Rileggi [22.4 in L22](L22_tcp_udp.md#L22_4).
+Rileggi [22.4 in L22](L22_tcp_udp.md#l22_4).
 
-<a id="S-V-L74-10"></a>
+<a id="s-v-l74-10"></a>
 ### Soluzione V-L74-10
 
-**Autenticazione** fallita: `401`. **Autorizzazione** fallita: `403`. La terza è l'**accounting**: il registro di chi ha chiesto che cosa e quando. `report.py` non lo scrive; lo tiene il server, nei suoi log. È un motivo per dare al report un account **suo**: nel registro si distingue da te. Rileggi [54.2 in L54](L54_aaa.md#L54_2).
+**Autenticazione** fallita: `401`. **Autorizzazione** fallita: `403`. La terza è l'**accounting**: il registro di chi ha chiesto che cosa e quando. `report.py` non lo scrive; lo tiene il server, nei suoi log. È un motivo per dare al report un account **suo**: nel registro si distingue da te. Rileggi [54.2 in L54](L54_aaa.md#l54_2).
 
 ---
 
-<a id="L74_K"></a>
+<a id="l74_k"></a>
 ## 74.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -934,7 +934,7 @@ Rileggi [22.4 in L22](L22_tcp_udp.md#L22_4).
 
 ---
 
-<a id="L74_F"></a>
+<a id="l74_f"></a>
 ## Fonti della lezione
 
 - R. Fielding e altri, *HTTP Semantics*, RFC 9110, 2022 (metodi, idempotenza, codici di stato); L. Dusseault, J. Snell, *PATCH Method for HTTP*, RFC 5789, 2010.

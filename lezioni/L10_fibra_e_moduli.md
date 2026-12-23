@@ -1,4 +1,4 @@
-<a id="L10"></a>
+<a id="l10"></a>
 # Lezione 10 · La fibra e i moduli
 
 *Parte II · Come viaggiano i messaggi*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L10_1"></a>
+<a id="l10_1"></a>
 ## 10.1 Il caso di oggi: due capannoni
 
 La **Falegnameria Conti** ha due capannoni nella stessa area industriale: in uno si taglia il legno, nell'altro ci sono gli uffici e il magazzino. Fra i due ci sono **400 metri** di cavidotto. Il titolare vuole collegare le due reti a **10 Gbit/s**, perché le macchine a controllo numerico scaricano file di progetto molto grandi dal server negli uffici.
@@ -29,10 +29,10 @@ Il rame è fuori gioco: 400 metri sono quattro volte il limite di L09. E c'è un
 
 Serve un mezzo che vada lontano e che **non conduca elettricità**. Serve la fibra ottica.
 
-<a id="L10_P"></a>
+<a id="l10_p"></a>
 ### Prova a indovinare
 
-<a id="P-L10-01"></a>
+<a id="p-l10-01"></a>
 **Prova a indovinare · P-L10-01** · *previsione*
 
 Come viaggiano i bit in una fibra ottica?
@@ -42,7 +42,7 @@ Come viaggiano i bit in una fibra ottica?
 - **C.** Come impulsi di luce, guidati dentro un filo di vetro.
 - **D.** Come onde sonore ad altissima frequenza.
 
-<a id="P-L10-02"></a>
+<a id="p-l10-02"></a>
 **Prova a indovinare · P-L10-02** · *previsione*
 
 Esistono due tipi principali di fibra: uno con il nucleo di vetro «largo» (circa 50 millesimi di millimetro) e uno con il nucleo «stretto» (circa 9). Quale arriva più lontano?
@@ -54,10 +54,10 @@ Esistono due tipi principali di fibra: uno con il nucleo di vetro «largo» (cir
 
 Le risposte arriveranno nei paragrafi 10.2 e 10.3.
 
-<a id="L10_R"></a>
+<a id="l10_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L10-01"></a>
+<a id="r-l10-01"></a>
 **Controllo lampo · R-L10-01**
 
 Qual è la lunghezza massima di un collegamento Ethernet su rame a coppie intrecciate?
@@ -65,11 +65,11 @@ Qual è la lunghezza massima di un collegamento Ethernet su rame a coppie intrec
 <details>
 <summary>Riscontro</summary>
 
-**100 metri**. Un cavo di categoria superiore non allunga questo limite; alle velocità più alte, anzi, la distanza può essere minore (la Cat6 a 10 Gbit/s si ferma a circa 55 m). Rileggi [9.3 in L09](L09_rame.md#L09_3).
+**100 metri**. Un cavo di categoria superiore non allunga questo limite; alle velocità più alte, anzi, la distanza può essere minore (la Cat6 a 10 Gbit/s si ferma a circa 55 m). Rileggi [9.3 in L09](L09_rame.md#l09_3).
 
 </details>
 
-<a id="R-L10-02"></a>
+<a id="r-l10-02"></a>
 **Controllo lampo · R-L10-02**
 
 Quali sono i due nemici del segnale sul rame?
@@ -77,13 +77,13 @@ Quali sono i due nemici del segnale sul rame?
 <details>
 <summary>Riscontro</summary>
 
-Le **interferenze esterne** (EMI) e la **diafonia** fra i fili. Oggi vedrai un mezzo che non teme né le une né l'altra. Rileggi [9.2 in L09](L09_rame.md#L09_2).
+Le **interferenze esterne** (EMI) e la **diafonia** fra i fili. Oggi vedrai un mezzo che non teme né le une né l'altra. Rileggi [9.2 in L09](L09_rame.md#l09_2).
 
 </details>
 
 ---
 
-<a id="L10_2"></a>
+<a id="l10_2"></a>
 ## 10.2 La luce nel vetro
 
 Ecco la risposta a **P-L10-01**: è la **C**. In una fibra ottica i bit sono **impulsi di luce**: luce accesa e spenta, o di intensità diversa, milioni o miliardi di volte al secondo. Non c'è corrente elettrica (**A**): il vetro è un isolante. Non ci sono onde radio (**B**) né suono (**D**).
@@ -104,14 +104,14 @@ Da questo derivano i grandi vantaggi della fibra:
 
 Di solito una connessione usa **due fibre**: una per trasmettere e una per ricevere. Per questo i cavi di collegamento in fibra sono spesso «doppi» (*duplex*).
 
-<a id="F-L10-01"></a>
+<a id="f-l10-01"></a>
 **Figura 10.1**
 
 ![Una fibra ottica tagliata per il lungo: la luce viaggia nel nucleo rimbalzando sul confine con il mantello, e segue la fibra anche quando curva. Se la curva è troppo stretta, parte della luce si perde.](../figure/L10/F-L10-01.svg)
 
 Nel nucleo la luce rimbalza sul confine con il mantello e resta intrappolata, anche quando la fibra curva.
 
-<a id="Q-L10-01"></a>
+<a id="q-l10-01"></a>
 **Ferma e prova · Q-L10-01** · *scelta multipla (più risposte giuste)*
 
 Quali di questi sono vantaggi della fibra rispetto al rame? Seleziona tutte le risposte corrette.
@@ -137,7 +137,7 @@ Quali di questi sono vantaggi della fibra rispetto al rame? Seleziona tutte le r
 
 ---
 
-<a id="L10_3"></a>
+<a id="l10_3"></a>
 ## 10.3 Multimodale e monomodale
 
 In un nucleo **largo**, la luce può percorrere molte strade diverse: alcuni raggi vanno quasi dritti, altri rimbalzano di più e fanno più strada. Ognuna di queste strade si chiama **modo**. Poiché fanno percorsi di lunghezza diversa, i raggi di uno stesso impulso arrivano in momenti leggermente diversi: l'impulso si «allarga». Dopo una certa distanza (di solito qualche centinaio di metri, meno alle velocità più alte), gli impulsi allargati si sovrappongono e il ricevitore non distingue più un bit dal successivo. Questo fenomeno si chiama **dispersione modale**.
@@ -146,7 +146,7 @@ In un nucleo **stretto** (circa 9 µm), la luce ha praticamente **una sola strad
 
 Ecco la risposta a **P-L10-02**: è la **A**. Sembra controintuitivo, ma è il nucleo **stretto** ad arrivare più lontano. Passa meno luce (l'intuizione di **B**), ma è luce ordinata. Le distanze non sono uguali (**C**), e il colore della guaina (**D**) serve solo a riconoscere il tipo di fibra, non decide nulla.
 
-<a id="T-L10-01"></a>
+<a id="t-l10-01"></a>
 **Tabella 10.1 · T-L10-01** · i due tipi di fibra
 
 | | **Multimodale** (MMF) | **Monomodale** (SMF) |
@@ -161,14 +161,14 @@ Ecco la risposta a **P-L10-02**: è la **A**. Sembra controintuitivo, ma è il n
 
 Le fibre multimodali hanno anche una **classe**: OM1, OM2, OM3, OM4, OM5. Da OM1 a OM4, più alto è il numero, più velocità e distanza sopportano. La OM5 di solito arriva lontano quanto la OM4: la supera solo con moduli particolari, che usano più «colori» di luce insieme. I «nm» (nanometri) indicano il **colore** della luce, che nelle fibre è quasi sempre infrarosso, quindi invisibile.
 
-<a id="F-L10-02"></a>
+<a id="f-l10-02"></a>
 **Figura 10.2**
 
 ![Confronto fra fibra multimodale, dove raggi con percorsi diversi arrivano in tempi diversi e allargano l'impulso, e fibra monomodale, dove la luce ha una sola strada e l'impulso resta netto anche dopo lunghe distanze.](../figure/L10/F-L10-02.svg)
 
 Nel nucleo largo della fibra multimodale i raggi fanno percorsi di lunghezza diversa e l'impulso si allarga; nel nucleo stretto della monomodale la strada è una sola e l'impulso resta netto.
 
-<a id="Q-L10-02"></a>
+<a id="q-l10-02"></a>
 **Ferma e prova · Q-L10-02** · *scelta singola*
 
 In un armadio trovi una bobina di fibra con la guaina **gialla**. Che fibra è, molto probabilmente?
@@ -192,12 +192,12 @@ In un armadio trovi una bobina di fibra con la guaina **gialla**. Che fibra è, 
 
 ---
 
-<a id="L10_4"></a>
+<a id="l10_4"></a>
 ## 10.4 Distanze tipiche
 
 Gli standard Ethernet in fibra si chiamano come quelli in rame, ma dopo il trattino hanno due lettere. La **prima** indica il tipo di ottica: **S** per *short* (corta, multimodale, 850 nm), **L** per *long* (lunga, di norma monomodale, 1.310 nm), **E** per *extended* (estesa, monomodale, 1.550 nm).
 
-<a id="T-L10-02"></a>
+<a id="t-l10-02"></a>
 **Tabella 10.2 · T-L10-02** · alcuni standard in fibra e le loro distanze indicative
 
 | Standard | Velocità | Fibra | Distanza indicativa |
@@ -216,10 +216,10 @@ Un'eccezione da conoscere: a 1 Gbit/s un modulo **LX** può lavorare anche su mu
 
 ---
 
-<a id="L10_5"></a>
+<a id="l10_5"></a>
 ## 10.5 I connettori
 
-<a id="F-L10-03"></a>
+<a id="f-l10-03"></a>
 **Figura 10.3**
 
 ![Quattro connettori per fibra: LC piccolo con linguetta, spesso in coppia; SC quadrato più grande; ST rotondo con ghiera a baionetta; MPO largo e rettangolare con molte fibre affiancate.](../figure/L10/F-L10-03.svg)
@@ -237,12 +237,12 @@ I connettori più comuni: LC (piccolo, il più diffuso sui moduli), SC (quadrato
 
 ---
 
-<a id="L10_6"></a>
+<a id="l10_6"></a>
 ## 10.6 I moduli: SFP e compagni
 
 Uno switch non sa in anticipo se lo collegherai con fibra multimodale a 300 metri o con monomodale a 10 km. Per questo le porte in fibra sono quasi sempre **vuote**: sono alloggiamenti in cui si inserisce un **modulo** (*transceiver*, trasmettitore-ricevitore), che contiene il laser, il ricevitore e il connettore. Si può inserire e togliere a caldo, senza spegnere lo switch.
 
-<a id="T-L10-03"></a>
+<a id="t-l10-03"></a>
 **Tabella 10.3 · T-L10-03** · i formati dei moduli
 
 | Formato | Velocità tipica |
@@ -261,7 +261,7 @@ E le due fibre di una coppia vanno **incrociate**: la trasmissione di un capo de
 
 > **Nel mondo reale · Moduli in rame e cavi DAC.** Esistono anche moduli SFP con la presa RJ-45, per usare il rame in una porta pensata per la fibra. E nei data center, fra apparati dello stesso armadio, si usano spesso cavi **DAC** (*Direct Attach Copper*): un cavo di rame corto con i due moduli già saldati alle estremità, economico per pochi metri.
 
-<a id="ES-L10-01"></a>
+<a id="es-l10-01"></a>
 **Esempio svolto · ES-L10-01** · la soluzione per la Falegnameria Conti
 
 Ragioniamo con quattro domande.
@@ -275,7 +275,7 @@ Ragioniamo con quattro domande.
 
 **Il ragionamento in breve:** distanza e velocità scelgono il tipo di fibra; lascia sempre **margine**; la fibra resta, i moduli si cambiano.
 
-<a id="CG-L10-01"></a>
+<a id="cg-l10-01"></a>
 **Caso guidato · CG-L10-01** · il modulo dall'altra parte
 
 Nello switch del capannone A il tecnico ha inserito un modulo SFP+ 10GBASE-LR. Completa.
@@ -295,7 +295,7 @@ Nello switch del capannone A il tecnico ha inserito un modulo SFP+ 10GBASE-LR. C
 
 </details>
 
-<a id="CT-L10-01"></a>
+<a id="ct-l10-01"></a>
 **Caso tuo · CT-L10-01** · il magazzino di Marta
 
 In L09 (CT-L09-01) il magazzino dell'Officina Rossi era a 120 m dalla scatoletta dell'ufficio, troppo per il rame. Il collegamento deve andare a **1 Gbit/s**. Nell'ufficio, però, c'è solo la scatoletta del provider, che ha porte RJ-45 e nessun alloggiamento per moduli.
@@ -319,7 +319,7 @@ Se la tua soluzione rispetta le tre regole (tipo di fibra adatto alla distanza, 
 
 ---
 
-<a id="L10_7"></a>
+<a id="l10_7"></a>
 ## 10.7 Sicurezza e cura
 
 > **Errore tipico · Guardare dentro una fibra per «vedere se c'è luce».** La luce delle fibre è quasi sempre **infrarossa**, quindi invisibile, e i laser della monomodale possono danneggiare l'occhio. Non guardare mai dentro un connettore o un modulo acceso. Per controllare se c'è luce si usano appositi misuratori.
@@ -329,7 +329,7 @@ Altre due regole pratiche:
 - **pulizia**: un granello di polvere sulla punta di un connettore, grande quanto il nucleo, può bloccare la luce. I connettori si tengono con i tappini e si puliscono con strumenti appositi prima di collegarli;
 - **curve**: mai piegare la fibra ad angolo stretto né schiacciarla con le fascette strette.
 
-<a id="A-L10-01"></a>
+<a id="a-l10-01"></a>
 **Attività · A-L10-01** · la fibra di casa
 
 Se a casa hai una connessione in fibra fino all'abitazione (FTTH), cerca la **presa ottica** a muro, da cui un cavetto va al modem-router o a una scatoletta separata (l'ONT, il terminale ottico del provider).
@@ -346,10 +346,10 @@ Una fibra **monomodale**, perché la rete del provider copre chilometri, e di so
 
 ---
 
-<a id="L10_8"></a>
+<a id="l10_8"></a>
 ## 10.8 Spiegalo con parole tue
 
-<a id="E-L10-01"></a>
+<a id="e-l10-01"></a>
 **Spiegalo con parole tue · E-L10-01** · *risposta aperta*
 
 Il titolare della falegnameria chiede: «Perché non usiamo la fibra arancione che ho in magazzino, avanzata da un vecchio lavoro? Costa niente». Rispondi in 4–6 righe.
@@ -369,7 +369,7 @@ Il titolare della falegnameria chiede: «Perché non usiamo la fibra arancione c
 
 ---
 
-<a id="L10_R2"></a>
+<a id="l10_r2"></a>
 ## Riepilogo
 
 - In fibra i bit sono **impulsi di luce**; la luce resta nel **nucleo** per **riflessione totale interna** sul confine con il **mantello**.
@@ -383,12 +383,12 @@ Il titolare della falegnameria chiede: «Perché non usiamo la fibra arancione c
 
 ---
 
-<a id="L10_V"></a>
+<a id="l10_v"></a>
 ## 10.9 Verifica della lezione
 
 Dieci domande; le ultime tre ripassano L06, L08 e L09. Annota la sicurezza, poi controlla nel paragrafo 10.10.
 
-<a id="V-L10-01"></a>
+<a id="v-l10-01"></a>
 ### V-L10-01 · scelta singola
 
 Che cosa limita la distanza di una fibra multimodale?
@@ -398,7 +398,7 @@ Che cosa limita la distanza di una fibra multimodale?
 - **C.** Il colore della guaina.
 - **D.** La dispersione modale: i raggi fanno percorsi diversi e l'impulso si allarga.
 
-<a id="V-L10-02"></a>
+<a id="v-l10-02"></a>
 ### V-L10-02 · abbinamento
 
 Abbina il modulo all'uso più adatto.
@@ -409,17 +409,17 @@ Abbina il modulo all'uso più adatto.
 | 2. SFP+ 10GBASE-LR | b. 1 Gbit/s fra due armadi dello stesso edificio, su multimodale |
 | 3. SFP+ 10GBASE-ER | c. 10 Gbit/s fra due edifici a 3 km |
 
-<a id="V-L10-03"></a>
+<a id="v-l10-03"></a>
 ### V-L10-03 · trova l'errore
 
 Un tecnico collega due switch con una fibra monomodale: da un lato mette un modulo 10GBASE-LR, dall'altro un 10GBASE-SR che aveva in magazzino. Il collegamento non si attiva. Dov'è l'errore?
 
-<a id="V-L10-04"></a>
+<a id="v-l10-04"></a>
 ### V-L10-04 · vero o falso, con motivazione
 
 «Fra due edifici è meglio la fibra anche quando la distanza è inferiore a 100 m.»
 
-<a id="V-L10-05"></a>
+<a id="v-l10-05"></a>
 ### V-L10-05 · scelta singola
 
 Quale connettore trovi più spesso sui moduli SFP degli switch?
@@ -429,17 +429,17 @@ Quale connettore trovi più spesso sui moduli SFP degli switch?
 - **C.** ST
 - **D.** MPO
 
-<a id="V-L10-06"></a>
+<a id="v-l10-06"></a>
 ### V-L10-06 · scenario
 
 Un data center deve collegare due armadi affiancati, a 3 metri, a 10 Gbit/s, spendendo il meno possibile. Che cosa proponi?
 
-<a id="V-L10-07"></a>
+<a id="v-l10-07"></a>
 ### V-L10-07 · risposta aperta
 
 Spiega perché il nucleo **stretto** della monomodale permette distanze maggiori del nucleo largo della multimodale.
 
-<a id="V-L10-08"></a>
+<a id="v-l10-08"></a>
 ### V-L10-08 · ripasso L09 · scelta singola
 
 Senza Auto-MDIX, che cavo in rame serve fra due switch?
@@ -449,7 +449,7 @@ Senza Auto-MDIX, che cavo in rame serve fra due switch?
 - **C.** Schermato
 - **D.** Qualsiasi Cat6a
 
-<a id="V-L10-09"></a>
+<a id="v-l10-09"></a>
 ### V-L10-09 · ripasso L08 · scelta singola
 
 In una rete spine-leaf, ogni leaf ha un solo collegamento verso ciascuno spine, 4 collegamenti QSFP28 in tutto. Quanti spine ci sono?
@@ -459,17 +459,17 @@ In una rete spine-leaf, ogni leaf ha un solo collegamento verso ciascuno spine, 
 - **C.** 4
 - **D.** 8
 
-<a id="V-L10-10"></a>
+<a id="v-l10-10"></a>
 ### V-L10-10 · ripasso L06 · calcolo
 
 Fra i due capannoni, a 10 Gbit/s, quanto tempo serve idealmente per trasferire un file di progetto da 5 GB?
 
 ---
 
-<a id="L10_S"></a>
+<a id="l10_s"></a>
 ## 10.10 Soluzioni ragionate
 
-<a id="S-V-L10-01"></a>
+<a id="s-v-l10-01"></a>
 ### Soluzione V-L10-01
 
 **Risposta corretta: D.**
@@ -479,22 +479,22 @@ Fra i due capannoni, a 10 Gbit/s, quanto tempo serve idealmente per trasferire u
 - **C.** Il colore serve solo a riconoscere il tipo.
 - **D.** Corretta.
 
-<a id="S-V-L10-02"></a>
+<a id="s-v-l10-02"></a>
 ### Soluzione V-L10-02
 
 **1–b, 2–c, 3–a.** SX: multimodale, centinaia di metri. LR: monomodale, fino a 10 km (3 km vanno bene). ER: monomodale, fino a 40 km (25 km vanno bene).
 
-<a id="S-V-L10-03"></a>
+<a id="s-v-l10-03"></a>
 ### Soluzione V-L10-03
 
 I due capi **non combaciano**: LR (monomodale, 1.310 nm) da un lato, SR (multimodale, 850 nm) dall'altro. Usano luce di colore diverso e sono progettati per fibre diverse. Servono due moduli uguali: con la monomodale, due **10GBASE-LR**.
 
-<a id="S-V-L10-04"></a>
+<a id="s-v-l10-04"></a>
 ### Soluzione V-L10-04
 
 **Vero**, nella maggior parte dei casi. La distanza non è l'unico criterio: fra due edifici la fibra offre **isolamento elettrico** (niente sovratensioni né problemi di messa a terra fra impianti diversi) e **immunità ai disturbi** di un percorso esterno. Una buona risposta cita almeno l'isolamento elettrico.
 
-<a id="S-V-L10-05"></a>
+<a id="s-v-l10-05"></a>
 ### Soluzione V-L10-05
 
 **Risposta corretta: B.**
@@ -504,17 +504,17 @@ I due capi **non combaciano**: LR (monomodale, 1.310 nm) da un lato, SR (multimo
 - **C.** L'ST è un connettore vecchio, non usato sugli SFP.
 - **D.** L'MPO si usa sui moduli QSFP ad alta velocità, non sugli SFP.
 
-<a id="S-V-L10-06"></a>
+<a id="s-v-l10-06"></a>
 ### Soluzione V-L10-06
 
 Un cavo **DAC** (*Direct Attach Copper*) SFP+: rame con i moduli già alle estremità, il più economico per pochi metri. In alternativa, due moduli SR con una bretella multimodale corta, che costa di più. A 3 metri anche il rame Cat6a con 10GBASE-T sarebbe possibile, se gli switch hanno porte RJ-45 a 10 Gbit/s.
 
-<a id="S-V-L10-07"></a>
+<a id="s-v-l10-07"></a>
 ### Soluzione V-L10-07
 
 Nel nucleo largo la luce segue **molte strade** di lunghezza diversa: i raggi di uno stesso impulso arrivano in tempi diversi e l'impulso si allarga, fino a confondersi con il successivo (dispersione modale). Nel nucleo stretto la strada è praticamente **una sola**: gli impulsi restano netti per chilometri.
 
-<a id="S-V-L10-08"></a>
+<a id="s-v-l10-08"></a>
 ### Soluzione V-L10-08
 
 **Risposta corretta: B.**
@@ -524,9 +524,9 @@ Nel nucleo largo la luce segue **molte strade** di lunghezza diversa: i raggi di
 - **C.** La schermatura riguarda i disturbi, non la disposizione dei fili.
 - **D.** La categoria non risolve il problema di trasmissione e ricezione.
 
-Rileggi [9.5 in L09](L09_rame.md#L09_5).
+Rileggi [9.5 in L09](L09_rame.md#l09_5).
 
-<a id="S-V-L10-09"></a>
+<a id="s-v-l10-09"></a>
 ### Soluzione V-L10-09
 
 **Risposta corretta: C.**
@@ -536,16 +536,16 @@ Rileggi [9.5 in L09](L09_rame.md#L09_5).
 - **C.** Corretta: ogni leaf è collegato a **ogni** spine, quindi 4 collegamenti verso gli spine indicano 4 spine.
 - **D.** Con 8 spine servirebbero 8 collegamenti per leaf.
 
-Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#L08_5).
+Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#l08_5).
 
-<a id="S-V-L10-10"></a>
+<a id="s-v-l10-10"></a>
 ### Soluzione V-L10-10
 
-**4 secondi.** 5 GB × 8 = 40 Gbit; 40 : 10 = 4 s. Rileggi [6.6 in L06](L06_velocita_e_misure.md#L06_6).
+**4 secondi.** 5 GB × 8 = 40 Gbit; 40 : 10 = 4 s. Rileggi [6.6 in L06](L06_velocita_e_misure.md#l06_6).
 
 ---
 
-<a id="L10_K"></a>
+<a id="l10_k"></a>
 ## 10.11 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -562,7 +562,7 @@ Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#L08_5).
 
 ---
 
-<a id="L10_F"></a>
+<a id="l10_f"></a>
 ## Fonti della lezione
 
 - IEEE Std 802.3-2022, *IEEE Standard for Ethernet*: clausole 38 (1000BASE-SX/LX) e 52 (10GBASE-SR/LR/ER), distanze nominali.

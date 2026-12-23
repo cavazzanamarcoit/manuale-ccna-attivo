@@ -1,4 +1,4 @@
-<a id="L40"></a>
+<a id="l40"></a>
 # Lezione 40 · OSPFv2: punto-punto e broadcast
 
 *Parte V · Trovare la strada*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti. La pausa naturale è dopo il paragrafo 40.5. |
 | **Ti serve** | Quaderno e Packet Tracer con il file salvato in L39, `L39_ospf_tre_router_fatto.pkt`. |
-| **Prima di questa lezione** | [L39 OSPF: come i router si parlano](L39_ospf.md#L39) (Hello, vicini, router ID, configurazione e verifica). |
+| **Prima di questa lezione** | [L39 OSPF: come i router si parlano](L39_ospf.md#l39) (Hello, vicini, router ID, configurazione e verifica). |
 | **Esame CCNA v2.0** | 3.3.a (adiacenze), 3.3.b (punto-punto), 3.3.c (broadcast: scelta di DR e BDR), 3.3.d (router ID). |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L40_1"></a>
+<a id="l40_1"></a>
 ## 40.1 Il caso di oggi: i vicini «bloccati»
 
 *Un caso indipendente, con nomi inventati.*
@@ -57,10 +57,10 @@ La professoressa sorride: «Uno dei due blocchi è un guasto, l'altro no. Alla f
 
 E all'Officina Rossi? Dopo L39 OSPF funziona fra `R1-OFFICINA` e `R-CARROZZERIA`. Il tecnico, guardando l'output di R1, ti fa notare una parola: `FULL/BDR`. «Sul collegamento con la carrozzeria ci sono due router e basta. Che bisogno c'è di un BDR?» Anche questa domanda trova risposta oggi.
 
-<a id="L40_P"></a>
+<a id="l40_p"></a>
 ### Prova a indovinare
 
-<a id="P-L40-01"></a>
+<a id="p-l40-01"></a>
 **Prova a indovinare · P-L40-01** · *previsione*
 
 Su `RA`, il vicino `RB` è in `2WAY/DROTHER`, mentre il DR e il BDR sono in `FULL`. Che cosa ne pensi?
@@ -70,7 +70,7 @@ Su `RA`, il vicino `RB` è in `2WAY/DROTHER`, mentre il DR e il BDR sono in `FUL
 - **C.** È normale: due router che non sono né DR né BDR si fermano in 2-WAY.
 - **D.** RA e RB hanno lo stesso router ID.
 
-<a id="P-L40-02"></a>
+<a id="p-l40-02"></a>
 **Prova a indovinare · P-L40-02** · *previsione*
 
 Il DR del segmento è `RD`. Davide vorrebbe che fosse `RA`, e su RA alza la priorità OSPF da 1 a 100. Che cosa succede?
@@ -82,10 +82,10 @@ Il DR del segmento è `RD`. Davide vorrebbe che fosse `RA`, e su RA alza la prio
 
 Le risposte arriveranno nei paragrafi 40.4 e 40.5.
 
-<a id="L40_R"></a>
+<a id="l40_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L40-01"></a>
+<a id="r-l40-01"></a>
 **Controllo lampo · R-L40-01**
 
 Che cosa scrive un router nell'Hello, e quando due router diventano «vicini»?
@@ -93,11 +93,11 @@ Che cosa scrive un router nell'Hello, e quando due router diventano «vicini»?
 <details>
 <summary>Riscontro</summary>
 
-Router ID, area, maschera, timer Hello e dead, e l'elenco dei vicini già sentiti (più priorità, DR e BDR, che vedrai oggi). Due router sono vicini quando ciascuno trova **il proprio router ID** nell'Hello dell'altro. Rileggi [39.3 in L39](L39_ospf.md#L39_3).
+Router ID, area, maschera, timer Hello e dead, e l'elenco dei vicini già sentiti (più priorità, DR e BDR, che vedrai oggi). Due router sono vicini quando ciascuno trova **il proprio router ID** nell'Hello dell'altro. Rileggi [39.3 in L39](L39_ospf.md#l39_3).
 
 </details>
 
-<a id="R-L40-02"></a>
+<a id="r-l40-02"></a>
 **Controllo lampo · R-L40-02**
 
 In che ordine IOS sceglie il router ID OSPF?
@@ -105,11 +105,11 @@ In che ordine IOS sceglie il router ID OSPF?
 <details>
 <summary>Riscontro</summary>
 
-Comando `router-id`; poi l'indirizzo più alto fra le loopback attive; poi l'indirizzo più alto fra le altre interfacce attive. Rileggi [39.6 in L39](L39_ospf.md#L39_6).
+Comando `router-id`; poi l'indirizzo più alto fra le loopback attive; poi l'indirizzo più alto fra le altre interfacce attive. Rileggi [39.6 in L39](L39_ospf.md#l39_6).
 
 </details>
 
-<a id="R-L40-03"></a>
+<a id="r-l40-03"></a>
 **Controllo lampo · R-L40-03**
 
 Uno switch riceve su una porta un frame multicast diretto a `01:00:5e:00:00:05` (l'Hello OSPF per `224.0.0.5`). In mancanza di funzioni particolari, dove lo manda?
@@ -117,13 +117,13 @@ Uno switch riceve su una porta un frame multicast diretto a `01:00:5e:00:00:05` 
 <details>
 <summary>Riscontro</summary>
 
-Come un broadcast: lo **inonda** su tutte le porte della VLAN tranne quella di ingresso. Per questo, su un segmento con uno switch, l'Hello di un router arriva a **tutti** gli altri router. Rileggi [11.4 in L11](L11_ethernet_frame_mac.md#L11_4) e [12.3 in L12](L12_switch.md#L12_3).
+Come un broadcast: lo **inonda** su tutte le porte della VLAN tranne quella di ingresso. Per questo, su un segmento con uno switch, l'Hello di un router arriva a **tutti** gli altri router. Rileggi [11.4 in L11](L11_ethernet_frame_mac.md#l11_4) e [12.3 in L12](L12_switch.md#l12_3).
 
 </details>
 
 ---
 
-<a id="L40_2"></a>
+<a id="l40_2"></a>
 ## 40.2 Due tipi di rete
 
 OSPF non tratta tutti i collegamenti allo stesso modo. Su ogni interfaccia c'è un **tipo di rete** (*network type*), che decide quanti vicini ci si aspettano e come ci si organizza con loro.
@@ -131,7 +131,7 @@ OSPF non tratta tutti i collegamenti allo stesso modo. Su ogni interfaccia c'è 
 - **Broadcast.** Un segmento dove possono esserci **molti** router, che si raggiungono tutti con un solo messaggio multicast: è il caso tipico di più router collegati allo stesso switch Ethernet, come al Valle Alta. Su questo tipo di rete OSPF elegge un **DR** e un **BDR** (40.3). È il tipo **predefinito sulle interfacce Ethernet**, anche quando dall'altra parte c'è un solo router.
 - **Punto-punto** (*point-to-point*). Un collegamento con **esattamente due** router, uno per lato. Niente elezione: i due diventano adiacenti e basta. È il tipo predefinito sulle vecchie interfacce seriali (con HDLC o PPP); su Ethernet lo imposti tu, su **entrambi** i capi, con `ip ospf network point-to-point` (40.8).
 
-<a id="T-L40-01"></a>
+<a id="t-l40-01"></a>
 **Tabella 40.1 · T-L40-01** · i due tipi di rete OSPF del CCNA
 
 | | Broadcast | Punto-punto |
@@ -150,14 +150,14 @@ Ecco la risposta alla domanda del tecnico: il collegamento officina–carrozzeri
 
 ---
 
-<a id="L40_3"></a>
+<a id="l40_3"></a>
 ## 40.3 Perché serve un DR
 
 Immagina il segmento del Valle Alta senza nessun accorgimento: ogni router diventa adiacente con **ogni** altro e sincronizza con ciascuno il database. Con 4 router le adiacenze sono 6; con 10 router, 45. E quando un collegamento cambia, ogni router avvisa tutti gli altri, che a loro volta si confermano a vicenda: un'assemblea di condominio dove tutti parlano con tutti.
 
 La soluzione di OSPF è quella dell'assemblea ben organizzata: si elegge un **amministratore**.
 
-- Il **DR** (*Designated Router*, router designato) è il centro del segmento. Ogni router diventa adiacente (FULL) **con il DR**, gli manda le novità e le riceve da lui. Il DR scrive anche l'**LSA di tipo 2** (*Network LSA*) che descrive il segmento e i router collegati ([39.4](L39_ospf.md#L39_4)).
+- Il **DR** (*Designated Router*, router designato) è il centro del segmento. Ogni router diventa adiacente (FULL) **con il DR**, gli manda le novità e le riceve da lui. Il DR scrive anche l'**LSA di tipo 2** (*Network LSA*) che descrive il segmento e i router collegati ([39.4](L39_ospf.md#l39_4)).
 - Il **BDR** (*Backup Designated Router*) è il vice: anche lui diventa adiacente con tutti e tiene il database pronto, così se il DR cade subentra subito, senza ricominciare da capo.
 - Tutti gli altri sono **DROTHER** («DR other», gli altri). Fra loro si conoscono (sono **vicini**, in 2-WAY) ma **non** diventano adiacenti.
 
@@ -165,7 +165,7 @@ Gli aggiornamenti usano due indirizzi multicast: i DROTHER mandano le novità a 
 
 Con n router su un segmento, le adiacenze diventano 2 × (n − 2) + 1: ogni DROTHER con DR e BDR, più quella fra DR e BDR.
 
-<a id="T-L40-02"></a>
+<a id="t-l40-02"></a>
 **Tabella 40.2 · T-L40-02** · adiacenze su un segmento condiviso
 
 | Router sul segmento | Tutti con tutti: n × (n − 1) ÷ 2 | Con DR e BDR: 2 × (n − 2) + 1 | Coppie di DROTHER in 2-WAY |
@@ -174,14 +174,14 @@ Con n router su un segmento, le adiacenze diventano 2 × (n − 2) + 1: ogni DRO
 | 6 | 15 | 9 | 6 |
 | 10 | 45 | 17 | 28 |
 
-<a id="F-L40-01"></a>
+<a id="f-l40-01"></a>
 **Figura 40.1**
 
 ![Confronto fra sei router su uno switch. Senza DR ci sono 15 adiacenze, una per ogni coppia. Con un DR e un BDR ogni router è adiacente solo con loro: 9 adiacenze; le coppie di router DROTHER restano vicine in 2-WAY, senza adiacenza.](../figure/L40/F-L40-01.svg)
 
 Sei router su uno switch: senza DR ogni coppia sincronizza il database (15 adiacenze); con DR e BDR le adiacenze sono 9, e le coppie di DROTHER restano in 2-WAY.
 
-<a id="Q-L40-01"></a>
+<a id="q-l40-01"></a>
 **Ferma e prova · Q-L40-01** · *scelta singola*
 
 Su un segmento broadcast, a quale indirizzo un DROTHER manda un aggiornamento destinato al DR e al BDR?
@@ -205,7 +205,7 @@ Su un segmento broadcast, a quale indirizzo un DROTHER manda un aggiornamento de
 
 ---
 
-<a id="L40_4"></a>
+<a id="l40_4"></a>
 ## 40.4 L'elezione del DR e del BDR
 
 L'elezione avviene su **ogni segmento broadcast**, separatamente: un router può essere DR su un'interfaccia e DROTHER su un'altra. Le regole:
@@ -225,7 +225,7 @@ C'è anche un'attesa. Quando un'interfaccia OSPF si accende su un segmento broad
 
 > **Errore tipico · «Il DR è il router con il router ID più alto».** È vero solo se tutti partono insieme e con la stessa priorità. Nella realtà conta anche **l'ordine di accensione**: il primo router attivo sul segmento, se resta solo per 40 secondi, diventa DR e ci resta. All'esame leggi bene se la domanda parla di un'elezione «da zero» o di un router che si aggiunge dopo.
 
-<a id="ES-L40-01"></a>
+<a id="es-l40-01"></a>
 **Esempio svolto · ES-L40-01** · cinque router, tutti accesi insieme
 
 Su uno switch ci sono cinque router, accesi nello stesso momento:
@@ -246,7 +246,7 @@ Su uno switch ci sono cinque router, accesi nello stesso momento:
 
 **Il ragionamento in breve:** fuori i «0»; poi priorità; poi router ID; il primo DR, il secondo BDR. E solo se partono insieme.
 
-<a id="CG-L40-01"></a>
+<a id="cg-l40-01"></a>
 **Caso guidato · CG-L40-01** · come far diventare DR il router RA
 
 Al Valle Alta il DR è RD (`10.0.0.4`), il BDR è RC (`10.0.0.3`). Davide ha messo `ip ospf priority 100` su RA. Ora prova a «spostare» il DR. Completa.
@@ -266,14 +266,14 @@ Morale: con un'elezione non preemptive, RA diventa DR solo dopo che sono caduti 
 
 </details>
 
-<a id="F-L40-02"></a>
+<a id="f-l40-02"></a>
 **Figura 40.2**
 
 ![Quattro router su uno switch eleggono il DR e il BDR: con la stessa priorità vincono i router ID più alti, RD come DR e RC come BDR. Quando RA alza la priorità a 100 non cambia nulla; solo quando sono caduti sia il DR sia il BDR iniziali, RA sale fino a diventare DR.](../figure/L40/F-L40-02.svg)
 
 L'elezione del DR e del BDR sul segmento del Valle Alta, e che cosa succede quando arriva un router con priorità più alta.
 
-<a id="Q-L40-02"></a>
+<a id="q-l40-02"></a>
 **Ferma e prova · Q-L40-02** · *scelta singola*
 
 Tre router su uno switch, accesi insieme, tutti con la priorità predefinita: R-A (router ID `192.168.1.1`), R-B (`10.255.0.1`), R-C (`172.31.0.1`). Chi diventa DR?
@@ -297,14 +297,14 @@ Tre router su uno switch, accesi insieme, tutti con la priorità predefinita: R-
 
 ---
 
-<a id="L40_5"></a>
+<a id="l40_5"></a>
 ## 40.5 Gli stati di un vicino
 
 Fra il primo Hello e lo stato FULL, due router attraversano una serie di **stati**. Conoscerli serve soprattutto quando qualcosa si blocca: lo stato in cui ci si ferma dice dove cercare.
 
 Gli stati usano i **cinque tipi di pacchetto** di OSPF: **Hello** (tipo 1), **Database Description** o DBD (tipo 2, l'indice del proprio database), **Link-State Request** o LSR (tipo 3, «mandami questo LSA»), **Link-State Update** o LSU (tipo 4, gli LSA veri e propri) e **Link-State Acknowledgment** o LSAck (tipo 5, la ricevuta). Siccome OSPF non usa TCP, l'affidabilità se la costruisce da solo con le ricevute.
 
-<a id="T-L40-03"></a>
+<a id="t-l40-03"></a>
 **Tabella 40.3 · T-L40-03** · gli stati di un vicino OSPF
 
 | Stato | Che cosa è successo | Pacchetti |
@@ -323,14 +323,14 @@ Ecco la risposta a **P-L40-01**: è la **C**. `2WAY/DROTHER` fra RA e RB è **no
 
 Il blocco di Elena, in **EXSTART**, invece, è un guasto vero: lo risolvi in 40.7.
 
-<a id="F-L40-03"></a>
+<a id="f-l40-03"></a>
 **Figura 40.3**
 
 ![La scala degli stati OSPF: Down, Init, 2-Way, ExStart, Exchange, Loading, Full. Con gli Hello si arriva a 2-Way; con i DBD si passa per ExStart ed Exchange; con richieste e aggiornamenti si passa per Loading fino a Full. Due DROTHER si fermano normalmente a 2-Way; un MTU diverso blocca in ExStart o in Exchange.](../figure/L40/F-L40-03.svg)
 
 Gli stati di un'adiacenza OSPF, da Down a Full, con i pacchetti scambiati in ogni passo; fra due DROTHER il percorso si ferma a 2-Way.
 
-<a id="Q-L40-03"></a>
+<a id="q-l40-03"></a>
 **Ferma e prova · Q-L40-03** · *riordino*
 
 Metti in ordine gli stati che due router attraversano dopo Down, fino all'adiacenza completa.
@@ -355,12 +355,12 @@ Init (mi senti?), 2-Way (ci sentiamo), ExStart (chi guida?), Exchange (gli indic
 
 ---
 
-<a id="L40_6"></a>
+<a id="l40_6"></a>
 ## 40.6 Che cosa deve coincidere
 
 Due router diventano vicini, e poi adiacenti, solo se alcuni parametri vanno d'accordo. Quasi tutti sono scritti negli Hello: se uno non torna, l'Hello viene scartato, di solito senza avvisi. L'eccezione più comune è l'area diversa, che IOS segnala spesso nel log con un messaggio `%OSPF-4-ERRRCV` che parla di *mismatch area ID*.
 
-<a id="T-L40-04"></a>
+<a id="t-l40-04"></a>
 **Tabella 40.4 · T-L40-04** · requisiti per l'adiacenza OSPFv2
 
 | Parametro | Che cosa serve | Se non va |
@@ -414,7 +414,7 @@ GigabitEthernet0/0/2 is up, line protocol is up
 
 È l'output più ricco per diagnosticare un'adiacenza: area, tipo di rete, costo, stato e priorità dell'interfaccia, chi sono DR e BDR, timer, quanti vicini e quanti adiacenti.
 
-<a id="Q-L40-04"></a>
+<a id="q-l40-04"></a>
 **Ferma e prova · Q-L40-04** · *scelta multipla (più risposte giuste)*
 
 Quali parametri **devono coincidere** perché due router OSPFv2 diventino adiacenti su un segmento Ethernet? Seleziona tutte le risposte corrette.
@@ -440,7 +440,7 @@ Quali parametri **devono coincidere** perché due router OSPFv2 diventino adiace
 
 ---
 
-<a id="L40_7"></a>
+<a id="l40_7"></a>
 ## 40.7 Il caso risolto: EXSTART
 
 Torniamo al Valle Alta. RA vede tutto a posto: RC e RD in FULL, RB in 2-WAY, che ora sai essere normale. RB, invece, non riesce a sincronizzarsi con il DR e il BDR: resta in **EXSTART**. Dopo un po' compare un messaggio come questo, e il tentativo ricomincia:
@@ -477,7 +477,7 @@ Dall'altra parte, sui router con MTU più grande, lo stesso vicino può comparir
 
 Ecco quindi la risposta della professoressa: il 2-WAY di Davide è il comportamento previsto fra DROTHER; l'EXSTART di Elena è un guasto, un MTU diverso.
 
-<a id="Q-L40-05"></a>
+<a id="q-l40-05"></a>
 **Ferma e prova · Q-L40-05** · *scelta singola*
 
 Due router collegati da un cavo restano a lungo con il vicino in `EXSTART`. Hello e dead interval sono uguali. Che cosa controlli per primo?
@@ -501,7 +501,7 @@ Due router collegati da un cavo restano a lungo con il vicino in `EXSTART`. Hell
 
 ---
 
-<a id="L40_8"></a>
+<a id="l40_8"></a>
 ## 40.8 Punto-punto, in officina
 
 Torniamo alla domanda del tecnico. Il collegamento fra `R1-OFFICINA` e `R-CARROZZERIA` è un punto-punto del provider: dall'altra parte del cavo di R1 c'è solo R-CARROZZERIA, e sempre ci sarà. Eleggere un DR e un BDR fra due router è inutile: c'è l'attesa di 40 secondi all'accensione, un LSA di tipo 2 in più nel database e un ruolo (`DR`/`BDR`) che confonde chi legge gli output.
@@ -540,7 +540,7 @@ In `show ip ospf interface GigabitEthernet0/0/2` leggeresti `Network Type POINT_
 
 > **Nel mondo reale · Ethernet fra due router.** Fra due router collegati direttamente, o attraverso un circuito punto-punto del provider, molti amministratori configurano sempre `ip ospf network point-to-point`. Lascia invece il tipo broadcast dove su un segmento possono esserci più di due router: un punto-punto con tre router non funziona.
 
-<a id="Q-L40-06"></a>
+<a id="q-l40-06"></a>
 **Ferma e prova · Q-L40-06** · *vero o falso, con motivazione*
 
 «Dopo `ip ospf network point-to-point` su entrambi i lati, `show ip ospf neighbor` mostra il vicino in `FULL/DR`.»
@@ -554,10 +554,10 @@ In `show ip ospf interface GigabitEthernet0/0/2` leggeresti `Network Type POINT_
 
 ---
 
-<a id="L40_9"></a>
+<a id="l40_9"></a>
 ## 40.9 Laboratorio: ruoli, priorità e punto-punto
 
-<a id="A-L40-01"></a>
+<a id="a-l40-01"></a>
 **Attività · A-L40-01** · i ruoli sul triangolo, poi tutto punto-punto
 
 Apri `L39_ospf_tre_router_fatto.pkt` (il triangolo di L39, Figura 39.3).
@@ -580,7 +580,7 @@ L'ultima colonna di `show ip ospf interface brief` (*Nbrs F/C*) in Packet Tracer
 
 </details>
 
-<a id="A-L40-02"></a>
+<a id="a-l40-02"></a>
 **Attività · A-L40-02** · variante senza istruzioni: il laboratorio del Valle Alta
 
 Costruisci in un file nuovo, `L40_segmento_condiviso.pkt`, il laboratorio di 40.1: quattro router ISR4331 con G0/0/0 collegate a uno switch 2960, rete `10.10.0.0/24`, router ID da `10.0.0.1` a `10.0.0.4`, OSPF in area 0 con un solo comando `network`. Poi:
@@ -598,7 +598,7 @@ Costruisci in un file nuovo, `L40_segmento_condiviso.pkt`, il laboratorio di 40.
 
 </details>
 
-<a id="CT-L40-01"></a>
+<a id="ct-l40-01"></a>
 **Caso tuo · CT-L40-01** · il vicino che non compare
 
 Un collega, per «rendere OSPF più veloce», ha toccato R-CARROZZERIA. Ora R1 non ha più vicini sulla G0/0/2. Su R-CARROZZERIA leggi:
@@ -627,10 +627,10 @@ Correzione su R-CARROZZERIA: `interface GigabitEthernet0/0/0`, `no ip ospf hello
 
 ---
 
-<a id="L40_10"></a>
+<a id="l40_10"></a>
 ## 40.10 Spiegalo con parole tue
 
-<a id="E-L40-01"></a>
+<a id="e-l40-01"></a>
 **Spiegalo con parole tue · E-L40-01** · *risposta aperta*
 
 Davide è ancora convinto che «tutti i vicini devono essere FULL». Spiegagli in 5–7 righe perché su uno switch con molti router si elegge un DR e perché il suo 2-WAY con RB è normale. Aggiungi una frase su che cosa, invece, avrebbe dovuto allarmarlo.
@@ -650,7 +650,7 @@ Davide è ancora convinto che «tutti i vicini devono essere FULL». Spiegagli i
 
 ---
 
-<a id="L40_R2"></a>
+<a id="l40_r2"></a>
 ## Riepilogo
 
 - Tipi di rete: **broadcast** (predefinito su Ethernet; DR e BDR) e **punto-punto** (predefinito su seriali; niente elezione; su Ethernet `ip ospf network point-to-point` su **entrambi** i lati). Hello/dead **10/40** in tutti e due; NBMA 30/120 (solo cenno).
@@ -662,12 +662,12 @@ Davide è ancora convinto che «tutti i vicini devono essere FULL». Spiegagli i
 
 ---
 
-<a id="L40_V"></a>
+<a id="l40_v"></a>
 ## 40.11 Verifica della lezione
 
 Dodici domande; le ultime quattro ripassano L39, L22 e L12. Annota la sicurezza, poi controlla nel paragrafo 40.12.
 
-<a id="V-L40-01"></a>
+<a id="v-l40-01"></a>
 ### V-L40-01 · scelta singola
 
 Che cosa vuol dire `ip ospf priority 0` su un'interfaccia broadcast?
@@ -677,7 +677,7 @@ Che cosa vuol dire `ip ospf priority 0` su un'interfaccia broadcast?
 - **C.** L'interfaccia non manda più Hello.
 - **D.** Il router non può diventare né DR né BDR.
 
-<a id="V-L40-02"></a>
+<a id="v-l40-02"></a>
 ### V-L40-02 · calcolo
 
 Cinque router su uno switch, accesi insieme. Chi è DR e chi BDR?
@@ -690,7 +690,7 @@ Cinque router su uno switch, accesi insieme. Chi è DR e chi BDR?
 | X4 | 0 | `203.0.113.9` |
 | X5 | 10 | `198.51.100.10` |
 
-<a id="V-L40-03"></a>
+<a id="v-l40-03"></a>
 ### V-L40-03 · abbinamento
 
 Abbina ogni stato alla sua descrizione.
@@ -703,7 +703,7 @@ Abbina ogni stato alla sua descrizione.
 | 4. Loading | | d. Si decide chi guida lo scambio dei database. |
 | 5. Full | | e. Ci sentiamo a vicenda; qui si elegge il DR. |
 
-<a id="V-L40-04"></a>
+<a id="v-l40-04"></a>
 ### V-L40-04 · scelta singola
 
 R1 ha G0/0/0 in area 0, R3 ha la G0/0/0 dello stesso collegamento in area 1 (per errore). Che cosa vedi su R1?
@@ -713,7 +713,7 @@ R1 ha G0/0/0 in area 0, R3 ha la G0/0/0 dello stesso collegamento in area 1 (per
 - **C.** Nessun vicino sulla G0/0/0.
 - **D.** Il vicino in FULL, ma con costo più alto.
 
-<a id="V-L40-05"></a>
+<a id="v-l40-05"></a>
 ### V-L40-05 · lettura di un output
 
 ```
@@ -727,12 +727,12 @@ Neighbor ID     Pri   State           Dead Time   Address         Interface
 
 Quale riga indica un problema, e qual è la causa più probabile?
 
-<a id="V-L40-06"></a>
+<a id="v-l40-06"></a>
 ### V-L40-06 · vero o falso, con motivazione
 
 «Se su un segmento con DR attivo si aggiunge un router con priorità 255, alla prima occasione l'elezione si ripete e il nuovo router diventa DR.»
 
-<a id="V-L40-07"></a>
+<a id="v-l40-07"></a>
 ### V-L40-07 · scelta singola
 
 Dopo `ip ospf network point-to-point` su entrambi i capi di un collegamento Ethernet, che cosa leggi in `show ip ospf neighbor`?
@@ -742,17 +742,17 @@ Dopo `ip ospf network point-to-point` su entrambi i capi di un collegamento Ethe
 - **C.** `2WAY/DROTHER`
 - **D.** `FULL/BDR`
 
-<a id="V-L40-08"></a>
+<a id="v-l40-08"></a>
 ### V-L40-08 · calcolo
 
 Sei router OSPF sono collegati allo stesso switch, tipo di rete broadcast. Quante adiacenze FULL ci sono? Quante coppie di vicini restano in 2-WAY? Quante adiacenze ci sarebbero se ognuno fosse adiacente con tutti?
 
-<a id="V-L40-09"></a>
+<a id="v-l40-09"></a>
 ### V-L40-09 · ripasso L39 · scenario
 
 Su R3-LAB, con OSPF già attivo, cambi `router-id 3.3.3.3` in `router-id 33.33.33.33`. `show ip protocols` mostra ancora `Router ID 3.3.3.3`. Perché, e che cosa fai?
 
-<a id="V-L40-10"></a>
+<a id="v-l40-10"></a>
 ### V-L40-10 · ripasso L39 · scelta singola
 
 Al Valle Alta qualcuno scrive su RA `passive-interface GigabitEthernet0/0/0` (l'unica interfaccia verso lo switch). Che cosa succede?
@@ -762,7 +762,7 @@ Al Valle Alta qualcuno scrive su RA `passive-interface GigabitEthernet0/0/0` (l'
 - **C.** RA diventa il DR di tutti i router del segmento.
 - **D.** Non cambia nulla: passive riguarda solo le LAN con i PC.
 
-<a id="V-L40-11"></a>
+<a id="v-l40-11"></a>
 ### V-L40-11 · ripasso L22 · scelta singola
 
 Su quale protocollo di trasporto viaggiano i pacchetti OSPF, e come ottengono l'affidabilità?
@@ -772,7 +772,7 @@ Su quale protocollo di trasporto viaggiano i pacchetti OSPF, e come ottengono l'
 - **C.** Nessuno: direttamente in IP (protocollo 89), con le proprie ricevute (LSAck).
 - **D.** UDP sulla porta 89, con ritrasmissioni di UDP.
 
-<a id="V-L40-12"></a>
+<a id="v-l40-12"></a>
 ### V-L40-12 · ripasso L12 · scelta singola
 
 Sul segmento del Valle Alta (quattro router su uno switch, una sola VLAN), RA manda un Hello a `224.0.0.5`. Quanti router lo ricevono?
@@ -784,10 +784,10 @@ Sul segmento del Valle Alta (quattro router su uno switch, una sola VLAN), RA ma
 
 ---
 
-<a id="L40_S"></a>
+<a id="l40_s"></a>
 ## 40.12 Soluzioni ragionate
 
-<a id="S-V-L40-01"></a>
+<a id="s-v-l40-01"></a>
 ### Soluzione V-L40-01
 
 **Risposta corretta: D.**
@@ -797,19 +797,19 @@ Sul segmento del Valle Alta (quattro router su uno switch, una sola VLAN), RA ma
 - **C.** Gli Hello continuano: il router resta vicino e adiacente con DR e BDR. Niente Hello è l'effetto di `passive-interface`.
 - **D.** Corretta: il router sarà DROTHER su quel segmento.
 
-Rileggi [40.4](#L40_4).
+Rileggi [40.4](#l40_4).
 
-<a id="S-V-L40-02"></a>
+<a id="s-v-l40-02"></a>
 ### Soluzione V-L40-02
 
-X4 ha priorità 0: escluso. **X3** ha la priorità più alta (255): **DR**, anche con il router ID più basso. Fra X1, X2 e X5 (priorità 10) vince il router ID più alto: `198.51.100.10` batte `198.51.100.7` (10 > 7 nell'ultimo ottetto) e `192.0.2.1`. **BDR = X5**. Rileggi [ES-L40-01](#ES-L40-01).
+X4 ha priorità 0: escluso. **X3** ha la priorità più alta (255): **DR**, anche con il router ID più basso. Fra X1, X2 e X5 (priorità 10) vince il router ID più alto: `198.51.100.10` batte `198.51.100.7` (10 > 7 nell'ultimo ottetto) e `192.0.2.1`. **BDR = X5**. Rileggi [ES-L40-01](#es-l40-01).
 
-<a id="S-V-L40-03"></a>
+<a id="s-v-l40-03"></a>
 ### Soluzione V-L40-03
 
-**1–c, 2–e, 3–d, 4–b, 5–a.** Rileggi [40.5](#L40_5).
+**1–c, 2–e, 3–d, 4–b, 5–a.** Rileggi [40.5](#l40_5).
 
-<a id="S-V-L40-04"></a>
+<a id="s-v-l40-04"></a>
 ### Soluzione V-L40-04
 
 **Risposta corretta: C.**
@@ -819,19 +819,19 @@ X4 ha priorità 0: escluso. **X3** ha la priorità più alta (255): **DR**, anch
 - **C.** Corretta: l'area è scritta nell'Hello e deve coincidere; gli Hello vengono scartati.
 - **D.** L'area non c'entra con il costo, e l'adiacenza non sale.
 
-Rileggi [40.6](#L40_6).
+Rileggi [40.6](#l40_6).
 
-<a id="S-V-L40-05"></a>
+<a id="s-v-l40-05"></a>
 ### Soluzione V-L40-05
 
-La riga problematica è **10.9.9.3, `EXSTART/BDR`**: R2 dovrebbe essere FULL con il BDR. Causa più probabile: **MTU diversi** fra l'interfaccia di R2 e quella del BDR. La riga `2WAY/DROTHER` è normale (due DROTHER), la riga `FULL/DR` è corretta. Rileggi [40.7](#L40_7).
+La riga problematica è **10.9.9.3, `EXSTART/BDR`**: R2 dovrebbe essere FULL con il BDR. Causa più probabile: **MTU diversi** fra l'interfaccia di R2 e quella del BDR. La riga `2WAY/DROTHER` è normale (due DROTHER), la riga `FULL/DR` è corretta. Rileggi [40.7](#l40_7).
 
-<a id="S-V-L40-06"></a>
+<a id="s-v-l40-06"></a>
 ### Soluzione V-L40-06
 
-**Falso.** L'elezione **non è preemptive**: il nuovo router diventa DROTHER e aspetta. Diventerà BDR solo quando uno dei due cade (se cade il DR, il BDR prende il suo posto e si elegge un nuovo BDR), e DR solo quando, con lui come BDR, cadrà il DR in carica. Rileggi [40.4](#L40_4).
+**Falso.** L'elezione **non è preemptive**: il nuovo router diventa DROTHER e aspetta. Diventerà BDR solo quando uno dei due cade (se cade il DR, il BDR prende il suo posto e si elegge un nuovo BDR), e DR solo quando, con lui come BDR, cadrà il DR in carica. Rileggi [40.4](#l40_4).
 
-<a id="S-V-L40-07"></a>
+<a id="s-v-l40-07"></a>
 ### Soluzione V-L40-07
 
 **Risposta corretta: A.**
@@ -841,19 +841,19 @@ La riga problematica è **10.9.9.3, `EXSTART/BDR`**: R2 dovrebbe essere FULL con
 - **C.** `2WAY/DROTHER` compare solo dove si elegge un DR, per esempio su un segmento broadcast, fra due router che non sono né DR né BDR. Sul punto-punto non c'è elezione: i due router arrivano a FULL.
 - **D.** Nemmeno il BDR esiste sul punto-punto.
 
-Rileggi [40.8](#L40_8).
+Rileggi [40.8](#l40_8).
 
-<a id="S-V-L40-08"></a>
+<a id="s-v-l40-08"></a>
 ### Soluzione V-L40-08
 
-Con DR e BDR: 2 × (6 − 2) + 1 = **9** adiacenze FULL. I DROTHER sono 4: le loro coppie, in 2-WAY, sono 4 × 3 ÷ 2 = **6**. Tutti con tutti: 6 × 5 ÷ 2 = **15** (9 + 6, infatti). Rileggi [40.3](#L40_3).
+Con DR e BDR: 2 × (6 − 2) + 1 = **9** adiacenze FULL. I DROTHER sono 4: le loro coppie, in 2-WAY, sono 4 × 3 ÷ 2 = **6**. Tutti con tutti: 6 × 5 ÷ 2 = **15** (9 + 6, infatti). Rileggi [40.3](#l40_3).
 
-<a id="S-V-L40-09"></a>
+<a id="s-v-l40-09"></a>
 ### Soluzione V-L40-09
 
-Il router ID si sceglie **all'avvio del processo**: il nuovo valore entra in vigore solo al riavvio di OSPF. IOS lo segnala con il messaggio `Reload or use "clear ip ospf process"…`. Si esegue `clear ip ospf process` (conferma `yes`), sapendo che le adiacenze di R3 cadranno per qualche secondo. Rileggi [39.6 in L39](L39_ospf.md#L39_6).
+Il router ID si sceglie **all'avvio del processo**: il nuovo valore entra in vigore solo al riavvio di OSPF. IOS lo segnala con il messaggio `Reload or use "clear ip ospf process"…`. Si esegue `clear ip ospf process` (conferma `yes`), sapendo che le adiacenze di R3 cadranno per qualche secondo. Rileggi [39.6 in L39](L39_ospf.md#l39_6).
 
-<a id="S-V-L40-10"></a>
+<a id="s-v-l40-10"></a>
 ### Soluzione V-L40-10
 
 **Risposta corretta: B.**
@@ -863,9 +863,9 @@ Il router ID si sceglie **all'avvio del processo**: il nuovo valore entra in vig
 - **C.** Rimasto solo, RA può dichiararsi DR nel proprio `show ip ospf interface`, ma gli altri non lo sentono: eleggono DR e BDR fra loro.
 - **D.** `passive-interface` agisce su qualunque interfaccia: si usa sulle LAN proprio perché lì non servono vicini.
 
-Rileggi [39.7 in L39](L39_ospf.md#L39_7).
+Rileggi [39.7 in L39](L39_ospf.md#l39_7).
 
-<a id="S-V-L40-11"></a>
+<a id="s-v-l40-11"></a>
 ### Soluzione V-L40-11
 
 **Risposta corretta: C.**
@@ -875,9 +875,9 @@ Rileggi [39.7 in L39](L39_ospf.md#L39_7).
 - **C.** Corretta: protocollo IP 89; gli LSU vengono confermati con gli LSAck e ritrasmessi se la conferma non arriva.
 - **D.** 89 è il numero di protocollo nell'intestazione IP, non una porta.
 
-Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
+Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 
-<a id="S-V-L40-12"></a>
+<a id="s-v-l40-12"></a>
 ### Soluzione V-L40-12
 
 **Risposta corretta: D.**
@@ -887,11 +887,11 @@ Rileggi [22.3 in L22](L22_tcp_udp.md#L22_3).
 - **C.** È `224.0.0.6` ad essere ascoltato solo da DR e BDR.
 - **D.** Corretta: lo switch inonda il frame su tutte le porte della VLAN tranne quella di RA; i tre router lo ricevono.
 
-Rileggi [12.3 in L12](L12_switch.md#L12_3).
+Rileggi [12.3 in L12](L12_switch.md#l12_3).
 
 ---
 
-<a id="L40_K"></a>
+<a id="l40_k"></a>
 ## 40.13 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -908,7 +908,7 @@ Rileggi [12.3 in L12](L12_switch.md#L12_3).
 
 ---
 
-<a id="L40_F"></a>
+<a id="l40_f"></a>
 ## Fonti della lezione
 
 - J. Moy, *OSPF Version 2*, RFC 2328, 1998: tipi di rete, elezione di DR e BDR, wait timer, macchina a stati del vicino, controllo dell'MTU nei Database Description (§ 10.6).

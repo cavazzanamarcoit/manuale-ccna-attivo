@@ -1,4 +1,4 @@
-<a id="L02"></a>
+<a id="l02"></a>
 # Lezione 2 · Il tuo laboratorio
 
 *Parte 0 · Prima di cominciare*
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L02_1"></a>
+<a id="l02_1"></a>
 ## 2.1 Il problema di oggi: «non toccare la rete dell'officina!»
 
 Hai deciso di aiutare Marta, e la prima idea è quella di tutti: mettersi subito a «smanettare» sulla rete dell'officina. Marta ti ferma con un sorriso, ma è seria:
@@ -31,10 +31,10 @@ Ha ragione. Nessun professionista impara su una rete che deve funzionare. Gli el
 
 La buona notizia è che non devi comprare niente. Il laboratorio di questo libro sta tutto nel tuo computer.
 
-<a id="L02_P"></a>
+<a id="l02_p"></a>
 ### Prova a indovinare
 
-<a id="P-L02-01"></a>
+<a id="p-l02-01"></a>
 **Prova a indovinare · P-L02-01** · *previsione*
 
 Stacchi il cavo di rete e spegni il Wi-Fi del tuo computer. Poi gli chiedi di inviare un messaggio di prova (un *ping*) all'indirizzo speciale `127.0.0.1`. Che cosa succede?
@@ -44,7 +44,7 @@ Stacchi il cavo di rete e spegni il Wi-Fi del tuo computer. Poi gli chiedi di in
 - **C.** Arriva una risposta: il messaggio non lascia nemmeno il computer.
 - **D.** Il computer si riconnette da solo per inviarlo.
 
-<a id="P-L02-02"></a>
+<a id="p-l02-02"></a>
 **Prova a indovinare · P-L02-02** · *previsione*
 
 Packet Tracer, il programma che installeremo, è un simulatore di reti. Che cosa ti aspetti che faccia?
@@ -56,10 +56,10 @@ Packet Tracer, il programma che installeremo, è un simulatore di reti. Che cosa
 
 Le risposte arriveranno nei paragrafi 2.5 e 2.6.
 
-<a id="L02_R"></a>
+<a id="l02_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L02-01"></a>
+<a id="r-l02-01"></a>
 **Controllo lampo · R-L02-01**
 
 Prima di guardare un riscontro, che cosa devi fare sempre?
@@ -67,11 +67,11 @@ Prima di guardare un riscontro, che cosa devi fare sempre?
 <details>
 <summary>Riscontro</summary>
 
-**Rispondere**, almeno scrivendo la lettera o il risultato sul quaderno, e annotare quanto sei sicuro (*sicuro*, *incerto*, *a caso*). Se non ti veniva, rileggi [1.5 in L01](L01_come_usare_il_libro.md#L01_5).
+**Rispondere**, almeno scrivendo la lettera o il risultato sul quaderno, e annotare quanto sei sicuro (*sicuro*, *incerto*, *a caso*). Se non ti veniva, rileggi [1.5 in L01](L01_come_usare_il_libro.md#l01_5).
 
 </details>
 
-<a id="R-L02-02"></a>
+<a id="r-l02-02"></a>
 **Controllo lampo · R-L02-02**
 
 Ieri hai ripassato una carta e hai risposto giusto. In quale scatola va?
@@ -79,11 +79,11 @@ Ieri hai ripassato una carta e hai risposto giusto. In quale scatola va?
 <details>
 <summary>Riscontro</summary>
 
-Dipende da dove era. Ogni risposta giusta la fa salire di **una** scatola: da «domani» a «fra 3 giorni», da «fra 3 giorni» a «fra 1 settimana», e così via. Se ti sei bloccato, rileggi l'[esempio delle carte in L01](L01_come_usare_il_libro.md#ES-L01-01).
+Dipende da dove era. Ogni risposta giusta la fa salire di **una** scatola: da «domani» a «fra 3 giorni», da «fra 3 giorni» a «fra 1 settimana», e così via. Se ti sei bloccato, rileggi l'[esempio delle carte in L01](L01_come_usare_il_libro.md#es-l01-01).
 
 </details>
 
-<a id="R-L02-03"></a>
+<a id="r-l02-03"></a>
 **Controllo lampo · R-L02-03**
 
 Che cosa scrivi sul quaderno di bordo accanto a ogni risposta, oltre alla risposta stessa?
@@ -91,18 +91,18 @@ Che cosa scrivi sul quaderno di bordo accanto a ogni risposta, oltre alla rispos
 <details>
 <summary>Riscontro</summary>
 
-Quanto sei **sicuro**: *sicuro*, *incerto* o *a caso*. Poi, dopo il riscontro, l'esito; e se ti sei bloccato, dove, con quale aiuto e il nuovo tentativo. Rileggi [1.7 in L01](L01_come_usare_il_libro.md#L01_7).
+Quanto sei **sicuro**: *sicuro*, *incerto* o *a caso*. Poi, dopo il riscontro, l'esito; e se ti sei bloccato, dove, con quale aiuto e il nuovo tentativo. Rileggi [1.7 in L01](L01_come_usare_il_libro.md#l01_7).
 
 </details>
 
 ---
 
-<a id="L02_2"></a>
+<a id="l02_2"></a>
 ## 2.2 Tre laboratori
 
 Nel libro userai tre tipi di laboratorio, uno dopo l'altro.
 
-<a id="F-L02-01"></a>
+<a id="f-l02-01"></a>
 **Figura 2.1**
 
 ![Tre riquadri: carta e matita per calcoli e ragionamenti, il proprio PC per osservare una rete vera, il simulatore Packet Tracer per configurare apparati Cisco virtuali.](../figure/L02/F-L02-01.svg)
@@ -119,7 +119,7 @@ I tre laboratori del libro: si comincia con carta e matita, si passa al proprio 
 
 > **Errore tipico · Fare esperimenti sulla rete di qualcun altro.** La rete dell'ufficio, della scuola o del vicino non è un laboratorio. Anche un comando innocuo, ripetuto o usato male, può disturbare qualcuno; e provare a «entrare» in apparati che non sono tuoi è vietato. In questo libro, sul tuo PC userai solo comandi che **osservano**. Tutto ciò che **modifica** una rete lo farai nel simulatore.
 
-<a id="Q-L02-01"></a>
+<a id="q-l02-01"></a>
 **Ferma e prova · Q-L02-01** · *scelta singola*
 
 Vuoi provare a configurare per la prima volta uno switch Cisco. Dove lo fai?
@@ -143,7 +143,7 @@ Vuoi provare a configurare per la prima volta uno switch Cisco. Dove lo fai?
 
 ---
 
-<a id="L02_3"></a>
+<a id="l02_3"></a>
 ## 2.3 Aprire il terminale
 
 Il **terminale** (o *prompt dei comandi*, o *riga di comando*) è una finestra in cui scrivi comandi testuali e il computer ti risponde con del testo. Niente icone, niente menu: all'inizio sembra spartano, ma è lo strumento principale di chi lavora con le reti. Anche gli apparati Cisco si configurano così, come vedrai in L24.
@@ -162,7 +162,7 @@ Vedrai una riga che finisce con un simbolo come `>`, `%` o `$`, seguito dal curs
 
 ---
 
-<a id="L02_4"></a>
+<a id="l02_4"></a>
 ## 2.4 Il tuo primo comando: chi sono in questa rete?
 
 Ogni dispositivo collegato a una rete ha un **indirizzo IP**, una specie di numero civico che permette agli altri di trovarlo. Che cosa sia esattamente lo scoprirai nella Parte III. Per ora basta sapere che è fatto di **quattro numeri separati da punti**, come `192.168.1.23`, e che possiamo leggerlo.
@@ -187,7 +187,7 @@ Scheda LAN wireless Wi-Fi:
    Gateway predefinito . . . . . . . . . : 192.168.1.1
 ```
 
-<a id="F-L02-02"></a>
+<a id="f-l02-02"></a>
 **Figura 2.2**
 
 ![Output del comando ipconfig con tre righe evidenziate: indirizzo IPv4, subnet mask e gateway predefinito, ciascuna con il rimando alla lezione che la spiega.](../figure/L02/F-L02-02.svg)
@@ -200,7 +200,7 @@ Su Linux trovi l'indirizzo nella riga che comincia con `inet`, seguito da una ba
 
 Non preoccuparti delle altre righe: impareremo a leggerle una alla volta. Oggi ci basta trovare il nostro indirizzo.
 
-<a id="A-L02-01"></a>
+<a id="a-l02-01"></a>
 **Attività · A-L02-01** · il tuo indirizzo
 
 1. Apri il terminale e scrivi il comando del tuo sistema.
@@ -214,7 +214,7 @@ A casa troverai molto probabilmente un indirizzo che comincia con `192.168.`, co
 
 </details>
 
-<a id="Q-L02-02"></a>
+<a id="q-l02-02"></a>
 **Ferma e prova · Q-L02-02** · *scelta singola*
 
 Su Windows, quale riga dell'output di `ipconfig` contiene l'indirizzo con cui il tuo PC è conosciuto nella rete?
@@ -238,7 +238,7 @@ Su Windows, quale riga dell'output di `ipconfig` contiene l'indirizzo con cui il
 
 ---
 
-<a id="L02_5"></a>
+<a id="l02_5"></a>
 ## 2.5 `ping`: «ci sei?»
 
 Il secondo comando è il più usato in assoluto da chi lavora con le reti. Si chiama **ping**, come il suono di un sonar. Il tuo computer invia un piccolo messaggio a un indirizzo e chiede: «ci sei? rispondimi». Se dall'altra parte qualcuno risponde, sai che il messaggio è arrivato e tornato indietro, e quanto tempo ci ha messo.
@@ -280,7 +280,7 @@ E ora la risposta a **P-L02-01**: è la **C**. L'indirizzo `127.0.0.1` è specia
 
 > **Non spaventarti se…** Su Windows potresti vedere un nome diverso da quello che hai scritto, per esempio qualcosa che finisce con `akamaiedge.net`: molti siti grandi si appoggiano a reti di distribuzione dei contenuti, e risponde un loro server vicino a te. Se le risposte arrivano da un indirizzo pieno di «:», stai usando IPv6 (L18): su Windows puoi scrivere `ping -4 www.cisco.com` per restare su IPv4. Se compare «Impossibile trovare l'host», controlla di essere connesso e di aver scritto bene il nome.
 
-<a id="F-L02-03"></a>
+<a id="f-l02-03"></a>
 **Figura 2.3**
 
 ![Tre ping a distanza crescente: verso sé stessi con l'indirizzo di loopback, verso il router di casa e verso un sito su Internet. Il tempo di risposta cresce con la distanza.](../figure/L02/F-L02-03.svg)
@@ -297,7 +297,7 @@ Tre ping, tre distanze: a te stesso (il messaggio non esce dal PC), al gateway (
 
 > **Errore tipico · «Il ping non risponde, quindi è spento».** Non è detto. Molti apparati e molti siti **scelgono** di non rispondere ai ping, per sicurezza o per non essere disturbati. Anche Windows, con le impostazioni predefinite, spesso non risponde ai ping che arrivano da altri computer. Un ping che risponde ti dice molto; un ping che **non** risponde ti dice soltanto che non hai ricevuto risposta, e va interpretato. Ci torneremo in L21 e in L65.
 
-<a id="Q-L02-03"></a>
+<a id="q-l02-03"></a>
 **Ferma e prova · Q-L02-03** · *scelta singola*
 
 Il ping a `127.0.0.1` risponde, quello al gateway no. Dove cerchi il problema?
@@ -319,7 +319,7 @@ Il ping a `127.0.0.1` risponde, quello al gateway no. Dove cerchi il problema?
 
 </details>
 
-<a id="Q-L02-04"></a>
+<a id="q-l02-04"></a>
 **Ferma e prova · Q-L02-04** · *lettura di un output*
 
 Leggi questo risultato e rispondi: quanti messaggi sono tornati, e in quanto tempo il più lento?
@@ -346,7 +346,7 @@ Se hai risposto «4», hai contato le righe e non le risposte: la terza riga non
 
 ---
 
-<a id="L02_6"></a>
+<a id="l02_6"></a>
 ## 2.6 Packet Tracer: il simulatore
 
 Ecco la risposta a **P-L02-02**: è la **A**. **Cisco Packet Tracer** è un programma gratuito di Cisco che ti fa costruire reti virtuali: trascini sullo schermo PC, switch, router, server e access point, li colleghi con cavi virtuali e li configuri con gli stessi comandi degli apparati veri. Poi puoi guardare i messaggi viaggiare, uno per uno, al rallentatore. Non controlla la tua rete di casa (**B**). Non è un gioco senza comandi veri (**C**), anche se a volte è divertente come uno. E fa molto più che disegnare schemi (**D**).
@@ -367,7 +367,7 @@ La procedura può cambiare leggermente nel tempo; al momento della scrittura (di
 
 Se qualcosa non corrisponde a questa descrizione, perché il sito cambia o la versione è più recente, cerca «Packet Tracer» nel sito di Networking Academy: il principio resta lo stesso.
 
-<a id="F-L02-04"></a>
+<a id="f-l02-04"></a>
 **Figura 2.4**
 
 ![Schema della finestra di Packet Tracer con quattro zone: l'area di lavoro al centro, la scelta degli apparati e dei cavi in basso a sinistra, i comandi per passare dal tempo reale alla simulazione in basso a destra.](../figure/L02/F-L02-04.svg)
@@ -376,19 +376,19 @@ Le quattro zone di Packet Tracer che userai subito: l'area di lavoro, la scelta 
 
 ---
 
-<a id="L02_7"></a>
+<a id="l02_7"></a>
 ## 2.7 La tua prima rete virtuale
 
 Costruiamo insieme la rete più semplice possibile: due PC collegati a uno switch. Uno **switch** è la «ciabatta intelligente» a cui si collegano i dispositivi di una rete locale. Come lavora lo scoprirai in L12; oggi lo usiamo e basta.
 
-<a id="F-L02-05"></a>
+<a id="f-l02-05"></a>
 **Figura 2.5**
 
 ![Due PC, con indirizzi 192.168.1.10 e 192.168.1.11, collegati a uno switch.](../figure/L02/F-L02-05.svg)
 
 Il primo laboratorio: due PC collegati a uno switch, ciascuno con il suo indirizzo.
 
-<a id="ES-L02-01"></a>
+<a id="es-l02-01"></a>
 **Esempio svolto · ES-L02-01** · due PC e uno switch
 
 Segui i passi in Packet Tracer. Ogni passo ha il risultato che dovresti vedere.
@@ -404,7 +404,7 @@ Segui i passi in Packet Tracer. Ogni passo ha il risultato che dovresti vedere.
 
 > **Sotto il cofano · Perché il primo ping a volte va perso?** Prima di inviare il primo messaggio, PC0 deve scoprire una cosa su PC1 con una domanda preliminare a tutta la rete. Mentre aspetta la risposta, la prima richiesta può andare persa. Il meccanismo si chiama ARP e lo vedrai per bene in L20: lì capirai anche perché dal secondo ping in poi tutto va liscio.
 
-<a id="L02_8"></a>
+<a id="l02_8"></a>
 ## 2.8 Guardare un messaggio che viaggia
 
 Ora la parte più bella. Packet Tracer ha una **modalità simulazione** in cui il tempo si ferma e puoi seguire i messaggi uno alla volta.
@@ -417,14 +417,14 @@ Ora la parte più bella. Packet Tracer ha una **modalità simulazione** in cui i
 4. Clicca su una busta: Packet Tracer ti mostra che cosa c'è dentro, a livelli. Per ora sembrerà una lingua straniera; entro la Parte III saprai leggerla quasi tutta.
 5. Quando hai finito, torna in **Realtime**.
 
-<a id="F-L02-06"></a>
+<a id="f-l02-06"></a>
 **Figura 2.6**
 
 ![Una richiesta di ping parte da PC0, passa dallo switch e arriva a PC1; la risposta torna da PC1 attraverso lo switch fino a PC0.](../figure/L02/F-L02-06.svg)
 
 In modalità simulazione la richiesta di ping va da PC0 allo switch e a PC1; la risposta fa il percorso inverso.
 
-<a id="CG-L02-01"></a>
+<a id="cg-l02-01"></a>
 **Caso guidato · CG-L02-01** · un terzo PC
 
 Aggiungi alla rete un terzo PC.
@@ -445,7 +445,7 @@ Se un ping non risponde affatto, controlla di aver scritto bene indirizzo e masc
 
 </details>
 
-<a id="CT-L02-01"></a>
+<a id="ct-l02-01"></a>
 **Caso tuo · CT-L02-01** · PC2 cambia indirizzo
 
 Cambia l'indirizzo di PC2 in `192.168.2.12`, sempre con maschera 255.255.255.0. **Prima di provare**, scrivi sul quaderno: secondo te il ping da PC2 a PC0 funzionerà? Poi prova e annota il risultato.
@@ -459,7 +459,7 @@ Perché? Con quella maschera, PC2 considera «vicini» solo gli indirizzi che co
 
 </details>
 
-<a id="Q-L02-05"></a>
+<a id="q-l02-05"></a>
 **Ferma e prova · Q-L02-05** · *scelta singola*
 
 In Packet Tracer, che cosa ti dicono i triangolini **verdi** ai capi di un cavo?
@@ -483,10 +483,10 @@ In Packet Tracer, che cosa ti dicono i triangolini **verdi** ai capi di un cavo?
 
 ---
 
-<a id="L02_9"></a>
+<a id="l02_9"></a>
 ## 2.9 Spiegalo con parole tue
 
-<a id="E-L02-01"></a>
+<a id="e-l02-01"></a>
 **Spiegalo con parole tue · E-L02-01** · *risposta aperta*
 
 Marta ti chiede: «Ma perché non provi direttamente sulla nostra rete? Fai prima!». Spiegale in 3–5 righe perché usi un simulatore e che cosa ci fai.
@@ -506,7 +506,7 @@ Marta ti chiede: «Ma perché non provi direttamente sulla nostra rete? Fai prim
 
 ---
 
-<a id="L02_R2"></a>
+<a id="l02_r2"></a>
 ## Riepilogo
 
 - I tre laboratori del libro sono **carta e matita**, **il tuo PC** (solo comandi che osservano) e **Packet Tracer** (dove modifichi e rompi senza danni).
@@ -521,12 +521,12 @@ Marta ti chiede: «Ma perché non provi direttamente sulla nostra rete? Fai prim
 
 ---
 
-<a id="L02_V"></a>
+<a id="l02_v"></a>
 ## 2.10 Verifica della lezione
 
 Dieci domande; le ultime tre riguardano la lezione 1. Rispondi a tutte, annota la sicurezza, poi controlla nel paragrafo 2.11.
 
-<a id="V-L02-01"></a>
+<a id="v-l02-01"></a>
 ### V-L02-01 · scelta singola
 
 Su un PC Linux, quale comando mostra il tuo indirizzo IPv4?
@@ -536,12 +536,12 @@ Su un PC Linux, quale comando mostra il tuo indirizzo IPv4?
 - **C.** `ip -4 addr`
 - **D.** `ipconfig getifaddr en0`
 
-<a id="V-L02-02"></a>
+<a id="v-l02-02"></a>
 ### V-L02-02 · vero o falso, con motivazione
 
 «Se il ping a `127.0.0.1` risponde, allora il mio computer è connesso a Internet.»
 
-<a id="V-L02-03"></a>
+<a id="v-l02-03"></a>
 ### V-L02-03 · lettura di un output
 
 Leggi il risultato di un ping su Linux e rispondi: quanti messaggi sono stati inviati, quanti ne sono tornati e qual è la percentuale di perdita?
@@ -552,12 +552,12 @@ Leggi il risultato di un ping su Linux e rispondi: quanti messaggi sono stati in
 rtt min/avg/max/mdev = 1.912/2.403/3.118/0.451 ms
 ```
 
-<a id="V-L02-04"></a>
+<a id="v-l02-04"></a>
 ### V-L02-04 · scenario
 
 Fai `ping` a un sito e non ricevi nessuna risposta. Un collega conclude: «Il sito è spento». Valuta la conclusione e proponi un controllo utile.
 
-<a id="V-L02-05"></a>
+<a id="v-l02-05"></a>
 ### V-L02-05 · scelta multipla (più risposte giuste)
 
 Quali di queste attività sono adatte al laboratorio «il tuo PC»? Seleziona tutte le risposte corrette.
@@ -568,7 +568,7 @@ Quali di queste attività sono adatte al laboratorio «il tuo PC»? Seleziona tu
 - **D.** Fare ping a `127.0.0.1`.
 - **E.** Cambiare le impostazioni del modem-router di casa «per vedere che succede».
 
-<a id="V-L02-06"></a>
+<a id="v-l02-06"></a>
 ### V-L02-06 · riordino
 
 Metti in ordine i passi per costruire e provare la rete di ES-L02-01.
@@ -578,12 +578,12 @@ Metti in ordine i passi per costruire e provare la rete di ES-L02-01.
 - **C.** Lanciare `ping` dal Command Prompt di un PC.
 - **D.** Collegare i PC allo switch e attendere i triangolini verdi.
 
-<a id="V-L02-07"></a>
+<a id="v-l02-07"></a>
 ### V-L02-07 · trova l'errore
 
 Un collega descrive così il suo laboratorio: «Ho collegato PC0 (`192.168.1.10`, maschera 255.255.255.0) e PC1 (`192.168.10.11`, maschera 255.255.255.0) allo stesso switch, i cavi sono verdi ma il ping non va. Dev'essere rotto lo switch». Dov'è più probabilmente l'errore?
 
-<a id="V-L02-08"></a>
+<a id="v-l02-08"></a>
 ### V-L02-08 · ripasso L01 · scelta singola
 
 Quale di queste abitudini sfrutta l'**effetto di spaziatura**?
@@ -593,7 +593,7 @@ Quale di queste abitudini sfrutta l'**effetto di spaziatura**?
 - **C.** Rileggere la lezione appena finita.
 - **D.** Studiare tre ore la sera prima della verifica.
 
-<a id="V-L02-09"></a>
+<a id="v-l02-09"></a>
 ### V-L02-09 · ripasso L01 · scelta singola
 
 Una settimana fa, nella verifica di L01, hai sbagliato V-L01-04 e poi hai letto la soluzione. Oggi che cosa ti conviene fare con quella domanda?
@@ -603,17 +603,17 @@ Una settimana fa, nella verifica di L01, hai sbagliato V-L01-04 e poi hai letto 
 - **C.** Copiare la soluzione tre volte sul quaderno.
 - **D.** Rifarla a libro chiuso, poi controllare.
 
-<a id="V-L02-10"></a>
+<a id="v-l02-10"></a>
 ### V-L02-10 · ripasso L01 · risposta aperta
 
 Prima del ping di CT-L02-01 ti abbiamo chiesto di scrivere una previsione. Quale principio di L01 stavamo applicando, e perché aiuta anche se la previsione era sbagliata?
 
 ---
 
-<a id="L02_S"></a>
+<a id="l02_s"></a>
 ## 2.11 Soluzioni ragionate
 
-<a id="S-V-L02-01"></a>
+<a id="s-v-l02-01"></a>
 ### Soluzione V-L02-01
 
 **Risposta corretta: C.**
@@ -623,17 +623,17 @@ Prima del ping di CT-L02-01 ti abbiamo chiesto di scrivere una previsione. Quale
 - **C.** Corretta.
 - **D.** È il comando per macOS.
 
-<a id="S-V-L02-02"></a>
+<a id="s-v-l02-02"></a>
 ### Soluzione V-L02-02
 
-**Falso.** `127.0.0.1` è il **loopback**: il messaggio non esce dal computer. La risposta dimostra solo che il software di rete del PC funziona; non dice nulla sul collegamento, sul gateway o su Internet. Per quelli servono un ping al gateway e uno verso l'esterno. Rileggi [2.5](#L02_5).
+**Falso.** `127.0.0.1` è il **loopback**: il messaggio non esce dal computer. La risposta dimostra solo che il software di rete del PC funziona; non dice nulla sul collegamento, sul gateway o su Internet. Per quelli servono un ping al gateway e uno verso l'esterno. Rileggi [2.5](#l02_5).
 
-<a id="S-V-L02-03"></a>
+<a id="s-v-l02-03"></a>
 ### Soluzione V-L02-03
 
 **4 inviati, 4 tornati, 0% di perdita.** L'ultima riga riporta i tempi di andata e ritorno: minimo, medio e massimo (circa 1,9, 2,4 e 3,1 ms) e quanto variano. Non ti serviva per rispondere, ma è utile saperla trovare.
 
-<a id="S-V-L02-04"></a>
+<a id="s-v-l02-04"></a>
 ### Soluzione V-L02-04
 
 La conclusione **non è dimostrata**. Molti siti scelgono di non rispondere ai ping. Inoltre il problema potrebbe essere sulla tua strada: il tuo collegamento, il tuo gateway, la tua connessione a Internet.
@@ -644,7 +644,7 @@ La conclusione **non è dimostrata**. Molti siti scelgono di non rispondere ai p
 
 Una buona risposta propone almeno un controllo che **distingua** fra le spiegazioni possibili.
 
-<a id="S-V-L02-05"></a>
+<a id="s-v-l02-05"></a>
 ### Soluzione V-L02-05
 
 **Risposte corrette: A, B, D.**
@@ -655,17 +655,17 @@ Una buona risposta propone almeno un controllo che **distingua** fra le spiegazi
 - **D.** Corretta.
 - **E.** Cambiare le impostazioni del router di casa «per vedere che succede» può lasciarti senza Internet. Le modifiche si fanno in Packet Tracer.
 
-<a id="S-V-L02-06"></a>
+<a id="s-v-l02-06"></a>
 ### Soluzione V-L02-06
 
 **Ordine corretto: B, D, A, C** (va bene anche **B, A, D, C**). Gli indirizzi (A) si possono assegnare prima o dopo aver collegato i cavi (D). Gli apparati però vanno prima trascinati nell'area di lavoro (B), e il ping viene sempre per ultimo (C), quando tutto è pronto.
 
-<a id="S-V-L02-07"></a>
+<a id="s-v-l02-07"></a>
 ### Soluzione V-L02-07
 
 L'errore è quasi certamente negli **indirizzi**: PC0 è `192.168.1.10` e PC1 `192.168.10.11`. Con quella maschera i due PC si considerano in reti diverse (`192.168.1.` e `192.168.10.`), proprio come in CT-L02-01. Probabilmente è un errore di battitura: l'indirizzo voluto era `192.168.1.11`. Lo switch non c'entra: i cavi verdi dicono che il collegamento è attivo.
 
-<a id="S-V-L02-08"></a>
+<a id="s-v-l02-08"></a>
 ### Soluzione V-L02-08
 
 **Risposta corretta: A.**
@@ -675,9 +675,9 @@ L'errore è quasi certamente negli **indirizzi**: PC0 è `192.168.1.10` e PC1 `1
 - **C.** Rileggere subito è riconoscimento, non spaziatura.
 - **D.** È il «ripassone» concentrato: l'opposto della spaziatura.
 
-Se ti sei bloccato, rileggi [1.6 in L01](L01_come_usare_il_libro.md#L01_6).
+Se ti sei bloccato, rileggi [1.6 in L01](L01_come_usare_il_libro.md#l01_6).
 
-<a id="S-V-L02-09"></a>
+<a id="s-v-l02-09"></a>
 ### Soluzione V-L02-09
 
 **Risposta corretta: D.**
@@ -687,16 +687,16 @@ Se ti sei bloccato, rileggi [1.6 in L01](L01_come_usare_il_libro.md#L01_6).
 - **C.** Copiare tiene gli occhi sul testo: non ti obbliga a ricordare.
 - **D.** Corretta: è richiamo, a distanza di giorni. È proprio il nuovo tentativo che annoti sul quaderno.
 
-Se ti sei bloccato, rileggi [1.5](L01_come_usare_il_libro.md#L01_5) e [1.7](L01_come_usare_il_libro.md#L01_7) in L01.
+Se ti sei bloccato, rileggi [1.5](L01_come_usare_il_libro.md#l01_5) e [1.7](L01_come_usare_il_libro.md#l01_7) in L01.
 
-<a id="S-V-L02-10"></a>
+<a id="s-v-l02-10"></a>
 ### Soluzione V-L02-10
 
 È il principio della **previsione**: rispondere prima di avere la risposta. Aiuta anche quando è sbagliata, perché poi guardi il risultato *cercando* la risposta e lo **confronti** con la tua idea: è quel confronto («pensavo funzionasse, invece no: perché?») a lasciare il segno. Una buona risposta cita anche la curiosità che la previsione crea per la spiegazione di L13.
 
 ---
 
-<a id="L02_K"></a>
+<a id="l02_k"></a>
 ## 2.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -712,7 +712,7 @@ Se ti sei bloccato, rileggi [1.5](L01_come_usare_il_libro.md#L01_5) e [1.7](L01_
 
 ---
 
-<a id="L02_F"></a>
+<a id="l02_f"></a>
 ## Fonti della lezione
 
 - Cisco Networking Academy, *Resource Hub* (<https://www.netacad.com/resources/lab-downloads>) e *Cisco Packet Tracer Download and Installation Instructions* (2026): Packet Tracer 9.2.0 per Windows 11, macOS 12 o successivo e Ubuntu 22.04, 24.04 e 26.04; per scaricare e al primo avvio serve l'accesso con l'account. Consultate il 22/12/2026.

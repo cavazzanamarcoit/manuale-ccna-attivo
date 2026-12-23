@@ -1,4 +1,4 @@
-<a id="L53"></a>
+<a id="l53"></a>
 # Lezione 53 · Pensare la sicurezza
 
 *Parte VIII · Difendere la rete*
@@ -7,7 +7,7 @@
 | --- | --- |
 | **Durata** | Circa un'ora e tre quarti. La pausa naturale è dopo il paragrafo 53.5. |
 | **Ti serve** | Quaderno. Per l'attività 53.8, Packet Tracer. |
-| **Prima di questa lezione** | [L22 TCP e UDP](L22_tcp_udp.md) (porte e servizi). Ti aiutano anche [L20 ARP](L20_arp.md) (l'ARP spoofing di 20.6) e le VLAN ([27.2 in L27](L27_vlan.md#L27_2)). |
+| **Prima di questa lezione** | [L22 TCP e UDP](L22_tcp_udp.md) (porte e servizi). Ti aiutano anche [L20 ARP](L20_arp.md) (l'ARP spoofing di 20.6) e le VLAN ([27.2 in L27](L27_vlan.md#l27_2)). |
 | **Esame CCNA v2.0** | Base: il programma v2.0 non ha un obiettivo dedicato al vocabolario della sicurezza, ma le domande su AAA, ACL, sicurezza di livello 2 e VPN (4.1–4.7) danno per noti i termini di questa lezione: minaccia, vulnerabilità, exploit, contromisura. |
 
 **Alla fine di questa lezione saprai:**
@@ -20,7 +20,7 @@
 
 ---
 
-<a id="L53_1"></a>
+<a id="l53_1"></a>
 ## 53.1 Il problema di oggi: l'e-mail sospetta
 
 Lunedì, ore 8:40. Marta ti chiama alla scrivania, con la tazza del caffè ancora in mano.
@@ -54,10 +54,10 @@ Passando il mouse sul pulsante (senza cliccare), in basso a sinistra compare l'i
 
 Il tecnico sorride: «Si comincia dalle parole. Se non sai distinguere un pericolo da un punto debole, compri le difese sbagliate». È il lavoro di oggi: imparare a **pensare** la sicurezza, prima di configurarla. Le prossime sei lezioni (L54–L59) metteranno in pratica la mappa che costruirai qui.
 
-<a id="L53_P"></a>
+<a id="l53_p"></a>
 ### Prova a indovinare
 
-<a id="P-L53-01"></a>
+<a id="p-l53-01"></a>
 **Prova a indovinare · P-L53-01** · *previsione*
 
 Il server del gestionale usa un sistema operativo che non riceve aggiornamenti di sicurezza da due anni. In termini di sicurezza, questo fatto è…
@@ -67,7 +67,7 @@ Il server del gestionale usa un sistema operativo che non riceve aggiornamenti d
 - **C.** un exploit.
 - **D.** una vulnerabilità.
 
-<a id="P-L53-02"></a>
+<a id="p-l53-02"></a>
 **Prova a indovinare · P-L53-02** · *previsione*
 
 Immagina che Marta avesse cliccato e scritto la password della posta sul sito falso. Quale difesa, se fosse stata attiva, avrebbe ancora impedito all'attaccante di entrare nella sua casella?
@@ -79,10 +79,10 @@ Immagina che Marta avesse cliccato e scritto la password della posta sul sito fa
 
 Le risposte arriveranno nei paragrafi 53.2 e 53.6.
 
-<a id="L53_R"></a>
+<a id="l53_r"></a>
 ### Cosa ti serve già sapere
 
-<a id="R-L53-01"></a>
+<a id="r-l53-01"></a>
 **Controllo lampo · R-L53-01**
 
 Telnet e SSH servono entrambi ad aprire una riga di comando su un apparato remoto. Su quali porte TCP ascoltano, e quale dei due manda la password in chiaro?
@@ -90,11 +90,11 @@ Telnet e SSH servono entrambi ad aprire una riga di comando su un apparato remot
 <details>
 <summary>Riscontro</summary>
 
-Telnet porta **23**, SSH porta **22**. **Telnet** manda tutto in chiaro, password compresa; SSH cifra. Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Telnet porta **23**, SSH porta **22**. **Telnet** manda tutto in chiaro, password compresa; SSH cifra. Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
 </details>
 
-<a id="R-L53-02"></a>
+<a id="r-l53-02"></a>
 **Controllo lampo · R-L53-02**
 
 Nella tabella ARP di un PC l'IP del gateway compare, all'improvviso, con il MAC di un altro PC dell'ufficio. Che cosa può voler dire?
@@ -102,11 +102,11 @@ Nella tabella ARP di un PC l'IP del gateway compare, all'improvviso, con il MAC 
 <details>
 <summary>Riscontro</summary>
 
-Un conflitto di indirizzi oppure qualcuno che **finge di essere il gateway** per vedere passare il traffico (*ARP spoofing*). Rileggi [20.6 in L20](L20_arp.md#L20_6).
+Un conflitto di indirizzi oppure qualcuno che **finge di essere il gateway** per vedere passare il traffico (*ARP spoofing*). Rileggi [20.6 in L20](L20_arp.md#l20_6).
 
 </details>
 
-<a id="R-L53-03"></a>
+<a id="r-l53-03"></a>
 **Controllo lampo · R-L53-03**
 
 Un PC nella VLAN 20 (magazzino) e uno nella VLAN 10 (ufficio) sono collegati allo stesso switch. Possono parlarsi direttamente, senza passare da un router?
@@ -114,13 +114,13 @@ Un PC nella VLAN 20 (magazzino) e uno nella VLAN 10 (ufficio) sono collegati all
 <details>
 <summary>Riscontro</summary>
 
-**No.** Ogni VLAN è un dominio di broadcast separato e una rete IP separata: per passare dall'una all'altra serve un router (o uno switch di livello 3). Proprio questo passaggio obbligato sarà il punto dove filtrare il traffico, in L55. Rileggi [27.2 in L27](L27_vlan.md#L27_2) e [36.2 in L36](L36_inter_vlan.md#L36_2).
+**No.** Ogni VLAN è un dominio di broadcast separato e una rete IP separata: per passare dall'una all'altra serve un router (o uno switch di livello 3). Proprio questo passaggio obbligato sarà il punto dove filtrare il traffico, in L55. Rileggi [27.2 in L27](L27_vlan.md#l27_2) e [36.2 in L36](L36_inter_vlan.md#l36_2).
 
 </details>
 
 ---
 
-<a id="L53_2"></a>
+<a id="l53_2"></a>
 ## 53.2 Le parole della sicurezza
 
 Pensa a una cosa che conosci bene: la cassaforte dell'officina, dove Marta tiene i contanti della settimana.
@@ -132,7 +132,7 @@ Pensa a una cosa che conosci bene: la cassaforte dell'officina, dove Marta tiene
 - Il **rischio** (*risk*) mette tutto insieme: quanto è **probabile** che una minaccia sfrutti una vulnerabilità, e quanto **danno** farebbe. In modo semplice: **rischio = probabilità × impatto**.
 - Ciò che riduce il rischio è una **contromisura** o **mitigazione** (*countermeasure*, *mitigation*): una serratura nuova, un allarme, un'assicurazione.
 
-<a id="T-L53-01"></a>
+<a id="t-l53-01"></a>
 **Tabella 53.1 · T-L53-01** · le parole della sicurezza
 
 | Termine | Domanda a cui risponde | In cassaforte | Nell'officina |
@@ -150,7 +150,7 @@ Ecco la risposta a **P-L53-01**: è la **D**. Un sistema senza aggiornamenti è 
 
 **Che cosa si fa con un rischio?** Le strade sono quattro: **ridurlo** (con contromisure), **trasferirlo** (un'assicurazione, un contratto con un fornitore), **evitarlo** (rinunciare all'attività rischiosa: per esempio non pubblicare il gestionale su Internet) o **accettarlo** consapevolmente, quando la difesa costerebbe più del danno. Marta decide; tu le dai gli elementi per decidere.
 
-<a id="ES-L53-01"></a>
+<a id="es-l53-01"></a>
 **Esempio svolto · ES-L53-01** · i tablet del magazzino
 
 Marta ha nominato i tablet del magazzino. Applichiamo le parole, una per una.
@@ -166,7 +166,7 @@ Marta ha nominato i tablet del magazzino. Applichiamo le parole, una per una.
 
 **Il ragionamento in breve:** prima il bene da proteggere, poi il punto debole, poi chi può sfruttarlo. Il rischio decide l'urgenza; la contromisura colpisce la vulnerabilità, perché la minaccia, di solito, non puoi eliminarla.
 
-<a id="Q-L53-01"></a>
+<a id="q-l53-01"></a>
 **Ferma e prova · Q-L53-01** · *abbinamento*
 
 Abbina ogni fatto dell'officina alla parola giusta.
@@ -187,7 +187,7 @@ Abbina ogni fatto dell'officina alla parola giusta.
 
 ---
 
-<a id="L53_3"></a>
+<a id="l53_3"></a>
 ## 53.3 Che cosa proteggiamo: riservatezza, integrità, disponibilità
 
 Dire «proteggo le fatture» non basta: protette da **che cosa**? Gli esperti usano tre parole, spesso indicate con la sigla inglese **CIA** (nessun legame con l'agenzia americana):
@@ -196,7 +196,7 @@ Dire «proteggo le fatture» non basta: protette da **che cosa**? Gli esperti us
 - **Integrità** (*integrity*): nessuno può **modificare** senza che ce ne accorgiamo. L'IBAN su una fattura non deve cambiare in viaggio.
 - **Disponibilità** (*availability*): il servizio c'è **quando serve**. Il gestionale deve funzionare il lunedì mattina, non solo quando l'attacco è finito.
 
-<a id="F-L53-01"></a>
+<a id="f-l53-01"></a>
 **Figura 53.1**
 
 ![Un triangolo con ai vertici riservatezza (solo chi ha diritto legge), integrità (nessuno modifica di nascosto) e disponibilità (il servizio funziona quando serve), con al centro il server del gestionale.](../figure/L53/F-L53-01.svg)
@@ -205,7 +205,7 @@ Le tre proprietà da proteggere: riservatezza, integrità, disponibilità. Ogni 
 
 Le tre proprietà a volte tirano in direzioni opposte. Una password lunghissima che cambia ogni settimana aumenta la riservatezza ma, se gli utenti se la scordano o la scrivono su un biglietto, peggiora la disponibilità e alla fine anche la riservatezza. La sicurezza è sempre un **compromesso**, e il compromesso lo decide chi conosce l'attività: Marta.
 
-<a id="Q-L53-02"></a>
+<a id="q-l53-02"></a>
 **Ferma e prova · Q-L53-02** · *scelta singola*
 
 Un attaccante intercetta l'e-mail con cui l'officina manda una fattura a un cliente e, prima che arrivi, cambia l'IBAN con il suo. Quale proprietà viene violata **dal cambio dell'IBAN**?
@@ -229,7 +229,7 @@ Un attaccante intercetta l'e-mail con cui l'officina manda una fattura a un clie
 
 ---
 
-<a id="L53_4"></a>
+<a id="l53_4"></a>
 ## 53.4 Gli attacchi che passano dalle persone
 
 Molti attacchi non cominciano da un apparato ma da una persona. Costa meno convincere qualcuno ad aprire la porta che forzare la serratura.
@@ -244,7 +244,7 @@ Molti attacchi non cominciano da un apparato ma da una persona. Costa meno convi
 
 **Torniamo all'e-mail di Marta.** Ha quasi tutti i segnali tipici del phishing:
 
-<a id="T-L53-02"></a>
+<a id="t-l53-02"></a>
 **Tabella 53.2 · T-L53-02** · i segnali dell'e-mail sospetta
 
 | Segnale | Nell'e-mail di Marta |
@@ -275,7 +275,7 @@ Nessun segnale, da solo, è una prova. Insieme, non lasciano dubbi. E la regola 
 - **riuso delle credenziali** (*credential stuffing*): coppie utente-password rubate a un altro sito e provate qui; funziona perché molti usano la stessa password ovunque;
 - *password spraying*: **una** password comune provata su **molti** utenti, per non far scattare i blocchi dopo troppi tentativi sullo stesso utente.
 
-<a id="Q-L53-03"></a>
+<a id="q-l53-03"></a>
 **Ferma e prova · Q-L53-03** · *scelta multipla (più risposte giuste)*
 
 Giorgio riceve un SMS: «Il suo pacco è fermo in deposito. Paghi 1,99 € di spese entro oggi: https://consegne-rapide.example/p». Quali elementi lo rendono sospetto? Seleziona tutte le risposte corrette.
@@ -301,7 +301,7 @@ Giorgio riceve un SMS: «Il suo pacco è fermo in deposito. Paghi 1,99 € di sp
 
 ---
 
-<a id="L53_5"></a>
+<a id="l53_5"></a>
 ## 53.5 Gli attacchi che passano dalla rete
 
 Altri attacchi usano proprio i meccanismi che hai studiato nelle parti precedenti: indirizzi, ARP, porte.
@@ -321,7 +321,7 @@ Altri attacchi usano proprio i meccanismi che hai studiato nelle parti precedent
 
 **Uomo nel mezzo** (*man-in-the-middle*, MITM). L'attaccante si mette **fra** due interlocutori, legge (e magari modifica) tutto ciò che passa, e lo inoltra perché nessuno se ne accorga. Lo spoofing è spesso il modo per mettersi in mezzo: con l'ARP spoofing il PC dell'attaccante diventa il «gateway» di un collega; con un access point che imita l'SSID dell'officina (un *evil twin*, L51) diventa il Wi-Fi di chi si collega. La difesa più robusta è **cifrare** ciò che viaggia (HTTPS, SSH, VPN): chi sta in mezzo vede passare dati illeggibili. Sugli switch, le difese contro ARP e DHCP falsi le configurerai in L58.
 
-<a id="Q-L53-04"></a>
+<a id="q-l53-04"></a>
 **Ferma e prova · Q-L53-04** · *scelta singola*
 
 Un venerdì il sito `www.officinarossi.example` diventa irraggiungibile: il fornitore che lo ospita vede arrivare richieste da circa 40 000 indirizzi diversi in tutto il mondo, quasi tutti di telecamere e router domestici. Di che attacco si tratta?
@@ -347,14 +347,14 @@ Un venerdì il sito `www.officinarossi.example` diventa irraggiungibile: il forn
 
 ---
 
-<a id="L53_6"></a>
+<a id="l53_6"></a>
 ## 53.6 Le difese di base
 
 Non esiste una difesa che basti da sola. Esiste un modo di metterle insieme.
 
 **Difesa in profondità** (*defense in depth*). Come in un castello: fossato, mura, porta, guardie, e la cassaforte nella torre. Se un livello cede, il successivo ferma o almeno rallenta l'attaccante, e dà tempo di accorgersene. In una rete i livelli sono: le **persone** (formazione), l'**accesso fisico** (porte chiuse, armadio di rete chiuso a chiave), il **perimetro** (firewall verso Internet), la **rete interna** (VLAN, ACL, sicurezza delle porte degli switch), gli **apparati e i computer** (aggiornamenti, password, antivirus), i **dati** (cifratura e backup).
 
-<a id="F-L53-02"></a>
+<a id="f-l53-02"></a>
 **Figura 53.2**
 
 ![Cerchi concentrici che rappresentano gli strati di difesa, dalle persone all'esterno ai dati al centro. Una freccia che rappresenta un attacco supera uno strato ma viene fermata da quelli successivi.](../figure/L53/F-L53-02.svg)
@@ -389,7 +389,7 @@ Ecco la risposta a **P-L53-02**: è la **C**. Con un secondo fattore, la passwor
 
 **Registrazione e controllo** (*logging and monitoring*). Sapere **chi** ha fatto **che cosa** e **quando**: i messaggi syslog verso `SRV-GESTIONE` (L46) e, da L54, la registrazione di ogni accesso agli apparati.
 
-<a id="Q-L53-05"></a>
+<a id="q-l53-05"></a>
 **Ferma e prova · Q-L53-05** · *scelta singola*
 
 Quale di queste combinazioni è davvero un'autenticazione **a più fattori**?
@@ -413,12 +413,12 @@ Quale di queste combinazioni è davvero un'autenticazione **a più fattori**?
 
 ---
 
-<a id="L53_7"></a>
+<a id="l53_7"></a>
 ## 53.7 La mappa attacchi-difese dell'officina
 
 Ora metti insieme tutto. Una **mappa attacchi-difese** è una tabella che, per ogni attacco probabile, dice quale proprietà colpisce, quale difesa lo ferma e chi se ne occupa. È lo strumento per decidere **da dove cominciare**: prima i rischi alti con difese economiche.
 
-<a id="T-L53-03"></a>
+<a id="t-l53-03"></a>
 **Tabella 53.3 · T-L53-03** · mappa attacchi-difese di base
 
 | Attacco | Colpisce soprattutto | Difese principali | Dove nel libro |
@@ -432,14 +432,14 @@ Ora metti insieme tutto. Una **mappa attacchi-difese** è una tabella che, per o
 | Spoofing ARP e DHCP, uomo nel mezzo | riservatezza e integrità | DHCP snooping, DAI, cifratura (HTTPS, SSH, VPN) | L58, L59 |
 | Accesso fisico non autorizzato | tutte | armadio chiuso, porte inutilizzate spente, port security | L57 |
 
-<a id="F-L53-03"></a>
+<a id="f-l53-03"></a>
 **Figura 53.3**
 
 ![Schema a due colonne: a sinistra gli attacchi (phishing, malware e ransomware, attacchi alle password, accesso abusivo agli apparati, ricognizione, DoS, spoofing e uomo nel mezzo, accesso fisico), a destra le difese corrispondenti, collegate da frecce e con l'indicazione della lezione in cui si configurano.](../figure/L53/F-L53-03.svg)
 
 La mappa attacchi-difese dell'officina: a sinistra gli attacchi, a destra le difese, al centro le frecce che li collegano.
 
-<a id="CG-L53-01"></a>
+<a id="cg-l53-01"></a>
 **Caso guidato · CG-L53-01** · le decisioni di Marta
 
 Il tecnico e tu presentate a Marta i quattro rischi più alti. Completa la colonna mancante, poi metti in ordine di priorità.
@@ -467,14 +467,14 @@ Marta ascolta, prende appunti e decide: MFA sulla posta da oggi, prova di ripris
 
 ---
 
-<a id="L53_8"></a>
+<a id="l53_8"></a>
 ## 53.8 Laboratorio: che cosa vede il magazzino
 
 Le attività di questa lezione **osservano** soltanto. Non fare scansioni su reti che non sono tue.
 
 > **Errore tipico · «Provo a vedere se è sicura.»** Scandire le porte o tentare l'accesso a reti o apparati di altri, senza un'autorizzazione scritta, è vietato e in molti Paesi è un reato, anche se «non si rompe niente». Il laboratorio, Packet Tracer e la tua rete di casa sono i posti giusti per provare.
 
-<a id="A-L53-01"></a>
+<a id="a-l53-01"></a>
 **Attività · A-L53-01** · le intestazioni dell'e-mail
 
 Il tecnico apre l'e-mail di Marta e mostra l'**intestazione completa** (nel programma di posta: «mostra originale» o «visualizza sorgente»). Eccone alcune righe, semplificate:
@@ -503,7 +503,7 @@ Authentication-Results: mail.provider.example;
 
 </details>
 
-<a id="A-L53-02"></a>
+<a id="a-l53-02"></a>
 **Attività · A-L53-02** · ricognizione dal magazzino in Packet Tracer
 
 Costruisci questa rete e salvala come `L53_ricognizione.pkt`. È una versione ridotta della rete dell'officina: `R1-OFFICINA` (ISR4331) con le sottointerfacce per le VLAN 10, 20 e 99 sul collegamento verso `SW1-UFFICIO` (2960); nella VLAN 10 il server del gestionale `192.168.10.170`, la stampante `.171` e il PC di Marta `.175`; nella VLAN 20 il tablet del magazzino `TABLET-MAG` (`192.168.10.195`) e l'etichettatrice `.201`; nella VLAN 99 `SRV-GESTIONE` (`192.168.10.234`). Per semplicità c'è un solo switch e un solo router, senza HSRP: il gateway di ogni VLAN è il primo host (`.161`, `.193`, `.225`), configurato sul router. Per il tablet e per l'etichettatrice usa due **PC-PT** collegati con il cavo: il «Tablet» di Packet Tracer ha solo il Wi-Fi, e qui non c'è un access point.
@@ -523,7 +523,7 @@ Costruisci questa rete e salvala come `L53_ricognizione.pkt`. È una versione ri
 
 </details>
 
-<a id="A-L53-03"></a>
+<a id="a-l53-03"></a>
 **Attività · A-L53-03** · variante senza istruzioni
 
 Nello stesso file, partendo da `SRV-GESTIONE`, scopri quali dispositivi delle VLAN 10 e 20 rispondono al ping e quali offrono anche una pagina web. Scrivi il risultato in una tabella «indirizzo · risponde al ping · offre una pagina web». Poi rispondi: quali di queste risposte servono davvero al lavoro dell'officina, e quali sono solo «superficie d'attacco»?
@@ -535,7 +535,7 @@ Rispondono al ping tutti i dispositivi accesi (server, stampante, PC, tablet, et
 
 </details>
 
-<a id="CT-L53-01"></a>
+<a id="ct-l53-01"></a>
 **Caso tuo · CT-L53-01** · lo studio dentistico
 
 *(Caso inventato.)* Lo studio dentistico Marchetti ha cinque PC, un server con le cartelle cliniche e un Wi-Fi unico per dipendenti e pazienti in sala d'attesa. La password del Wi-Fi è sul bancone. Il server non si aggiorna «perché il programma delle cartelle è vecchio e potrebbe non funzionare più». Il backup si fa ogni sera su un disco USB **sempre collegato** al server.
@@ -555,10 +555,10 @@ Rispondono al ping tutti i dispositivi accesi (server, stampante, PC, tablet, et
 
 ---
 
-<a id="L53_9"></a>
+<a id="l53_9"></a>
 ## 53.9 Spiegalo con parole tue
 
-<a id="E-L53-01"></a>
+<a id="e-l53-01"></a>
 **Spiegalo con parole tue · E-L53-01** · *risposta aperta*
 
 Il cugino di Marta, come al solito, ha la soluzione: «Compra un firewall buono e sei a posto». Spiega a Marta, in 5–7 righe, perché un firewall da solo non basta. Usa le parole difesa in profondità, phishing e segmentazione.
@@ -579,7 +579,7 @@ Il cugino di Marta, come al solito, ha la soluzione: «Compra un firewall buono 
 
 ---
 
-<a id="L53_R2"></a>
+<a id="l53_r2"></a>
 ## Riepilogo
 
 - **Bene** = ciò che proteggi; **vulnerabilità** = punto debole (un difetto tuo, si corregge); **minaccia** = chi o che cosa può sfruttarlo (esterna o interna); **exploit** = lo strumento concreto che sfrutta la vulnerabilità; **rischio** = probabilità × impatto; **contromisura** = ciò che riduce il rischio. Un rischio si riduce, si trasferisce, si evita o si accetta.
@@ -592,12 +592,12 @@ Il cugino di Marta, come al solito, ha la soluzione: «Compra un firewall buono 
 
 ---
 
-<a id="L53_V"></a>
+<a id="l53_v"></a>
 ## 53.10 Verifica della lezione
 
 Undici domande; le ultime quattro ripassano L22, L20, L14 e L21. Annota la sicurezza, poi controlla nel paragrafo 53.11.
 
-<a id="V-L53-01"></a>
+<a id="v-l53-01"></a>
 ### V-L53-01 · scelta singola
 
 Che cos'è un **exploit**?
@@ -607,7 +607,7 @@ Che cos'è un **exploit**?
 - **C.** Lo strumento o la tecnica che sfrutta un punto debole preciso.
 - **D.** La stima di quanto un attacco è probabile e dannoso.
 
-<a id="V-L53-02"></a>
+<a id="v-l53-02"></a>
 ### V-L53-02 · scelta multipla (più risposte giuste)
 
 Quali di questi sono esempi di **ingegneria sociale**? Seleziona tutte le risposte corrette.
@@ -618,7 +618,7 @@ Quali di questi sono esempi di **ingegneria sociale**? Seleziona tutte le rispos
 - **D.** Una chiavetta USB con scritto «Stipendi» lasciata nel parcheggio.
 - **E.** Migliaia di richieste al sito da una botnet.
 
-<a id="V-L53-03"></a>
+<a id="v-l53-03"></a>
 ### V-L53-03 · abbinamento
 
 Abbina l'attacco alla difesa più efficace.
@@ -630,17 +630,17 @@ Abbina l'attacco alla difesa più efficace.
 | 3. Tablet infetto che attacca i PC dell'ufficio | c. DHCP snooping e DAI sugli switch |
 | 4. Falso gateway con ARP spoofing | d. segmentazione con ACL fra le VLAN |
 
-<a id="V-L53-04"></a>
+<a id="v-l53-04"></a>
 ### V-L53-04 · vero o falso, con motivazione
 
 «Se il firewall verso Internet blocca tutte le connessioni in entrata, la rete interna dell'officina è al sicuro.»
 
-<a id="V-L53-05"></a>
+<a id="v-l53-05"></a>
 ### V-L53-05 · scenario
 
 Giorgio riceve una telefonata: «Sono Andrea del supporto del gestionale. Stiamo aggiornando il server: mi detti la password del magazzino, faccio io, ci vogliono due minuti». Che tipo di attacco è? Che cosa deve fare Giorgio?
 
-<a id="V-L53-06"></a>
+<a id="v-l53-06"></a>
 ### V-L53-06 · scelta singola
 
 Un attacco DDoS colpisce soprattutto…
@@ -650,12 +650,12 @@ Un attacco DDoS colpisce soprattutto…
 - **C.** la disponibilità.
 - **D.** l'autenticazione.
 
-<a id="V-L53-07"></a>
+<a id="v-l53-07"></a>
 ### V-L53-07 · risposta aperta
 
 Il consulente esterno che arriverà in L54 deve poter fare manutenzione sugli apparati. Applica il **privilegio minimo**: scrivi almeno tre regole per il suo accesso.
 
-<a id="V-L53-08"></a>
+<a id="v-l53-08"></a>
 ### V-L53-08 · ripasso L22 · scelta singola
 
 Una ricognizione trova un apparato con la porta TCP **23** aperta. Perché è una cattiva notizia?
@@ -665,7 +665,7 @@ Una ricognizione trova un apparato con la porta TCP **23** aperta. Perché è un
 - **C.** È la porta di DNS, che rivela i nomi.
 - **D.** È la porta di Telnet, che manda le password in chiaro.
 
-<a id="V-L53-09"></a>
+<a id="v-l53-09"></a>
 ### V-L53-09 · ripasso L20 · scelta singola
 
 Un attaccante nel magazzino manda risposte ARP non richieste che associano l'IP del gateway `192.168.10.193` al MAC del suo portatile. Che tipo di attacco prepara?
@@ -675,22 +675,22 @@ Un attaccante nel magazzino manda risposte ARP non richieste che associano l'IP 
 - **C.** Un attacco a forza bruta.
 - **D.** Nessuno: le risposte ARP non richieste vengono sempre ignorate.
 
-<a id="V-L53-10"></a>
+<a id="v-l53-10"></a>
 ### V-L53-10 · ripasso L14 · vero o falso, con motivazione
 
 «Il server del gestionale ha un indirizzo privato, `192.168.10.170`: per questo nessun attacco può raggiungerlo.»
 
-<a id="V-L53-11"></a>
+<a id="v-l53-11"></a>
 ### V-L53-11 · ripasso L21 · scenario
 
 In una ricognizione, un host non risponde al ping. Il tecnico dice: «Non vuol dire che sia spento, né che sia protetto». Perché ha ragione?
 
 ---
 
-<a id="L53_S"></a>
+<a id="l53_s"></a>
 ## 53.11 Soluzioni ragionate
 
-<a id="S-V-L53-01"></a>
+<a id="s-v-l53-01"></a>
 ### Soluzione V-L53-01
 
 **Risposta corretta: C.**
@@ -700,9 +700,9 @@ In una ricognizione, un host non risponde al ping. Il tecnico dice: «Non vuol d
 - **C.** Corretta: l'exploit è il grimaldello fatto per quella serratura.
 - **D.** Probabilità e danno insieme sono il **rischio**.
 
-Rileggi [53.2](#L53_2).
+Rileggi [53.2](#l53_2).
 
-<a id="S-V-L53-02"></a>
+<a id="s-v-l53-02"></a>
 ### Soluzione V-L53-02
 
 **Risposte corrette: A, B, D.**
@@ -713,24 +713,24 @@ Rileggi [53.2](#L53_2).
 - **D.** Corretta: è un'**esca** (*baiting*), che conta sulla curiosità.
 - **E.** È un **DDoS**: nessuna persona viene ingannata.
 
-Rileggi [53.4](#L53_4).
+Rileggi [53.4](#l53_4).
 
-<a id="S-V-L53-03"></a>
+<a id="s-v-l53-03"></a>
 ### Soluzione V-L53-03
 
-**1–b, 2–a, 3–d, 4–c.** Con l'MFA la password rubata non basta. Il backup scollegato permette di ripristinare senza pagare. La segmentazione tiene il tablet nella sua zona. DHCP snooping e DAI (L58) scartano le risposte ARP false. Rileggi [53.7](#L53_7).
+**1–b, 2–a, 3–d, 4–c.** Con l'MFA la password rubata non basta. Il backup scollegato permette di ripristinare senza pagare. La segmentazione tiene il tablet nella sua zona. DHCP snooping e DAI (L58) scartano le risposte ARP false. Rileggi [53.7](#l53_7).
 
-<a id="S-V-L53-04"></a>
+<a id="s-v-l53-04"></a>
 ### Soluzione V-L53-04
 
-**Falso.** Il firewall protegge un solo strato, il confine. Il phishing arriva comunque, dentro la posta che il PC stesso va a prendere dal provider; un tablet infetto attacca dall'interno, chi ha rubato o indovinato una password entra dalla porta principale. Serve la **difesa in profondità**. Rileggi [53.6](#L53_6).
+**Falso.** Il firewall protegge un solo strato, il confine. Il phishing arriva comunque, dentro la posta che il PC stesso va a prendere dal provider; un tablet infetto attacca dall'interno, chi ha rubato o indovinato una password entra dalla porta principale. Serve la **difesa in profondità**. Rileggi [53.6](#l53_6).
 
-<a id="S-V-L53-05"></a>
+<a id="s-v-l53-05"></a>
 ### Soluzione V-L53-05
 
-È **ingegneria sociale** per telefono: un **pretesto** (*vishing*). Giorgio **non** deve dare la password: nessun supporto serio la chiede. Deve chiudere gentilmente, avvisare te o il tecnico e, se vuole, richiamare il fornitore del gestionale al numero **del contratto**, non a quello che gli è stato dato al telefono. Rileggi [53.4](#L53_4).
+È **ingegneria sociale** per telefono: un **pretesto** (*vishing*). Giorgio **non** deve dare la password: nessun supporto serio la chiede. Deve chiudere gentilmente, avvisare te o il tecnico e, se vuole, richiamare il fornitore del gestionale al numero **del contratto**, non a quello che gli è stato dato al telefono. Rileggi [53.4](#l53_4).
 
-<a id="S-V-L53-06"></a>
+<a id="s-v-l53-06"></a>
 ### Soluzione V-L53-06
 
 **Risposta corretta: C.**
@@ -740,9 +740,9 @@ Rileggi [53.4](#L53_4).
 - **C.** Corretta: il servizio non è più disponibile per chi ne ha diritto.
 - **D.** L'autenticazione non è una delle tre proprietà CIA: è uno strumento per proteggerle.
 
-Rileggi [53.3](#L53_3) e [53.5](#L53_5).
+Rileggi [53.3](#l53_3) e [53.5](#l53_5).
 
-<a id="S-V-L53-07"></a>
+<a id="s-v-l53-07"></a>
 ### Soluzione V-L53-07
 
 Regole possibili (ne bastano tre ben motivate):
@@ -753,9 +753,9 @@ Regole possibili (ne bastano tre ben motivate):
 - accesso solo **dalla rete di gestione** (VLAN 99), con **SSH**;
 - **registrazione** di ogni accesso e di ogni comando.
 
-Sono proprio le richieste che soddisferai con AAA in L54. Rileggi [53.6](#L53_6).
+Sono proprio le richieste che soddisferai con AAA in L54. Rileggi [53.6](#l53_6).
 
-<a id="S-V-L53-08"></a>
+<a id="s-v-l53-08"></a>
 ### Soluzione V-L53-08
 
 **Risposta corretta: D.**
@@ -765,9 +765,9 @@ Sono proprio le richieste che soddisferai con AAA in L54. Rileggi [53.6](#L53_6)
 - **C.** DNS usa la porta 53.
 - **D.** Corretta: chiunque osservi il traffico legge nome utente e password.
 
-Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
+Rileggi [22.5 in L22](L22_tcp_udp.md#l22_5).
 
-<a id="S-V-L53-09"></a>
+<a id="s-v-l53-09"></a>
 ### Soluzione V-L53-09
 
 **Risposta corretta: A.**
@@ -777,21 +777,21 @@ Rileggi [22.5 in L22](L22_tcp_udp.md#L22_5).
 - **C.** La forza bruta prova password, non indirizzi.
 - **D.** Molti sistemi accettano risposte ARP non richieste (è lo stesso meccanismo dell'ARP gratuito): per questo servono difese come DAI (L58).
 
-Rileggi [20.6 in L20](L20_arp.md#L20_6).
+Rileggi [20.6 in L20](L20_arp.md#l20_6).
 
-<a id="S-V-L53-10"></a>
+<a id="s-v-l53-10"></a>
 ### Soluzione V-L53-10
 
-**Falso.** È vero che un indirizzo privato (RFC 1918) non è raggiungibile **direttamente** da Internet, perché i router di Internet non instradano quegli indirizzi. Ma un attacco può partire **dall'interno** (un tablet infetto, un PC che ha aperto un allegato), oppure usare una connessione che il server stesso ha aperto verso l'esterno. L'indirizzo privato riduce l'esposizione, non è una difesa completa. Rileggi [14.3 in L14](L14_indirizzi_speciali.md#L14_3).
+**Falso.** È vero che un indirizzo privato (RFC 1918) non è raggiungibile **direttamente** da Internet, perché i router di Internet non instradano quegli indirizzi. Ma un attacco può partire **dall'interno** (un tablet infetto, un PC che ha aperto un allegato), oppure usare una connessione che il server stesso ha aperto verso l'esterno. L'indirizzo privato riduce l'esposizione, non è una difesa completa. Rileggi [14.3 in L14](L14_indirizzi_speciali.md#l14_3).
 
-<a id="S-V-L53-11"></a>
+<a id="s-v-l53-11"></a>
 ### Soluzione V-L53-11
 
-Un host può **filtrare** l'ICMP (molti firewall dei PC lo fanno) e intanto offrire servizi su porte TCP o UDP. Il ping dice solo se l'host risponde all'ICMP, non se è acceso né se è protetto: per questo una ricognizione seria prosegue con una **scansione delle porte**. È lo stesso ragionamento del caso della cooperativa in L21. Rileggi [21.5 in L21](L21_icmp_ping_traceroute.md#L21_5).
+Un host può **filtrare** l'ICMP (molti firewall dei PC lo fanno) e intanto offrire servizi su porte TCP o UDP. Il ping dice solo se l'host risponde all'ICMP, non se è acceso né se è protetto: per questo una ricognizione seria prosegue con una **scansione delle porte**. È lo stesso ragionamento del caso della cooperativa in L21. Rileggi [21.5 in L21](L21_icmp_ping_traceroute.md#l21_5).
 
 ---
 
-<a id="L53_K"></a>
+<a id="l53_k"></a>
 ## 53.12 Carte da ripasso
 
 | ID | Domanda | Risposta |
@@ -809,7 +809,7 @@ Un host può **filtrare** l'ICMP (molti firewall dei PC lo fanno) e intanto offr
 
 ---
 
-<a id="L53_F"></a>
+<a id="l53_f"></a>
 ## Fonti della lezione
 
 - NIST, *Guide for Conducting Risk Assessments*, SP 800-30 Rev. 1, 2012 (minaccia, vulnerabilità, probabilità e impatto).
