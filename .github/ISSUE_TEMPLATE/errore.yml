@@ -1,0 +1,47 @@
+name: Errore nel manuale
+description: Una spiegazione, un comando, una figura o una soluzione che non torna
+title: "[Errore] "
+labels: ["errore"]
+body:
+  - type: input
+    id: dove
+    attributes:
+      label: Dove si trova
+      description: Lezione e paragrafo, oppure codice dell'elemento
+      placeholder: Lezione 15, paragrafo 15.4, oppure Q-L15-03
+    validations:
+      required: true
+  - type: dropdown
+    id: formato
+    attributes:
+      label: Dove lo stavi leggendo
+      options: [PDF, EPUB, Markdown su GitHub]
+    validations:
+      required: true
+  - type: input
+    id: versione
+    attributes:
+      label: Versione del manuale
+      placeholder: "0.9"
+    validations:
+      required: true
+  - type: textarea
+    id: testo
+    attributes:
+      label: Che cosa c'è scritto
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Perché è sbagliato
+      description: Se puoi, aggiungi una fonte oppure il tuo output con modello e versione del software. Togli password e dati reali.
+    validations:
+      required: true
+  - type: checkboxes
+    id: esame
+    attributes:
+      label: Riservatezza dell'esame
+      options:
+        - label: Non sto riportando domande dell'esame vero
+          required: true
