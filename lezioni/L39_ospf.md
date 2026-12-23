@@ -233,7 +233,7 @@ Una volta vicini, i router si scambiano la cosa che conta: la descrizione dei co
 
 Ogni router scrive un **LSA** (*Link-State Advertisement*, annuncio dello stato dei collegamenti): una scheda che dice «io sono il router 3.3.3.3, ho questi collegamenti, verso questi vicini o queste reti, ciascuno con questo **costo**». Gli LSA viaggiano dentro messaggi di aggiornamento e vengono **inondati** (*flooding*) in tutta l'area: ogni router che riceve un LSA nuovo lo conferma e lo passa ai propri vicini.
 
-Tutti gli LSA ricevuti formano il **database dello stato dei collegamenti**, l'**LSDB** (*Link-State Database*). È la mappa. E qui sta la proprietà fondamentale:
+Tutti questi LSA, quello scritto dal router stesso e quelli ricevuti, formano il **database dello stato dei collegamenti**, l'**LSDB** (*Link-State Database*). È la mappa. E qui sta la proprietà fondamentale:
 
 > Tutti i router della stessa **area** hanno lo **stesso identico LSDB**.
 
@@ -1134,7 +1134,7 @@ Rileggi [15.2.1 in L15](L15_subnetting_1.md#l15_2_1).
 
 - **A.** Il valore è in **Mbit/s**, non in Gbit/s: `10` vorrebbe dire 10 Mbit/s.
 - **B.** Corretta: 10 Gbit/s = 10 × 1000 Mbit/s = **10 000** Mbit/s.
-- **C.** Sarebbero 10 000 000 Mbit/s, cioè 10 Tbit/s: hai usato i kbit/s.
+- **C.** Sarebbero 10 000 000 Mbit/s, cioè 10 Tbit/s: hai usato i kbit/s (e IOS rifiuterebbe il valore: il massimo è 4294967).
 - **D.** Hai diviso per 8: confusione fra bit e byte.
 
 Rileggi [6.3 in L06](L06_velocita_e_misure.md#l06_3).

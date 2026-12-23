@@ -148,7 +148,7 @@ Sistemati i due casi, Sara scrive il foglio. Nuove, rispetto a L67, sono tre rig
 | **Finestra** | sabato 23/9, 9:00–11:00, ufficio chiuso. Presenti Sara e tu |
 | **Criteri di arresto** | si torna indietro su **tutte** le porte se: un PC o un telefono riconosciuto in osservazione non entra e la causa non è chiara entro 15 minuti; oppure alle 10:45 le prove non sono finite |
 | **Ritorno** | `authentication open` sulle porte toccate: una riga, preparata in un file. Copia della configurazione presa alle 9:00 |
-| **Verifica** | per ogni porta: `show authentication sessions` con `Authorized`; il PC apre il gestionale e stampa; telefonata di prova. Poi: un portatile **non** registrato resta fuori (la prova che deve **fallire**) |
+| **Verifica** | per ogni porta: `show authentication sessions` con `Authorized` (abbreviato in `Auth` nella tabella riassuntiva); il PC apre il gestionale e stampa; telefonata di prova. Poi: un portatile **non** registrato resta fuori (la prova che deve **fallire**) |
 | **Comunicazione** | venerdì, a chi usa le scrivanie: «da lunedì, se il PC non entra in rete, chiamate Sara; non spostate i cavi». Lunedì alle 8 Sara è in ufficio |
 | **Chiusura** | salvataggio, copia nel repository, documento delle porte aggiornato, voce nel registro delle modifiche |
 
@@ -294,7 +294,7 @@ E la VLAN di gestione piena? In [67.9](L67_documentazione.md#l67_9) era già fra
 <a id="ct-l76-01"></a>
 **Caso tuo · CT-L76-01** · il primo giorno di Sara, se fosse andato male
 
-*(Variante inventata della storia.)* Immagina che Sara, il primo giorno, avesse fatto così: tolto `authentication open` da tutte le porte alle 11 di un martedì, senza foglio, «perché tanto l'osservazione dice che va». Alle 11:05 due PC e un telefono sono fuori. Lei rimette la riga, ma solo su due porte, e va a pranzo.
+*(Variante inventata della storia.)* Immagina che Sara, il primo giorno, avesse fatto così: tolto `authentication open` da tutte le porte alle 11 di quel lunedì, senza foglio, «perché tanto l'osservazione dice che va». Alle 11:05 due PC e un telefono sono fuori. Lei rimette la riga, ma solo su due porte, e va a pranzo.
 
 1. Elenca **quattro** errori di metodo, usando le parti del foglio.
 2. Che cosa è rimasto in uno stato pericoloso alle 11:10?
@@ -305,7 +305,7 @@ E la VLAN di gestione piena? In [67.9](L67_documentazione.md#l67_9) era già fra
 
 1. Nessun **rischio** valutato (l'osservazione mostrava due dispositivi fuori); **finestra** in orario di lavoro, senza avvisare nessuno; nessun **criterio di arresto** né **ritorno** scritto, tanto che il ritorno è stato parziale; nessuna **verifica** finale e nessuna **chiusura** (documenti, registro). Anche le **fasi** mancano: tutte le porte insieme.
 2. Una porta chiusa con un dispositivo fuori, e nessuno che lo sa. In più la configurazione attiva non corrisponde a nessun documento: è la deriva di [67.8](L67_documentazione.md#l67_8).
-3. Una traccia: «Martedì, 11:00–11:40, due PC e un telefono senza rete. Causa diretta: chiusura di 802.1X senza risolvere i casi noti dell'osservazione. Perché è successo: per le modifiche nuove la procedura di 67.6 esisteva, ma non c'era l'abitudine di usarla, e nessuno ha chiesto il foglio. Azioni: le modifiche alle porte si fanno su un foglio rivisto da una seconda persona; la prima settimana, ogni modifica si fa in due». L'azione riguarda il modo di lavorare, non Sara.
+3. Una traccia: «Lunedì, 11:00–11:40, due PC e un telefono senza rete. Causa diretta: chiusura di 802.1X senza risolvere i casi noti dell'osservazione. Perché è successo: per le modifiche nuove la procedura di 67.6 esisteva, ma non c'era l'abitudine di usarla, e nessuno ha chiesto il foglio. Azioni: le modifiche alle porte si fanno su un foglio rivisto da una seconda persona; la prima settimana, ogni modifica si fa in due». L'azione riguarda il modo di lavorare, non Sara.
 
 </details>
 

@@ -53,7 +53,7 @@ Un pacchetto va dal PC di Luca (`192.168.10.130`) al server del gestionale (`192
 I due router devono cifrare con la stessa chiave segreta. Non si sono mai parlati prima, e l'unica strada fra loro è Internet, dove qualcuno ascolta. Come fanno ad avere la stessa chiave?
 
 - **A.** Uno la inventa e la manda all'altro in chiaro.
-- **B.** La chiede tutti e due al provider.
+- **B.** La chiedono tutti e due al provider.
 - **C.** La **calcolano** entrambi, scambiandosi numeri che, da soli, non bastano a chi ascolta.
 - **D.** È impossibile: serve per forza un corriere.
 
@@ -221,7 +221,7 @@ Abbina il mattone alla garanzia.
 
 Nota: 50 e 51 sono numeri di **protocollo IP**, come 6 per TCP e 17 per UDP. Non sono porte.
 
-**Quanto si protegge.** ESP (e AH) possono lavorare in due **modalità**:
+**Quanto si protegge.** ESP e AH possono lavorare in due **modalità**:
 
 - **tunnel**: si protegge l'**intero** pacchetto originale, intestazione IP compresa, e davanti si mette un'intestazione IP **nuova**. È la modalità tipica delle VPN site-to-site: la nuova intestazione ha gli indirizzi pubblici dei due router;
 - **trasporto** (*transport*): si protegge solo il **contenuto** del pacchetto (da TCP o UDP in poi); l'intestazione IP originale resta davanti, leggibile. Serve quando i due capi della protezione sono anche i due capi della comunicazione, per esempio fra due server, o sopra un tunnel che esiste già (59.6).

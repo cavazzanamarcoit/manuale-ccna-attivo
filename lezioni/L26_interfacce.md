@@ -668,7 +668,7 @@ L'architetta dell'ufficio 3 ti chiede: «Ma se il cavo era nuovo e il PC pure, c
 - Nomi: `FastEthernet0/3` (`Fa0/3`), `GigabitEthernet1/0/3` (switch/modulo/porta). `description` documenta; `interface range` configura più porte; `shutdown` / `no shutdown`. Porte di switch accese di fabbrica, interfacce di router spente.
 - Stato in due parole (livello 1 / livello 2): `up/up` = **connected**; `down/down` = **notconnect** (livello 1); `administratively down` = **disabled** (`shutdown`); `err-disabled` (protezioni, L31, L57).
 - `show interfaces status`: una riga per porta; **`a-`** = negoziato. `show interfaces`: stato, MAC, duplex e velocità, `Last clearing`, carico, contatori.
-- **Autonegoziazione** (`speed auto`, `duplex auto`): scelgono insieme. Lato fisso + lato automatico → l'automatico rileva la velocità ma sceglie **half** → **duplex mismatch**. Velocità fissate diverse → collegamento **giù**. Regola: auto/auto, oppure fissi e uguali ai due capi. 1000BASE-T richiede l'autonegoziazione.
+- **Autonegoziazione** (`speed auto`, `duplex auto`): scelgono insieme. Lato fisso in full + lato automatico → l'automatico rileva la velocità ma sceglie **half** → **duplex mismatch**. Velocità fissate diverse → collegamento **giù**. Regola: auto/auto, oppure fissi e uguali ai due capi. 1000BASE-T richiede l'autonegoziazione.
 - Contatori: **runts** (< 64 byte), **giants** (> 1518), **CRC** (FCS errato), **input errors** (totale), **collisions** (solo half; zero in full), **late collision** (dopo 64 byte: duplex mismatch o cavo oltre 100 m).
 - **Duplex mismatch:** lato **half** → late collisions; lato **full** → runts e CRC. Funziona, ma lento sotto carico.
 - Metodo: errori **÷** frame ricevuti, poi **`clear counters`** e guarda se crescono. Un numero assoluto da solo non dice niente.
@@ -893,7 +893,7 @@ Rileggi [24.4 in L24](L24_ios.md#l24_4).
 | K-L26-01 | Che cosa dicono le due parole dello stato di un'interfaccia? | La prima il livello 1 (segnale), la seconda il livello 2 (protocollo) |
 | K-L26-02 | `notconnect`, `disabled`, `err-disabled`? | Nessun collegamento fisico; spenta con `shutdown`; spenta da una protezione |
 | K-L26-03 | Che cosa vuol dire `a-full a-100`? | Duplex e velocità negoziati automaticamente |
-| K-L26-04 | Lato fisso, lato automatico: che cosa succede? | L'automatico rileva la velocità ma sceglie half duplex (a 10/100): duplex mismatch |
+| K-L26-04 | Lato fisso in full, lato automatico: che cosa succede? | L'automatico rileva la velocità ma sceglie half duplex (a 10/100): duplex mismatch |
 | K-L26-05 | Velocità fissate diverse ai due capi? | Il collegamento non si accende |
 | K-L26-06 | Duplex mismatch: chi conta che cosa? | Lato half: late collisions. Lato full: runts ed errori CRC |
 | K-L26-07 | Runt e giant? | Runt: frame sotto i 64 byte. Giant: sopra il massimo (1518 byte) |

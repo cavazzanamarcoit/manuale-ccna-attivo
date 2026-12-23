@@ -182,7 +182,7 @@ RSTP non aspetta i timer: **si mette d'accordo**. Quattro meccanismi.
 <a id="f-l31-01"></a>
 **Figura 31.1**
 
-![Quando si accende un collegamento fra due switch, la porta designated a monte invia una proposta. Lo switch a valle mette temporaneamente in stato di scarto le sue porte verso altri switch, lasciando attive quelle verso i PC, e risponde con un accordo. La porta a monte inizia subito a inoltrare, e lo scambio si ripete verso valle. Tutto avviene in pochi millisecondi invece dei 30 secondi del vecchio STP.](../figure/L31/F-L31-01.svg)
+![Quando si accende un collegamento fra due switch, la porta designated a monte invia una proposta. Lo switch a valle mette temporaneamente in stato di scarto le sue porte verso altri switch, lasciando attive le porte edge verso i PC, e risponde con un accordo. La porta a monte inizia subito a inoltrare, e lo scambio si ripete verso valle. Tutto avviene in pochi millisecondi invece dei 30 secondi del vecchio STP.](../figure/L31/F-L31-01.svg)
 
 Proposta e accordo: la porta a monte propone, lo switch a valle sincronizza le sue porte e accetta, e la porta a monte inoltra subito.
 
@@ -206,7 +206,7 @@ Quali fra questi sono motivi per cui Rapid STP converge più in fretta? Selezion
 
 - **A.** Corretta.
 - **B.** Corretta: è il meccanismo di proposta e accordo.
-- **C.** I tempi sono gli stessi (2, 20, 15): RSTP li usa solo in casi particolari, per esempio con un vicino 802.1D o su un collegamento condiviso.
+- **C.** I tempi predefiniti sono gli stessi (hello 2, max age 20, forward delay 15). RSTP aspetta il forward delay solo in casi particolari, per esempio con un vicino 802.1D o su un collegamento condiviso.
 - **D.** Corretta: 6 secondi invece di 20.
 - **E.** Corretta.
 
@@ -426,7 +426,7 @@ Port      Name               Status       Reason               Err-disabled Vlan
 Fa0/5     ACCETTAZIONE       err-disabled bpduguard
 ```
 
-Il motivo è scritto: `bpduguard`. Anche `show interfaces fastEthernet0/5` lo dice nella prima riga: `FastEthernet0/5 is down, line protocol is down (err-disabled)`.
+Il motivo è scritto: `bpduguard`. La prima riga di `show interfaces fastEthernet0/5` mostra invece solo lo stato: `FastEthernet0/5 is down, line protocol is down (err-disabled)`.
 
 **2. Togliere la causa.** Il piccolo switch va scollegato. Se l'accettazione ha davvero bisogno di due prese, la soluzione è una presa in più o uno switch installato e configurato dalla ditta, non un apparato portato da casa.
 
@@ -830,7 +830,7 @@ Sulla `Fa0/12`, porta con BPDU Guard, è arrivata una **BPDU**: qualcuno ha coll
 
 **Risposta corretta: D.**
 
-- **A.** Sulle porte edge non arrivano BPDU: lì serve BPDU Guard.
+- **A.** Sulle porte edge non devono arrivare BPDU: lì serve BPDU Guard.
 - **B.** È il contrario: loop guard è pensata per i collegamenti punto-punto, cioè full duplex.
 - **C.** Le porte della root sono tutte designated: mandano BPDU, non le aspettano.
 - **D.** Corretta: sono le porte che **ricevono** BPDU e che non devono mettersi a inoltrare se spariscono.

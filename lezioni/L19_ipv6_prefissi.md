@@ -100,7 +100,7 @@ In IPv4 dividevamo un blocco in sottoreti prendendo bit in prestito. In IPv6 è 
 | `/60` | 64 − 60 = 4 | 2⁴ = **16** | una casa, se il provider assegna meno di un `/56` |
 | `/64` | 0 | **1** | un solo collegamento |
 
-Ecco la risposta a **P-L19-01**: è la **C**, **256**. Il `/56` lascia 8 bit prima del 64: 2⁸ = 256 reti. Non 8 (**A**: quello è il numero di bit), non 56 (**B**), non 2⁶⁴ (**D**: quelli sono gli indirizzi **dentro** ciascuna rete).
+Ecco la risposta a **P-L19-01**: è la **C**, **256**. Il `/56` lascia 8 bit, fino al 64 compreso,: 2⁸ = 256 reti. Non 8 (**A**: quello è il numero di bit), non 56 (**B**), non 2⁶⁴ (**D**: quelli sono gli indirizzi **dentro** ciascuna rete).
 
 **Dove stanno quegli 8 bit?** Un `/56` sono 3 gruppi e mezzo: i primi 3 gruppi e le prime **2 cifre** del quarto. Le ultime **2 cifre** del quarto gruppo numerano le reti. Nel prefisso dell'officina, `2001:db8:4f2a:1000::/56`, il quarto gruppo comincia con `10`, e le reti vanno da `1000` a `10ff`.
 
@@ -180,7 +180,7 @@ Con il prefisso dell'ufficio: **`2001:db8:4f2a:1010:a65e:60ff:fe0b:3c9f`**.
 
 **Il ragionamento in breve:** metà MAC + `fffe` + metà MAC, poi inverti il secondo bit da destra del primo byte. La seconda cifra esadecimale cambia così: 0↔2, 4↔6, 8↔a, c↔e (e viceversa).
 
-Perché invertire quel bit? È una convenzione di IPv6, il «modificato» del nome: un MAC universale (U/L = 0) produce un identificativo con quel bit a 1. Così gli identificativi scelti a mano, come `::1`, hanno il bit a 0 e non si confondono con quelli derivati da un MAC.
+Perché invertire quel bit? È una convenzione di IPv6, il «modificato» del nome: un MAC universale (U/L = 0) produce un identificativo con quel bit a 1. Così gli identificativi scelti a mano, come `::1`, hanno il bit a 0 e non si confondono con quelli derivati da un MAC universale.
 
 > **Come riconoscerlo al volo.** Un identificativo EUI-64 ha sempre **`ff:fe`** al centro: `…xxff:fexx…`. Se lo vedi, quasi certamente deriva da un MAC (in un numero casuale capita una volta su 65.536), e puoi risalire al MAC al contrario.
 
@@ -226,7 +226,7 @@ Funziona così:
 
 1. il PC si crea il **link-local** (`fe80::` + un identificativo). Con quello può già parlare con i vicini;
 2. il PC ascolta, o chiede, gli **annunci del router** (*Router Advertisement*, RA). Il router della rete, se è configurato per farlo (L35), li manda periodicamente, in multicast a `ff02::1`, e subito se qualcuno li chiede (*Router Solicitation*, a `ff02::2`);
-3. l'annuncio contiene il **prefisso** della rete (per esempio `2001:db8:4f2a:1010::/64`), e l'indirizzo **del router**: il suo link-local;
+3. l'annuncio contiene il **prefisso** della rete (per esempio `2001:db8:4f2a:1010::/64`) e arriva dall'indirizzo **del router**, per la precisione dal suo link-local;
 4. il PC unisce il prefisso al proprio identificativo (EUI-64 o casuale) e ottiene un **indirizzo globale**;
 5. prima di usarlo, controlla che nessun altro lo abbia già (*Duplicate Address Detection*, L21);
 6. come **gateway** usa il link-local del router che ha mandato l'annuncio.
@@ -315,7 +315,7 @@ Ricapitoliamo il viaggio del prefisso nell'officina:
 
 1. il **provider** delega alla scatoletta il prefisso **`2001:db8:4f2a:1000::/56`** (con un meccanismo che si chiama *DHCPv6 Prefix Delegation*);
 2. la **scatoletta** sceglie una delle 256 reti, `2001:db8:4f2a:1010::/64`, se ne prende l'indirizzo `::1` e la **annuncia** nella rete dell'ufficio;
-3. ogni **PC** si costruisce con **SLAAC** un indirizzo globale (stabile e temporaneo) e usa come gateway il **link-local** della scatoletta.
+3. ogni **PC** si costruisce con **SLAAC** i propri indirizzi globali (uno stabile e uno temporaneo) e usa come gateway il **link-local** della scatoletta.
 
 Quando arriveranno lo switch gestito e il router (Parti IV e V), le altre reti del piano T-L19-01 saranno annunciate allo stesso modo, ciascuna nella sua rete.
 
@@ -472,7 +472,7 @@ Dividi: `02004c` | `4f4f50`. Inserisci `fffe`: `0200:4cff:fe4f:4f50`. Inverti il
 
 1. Togli `ff:fe` dal centro: `021a:2b` | `3c:4d5e` → `02 1a 2b 3c 4d 5e`.
 2. Reinverti il bit U/L del primo byte: `02` → `00`.
-3. MAC: **`00:1a:2b:3c:4d:5e`** (il PC di Marta, L11).
+3. MAC: **`00:1a:2b:3c:4d:5e`** (è il PC di Marta; questo indirizzo l'hai visto in L11).
 
 <a id="s-v-l19-04"></a>
 ### Soluzione V-L19-04

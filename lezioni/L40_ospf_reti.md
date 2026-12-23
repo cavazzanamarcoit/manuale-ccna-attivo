@@ -271,7 +271,7 @@ Morale: con un'elezione non preemptive, RA diventa DR solo dopo che sono caduti 
 
 ![Quattro router su uno switch eleggono il DR e il BDR: con la stessa priorità vincono i router ID più alti, RD come DR e RC come BDR. Quando RA alza la priorità a 100 non cambia nulla; solo quando sono caduti sia il DR sia il BDR iniziali, RA sale fino a diventare DR.](../figure/L40/F-L40-02.svg)
 
-L'elezione del DR e del BDR sul segmento del Valle Alta, e che cosa succede quando arriva un router con priorità più alta.
+L'elezione del DR e del BDR sul segmento del Valle Alta, e che cosa succede quando un router alza la propria priorità.
 
 <a id="q-l40-02"></a>
 **Ferma e prova · Q-L40-02** · *scelta singola*
@@ -548,7 +548,7 @@ In `show ip ospf interface GigabitEthernet0/0/2` leggeresti `Network Type POINT_
 <details>
 <summary>Riscontro</summary>
 
-**Falso.** Sul punto-punto non si elegge nessun DR: lo stato è `FULL/  -`. `FULL/DR` lo vedi solo su un segmento broadcast.
+**Falso.** Sul punto-punto non si elegge nessun DR: lo stato è `FULL/  -`. `FULL/DR` lo vedi solo dove si elegge un DR, per esempio su un segmento broadcast.
 
 </details>
 
@@ -614,7 +614,7 @@ GigabitEthernet0/0/0 is up, line protocol is up
   Neighbor Count is 0, Adjacent neighbor count is 0
 ```
 
-Su R1, nella stessa interfaccia, i timer sono `Hello 10, Dead 40`. Qual è il problema, che comando aveva scritto il collega e come lo correggi? Che cosa vedi in `show ip ospf neighbor` durante il guasto?
+Su R1, sull'interfaccia all'altro capo del collegamento (G0/0/2), i timer sono `Hello 10, Dead 40`. Qual è il problema, che comando aveva scritto il collega e come lo correggi? Che cosa vedi in `show ip ospf neighbor` durante il guasto?
 
 <details>
 <summary>Soluzione</summary>

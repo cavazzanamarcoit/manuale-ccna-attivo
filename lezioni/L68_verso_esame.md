@@ -1849,7 +1849,7 @@ Qual è la lettura più plausibile?
 <a id="v-l68-90"></a>
 ### V-L68-90 · calcolo
 
-*Vivai Collinverde.* Devi dividere `10.75.12.0/24` in tre reti: serre (50 host), negozio (25 host), ufficio (10 host). Usi il prefisso più piccolo che basta per ciascuna e le metti una dopo l'altra, dalla più grande alla più piccola, partendo da `10.75.12.0`. Scrivi le tre reti e il primo indirizzo che resta libero.
+*Vivai Collinverde.* Devi dividere `10.75.12.0/24` in tre reti: serre (50 host), negozio (25 host), ufficio (10 host). Usi per ciascuna la rete più piccola che basta e le metti una dopo l'altra, dalla più grande alla più piccola, partendo da `10.75.12.0`. Scrivi le tre reti e il primo indirizzo che resta libero.
 
 <a id="v-l68-91"></a>
 ### V-L68-91 · lettura di un output, scelta singola
@@ -2891,7 +2891,7 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 | 4–b | Un PC risponde agli ARP dicendo di essere il gateway → Dynamic ARP Inspection |
 | 5–a | A una presa vengono collegati otto dispositivi invece di uno → port security |
 
-**Come non confonderle:** lo **snooping** guarda i messaggi DHCP; la **DAI** guarda gli ARP, confrontandoli con il registro creato dallo snooping; **RA guard** è la difesa per IPv6; **storm control** misura *quanto* traffico arriva, non chi lo manda; la **port security** conta i MAC di una porta.
+**Come non confonderle:** lo **snooping** guarda i messaggi DHCP; la **DAI** guarda gli ARP, confrontandoli con il registro creato dallo snooping; **RA guard** guarda gli annunci dei router IPv6; **storm control** misura *quanto* traffico arriva, non chi lo manda; la **port security** conta i MAC di una porta.
 
 *Obiettivo 4.7.* Rileggi [57.2 in L57](L57_port_security.md#l57_2), [57.7 in L57](L57_port_security.md#l57_7), [58.3 in L58](L58_snooping_dai.md#l58_3), [58.6 in L58](L58_snooping_dai.md#l58_6) e [58.7 in L58](L58_snooping_dai.md#l58_7).
 
@@ -2926,7 +2926,7 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 
 - **A.** La distanza conta fra route dello **stesso** prefisso. Contro una `/32` la `/24` perde comunque.
 - **B.** Non c'entra: per il server vince una riga più precisa. Toglieresti Internet a tutti.
-- **C.** Il server risponde a chi gli parla, e gli altri host della sua rete funzionano con lo stesso percorso.
+- **C.** Non servirebbe: il router manda i pacchetti per il server sulla linea vecchia, quindi non arrivano mai, qualunque gateway usi il server.
 - **D.** Corretta. La `/32` vince sulla `/24` perché è più precisa, e manda quel solo indirizzo sulla linea vecchia. Tolta quella, il server segue la stessa strada degli altri.
 
 *Obiettivo 3.2.* Rileggi [37.7 in L37](L37_statiche_ipv4.md#l37_7) e [34.4 in L34](L34_router_decide.md#l34_4).
@@ -3039,7 +3039,7 @@ Tasso di errore: 9.216 ÷ 1.843.200 = 0,5%, troppo per una porta sana. Il CRC di
 - **A.** Spegnerebbe la porta alla prima BPDU dello switch ospite: niente servizio.
 - **B.** Protegge root port e alternate quando le BPDU **spariscono**. Qui le BPDU arrivano, e la porta è designated.
 - **C.** Corretta. La porta lavora normalmente e si blocca, in *root-inconsistent*, solo finché riceve BPDU migliori di quelle della root attuale.
-- **D.** Accelera l'accensione della porta, ma non impedisce a nessuno di diventare root.
+- **D.** Fa inoltrare subito la porta, ma non impedisce a nessuno di diventare root.
 
 *Obiettivo 2.5.* Rileggi [31.7 in L31](L31_rapid_pvst.md#l31_7).
 

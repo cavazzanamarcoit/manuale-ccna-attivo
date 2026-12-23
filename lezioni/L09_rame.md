@@ -131,7 +131,7 @@ Perché i fili di un cavo di rete sono intrecciati a coppie?
 
 Il cavo di rete più comune si chiama **UTP** (*Unshielded Twisted Pair*, coppie intrecciate non schermate). Dentro la guaina ci sono **8 fili** in **4 coppie**, ciascuna con un colore: **arancione**, **verde**, **blu** e **marrone**. In ogni coppia un filo è del colore pieno, l'altro bianco con una striscia di quel colore.
 
-Esistono anche cavi **schermati**, con un foglio metallico intorno alle coppie o a tutto il cavo (le sigle sono F/UTP, S/FTP e simili). Costano di più e vanno collegati a terra correttamente, ma resistono meglio ai disturbi: in un'officina piena di motori possono valere la spesa.
+Esistono anche cavi **schermati**, con un foglio o una calza metallica intorno alle coppie o a tutto il cavo (le sigle sono F/UTP, S/FTP e simili). Costano di più e vanno collegati a terra correttamente, ma resistono meglio ai disturbi: in un'officina piena di motori possono valere la spesa.
 
 I cavi sono classificati in **categorie** (*Cat*), secondo le frequenze che sopportano e quindi le velocità a cui possono lavorare.
 
@@ -217,7 +217,7 @@ Lo standard ha risolto la questione dividendo gli apparati in due famiglie:
 | Famiglia | Trasmette su | Riceve su | Apparati |
 | --- | --- | --- | --- |
 | **MDI** | 1-2 | 3-6 | PC, server, router, access point, stampanti |
-| **MDI-X** (con la X di *crossed*, incrociato) | 3-6 | 1-2 | switch (e i vecchi hub) |
+| **MDI-X** (con la X di *crossover*, incrociato) | 3-6 | 1-2 | switch (e i vecchi hub) |
 
 Da qui la regola:
 
@@ -525,7 +525,7 @@ I due fili della coppia portano il segnale e la sua **immagine rovesciata**. Il 
 - **A.** Una stampante non ha bisogno di 10 Gbit/s.
 - **B.** Corretta: da lì passa il traffico di tutti gli utenti dello switch di accesso.
 - **C.** Un singolo PC lavora di solito a 1 Gbit/s.
-- **D.** Il telefono IP ha bisogno di pochissima banda.
+- **D.** Su questo collegamento passa il traffico di un solo PC: il Gigabit basta e avanza. Il telefono, da parte sua, ha bisogno di pochissima banda.
 
 Rileggi [8.5 in L08](L08_dispositivi_e_topologie.md#l08_5).
 

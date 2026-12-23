@@ -159,7 +159,7 @@ La tabella MAC si riempie frame dopo frame: il primo frame viene inondato, la ri
 <a id="q-l12-02"></a>
 **Ferma e prova · Q-L12-02** · *scelta singola*
 
-La tabella di uno switch è **piena e aggiornata**. Arriva un frame con destinazione `ff:ff:ff:ff:ff:ff`. Che cosa fa lo switch?
+La tabella di uno switch è **completa e aggiornata**. Arriva un frame con destinazione `ff:ff:ff:ff:ff:ff`. Che cosa fa lo switch?
 
 - **A.** Lo inoltra solo al router.
 - **B.** Lo scarta, perché `ff:ff:ff:ff:ff:ff` non è nella tabella.
@@ -284,7 +284,7 @@ Lo switch ha cambiato tutto. Ogni porta è un collegamento **separato**, e il fr
 | --- | --- | --- |
 | Livello | 1 (fisico) | 2 (collegamento dati) |
 | Legge i MAC? | no | sì, origine e destinazione |
-| Dove manda un frame | sempre su tutte le porte | solo dove serve (salvo flooding) |
+| Dove manda un frame | sempre su tutte le altre porte | solo dove serve (salvo flooding) |
 | Duplex | half | full |
 | Collisioni | sì, frequenti | no, con full duplex |
 | Oggi | scomparso | ovunque |
@@ -334,7 +334,7 @@ Quali affermazioni sono vere? Seleziona tutte le risposte corrette.
 <a id="l12_6"></a>
 ## 12.6 Il dominio di broadcast
 
-Un broadcast inondato da uno switch arriva a tutte le porte. Se dietro una porta c'è un altro switch, lui lo inonda a sua volta su tutte le sue porte. E così via: il broadcast raggiunge **ogni** dispositivo collegato, attraverso qualunque numero di switch.
+Un broadcast inondato da uno switch esce da tutte le altre porte. Se dietro una di queste c'è un altro switch, lui lo inonda a sua volta su tutte le sue altre porte. E così via: il broadcast raggiunge **ogni** dispositivo collegato, attraverso qualunque numero di switch.
 
 L'insieme dei dispositivi raggiunti da un broadcast si chiama **dominio di broadcast**. Chi lo ferma? Il **router**: un router **non inoltra** i broadcast da una rete all'altra. Ogni porta di uno stesso router sta in un dominio di broadcast diverso.
 
@@ -424,7 +424,7 @@ Rispondi alla domanda di Marta in 5–7 righe: «Come fa lo switch a sapere dove
 - spiega che, se non conosce ancora il destinatario, **inonda** il frame su tutte le porte tranne quella di ingresso;
 - dice che dopo qualche scambio conosce tutti e manda i frame solo dove serve.
 
-**Esempio:** «Ogni frame porta scritto chi l'ha mandato. Quando un frame del gestionale entra dalla porta 2, lo switch annota nella sua tabella: "il gestionale sta sulla porta 2". All'inizio non sa niente: se deve consegnare un frame a qualcuno che non conosce, lo manda su tutte le porte e lascia che il destinatario lo riconosca. Appena quello risponde, lo switch impara anche la sua posizione. Dopo pochi secondi conosce tutti, e ogni frame va solo sulla porta giusta.»
+**Esempio:** «Ogni frame porta scritta la sua origine, cioè chi l'ha mandato. Quando un frame del gestionale entra dalla porta 2, lo switch annota nella sua tabella: "il gestionale sta sulla porta 2". All'inizio non sa niente: se deve consegnare un frame a qualcuno che non conosce, lo inonda, cioè lo manda su tutte le altre porte, e lascia che il destinatario lo riconosca. Appena quello risponde, lo switch impara anche la sua posizione. Dopo pochi secondi conosce tutti, e ogni frame va solo sulla porta giusta.»
 
 </details>
 

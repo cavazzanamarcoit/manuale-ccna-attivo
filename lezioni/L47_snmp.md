@@ -526,7 +526,7 @@ Sullo stesso file, senza passi guidati:
 
 1. Sullo switch simulato: `snmp-server community <altra-parola> RO`; nel MIB Browser l'indirizzo dello switch, `192.168.10.226`, e la nuova community. Su uno switch vero: un'ACL con `permit host 192.168.10.234` e `snmp-server community <altra-parola> RO <numero ACL>`.
 2. Percorrendo `ifDescr` (nel MIB Browser scegli la versione v2 e l'operazione *Get Bulk*) trovi la riga con il nome della porta, per esempio `FastEthernet0/3`: il numero finale dell'OID è l'ifIndex. Con quel numero leggi `ifInOctets`.
-3. La differenza dei due valori, per 8, diviso i secondi trascorsi. Un ping manda pacchetti piccoli, uno al secondo: aspettati poche centinaia di bit/s (circa 600–1000, contando anche il traffico di servizio dello switch). Il calcolo è quello di ES-L47-01. Se nel tuo MIB Browser l'agent non risponde per `ifInOctets`, fai il conto con `packets input, … bytes` di `show interfaces`: è lo stesso contatore.
+3. La differenza dei due valori, per 8, diviso i secondi trascorsi. Un ping manda pacchetti piccoli, uno al secondo: aspettati poche centinaia di bit/s (circa 600–1000, contando anche l'altro traffico mandato dal server, per esempio le domande del MIB Browser). Il calcolo è quello di ES-L47-01. Se nel tuo MIB Browser l'agent non risponde per `ifInOctets`, fai il conto con `packets input, … bytes` di `show interfaces`: è lo stesso contatore.
 
 </details>
 

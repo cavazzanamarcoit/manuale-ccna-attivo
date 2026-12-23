@@ -215,7 +215,7 @@ Tre conseguenze, tutte importanti per chi gestisce la rete.
 2. **Il traffico fra due VM dello stesso host e della stessa VLAN non esce mai dall'host.** Il vSwitch lo consegna direttamente, in memoria. Lo switch fisico non lo vede: niente righe nei contatori della porta, niente catture sullo switch. Se devi diagnosticare un problema fra due VM, guarda **anche** dentro l'host.
 3. **Dietro una sola porta dello switch fisico compaiono molti MAC**: quello dell'host e quelli di tutte le VM. Ricordi R-L60-02? È come avere uno switch dietro la porta, ed è esattamente quello che c'è.
 
-I MAC delle vNIC li inventa l'hypervisor, di solito con un prefisso tutto suo. Molti usano MAC **amministrati localmente**, con il secondo bit del primo byte a 1 (L11): per esempio KVM usa di default il prefisso `52:54:00`, e `0x52` = `0101 0010` ha proprio quel bit acceso. VMware usa invece un prefisso registrato, `00:50:56`, e VirtualBox `08:00:27`. (VMware ha anche un secondo prefisso, `00:0C:29`: lo usa per esempio un host ESXi quando genera i MAC da solo, senza vCenter.) Riconoscerli in una tabella MAC è un indizio utile: «dietro questa porta c'è una macchina virtuale».
+I MAC delle vNIC li inventa l'hypervisor, di solito con un prefisso tutto suo. Molti usano MAC **amministrati localmente**, con il secondo bit da destra del primo byte a 1 (L11): per esempio KVM usa di default il prefisso `52:54:00`, e `0x52` = `0101 0010` ha proprio quel bit acceso. VMware usa invece un prefisso registrato, `00:50:56`, e VirtualBox `08:00:27`. (VMware ha anche un secondo prefisso, `00:0C:29`: lo usa per esempio un host ESXi quando genera i MAC da solo, senza vCenter.) Riconoscerli in una tabella MAC è un indizio utile: «dietro questa porta c'è una macchina virtuale».
 
 <a id="f-l60-02"></a>
 **Figura 60.2**
@@ -330,7 +330,7 @@ Due MAC dietro una porta sola, in due VLAN diverse: quello della vNIC del gestio
 
 > **Errore tipico.** Spostare un server in una VM e guardare solo l'indirizzo IP. Cambia anche il **MAC**, e tutto ciò che è legato al MAC va aggiornato: ACL ARP, port security, prenotazioni DHCP. L'alternativa è dare alla vNIC il MAC del vecchio server, se l'hypervisor lo permette; in quel caso il vecchio server non deve **mai** più tornare in rete, altrimenti lo stesso MAC comparirebbe su due porte.
 
-> **All'esame.** L'obiettivo 2.2.d chiede di configurare le porte verso gli **host virtualizzati**. Riconosci il caso dai segnali: più VLAN dietro una porta sola, più MAC sulla stessa porta, nessun BPDU dall'altra parte. La risposta è quasi sempre un **trunk** con le sole VLAN necessarie (e, se l'host ha due schede, magari un **EtherChannel** verso lo switch, L32). Se l'host avesse **una sola** VM in **una sola** VLAN, basterebbe una porta di accesso.
+> **All'esame.** L'obiettivo 2.2.d chiede di configurare le porte verso gli **host virtualizzati**. Riconosci il caso dai segnali: più VLAN dietro una porta sola, più MAC sulla stessa porta, nessun BPDU dall'altra parte. La risposta è quasi sempre un **trunk** con le sole VLAN necessarie (e, se l'host ha due schede, magari un **EtherChannel** verso lo switch, L32). Se **tutto** ciò che sta nell'host, interfaccia di gestione compresa, fosse in **una sola** VLAN, basterebbe una porta di accesso.
 
 <a id="es-l60-01"></a>
 **Esempio svolto · ES-L60-01** · leggere i segni di un host virtualizzato
@@ -582,7 +582,7 @@ Sulla porta `Fa0/5` di `SW1-UFFICIO` **non serve cambiare niente**: la VLAN 99 �
 
 Nella rete vera non serve toccare nemmeno le protezioni di 60.5: nella VLAN 99 snooping e DAI non sono attivi, e `AUTOMAZIONE` potrà aprire sessioni SSH verso gli apparati perché l'ACL `GESTIONE-VTY` ammette tutta la rete `192.168.10.224/28` ([55.8 in L55](L55_acl_standard.md#l55_8)).
 
-Se invece la nuova VM fosse stata in una VLAN nuova (per esempio la 20), avresti dovuto aggiungere la VLAN su **entrambi** i trunk con `switchport trunk allowed vlan add 20`.
+Se invece la nuova VM fosse stata in una VLAN nuova (per esempio la 20), avresti dovuto creare la VLAN su entrambi gli switch e aggiungerla su **entrambi** i capi del trunk con `switchport trunk allowed vlan add 20`.
 
 </details>
 
@@ -841,7 +841,7 @@ La riga del MAC della VM deve passare da `Gi1/0/11` a `Gi1/0/12`. Lo switch la a
 **Risposta corretta: C.**
 
 - **A.** Il bit multicast (I/G) è il bit meno significativo di `0x52` = `0101 0010`: vale 0, quindi unicast.
-- **B.** Il secondo bit (U/L) vale 1: non è universale.
+- **B.** Il secondo bit da destra (U/L) vale 1: non è universale.
 - **C.** Corretta: amministrato localmente, unicast.
 - **D.** Il broadcast è `ff:ff:ff:ff:ff:ff`.
 

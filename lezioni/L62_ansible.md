@@ -152,7 +152,7 @@ I due tipi «contenitori», lista e oggetto, si possono annidare a piacere: una 
 - **niente commenti**;
 - spazi e a capo fra gli elementi non contano: servono solo a chi legge.
 
-Ecco una risposta semplificata (inventata) che un controller potrebbe dare all'API northbound per i primi switch dei Supermercati Valli:
+Ecco una risposta semplificata (inventata) che un controller potrebbe dare attraverso la sua API northbound sui primi switch dei Supermercati Valli:
 
 ```json
 {

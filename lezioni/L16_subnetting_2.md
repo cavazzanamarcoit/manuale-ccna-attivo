@@ -355,7 +355,7 @@ Spiega a Marta, in 5–7 righe, perché il tecnico vuole dividere la rete in qua
 - dice che ogni rete ha un pezzo dei 256 **indirizzi**, e che si perdono pochi indirizzi per rete e broadcast di ciascuna;
 - accenna che servirà un router per farle parlare e che alcuni dispositivi cambieranno indirizzo.
 
-**Esempio:** «Adesso clienti, PC, server e macchine stanno tutti nella stessa stanza: ognuno sente tutto quello che dicono gli altri, e chiunque si colleghi al Wi-Fi è vicino di casa del gestionale. Dividendo in quattro reti, gli ospiti avranno la loro: per arrivare al server dovranno passare dal router, e lì potremo mettere una regola che li ferma. Ogni rete avrà 62 indirizzi utilizzabili, più che sufficienti: in tutto ne perdiamo sei, il prezzo dei confini. Quando arriverà lo switch nuovo cambieremo gli indirizzi seguendo il piano.»
+**Esempio:** «Adesso clienti, PC, server e macchine stanno tutti nella stessa stanza: ognuno sente tutti gli annunci che fanno gli altri, e chiunque si colleghi al Wi-Fi è vicino di casa del gestionale. Dividendo in quattro reti, gli ospiti avranno la loro: per arrivare al server dovranno passare dal router, e lì potremo mettere una regola che li ferma. Ogni rete avrà 62 indirizzi utilizzabili, più che sufficienti: in tutto ne perdiamo sei, il prezzo dei confini. Quando arriverà lo switch nuovo cambieremo gli indirizzi seguendo il piano.»
 
 </details>
 
@@ -365,7 +365,7 @@ Spiega a Marta, in 5–7 righe, perché il tecnico vuole dividere la rete in qua
 ## Riepilogo
 
 - Dividere una rete = **prendere in prestito** bit di host: il prefisso si allunga.
-- Con **n** bit in prestito e **h** bit di host rimasti: **sottoreti = 2ⁿ**, **host = 2ʰ − 2**. Ogni bit in più raddoppia le reti e dimezza gli host.
+- Con **n** bit in prestito e **h** bit di host rimasti: **sottoreti = 2ⁿ**, **host = 2ʰ − 2**. Ogni bit in più raddoppia le reti e dimezza gli indirizzi di ciascuna.
 - Le sottoreti si elencano a salti di **una dimensione di blocco** (256 − maschera nell'ottetto interessante). Ogni riga comincia dal broadcast precedente più uno, e l'ultimo broadcast coincide con quello del blocco di partenza.
 - Dai requisiti: reti → 2ⁿ ≥ R; host → 2ʰ − 2 ≥ H; controlla che n + h stia nei bit disponibili.
 - Se l'ottetto interessante è il **terzo**, il quarto fa il giro completo: primo host `x.y.z.1`, broadcast `x.y.(z+blocco−1).255`.
@@ -509,7 +509,7 @@ Blocco 32; il più grande multiplo che non supera 140 è 128. Rete **`192.168.10
 - **A.** La lunghezza di un broadcast non c'entra.
 - **B.** Corretta: il router non inoltra i broadcast da una rete all'altra. Vale quando ogni rete ha il suo switch o la sua VLAN (L27): cambiare solo indirizzi e maschera non basta, perché due sottoreti sullo stesso switch senza VLAN ricevono ancora gli stessi broadcast.
 - **C.** Gli switch inondano i broadcast, qualunque sia la grandezza della rete.
-- **D.** Si usano in tutte le reti.
+- **D.** Anche le reti piccole usano i broadcast, proprio come quelle grandi.
 
 Rileggi [12.6 in L12](L12_switch.md#l12_6).
 

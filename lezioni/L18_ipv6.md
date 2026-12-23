@@ -105,7 +105,7 @@ Con tanti indirizzi cambia il modo di pensare:
 - **niente risparmio** dentro le reti: ogni rete locale è un `/64`, anche se ci sono tre dispositivi;
 - **più indirizzi per interfaccia**, ciascuno con un compito.
 
-IPv4 e IPv6 convivono: quasi tutte le reti oggi usano **entrambi** insieme (*dual stack*), ed è il caso dell'officina dopo la mail del provider.
+IPv4 e IPv6 convivono: molte reti oggi usano **entrambi** insieme (*dual stack*), ed è il caso dell'officina dopo la mail del provider.
 
 ---
 
@@ -296,7 +296,7 @@ Abbina l'indirizzo al tipo.
 <details>
 <summary>Riscontro</summary>
 
-**1–c, 2–d, 3–a, 4–b.** Il secondo comincia per `2`, come tutti i globali: qui è del blocco riservato agli esempi, `2001:db8::/32`. In una rete vera al suo posto ci sarebbe il prefisso assegnato dal provider.
+**1–c, 2–d, 3–a, 4–b.** Il secondo comincia per `2`, come molti globali (ma non tutti): qui è del blocco riservato agli esempi, `2001:db8::/32`. In una rete vera al suo posto ci sarebbe il prefisso assegnato dal provider.
 
 </details>
 

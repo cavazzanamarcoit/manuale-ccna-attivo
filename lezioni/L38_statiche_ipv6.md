@@ -492,7 +492,7 @@ Gli strumenti sono quelli di L37, con il loro nome IPv6:
 | --- | --- | --- |
 | Il router rifiuta la route | next hop link-local senza interfaccia | il messaggio d'errore |
 | La route è nella configurazione ma non nella tabella | next hop globale scritto male, o interfaccia spenta | `show running-config`, `show ipv6 route static`, `show ipv6 interface brief` |
-| I PC non hanno indirizzo e il router non inoltra | manca `ipv6 unicast-routing` | `show running-config` |
+| I PC non hanno un indirizzo globale e il router non inoltra | manca `ipv6 unicast-routing` | `show running-config` |
 | Il ping dal router funziona, dai PC no | manca la route di ritorno su un altro router | `ping … source …`, la tabella dell'altro router |
 | Funziona IPv4 ma non IPv6 (o il contrario) | le route sono **separate**: una route IPv4 non vale per IPv6 | `show ip route` e `show ipv6 route` |
 
@@ -693,7 +693,7 @@ Il cugino di Marta, che ha letto qualcosa su IPv6, sostiene: «Quegli indirizzi 
 <a id="l38_v"></a>
 ## 38.9 Verifica della lezione
 
-Dodici domande; le ultime quattro ripassano L37, L19, L18 e L21. Annota la sicurezza, poi controlla nel paragrafo 38.10.
+Dodici domande; quattro, segnate «ripasso», tornano su L37, L19, L18 e L21. Annota la sicurezza, poi controlla nel paragrafo 38.10.
 
 <a id="v-l38-01"></a>
 ### V-L38-01 · scelta singola

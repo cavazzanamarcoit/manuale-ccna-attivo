@@ -137,7 +137,7 @@ Un **firewall con stato** (*stateful firewall*) tiene invece una **tabella delle
 
 (Valori d'esempio; i tempi cambiano secondo il prodotto.) UDP non ha un'apertura né una chiusura: il firewall registra lo stesso la coppia di indirizzi e porte, e la cancella dopo un breve silenzio.
 
-Ecco la risposta a **P-L73-01**: è la **C**. La richiesta di Marta esce grazie alla regola, il firewall registra la sessione, e la risposta passa perché **corrisponde** a quella sessione. Non serve una regola di ritorno (**A**): è proprio ciò che distingue il firewall da un'ACL, dove la seconda regola andrebbe scritta. Non passa perché «tutto è permesso» (**B**): un firewall di norma nega ciò che nessuna regola ammette, e un pacchetto inatteso da fuori viene scartato. La porta 443 (**D**) non c'entra: conta la sessione, non il numero.
+Ecco la risposta a **P-L73-01**: è la **C**. La richiesta di Marta esce grazie alla regola, il firewall registra la sessione, e la risposta passa perché **corrisponde** a quella sessione. Non serve una regola di ritorno (**A**): è proprio ciò che distingue il firewall da un'ACL, dove la seconda regola andrebbe scritta. Il motivo non è che «tutto è permesso» (**B**): un firewall di norma nega ciò che nessuna regola ammette, e un pacchetto inatteso da fuori viene scartato. La porta 443 (**D**) non c'entra: conta la sessione, non il numero.
 
 <a id="f-l73-01"></a>
 **Figura 73.1**

@@ -745,7 +745,7 @@ Spiega a Marta, in 5–7 righe, perché l'ACL di L55 non bastava per il tablet d
 - Un'ACL **estesa** controlla **protocollo, origine, destinazione** e, per TCP e UDP, **porte**. Ordine dei campi: azione, protocollo, origine [porta], destinazione [porta], opzioni.
 - **Operatori:** `eq`, `neq`, `gt`, `lt` (estremo escluso), `range` (estremi compresi). La porta si scrive **dopo** l'indirizzo a cui si riferisce: dopo l'origine = porta di origine.
 - **Numerate** 100–199 e 2000–2699; **nominate** con `ip access-list extended NOME`. I **numeri di sequenza** permettono di inserire (`15 …`) e cancellare (`no 20`) righe; `resequence` rinumera.
-- Si applica con `ip access-group NOME in|out`; una ACL per interfaccia, per verso, per protocollo. Estesa **vicino all'origine**, standard vicino alla destinazione.
+- Si applica con `ip access-group NOME in|out`; una ACL per interfaccia, per verso, per protocollo (IPv4 o IPv6). Estesa **vicino all'origine**, standard vicino alla destinazione.
 - In ingresso controlla anche il traffico **verso il router**; in uscita non controlla il traffico **generato dal router**. Un'ACL inesistente applicata non filtra niente.
 - Verifica: `show access-lists` (contatori), `show ip interface` (verso), `log` per i messaggi.
 - **Blocca troppo:** `deny` implicito su DNS, DHCP, ICMP, NTP, protocolli dei router. **Traffico di ritorno:** `established` (ACK o RST, solo TCP); per UDP la porta di **origine** del servizio.

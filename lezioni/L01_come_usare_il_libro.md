@@ -251,7 +251,7 @@ Hai finito la lezione 15 il lunedì. Ecco come Marco, un altro lettore del libro
 
 1. **Lunedì**: copia le 9 carte della lezione su cartoncini (oppure in un'app per flashcard). Sul retro scrive la risposta.
 2. **Martedì** (dopo 1 giorno): prende i cartoncini, legge la domanda, risponde *a voce o per iscritto*, poi gira. Quelle giuste vanno nella scatola «fra 3 giorni»; quelle sbagliate restano in «domani».
-3. **Venerdì** (dopo 3 giorni): ripete con la scatola «fra 3 giorni». Le giuste passano a «fra una settimana», le sbagliate tornano a «domani».
+3. **Venerdì** (3 giorni dopo martedì): ripete con la scatola «fra 3 giorni». Le giuste passano a «fra una settimana», le sbagliate tornano a «domani».
 4. **E così via**: ogni carta giusta sale di una scatola, con un intervallo più lungo; ogni carta sbagliata torna all'inizio.
 
 Per sapere che cosa fare ogni giorno, su ogni scatola (o su ogni carta) scrivi la data del prossimo ripasso: ogni giorno prendi soltanto le carte «scadute». Così le carte che conosci bene le rivedi di rado, e quelle difficili spesso. Di solito bastano dieci minuti al giorno. È una versione semplificata del sistema reso popolare negli anni Settanta dal giornalista e divulgatore Sebastian Leitner.
@@ -377,11 +377,11 @@ La rete dell'Officina Rossi cresce insieme a te: dai tre PC dell'ufficio a più 
 
 Molte di queste sigle oggi non ti dicono nulla, ed è giusto così: ognuna arriverà al momento suo, spiegata da zero.
 
-**L'esame CCNA.** CCNA (*Cisco Certified Network Associate*) è la certificazione di base di Cisco, uno dei maggiori produttori di apparati di rete per le aziende. Si ottiene superando un esame: il **200-301**. Questo libro segue la **versione 2.0** del programma ufficiale, valida per chi sostiene l'esame **dal 3 febbraio 2027**. Fino al 2 febbraio 2027 si sostiene ancora la versione 1.1, che ha un programma diverso: tienine conto quando prenoti. L'esame dura 120 minuti e il programma si divide in cinque aree. Il peso di ciascuna sul totale è indicato da Cisco:
+**L'esame CCNA.** CCNA (*Cisco Certified Network Associate*) è una certificazione di livello associate, che copre le basi delle reti. La rilascia Cisco, uno dei maggiori produttori di apparati di rete per le aziende. Si ottiene superando un esame: il **200-301**. Questo libro segue la **versione 2.0** del programma ufficiale, valida per chi sostiene l'esame **dal 3 febbraio 2027**. Fino al 2 febbraio 2027 si sostiene ancora la versione 1.1, che ha un programma diverso: tienine conto quando prenoti. L'esame dura 120 minuti e il programma si divide in cinque aree. Il peso di ciascuna sul totale è indicato da Cisco:
 
 | Area dell'esame | Peso |
 | --- | --- |
-| Infrastruttura e connettività di rete | 25% |
+| Infrastruttura di rete e connettività | 25% |
 | Switching e accesso alla rete | 25% |
 | Routing IP | 20% |
 | Servizi di rete e sicurezza | 20% |

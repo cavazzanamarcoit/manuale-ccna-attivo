@@ -179,10 +179,10 @@ Nella seconda strada il «cervello» si sposta in un apparato centrale, il **con
 
 AP leggero e controller parlano con il protocollo **CAPWAP** (*Control And Provisioning of Wireless Access Points*), uno standard IETF (RFC 5415). CAPWAP viaggia su **UDP** (L22) e apre due canali:
 
-- **controllo**: porta UDP **5246**. Configurazione, comandi, stato. È sempre **cifrato** (con DTLS, una versione di TLS adatta a UDP);
+- **controllo**: porta UDP **5246**. Configurazione, comandi, stato. Dopo i primi messaggi di ricerca del controller, è sempre **cifrato** (con DTLS, una versione di TLS adatta a UDP);
 - **dati**: porta UDP **5247**. I frame dei client, chiusi dentro pacchetti CAPWAP. La cifratura di questo canale è facoltativa.
 
-Che cosa vuol dire «tunnel»? Il frame del cliente in sala d'attesa arriva ad AP3 via radio; AP3 lo mette **dentro** un pacchetto IP con il proprio indirizzo come mittente e quello del controller come destinazione, e lo spedisce. Il pacchetto attraversa la rete come qualsiasi altro, anche passando per router. Il controller lo apre, guarda da quale WLAN viene, e mette il frame del cliente nella **VLAN 40**. È come una busta chiusa dentro un'altra busta (L07): chi la trasporta vede solo l'indirizzo esterno.
+Che cosa vuol dire «tunnel»? Il frame del cliente in sala d'attesa arriva ad AP3 via radio; AP3 lo mette **dentro** un pacchetto IP con il proprio indirizzo come mittente e quello del controller come destinazione, e lo spedisce. Il pacchetto attraversa la rete come qualsiasi altro, anche passando per router. Il controller lo apre, guarda da quale WLAN viene, e mette il frame del cliente nella **VLAN 40**. È come una busta chiusa dentro un'altra busta (L07): chi la trasporta guarda solo l'indirizzo esterno.
 
 Ecco la risposta a **P-L50-02**: è la **A**. Con gli AP in modalità normale, tutto il traffico dei client viaggia nel tunnel fino al **controller**, che lo consegna alla VLAN giusta. Non esce sulla porta dello switch dell'AP (**B**): lì passa solo il tunnel. Non va direttamente su Internet (**C**), né salta switch e controller per arrivare al router (**D**): dopo il controller, il traffico della VLAN 40 va al suo gateway come sempre.
 
@@ -818,7 +818,7 @@ Rileggi [22.3 in L22](L22_tcp_udp.md#l22_3).
 | K-L50-04 | Porte di CAPWAP? | UDP 5246 controllo (cifrato DTLS), UDP 5247 dati |
 | K-L50-05 | Come trova il controller un AP leggero? | Broadcast locale, opzione DHCP 43, DNS CISCO-CAPWAP-CONTROLLER, indirizzo noto |
 | K-L50-06 | Che cosa resta sull'AP leggero? | Radio, beacon, ACK e ritrasmissioni, cifratura |
-| K-L50-07 | Che cosa cambia con FlexConnect? | I dati possono uscire dall'AP; funziona anche senza controller; porta trunk |
+| K-L50-07 | Che cosa cambia con FlexConnect? | I dati possono uscire dall'AP; l'AP continua a lavorare se perde il controller; porta trunk |
 | K-L50-08 | AP gestiti dal cloud? | Gestione su un portale Internet, dati locali, licenza periodica |
 | K-L50-09 | Modalità che non servono client? | Monitor, sniffer, rogue detector, SE-Connect |
 | K-L50-10 | Che cos'è un'interfaccia dinamica del WLC? | L'interfaccia del controller in una VLAN dei client, a cui si associa una WLAN |

@@ -859,7 +859,7 @@ Un `/28` lascia 4 bit per gli host: 2^4 − 2 = **14 host** (da `.209` a `.222`)
 
 **Risposta corretta: B.**
 
-- **A.** `0x8100` indica un'etichetta di VLAN, che **non** c'è su una porta di accesso: il PC non sa nulla di VLAN. L'etichetta la vedrai sui trunk (L28).
+- **A.** `0x8100` indica un'etichetta di VLAN, che qui **non** c'è: il PC non sa nulla di VLAN. L'etichetta la vedrai sui trunk (L28).
 - **B.** Corretta: un frame normale con un pacchetto IPv4, Tipo `0x0800`.
 - **C.** `0x0806` è ARP.
 - **D.** Il campo Tipo non contiene numeri di VLAN.

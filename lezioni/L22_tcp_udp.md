@@ -233,7 +233,7 @@ Il client manda SYN con seq = **300**. Il server risponde con SYN + ACK e seq = 
 Queste porte tornano in tutto il manuale e all'esame: nelle ACL (Parte VIII), nel NAT (L45), nei servizi di rete (Parte VI, da L43 a L48). Non impararle a memoria in una volta: le ritroverai, e le carte di ripasso faranno il resto.
 
 <a id="t-l22-03"></a>
-**Tabella 22.3 · T-L22-03** · porte note dei servizi principali
+**Tabella 22.3 · T-L22-03** · porte dei servizi principali
 
 | Servizio | Porta | Trasporto | Lezione in cui torna |
 | --- | --- | --- | --- |
@@ -253,7 +253,7 @@ Queste porte tornano in tutto il manuale e all'esame: nelle ACL (Parte VIII), ne
 | Syslog | 514 | UDP | L46 |
 | Desktop remoto di Windows (RDP) | 3389 | TCP (e UDP) | — |
 
-> **Nel mondo reale · QUIC e HTTP/3.** Molti siti moderni usano **HTTP/3**, che viaggia su **QUIC**, un protocollo costruito **sopra UDP**, porta 443. Fa da sé ciò che faceva TCP (conferme, ritrasmissioni, ordine) e in più cifra tutto, ma evita alcuni ritardi di TCP. È un buon esempio dell'idea di UDP: «se ti serve affidabilità, costruiscitela da solo, come ti serve».
+> **Nel mondo reale · QUIC e HTTP/3.** Molti siti moderni usano **HTTP/3**, che viaggia su **QUIC**, un protocollo costruito **sopra UDP**, porta 443. Fa da sé ciò che faceva TCP (conferme, ritrasmissioni, ordine) e in più cifra quasi tutto, ma evita alcuni ritardi di TCP. È un buon esempio dell'idea di UDP: «se ti serve affidabilità, costruiscitela da solo, come ti serve».
 
 <a id="q-l22-02"></a>
 **Ferma e prova · Q-L22-02** · *abbinamento*
@@ -284,7 +284,7 @@ Abbina il servizio alla porta.
 
 1. **La videochiamata** usa UDP: ogni pacchetto perso è un pezzo di immagine o di voce che manca. Nessuna ritrasmissione.
 2. **Il catalogo** usa TCP: quando parte, TCP aumenta la velocità finché la linea è piena. Questa volta si riempie la linea **in entrata**, il **download**: gli apparati del provider, a monte della linea dell'officina, mettono in **coda** i pacchetti e, quando la coda è piena, ne **scartano** alcuni (L06). Per questo è Marta a vedere male il fornitore: è il video in arrivo a soffrire.
-3. Fra i pacchetti scartati ci sono anche quelli della videochiamata, che arrivano tardi o non arrivano: l'immagine **scatta**. TCP, invece, se ne accorge, rispedisce e rallenta un po': il catalogo arriva **intero**, un po' più tardi.
+3. Anche i pacchetti della videochiamata ne fanno le spese: alcuni aspettano in coda e arrivano tardi, altri vengono scartati e non arrivano: l'immagine **scatta**. TCP, invece, se ne accorge, rispedisce e rallenta un po': il catalogo arriva **intero**, un po' più tardi.
 4. **Che cosa si può fare?** Due strade: spostare lo scaricamento del catalogo fuori dall'orario della chiamata (il gestionale lo permette: il tecnico lo programma per le 7:00); oppure, quando ci sarà un router con questa funzione, dare **priorità** alla voce e al video. Per il download, però, la coda piena sta dal provider: un router dell'officina può solo limitare il traffico in arrivo un po' sotto la velocità della linea, o chiedere aiuto al provider. È la **qualità del servizio** (QoS), che vedrai in L71, oltre il programma d'esame.
 
 **Il ragionamento in breve:** TCP ripara le perdite al prezzo del ritardo; UDP non ripara niente ma non aspetta. Quando la linea è piena, chi soffre di più è il traffico in tempo reale.
@@ -581,7 +581,7 @@ Rileggi [7.6 in L07](L07_protocolli_e_livelli.md#l07_6).
 - Documentazione di Microsoft (intervallo delle porte dinamiche) e del kernel Linux (`ip_local_port_range`).
 - Cisco, programma ufficiale dell'esame 200-301 v2.0: argomento di base, presupposto da più obiettivi.
 
-I numeri di sequenza degli esempi sono piccoli per leggibilità: nella realtà il numero iniziale è casuale e molto grande.
+I numeri di sequenza degli esempi sono piccoli per leggibilità: nella realtà il numero iniziale è casuale e di solito molto grande.
 
 ---
 

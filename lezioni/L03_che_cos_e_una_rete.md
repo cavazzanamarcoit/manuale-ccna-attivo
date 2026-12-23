@@ -65,7 +65,7 @@ In L02 hai letto il tuo indirizzo IP. A che cosa serve, in parole semplici?
 <details>
 <summary>Riscontro</summary>
 
-È come un **numero civico**: permette agli altri dispositivi di trovare il tuo nella rete. Se non lo ricordavi va bene: in questa lezione lo riprendiamo. Se non hai ancora fatto L02, rileggi [2.4](L02_il_tuo_laboratorio.md#l02_4).
+È come un **numero civico**: permette agli altri dispositivi di trovare il tuo nella rete. Se non lo ricordavi va bene: in questa lezione lo riprendiamo. Se non hai ancora fatto L02, leggi [2.4](L02_il_tuo_laboratorio.md#l02_4).
 
 </details>
 
@@ -225,7 +225,7 @@ In questo libro chiameremo questi pezzi, in modo generico, **pacchetti**. Più a
 
 ![Il preventivo viene diviso in cinque pacchetti, ciascuno con mittente, destinatario e numero d'ordine; i pacchetti viaggiano mescolati a quelli di un altro PC e la stampante li rimette in ordine.](../figure/L03/F-L03-03.svg)
 
-Il preventivo viene diviso in pacchetti; ciascuno porta mittente e destinatario; all'arrivo i pacchetti vengono rimessi in ordine.
+Il preventivo viene diviso in pacchetti; ciascuno porta mittente e destinatario; all'arrivo i pacchetti vengono rimessi in ordine. Per semplicità qui i pacchetti sono solo cinque: nella realtà sarebbero centinaia.
 
 <a id="q-l03-04"></a>
 **Ferma e prova · Q-L03-04** · *scelta singola*

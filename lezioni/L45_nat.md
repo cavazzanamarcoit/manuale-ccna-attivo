@@ -334,7 +334,7 @@ R1-OFFICINA(config)# access-list 1 permit 192.168.10.0 0.0.0.255
 R1-OFFICINA(config)# access-list 1 permit 192.168.11.0 0.0.0.63
 ```
 
-- La prima riga sceglie tutto `192.168.10.0`–`192.168.10.255`: ufficio, magazzino, officina, ospiti, gestione, e anche la carrozzeria (`192.168.10.128/27`).
+- La prima riga `permit` sceglie tutto `192.168.10.0`–`192.168.10.255`: ufficio, magazzino, officina, ospiti, gestione, e anche la carrozzeria (`192.168.10.128/27`).
 - La seconda sceglie `192.168.11.0`–`192.168.11.63`: la voce. Le telecamere, da `.64` in su, non corrispondono a nessuna riga.
 - Ogni ACL finisce con un **«nega tutto il resto» implicito**, che non si vede: un indirizzo che non corrisponde a nessuna riga è «non scelto».
 
@@ -637,7 +637,7 @@ Costruisci questa rete e salvala come `L45_nat.pkt`, con gli indirizzi configura
 2. Dal PC, invece, niente: è il problema di 45.1. La strada verso Internet c'è, ma i pacchetti escono con l'origine `192.168.10.175` e `PROVIDER` non sa come rispondere. In modalità *Simulation* puoi vedere la richiesta arrivare al server e la risposta fermarsi su `PROVIDER`.
 3. Nessun messaggio: la configurazione del NAT non produce avvisi.
 4. Il ping risponde (il primo può andare perso per ARP) e la pagina si apre da tutti e due i PC.
-5. Righe `icmp` e `tcp` con inside global `198.51.100.37` per entrambi i PC, outside `203.0.113.80:80`. Packet Tracer sceglie le porte a modo suo: le porte dei PC possono essere numeri di poco superiori a 1023, e la tabella non ha la riga finale con il totale. Le statistiche sono più corte di quelle di 45.6, ma riportano le interfacce inside e outside.
+5. Righe `tcp` con inside global `198.51.100.37` per entrambi i PC e outside `203.0.113.80:80`; per il ping di `PC-UFFICIO1`, righe `icmp` con l'identificativo al posto della porta. Packet Tracer sceglie le porte a modo suo: le porte dei PC possono essere numeri di poco superiori a 1023, e la tabella non ha la riga finale con il totale. Le statistiche sono più corte di quelle di 45.6, ma riportano le interfacce inside e outside.
 6. La tabella è vuota (o ricompare subito qualche riga, se un PC sta ancora comunicando). Le righe `icmp` spariscono comunque da sole dopo circa un minuto.
 
 Se in Packet Tracer il PC non esce subito dopo il punto 3 e la configurazione è giusta, salva sul router e nel file, chiudi e riapri: a volte il NAT del simulatore si comporta bene solo dopo. Se continua a non uscire, controlla le due liste di interfacce in `show ip nat statistics` e la wildcard dell'ACL: `0.0.0.31` per una /27.
@@ -953,7 +953,7 @@ Rileggi [20.5 in L20](L20_arp.md#l20_5).
 - Cisco Networking Academy, attività *Packet Tracer* 6.4.5 *Configure Static NAT* e 6.6.7 *Configure PAT*, copie dell'Università di Radford: <https://sites.radford.edu/~hlee3/classes/itec453_spring2023/CiscoNetworkingAcademy/CCNA_v7_ENSA/ENSA%20v7%20Student%20Packet%20Tracer%20Source%20Files/6.4.5%20Packet%20Tracer%20-%20Configure%20Static%20NAT.docx>, <https://sites.radford.edu/~hlee3/classes/itec453_spring2023/CiscoNetworkingAcademy/CCNA_v7_ENSA/ENSA%20v7%20Student%20Packet%20Tracer%20Source%20Files/6.6.7%20Packet%20Tracer%20-%20Configure%20PAT.docx>.
 - W. Odom, *Config Lab: Static NAT 1* e *Dynamic NAT 1*, <https://www.certskills.com/clab126/>, <https://www.certskills.com/clab127/>: porte mostrate da Packet Tracer anche senza PAT.
 - W. Odom, *Config Lab: Interface PAT 1*, https://www.certskills.com/clab128/: salvare e riaprire il file se il NAT di Packet Tracer non parte.
-- Cisco Networking Academy, Packet Tracer: formato dell'output sull'ISR4331 (da verificare nella versione in uso).
+- Cisco Networking Academy, Packet Tracer: formato dell'output sull'ISR4331. Controllalo nella versione che usi.
 - Cisco, programma ufficiale dell'esame 200-301 v2.0: obiettivo 4.3.
 
 Gli output sono ricostruiti e abbreviati a scopo didattico; le porte e i contatori sono d'esempio. Il Laboratorio Analisi Bruni e il suo punto prelievi sono inventati.

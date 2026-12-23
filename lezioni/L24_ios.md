@@ -214,7 +214,7 @@ Quali affermazioni sulla console sono vere? Seleziona tutte le risposte corrette
 
 - **A.** Corretta: la console non usa la rete.
 - **B.** Corretta: è il famoso 9600 8N1.
-- **C.** Serve il cavo console nella presa CONSOLE; una porta di rete non accetta comandi di configurazione.
+- **C.** Serve il cavo console nella presa CONSOLE; una porta di rete non è una console e, collegandoci un cavo, non si apre nessuna riga di comando.
 - **D.** Corretta: è l'accesso fuori banda.
 - **E.** La console richiede di essere fisicamente accanto all'apparato (o un server di console); da casa si usa SSH, attraverso la rete e con un collegamento protetto (la VPN, L59).
 

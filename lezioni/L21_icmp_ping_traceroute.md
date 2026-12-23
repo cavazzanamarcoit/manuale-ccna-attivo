@@ -129,7 +129,7 @@ I valori iniziali tipici: **128** per Windows, **64** per Linux e macOS; molti a
 | `Risposta da 203.0.113.50: byte=32 durata=18ms TTL=54` | il destinatario ha risposto | tutto bene fino al destinatario, per ICMP |
 | `Richiesta scaduta.` | nessuna risposta entro il tempo di attesa | destinatario spento, strada interrotta, **oppure ICMP bloccato** da un firewall |
 | `Risposta da 192.168.10.23: Host di destinazione non raggiungibile.` | è il **tuo PC** (o il tuo router) a dire che non sa consegnare | se risponde il tuo PC: di solito nessuno ha risposto alla sua richiesta ARP. Controlla la destinazione, se è nella tua rete, oppure il **gateway**, se la destinazione è fuori. Se risponde un router: il router non sa arrivarci |
-| `Impossibile trovare l'host …` | il nome non è stato tradotto in IP | il problema è il **DNS** (L44), non la rete |
+| `Impossibile trovare l'host …` | il nome non è stato tradotto in IP | la traduzione dei nomi, cioè il **DNS** (L44). Prova prima il ping a un indirizzo IP: se non risponde nemmeno quello, il problema può essere la rete |
 
 **Il TTL della risposta dice qualcosa in più.** Se ricevi `TTL=54`, il server ha probabilmente cominciato da 64 (Linux) e la risposta ha attraversato 64 − 54 = **10** router. Con `TTL=118`, probabilmente un Windows a 10 router di distanza. È una stima, ma utile.
 
@@ -301,7 +301,7 @@ E per la stampante, con l'indirizzo EUI-64 `2001:db8:4f2a:1010:a65e:60ff:fe0b:3c
 
 **Il ragionamento in breve:** `ff02::1:ff` + ultimi 24 bit dell'indirizzo cercato.
 
-**Il controllo dei duplicati (DAD).** Prima di usare un indirizzo costruito con SLAAC (L19), il dispositivo manda un NS **per il proprio indirizzo**, con origine `::` (l'indirizzo in prova non si può ancora usare). Se qualcuno risponde con un NA, l'indirizzo è già usato e non lo adotta. In IPv4 il controllo corrispondente è l'**ARP Probe**: una richiesta ARP per l'indirizzo che si vorrebbe usare, con IP mittente `0.0.0.0`. L'ARP gratuito di L20, invece, annuncia un indirizzo che il dispositivo sta già usando: può far scoprire un conflitto, ma solo a cose fatte.
+**Il controllo dei duplicati (DAD).** Prima di usare un indirizzo IPv6 unicast, per esempio uno costruito con SLAAC (L19), il dispositivo manda un NS **per il proprio indirizzo**, con origine `::` (l'indirizzo in prova non si può ancora usare). Se qualcuno risponde con un NA, l'indirizzo è già usato e non lo adotta. In IPv4 il controllo corrispondente è l'**ARP Probe**: una richiesta ARP per l'indirizzo che si vorrebbe usare, con IP mittente `0.0.0.0`. L'ARP gratuito di L20, invece, annuncia un indirizzo che il dispositivo sta già usando: può far scoprire un conflitto, ma solo a cose fatte.
 
 **La tabella dei vicini.** Come la tabella ARP: `netsh interface ipv6 show neighbors` su Windows, `ndp -a` su macOS, `ip -6 neigh` su Linux; su Cisco IOS `show ipv6 neighbors`.
 
@@ -399,7 +399,7 @@ Spiega al responsabile della cooperativa, in 5–7 righe, perché «il ping non 
 - dice che l'assenza di risposta, da sola, non distingue fra spento, irraggiungibile e silenzioso;
 - spiega che il guasto si è trovato con un **confronto** (dal telefono il server funzionava, dall'ufficio niente rispondeva oltre il gateway).
 
-**Esempio:** «Il ping è come suonare il campanello: se nessuno apre, non sai se la casa è vuota o se semplicemente non aprono agli sconosciuti. Il server del gestionale è configurato per non rispondere al ping, come molti. Per capire, abbiamo confrontato: dal telefono il gestionale si apriva, quindi il server era acceso; dall'ufficio nemmeno 1.1.1.1 rispondeva, mentre il nostro router sì. Il guasto era la nostra linea Internet, non il fornitore.»
+**Esempio:** «Il ping è come suonare il campanello: se nessuno apre, non sai se la casa è vuota o se semplicemente non aprono agli sconosciuti. Molti firewall scartano i ping per scelta, e molti server, come quello del gestionale, sono configurati per non rispondere. Per capire, abbiamo fatto un confronto: dal telefono il gestionale si apriva, quindi il server era acceso; dall'ufficio nemmeno 1.1.1.1 rispondeva, mentre il nostro router sì. Il guasto era la nostra linea Internet, non il fornitore.»
 
 </details>
 
@@ -538,7 +538,7 @@ Probabilmente da **128** (un sistema Windows): 128 − 113 = **15** router. È u
 <a id="s-v-l21-05"></a>
 ### Soluzione V-L21-05
 
-**Falso.** «Impossibile trovare l'host» vuol dire che il **nome** non è stato tradotto in un indirizzo IP: è un problema di **DNS**. Con il cavo scollegato il DNS non funzionerebbe, certo, ma il messaggio da solo non lo prova: bisogna provare un ping a un **indirizzo IP**, per esempio il gateway.
+**Falso.** «Impossibile trovare l'host» vuol dire che il **nome** non è stato tradotto in un indirizzo IP. Con il cavo scollegato non funzionerebbe nemmeno il **DNS**, certo, ma il messaggio da solo non prova che la causa sia il cavo: bisogna provare un ping a un **indirizzo IP**, per esempio il gateway.
 
 <a id="s-v-l21-06"></a>
 ### Soluzione V-L21-06

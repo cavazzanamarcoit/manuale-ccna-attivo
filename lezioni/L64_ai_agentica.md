@@ -414,7 +414,7 @@ SW2-MAGAZZINO# show interfaces FastEthernet0/2 | include collision
      0 babbles, 214 late collision, 0 deferred
 ```
 
-> «La porta Fa0/2 ha negoziato half duplex e mostra late collision. È probabile che la scheda del PC sia fissata a 100 Mb/s full duplex. Verificare l'impostazione della scheda e riportarla su *negoziazione automatica*. Non fissare il duplex sullo switch. Dopo la modifica, azzerare i contatori e ricontrollare sotto carico.»
+> «La porta Fa0/2 lavora in half duplex e mostra late collision. È probabile che la scheda del PC sia fissata a 100 Mb/s full duplex. Verificare l'impostazione della scheda e riportarla su *negoziazione automatica*. Non fissare il duplex sullo switch. Dopo la modifica, azzerare i contatori e ricontrollare sotto carico.»
 
 **Fatti:** li rileggi, sono veri. **Diagnosi:** `a-half` con `a-100` è la firma di un lato in automatico davanti a un lato fisso: lo switch riconosce la velocità ma non il duplex, e sceglie half ([26.6 in L26](L26_interfacce.md#l26_6)). Le *late collision* sul lato half completano il quadro. **Rimedio:** toglie la causa, non la nasconde. **Effetti collaterali:** qualche secondo di interruzione per un solo PC. **Che cosa non sa:** perché la scheda era stata fissata. Lo chiedi a Giorgio, e controlli.
 

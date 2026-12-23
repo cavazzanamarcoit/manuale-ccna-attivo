@@ -63,9 +63,9 @@ I sintomi sono 94. Un consiglio che vale per tutti: cambia **una** cosa alla vol
 
 **8. `Impossibile trovare l'host …` al ping**
 
-- Primo controllo: Il nome non è stato tradotto: la rete non c'entra ancora.
+- Primo controllo: Il nome non è stato tradotto in un indirizzo, quindi il ping verso la destinazione non è ancora partito.
 - Comando: `nslookup www.officinarossi.example`
-- Cause possibili: DNS sbagliato o spento; nome scritto male.
+- Cause possibili: DNS sbagliato, spento o irraggiungibile; nome scritto male.
 - Dove studiarlo: [21.3](../lezioni/L21_icmp_ping_traceroute.md#l21_3), [44.6](../lezioni/L44_dns.md#l44_6)
 
 **9. Il Mac non apre i siti, il telefono sulla stessa rete sì**
@@ -100,7 +100,7 @@ I sintomi sono 94. Un consiglio che vale per tutti: cambia **una** cosa alla vol
 
 - Primo controllo: Guarda **chi** risponde: il tuo PC o un router.
 - Comando: `ping 203.0.113.120` (leggi «Risposta da …»)
-- Cause possibili: risponde il PC: di solito nessuno ha risposto al suo ARP (la destinazione, se è locale; il gateway, se è fuori dalla rete); risponde un router: non ha una strada.
+- Cause possibili: risponde il PC: di solito nessuno ha risposto al suo ARP (quello della destinazione, se la destinazione è nella tua rete; quello del gateway, se la destinazione è fuori); risponde un router: non riesce a raggiungere la destinazione, di solito perché non ha una strada.
 - Dove studiarlo: [21.3](../lezioni/L21_icmp_ping_traceroute.md#l21_3)
 
 **14. Il `tracert` si ferma con una fila di asterischi**
@@ -112,7 +112,7 @@ I sintomi sono 94. Un consiglio che vale per tutti: cambia **una** cosa alla vol
 
 **15. Va IPv4 ma non IPv6 (o il contrario)**
 
-- Primo controllo: Le due strade sono separate: controlla indirizzi, gateway IPv6 e route di tutti e due.
+- Primo controllo: Le due strade sono separate: controlla indirizzi, gateway (anche quello IPv6) e route di tutti e due.
 - Comando: `ipconfig /all`
 - Cause possibili: manca `ipv6 unicast-routing`; manca la route IPv6; gateway IPv6 assente; filtro solo su uno dei due.
 - Dove studiarlo: [23.7](../lezioni/L23_client.md#l23_7), [38.6](../lezioni/L38_statiche_ipv6.md#l38_6), [35.6](../lezioni/L35_primo_router.md#l35_6)
@@ -273,7 +273,7 @@ I sintomi sono 94. Un consiglio che vale per tutti: cambia **una** cosa alla vol
 
 - Primo controllo: Controlla VLAN dati e VLAN voce della porta, e che la VLAN voce passi sui trunk.
 - Comando: `show interfaces fastEthernet 0/1 switchport`
-- Cause possibili: manca `switchport voice vlan`; VLAN voce assente dal trunk; CDP o LLDP spenti, e il telefono non scopre la VLAN voce.
+- Cause possibili: se non funziona il PC: VLAN dati sbagliata sulla porta o assente dal trunk; se non funziona il telefono: manca `switchport voice vlan`, VLAN voce assente dal trunk, oppure CDP o LLDP spenti, e il telefono non scopre la VLAN voce.
 - Dove studiarlo: [29.4](../lezioni/L29_bordo_rete.md#l29_4), [33.6](../lezioni/L33_cdp_lldp.md#l33_6)
 
 **37. Il traffico di una VLAN fa un giro lungo, o passa da uno switch debole**
@@ -609,7 +609,7 @@ I sintomi sono 94. Un consiglio che vale per tutti: cambia **una** cosa alla vol
 
 - Primo controllo: Controlla prima che l'apparato risponda al ping, poi chiavi, versione, linee vty e utente.
 - Comando: `ping` dal PC; poi, dalla console, `show ip ssh`
-- Cause possibili: mancano dominio e chiavi RSA, o la chiave è troppo corta (meno di 768 bit; nelle versioni recenti di IOS XE, dalla 17.10 o dalla 17.11, meno di 2048); vty senza `login local` o senza `transport input ssh`; ACL `access-class` che non ammette il tuo PC; switch senza `ip default-gateway` o con la SVI spenta, se arrivi da un'altra rete.
+- Cause possibili: mancano dominio e chiavi RSA, o la chiave è troppo corta (meno di 768 bit; nelle versioni recenti di IOS XE, dalla 17.10 o dalla 17.11, meno di 2048); vty senza `login local` o senza `transport input ssh`; ACL `access-class` che non ammette il tuo PC; switch con la SVI spenta oppure, se arrivi da un'altra rete, senza `ip default-gateway`.
 - Dove studiarlo: [25.6](../lezioni/L25_configurazione_base_ssh.md#l25_6), [55.8](../lezioni/L55_acl_standard.md#l55_8)
 
 **82. Dopo `aaa new-model` nessuno entra quando il server è spento**

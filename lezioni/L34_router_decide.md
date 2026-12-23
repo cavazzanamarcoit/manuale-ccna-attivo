@@ -327,7 +327,7 @@ Completa con la riga vincente e il next hop (o «consegna diretta»).
 
 </details>
 
-> **Errore tipico · Scegliere con la distanza amministrativa prima del prefisso.** È l'errore più frequente all'esame: vedere `[1/0]` accanto a una statica e concludere che «vince la statica». La distanza amministrativa entra in gioco solo quando due fonti offrono **la stessa** rete con **lo stesso** prefisso. Fra reti diverse, decide sempre e solo il prefisso più lungo.
+> **Errore tipico · Scegliere con la distanza amministrativa prima del prefisso.** È un errore molto comune: vedere `[1/0]` accanto a una statica e concludere che «vince la statica». La distanza amministrativa entra in gioco solo quando due fonti offrono **la stessa** rete con **lo stesso** prefisso. Fra reti diverse, decide sempre e solo il prefisso più lungo.
 
 > **Pausa.** Se ti serve, fermati qui. Quando riprendi, rispondi: per `10.1.5.100`, quale riga di `R-PALESTRA` vince? (È nel `/26`: da .64 a .127. Vince la connessa.)
 
@@ -581,7 +581,7 @@ Sono comandi che **osservano** soltanto.
 <a id="a-l34-02"></a>
 **Attività · A-L34-02** · la tabella di `R-PALESTRA` in Packet Tracer
 
-Il file `L34_tabella.pkt` contiene una versione di `R-PALESTRA` già configurata: tre router vicini sul segmento `10.1.255.0/29` (uno parla OSPF, uno EIGRP, uno riceve la statica), un router che fa da provider e un PC nella LAN `10.1.5.64/26`. Tu non configuri niente: leggi.
+Il file `L34_tabella.pkt` contiene una versione di `R-PALESTRA` già configurata: tre router vicini sul segmento `10.1.255.0/29` (uno parla OSPF, uno EIGRP, uno è il next hop della statica), un router che fa da provider e un PC nella LAN `10.1.5.64/26`. Tu non configuri niente: leggi.
 
 1. Apri il file e aspetta che tutti gli indicatori dei collegamenti siano verdi (con *Fast Forward Time* fai prima). I protocolli di routing hanno bisogno di qualche decina di secondi per scambiarsi le route.
 2. Clicca su `R-PALESTRA`, scheda **CLI**, premi Invio ed entra in modalità privilegiata con `enable`.

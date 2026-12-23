@@ -47,7 +47,7 @@ E per confronto quelle di un PC che funziona:
 | Maschera | 255.255.255.0 |
 | Gateway predefinito | 192.168.10.1 |
 
-Una riga è diversa. Ma perché proprio quella riga blocca Internet e non la stampa? Alla fine della lezione lo saprai spiegare, con un ragionamento che userai in ogni guasto di rete della tua vita.
+Gli indirizzi IP sono diversi, ma è normale: ogni dispositivo ha il suo. L'altra riga diversa è il gateway. Ma perché proprio quella riga blocca Internet e non la stampa? Alla fine della lezione lo saprai spiegare, con un ragionamento che userai in ogni guasto di rete della tua vita.
 
 <a id="l13_p"></a>
 ### Prova a indovinare

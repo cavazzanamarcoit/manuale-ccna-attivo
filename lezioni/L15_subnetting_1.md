@@ -178,7 +178,7 @@ Basta usare i pesi delle posizioni che conosci da L04: 128, 64, 32, 16, 8, 4, 2,
 | 7 | `11111110` | 254 | 252 + 2 |
 | 8 | `11111111` | 255 | 254 + 1 |
 
-Un ottetto della maschera può valere **solo** uno di questi nove numeri. Se vedi una maschera come 255.255.255.200, sai subito che è sbagliata: 200 = `11001000` ha uno 0 in mezzo agli 1.
+Un ottetto della maschera può valere **solo** uno di questi nove numeri. Se vedi una maschera come 255.255.255.200, sai subito che è sbagliata: 200 = `11001000` ha degli 0 in mezzo agli 1.
 
 **Dal prefisso alla maschera.** Esempio: `/26`. Riempi gli ottetti da sinistra a 8 bit per volta: 8 + 8 + 8 = 24, ne restano 2 per il quarto ottetto. Due bit a 1 valgono 192. Maschera: **255.255.255.192**.
 
@@ -294,7 +294,7 @@ Gli indirizzi assegnabili ai dispositivi (si dice anche **host validi** o **util
 Il **primo host** è l'indirizzo subito dopo quello di rete; l'**ultimo host** è quello subito prima del broadcast.
 
 <a id="t-l15-01"></a>
-*Tabella 15.2 · Prefissi che terminano nel quarto ottetto*
+*Tabella 15.2 · Prefissi da /24 a /30*
 
 | Prefisso | Maschera | Bit host (h) | Indirizzi (2ʰ) | Host utilizzabili (2ʰ − 2) |
 | --- | --- | --- | --- | --- |
@@ -440,7 +440,7 @@ Metti in ordine i passi del metodo dei bit.
 
 - **A.** Porta a 1 tutti i bit host per ottenere il broadcast.
 - **B.** Calcola h = 32 − p e individua l'ottetto interessante.
-- **C.** Controlla che l'indirizzo di partenza cada fra primo e ultimo host.
+- **C.** Controlla che l'indirizzo di partenza cada dentro il blocco che hai trovato.
 - **D.** Scrivi in binario l'ottetto interessante dell'indirizzo e della maschera.
 - **E.** Porta a 0 tutti i bit host per ottenere l'indirizzo di rete.
 
@@ -484,7 +484,7 @@ Ora il sintomo «funziona a metà» ha senso. L'etichettatrice ha un indirizzo c
 
 Con la maschera `/26` il tablet «vede» solo l'ultimo blocco da 64. Il router e il server stanno nel primo blocco: per il tablet sono fuori dalla rete.
 
-**La correzione.** Il problema non è l'indirizzo, è la maschera. Basta impostare sul tablet **255.255.255.0** (`/24`), come su tutti gli altri apparati. Così la rete del tablet torna a essere 192.168.10.0–255, il gateway è di nuovo «vicino» e tutto funziona.
+**La correzione.** Il problema non è l'indirizzo, è la maschera. Basta impostare sul tablet **255.255.255.0** (`/24`), come su tutti gli altri apparati. Così la rete del tablet va da 192.168.10.0 a 192.168.10.255, il gateway è un «vicino» e tutto funziona.
 
 > **Nel mondo reale.** «Copiare le impostazioni da un altro cliente» è un modo facile per creare guasti come questo. Quel tecnico ha copiato una maschera giusta *per un'altra rete*. Quando configuri un dispositivo, ricava **sempre** indirizzo, maschera e gateway dal piano della rete in cui lo stai installando. Nell'officina, quel piano lo scriverai insieme a Marta nella lezione [L17](L17_subnetting_3.md).
 
@@ -533,7 +533,7 @@ Con 192: 256 − 192 = **64**.
 4. Multiplo successivo 160; meno 1 = **159**. Broadcast: **10.0.0.159**.
 5. Primo host **10.0.0.145**, ultimo **10.0.0.158**. Gli host sono 16 − 2 = 14.
 
-> **Errore tipico · Arrotondare per eccesso.** 150 ÷ 16 = 9,375. La tentazione è arrotondare a 10 e scrivere rete = 160, ma 160 è **più grande** di 150: l'indirizzo non può stare in un blocco che comincia dopo di lui. Si prende sempre il multiplo **inferiore**, cioè la parte intera della divisione.
+> **Errore tipico · Arrotondare per eccesso.** 150 ÷ 16 = 9,375. La tentazione è arrotondare a 10 e scrivere rete = 160, ma 160 è **più grande** di 150: l'indirizzo non può stare in un blocco che comincia dopo di lui. Si arrotonda sempre per **difetto**: tieni solo la parte intera della divisione (9) e moltiplicala per la dimensione del blocco (9 × 16 = 144).
 
 <a id="q-l15-07"></a>
 **Ferma e prova · Q-L15-07** · *scelta singola*
@@ -620,8 +620,8 @@ Prendiamo una rete aziendale più grande dell'officina: un fornitore di ricambi 
    | | 3° ottetto | 4° ottetto |
    | --- | --- | --- |
    | Indirizzo (45 . 10) | `0010 1101` | `00001010` |
-   | Rete: host a 0 | `0010 0000` = 32 | `00000000` = 0 |
-   | Broadcast: host a 1 | `0010 1111` = 47 | `11111111` = 255 |
+   | Rete: bit host a 0 | `0010 0000` = 32 | `00000000` = 0 |
+   | Broadcast: bit host a 1 | `0010 1111` = 47 | `11111111` = 255 |
 
    Ecco perché, nella scorciatoia, gli ottetti *dopo* quello interessante valgono 0 nella rete e 255 nel broadcast: sono fatti **solo** di bit host, quindi diventano tutti 0 o tutti 1.
 2. Dimensione del blocco nel terzo ottetto: 256 − 240 = **16**.
@@ -783,7 +783,7 @@ Marta ti chiede: «Ma se l'indirizzo era giusto, perché cambiando solo quel num
 - collega il sintomo alla causa: l'etichettatrice era «dentro»; il server e Internet erano «fuori», e per il tablet era «fuori» anche il router che serve a raggiungerli;
 - non usa termini tecnici senza spiegarli.
 
-**Esempio:** «La maschera dice al tablet quali indirizzi sono suoi vicini di casa. Il tecnico del venditore ne aveva messa una che rendeva il vicinato piccolissimo: solo 64 indirizzi, da .192 a .255. L'etichettatrice, che è al .210, ci rientrava per caso, quindi funzionava. Il gestionale, al .10, e Internet restavano fuori. Per uscire dal vicinato si passa dal router, ma anche lui, al .1, era rimasto fuori e il tablet non sapeva come raggiungerlo. Con la maschera giusta il vicinato torna a comprendere tutta l'officina: il gestionale è di nuovo un vicino, e il router apre la strada per Internet.»
+**Esempio:** «La maschera dice al tablet quali indirizzi sono suoi vicini di casa. Il tecnico del venditore ne aveva messa una che rendeva il vicinato piccolissimo: solo 64 indirizzi, da .192 a .255. L'etichettatrice, che è al .210, ci rientrava per caso, quindi funzionava. Il gestionale, al .10, e Internet restavano fuori. Per uscire dal vicinato si passa dal router, ma anche lui, al .1, era rimasto fuori e il tablet non sapeva come raggiungerlo. Con la maschera giusta il vicinato comprende tutta l'officina: anche il gestionale è un vicino, e il router apre la strada per Internet.»
 
 </details>
 
@@ -795,8 +795,8 @@ Marta ti chiede: «Ma se l'indirizzo era giusto, perché cambiando solo quel num
 - Un indirizzo IPv4 ha 32 bit. Il **prefisso** `/p` divide i primi **p bit di rete** dagli ultimi **h = 32 − p bit host**. Il confine può cadere dentro qualunque ottetto.
 - Gli indirizzi di una rete formano un **blocco** consecutivo di **2ʰ** indirizzi. Quelli assegnabili sono **2ʰ − 2**: si tolgono **rete** (bit host tutti a 0) e **broadcast** (bit host tutti a 1).
 - **Metodo dei bit:** scrivi in binario l'ottetto interessante, porta i bit host a 0 per la rete e a 1 per il broadcast. È lento ma sicuro.
-- **Metodo dei blocchi:** dimensione del blocco = 256 − maschera nell'ottetto interessante. La rete è il più grande multiplo che non supera l'indirizzo; il broadcast è il multiplo successivo meno 1. Gli ottetti prima restano uguali; quelli dopo valgono 0 nella rete e 255 nel broadcast.
-- Usa un metodo per **controllare** l'altro. Controlla sempre che l'indirizzo di partenza cada fra primo e ultimo host.
+- **Metodo dei blocchi:** dimensione del blocco = 256 − maschera nell'ottetto interessante. In quell'ottetto la rete ha il più grande multiplo della dimensione del blocco che non supera il valore dell'indirizzo; il broadcast ha il multiplo successivo meno 1. Gli ottetti prima restano uguali; quelli dopo valgono 0 nella rete e 255 nel broadcast.
+- Usa un metodo per **controllare** l'altro. Controlla sempre che l'indirizzo di partenza cada dentro il blocco, dalla rete al broadcast. Se coincide con uno dei due, non è un host utilizzabile.
 - Un indirizzo che finisce con .0 o .255 **non** è per forza rete o broadcast: dipende da tutti i bit host.
 - Il **gateway** deve stare nella stessa rete dell'host. Una maschera sbagliata può lasciarlo fuori: il sintomo tipico è che «funziona a metà».
 
@@ -898,7 +898,7 @@ Un host invia un pacchetto all'indirizzo di broadcast della sua rete, `192.168.1
 
 Metti in ordine i passi del metodo dei blocchi.
 
-- **A.** Prendi il più grande multiplo che non supera il valore dell'indirizzo.
+- **A.** Prendi il più grande multiplo che non supera il valore dell'indirizzo in quell'ottetto.
 - **B.** Individua l'ottetto interessante.
 - **C.** Completa: ottetti precedenti uguali, successivi a 0 (rete) o 255 (broadcast).
 - **D.** Calcola 256 − maschera nell'ottetto interessante.
@@ -984,7 +984,7 @@ Nota: quando il valore è già un multiplo, il blocco comincia proprio lì. «No
 
 255.255.255.224 = `/27` → blocco 32. 70 sta nel blocco 64–95: rete .64, broadcast **.95**, host da .65 a .94.
 Il gateway configurato, **.95**, è l'indirizzo di **broadcast** della rete del PC: non può essere l'indirizzo di un router. Le stampanti «vicine», cioè nello stesso blocco, sono raggiungibili direttamente, quindi funzionano. Tutto ciò che passa dal gateway no.
-**Correzione:** impostare come gateway l'indirizzo reale del router in quella rete, uno fra .65 e .94 (per convenzione spesso il primo, .65). Va letto nel piano della rete, non inventato.
+**Correzione:** impostare come gateway l'indirizzo reale del router in quella rete, uno fra .65 e .94, ma non .70, che è del PC (per convenzione spesso il primo, .65). Va letto nel piano della rete, non inventato.
 
 <a id="s-v-l15-09"></a>
 ### Soluzione V-L15-09
@@ -1028,7 +1028,7 @@ Se ti sei bloccato, rileggi la [decisione locale/remota in L13](L13_ipv4.md#l13_
 
 Un indirizzo è di rete solo se **tutti** i suoi bit host valgono 0, e quali bit sono host dipende dal prefisso.
 
-- **È un host valido** con `/20` (rete 172.16.32.0, host da 32.1 a 47.254): il terzo ottetto 33 contiene bit host a 1. Va bene anche con `/22` (rete 172.16.32.0, broadcast 172.16.35.255) o con `/23` (rete 172.16.32.0, broadcast 172.16.33.255).
+- **È un host valido** con `/20` (rete 172.16.32.0, host da 172.16.32.1 a 172.16.47.254): il terzo ottetto 33 contiene bit host a 1. Va bene anche con `/22` (rete 172.16.32.0, broadcast 172.16.35.255) o con `/23` (rete 172.16.32.0, broadcast 172.16.33.255).
 - **Non è un host** con `/24`: lì è l'indirizzo di rete di 172.16.33.0/24.
 
 Una buona risposta cita il prefisso e mostra almeno un controllo con i blocchi o con i bit.
@@ -1047,7 +1047,7 @@ Ripassa queste carte domani, fra tre giorni e fra una settimana. Copri la colonn
 | K-L15-03 | Come si riconosce l'indirizzo di rete? | Tutti i bit host a 0 |
 | K-L15-04 | Come si riconosce il broadcast? | Tutti i bit host a 1 |
 | K-L15-05 | Dimensione del blocco nell'ottetto interessante? | 256 − valore della maschera in quell'ottetto |
-| K-L15-06 | Nel metodo dei blocchi, come trovi la rete? | Il più grande multiplo della dimensione del blocco che non supera il valore dell'indirizzo |
+| K-L15-06 | Nel metodo dei blocchi, come trovi la rete? | Il più grande multiplo della dimensione del blocco che non supera il valore dell'indirizzo nell'ottetto interessante |
 | K-L15-07 | Un indirizzo che finisce con .0 è sempre di rete? | No: dipende da tutti i bit host. Con /20, 172.16.33.0 è un host |
 | K-L15-08 | Sintomo tipico di una maschera sbagliata? | «Funziona a metà»: raggiungi alcuni vicini ma non il gateway e ciò che sta oltre |
 | K-L15-09 | Host utilizzabili di /26, /27, /28? | 62, 30, 14 |

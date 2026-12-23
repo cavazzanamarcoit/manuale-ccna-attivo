@@ -445,7 +445,7 @@ Un router `R-GOMME`, della stessa serie di R1; uno switch PoE+ a 24 porte `SW-GO
 | --- | --- | --- | --- |
 | Fa0/1–5 | PC del banco e dell'ufficio | accesso | 10 |
 | Fa0/6 | stampante | accesso | 10 |
-| Fa0/7, Fa0/8 | `AP-GOMME1` (sala), `AP-GOMME2` (officina e magazzino) | trunk | nativa 99; 10, 20, 30, 40 |
+| Fa0/7, Fa0/8 | `AP-GOMME1` (sala), `AP-GOMME2` (montaggio e magazzino) | trunk | nativa 99; 10, 20, 30, 40 |
 | Fa0/9 | etichettatrice | accesso | 20 |
 | Fa0/11, Fa0/12 | equilibratrice, assetto ruote | accesso | 30 |
 | Fa0/16 | NVR | accesso | 60 |

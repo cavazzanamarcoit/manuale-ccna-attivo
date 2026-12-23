@@ -429,7 +429,7 @@ Non-IP: Source XOR Destination MAC address
 
 Il valore predefinito dipende dalla piattaforma: sui 2960 è `src-mac`, su altri Catalyst è diverso (sui 6500, per esempio, `src-dst-ip`). Alcuni modelli possono usare anche le porte TCP e UDP. Verificalo sempre con `show etherchannel load-balance`.
 
-Perché importa? Pensa alle copie serali dell'officina. Il gestionale manda verso **un** disco: con qualunque criterio, un cavo solo. Anche il videoregistratore manda allo stesso disco: con `dst-mac` o `dst-ip` la destinazione è identica, e le due copie finirebbero sullo **stesso** cavo; con `src-dst-ip` le coppie sono due, e **possono** finire su cavi diversi (non è garantito: con due soli flussi l'hash può dare lo stesso risultato). Il canale rende di più quando i flussi sono **molti**: copie, telefoni, PC, tutti insieme.
+Perché importa? Pensa alle copie serali dell'officina. Il gestionale manda verso **un** disco: con qualunque criterio della tabella, un cavo solo. Anche il videoregistratore manda allo stesso disco: con `dst-mac` o `dst-ip` la destinazione è identica, e le due copie finirebbero sullo **stesso** cavo; con `src-dst-ip` le coppie sono due, e **possono** finire su cavi diversi (non è garantito: con due soli flussi l'hash può dare lo stesso risultato). Il canale rende di più quando i flussi sono **molti**: copie, telefoni, PC, tutti insieme.
 
 > **Nel mondo reale · Due, quattro, otto.** Molti switch Cisco distribuiscono l'hash su 8 «cassetti» assegnati ai membri del canale. Con 2, 4 o 8 cavi i cassetti si dividono in parti uguali; con 3, due cavi ne ricevono 3 e il terzo 2, e il carico è meno equilibrato. Per questo i canali si fanno di solito con 2, 4 o 8 porte.
 
@@ -462,7 +462,7 @@ Canale di 2 cavi, criterio `src-dst-ip`. Dieci telecamere con indirizzi diversi 
 
 Finora il canale era un **trunk**: un collegamento di livello 2. Ma esistono apparati che lavorano anche al livello 3, i router e gli **switch multilayer** (switch che sanno anche instradare, li vedrai in L36). Fra due di questi il canale può essere un collegamento **di livello 3**: il port-channel non è un trunk, ma un'interfaccia con un **indirizzo IP**, come la porta di un router.
 
-La differenza nei comandi è una sola parola: **`no switchport`**, che trasforma le porte di uno switch multilayer in porte di livello 3. Va data alle porte **prima** di `channel-group`.
+La differenza principale nei comandi è **`no switchport`**, che trasforma le porte di uno switch multilayer in porte di livello 3. Va data alle porte **prima** di `channel-group`.
 
 <a id="cg-l32-01"></a>
 **Caso guidato · CG-L32-01** · il canale fra i due core del centro logistico
@@ -568,7 +568,7 @@ Il backup va da un solo server a un solo NAS. Elenca **tutti** i problemi che ve
 <details>
 <summary>Soluzione</summary>
 
-1. **Il backup è un solo flusso** (un server, un NAS): con qualunque criterio va su **un solo cavo**. Quattro cavi non lo accelerano. Va detto per primo, perché è la vera risposta alla domanda.
+1. **Il backup è un solo flusso** (un server, un NAS): con qualunque criterio della T-L32-05 va su **un solo cavo**. Quattro cavi non lo accelerano. Va detto per primo, perché è la vera risposta alla domanda.
 2. **`Gi1/0/3(s)`**: sospesa, non gemella delle altre. Si confrontano le configurazioni (velocità, duplex, modo, VLAN, nativa, ammesse) e si corregge.
 3. **`Gi1/0/4(I)`**: lavora da sola, fuori dal canale: dall'altra parte probabilmente non c'è LACP su quella porta, o il cavo finisce su una porta non configurata. Si controlla l'altro switch (`show etherchannel summary` anche lì) e il cablaggio.
 4. **`src-mac`**: per il traffico misto di tutta la tipografia `src-dst-ip` distribuirebbe meglio; per il backup, comunque, non cambia niente.

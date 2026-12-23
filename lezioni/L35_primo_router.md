@@ -697,7 +697,7 @@ L'interfaccia G0/0/0 è `up/up` con `192.168.10.245 255.255.255.252`. Quali righ
 <a id="v-l35-06"></a>
 ### V-L35-06 · scelta multipla (più risposte giuste)
 
-Che cosa serve perché la rete di un'interfaccia compaia come `C` nella tabella di routing? Seleziona tutte le risposte corrette.
+Che cosa serve perché la rete di un'interfaccia compaia come `C` nella tabella di routing IPv4? Seleziona tutte le risposte corrette.
 
 - **A.** Un indirizzo IPv4 sull'interfaccia.
 - **B.** Il comando `no shutdown`.

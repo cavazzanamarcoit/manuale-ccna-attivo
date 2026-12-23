@@ -56,7 +56,7 @@ Un frame arriva con alcuni bit alterati da un disturbo. Che cosa fa la scheda ch
 - **C.** Non se ne accorge e lo passa al livello superiore così com'è.
 - **D.** Chiede subito al mittente di rimandarlo.
 
-Le risposte arriveranno nei paragrafi 11.3 e 11.5.
+Le risposte arriveranno nei paragrafi 11.4 e 11.5.
 
 <a id="l11_r"></a>
 ### Cosa ti serve già sapere
@@ -132,7 +132,7 @@ Tre osservazioni che contano.
 
 ![Frame Ethernet: preambolo di 7 byte, SFD di 1 byte, MAC di destinazione e di origine di 6 byte ciascuno, campo tipo di 2 byte, dati da 46 a 1.500 byte e FCS di 4 byte. Dalla destinazione all'FCS il frame misura da 64 a 1.518 byte.](../figure/L11/F-L11-01.svg)
 
-I campi del frame Ethernet in proporzione: la destinazione viene prima dell'origine, i dati occupano quasi tutto, l'FCS chiude.
+I campi del frame Ethernet (larghezze indicative): la destinazione viene prima dell'origine, i dati occupano quasi tutto, l'FCS chiude.
 
 <a id="q-l11-01"></a>
 **Ferma e prova · Q-L11-01** · *calcolo*
@@ -145,7 +145,7 @@ Un frame trasporta **1.000 byte** di dati. Quanto è lungo, contando dal MAC di 
 - **1.018 byte**: 1.000 di dati più 18 di intestazione e coda (6 + 6 + 2 + 4).
 - **64 byte**: 20 byte di dati sono meno del minimo di 46, quindi la scheda aggiunge 26 byte di riempitivo. 46 + 18 = 64.
 
-Se per il secondo hai risposto 38 (20 + 18), hai dimenticato il minimo: nessun frame Ethernet è più corto di 64 byte.
+Se per il secondo hai risposto 38 (20 + 18), hai dimenticato il minimo: nessun frame Ethernet valido è più corto di 64 byte.
 
 </details>
 
@@ -399,7 +399,7 @@ Spiega a Marta, in 4–6 righe, che cos'è `ff:ff:ff:ff:ff:ff` e perché nella c
 - spiega che un **frame** con quella destinazione arriva a **tutti** i dispositivi della rete locale;
 - spiega l'uso: fare una domanda quando non si sa a chi farla (per esempio «chi ha questo indirizzo IP?»).
 
-**Esempio:** «Non è un apparato: è l'indirizzo "a tutti". Un frame mandato a ff:ff:ff:ff:ff:ff, cioè con tutti i bit a uno, arriva a ogni dispositivo dell'ufficio. Si usa quando un PC deve chiedere qualcosa ma non sa a chi: per esempio "chi ha questo indirizzo IP? Dimmi il tuo MAC". È normale vederne tanti: ogni dispositivo ogni tanto fa una domanda così.»
+**Esempio:** «Non è un apparato: è l'indirizzo "a tutti". Un frame mandato a ff:ff:ff:ff:ff:ff, cioè con tutti i bit a uno, arriva a ogni dispositivo della rete locale. Si usa quando un PC deve chiedere qualcosa ma non sa a chi: per esempio "chi ha questo indirizzo IP? Dimmi il tuo MAC". È normale vederne tanti: ogni dispositivo ogni tanto fa una domanda così.»
 
 </details>
 
@@ -411,7 +411,7 @@ Spiega a Marta, in 4–6 righe, che cos'è `ff:ff:ff:ff:ff:ff` e perché nella c
 - Frame Ethernet: **preambolo** (7) e **SFD** (1), poi **destinazione** (6), **origine** (6), **Tipo** (2), **dati** (46–1.500), **FCS** (4).
 - Dimensione del frame, dalla destinazione all'FCS: **da 64 a 1.518 byte**. La **MTU** di Ethernet è **1.500** byte di dati.
 - **Tipo**: `0x0800` IPv4, `0x86DD` IPv6, `0x0806` ARP, `0x8100` etichetta VLAN.
-- **FCS**: controllo CRC. Un frame rovinato viene **scartato**; Ethernet non lo fa rimandare. Errori CRC che crescono → problema **fisico**.
+- **FCS**: controllo CRC. Un frame rovinato viene **scartato**; Ethernet non lo fa rimandare. Errori CRC che crescono → quasi sempre un problema **fisico**.
 - **Unicast** (uno), **broadcast** `ff:ff:ff:ff:ff:ff` (tutti), **multicast** (un gruppo).
 - Primo byte del MAC: bit da 1 = **I/G** (1 = gruppo: seconda cifra dispari); bit da 2 = **U/L** (1 = locale: seconda cifra 2, 6, A, E per gli unicast).
 - Il MAC di **origine** è sempre unicast.

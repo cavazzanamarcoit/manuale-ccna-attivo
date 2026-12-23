@@ -156,7 +156,7 @@ Per ora disegneremo schemi fisici; quelli logici arriveranno nella Parte III, in
 Ecco come si disegna la rete di oggi dell'officina, partendo dall'inventario.
 
 1. **Inventario.** Tre PC (uno è quello del gestionale), una stampante sul Wi-Fi, il telefono di Marta sul Wi-Fi, la scatoletta del provider, la linea verso Internet.
-2. **Scomporre la scatoletta.** Nello schema la disegniamo come **un router** con dentro **uno switch** e **un access point**: così si vede chi fa che cosa. Molti tecnici la disegnano come un solo simbolo di router con l'etichetta «modem-router»: va bene anche così, purché sia scritto.
+2. **Scomporre la scatoletta.** Nello schema disegniamo, dentro il riquadro della scatoletta, **un router**, **uno switch** e **un access point**: così si vede chi fa che cosa. (Il modem non lo disegniamo, per semplicità: adatta solo i segnali alla linea del provider.) Molti tecnici disegnano tutta la scatoletta come un solo simbolo di router con l'etichetta «modem-router»: va bene anche così, purché sia scritto.
 3. **Collegamenti.** Linee continue dai tre PC allo switch; linee ondulate da stampante e telefono all'access point; dal router, una linea verso una nuvola «Internet».
 4. **Etichette.** Accanto a ogni apparato, nome e, quando li sapremo, indirizzo e porta.
 
@@ -165,7 +165,7 @@ Ecco come si disegna la rete di oggi dell'officina, partendo dall'inventario.
 
 ![Schema dell'officina: dentro la scatoletta del provider ci sono un router, uno switch e un access point. Tre PC sono collegati allo switch con il cavo, la stampante e il telefono all'access point con il Wi-Fi, e il router è collegato a Internet con una linea da 100/20 Mbit/s.](../figure/L08/F-L08-02.svg)
 
-La rete dell'Officina Rossi disegnata con i simboli standard: la scatoletta del provider contiene router, switch e access point.
+La rete dell'Officina Rossi disegnata con i simboli standard: dentro la scatoletta del provider ci sono router, switch e access point (il modem non è disegnato).
 
 <a id="a-l08-01"></a>
 **Attività · A-L08-01** · il tuo schema, in versione professionale
@@ -203,7 +203,7 @@ Stella, stella estesa, maglia completa, maglia parziale e punto-punto.
 | **Stella** | Ogni dispositivo ha un cavo verso un apparato centrale | Semplice; un cavo rotto ferma un solo dispositivo | Se si guasta il centro, si ferma tutto | Ogni rete locale |
 | **Stella estesa** | Più stelle collegate a un centro | Cresce facilmente, piano per piano | Il centro resta critico | Uffici su più piani, campus |
 | **Maglia completa** | Ogni apparato è collegato con tutti gli altri | Massima ridondanza: tante strade alternative | Costosa: i collegamenti crescono in fretta | Pochi apparati molto importanti |
-| **Maglia parziale** | Solo alcuni collegamenti in più | Buon compromesso | Va progettata | WAN fra molte sedi |
+| **Maglia parziale** | Solo alcuni dei collegamenti diretti possibili fra gli apparati | Buon compromesso | Va progettata | WAN fra molte sedi |
 | **Punto-punto** | Due apparati collegati direttamente | Semplicissima | Collega solo due punti | Collegamenti fra router, fra sedi |
 
 Ecco la risposta a **P-L08-02**: è la **C**, la **stella**. Le forme **A** (un cavo unico, detto *bus*) e **B** (l'anello) erano comuni nelle prime reti locali, ma oggi sono storia: un solo guasto poteva fermare tutti. La **D** è la maglia completa: ottima per pochi apparati critici, impensabile per centinaia di PC.
@@ -247,7 +247,7 @@ Un **campus** è la rete di una sede grande: un'azienda su più edifici, un ospe
 | **Distribuzione** (*distribution*) | Raccoglie gli switch di accesso di un'area (un edificio) e applica le regole: quali reti, chi parla con chi | Switch di livello 3, in coppia |
 | **Nucleo** (*core*) | Collega fra loro le distribuzioni, velocissimo; deve solo trasportare, senza perdere tempo | Switch di livello 3 molto potenti, in coppia |
 
-Ogni switch di accesso è collegato a **entrambi** gli switch di distribuzione della sua area, e ogni distribuzione a entrambi i core: se un apparato o un cavo si guasta, c'è sempre un'altra strada.
+Ogni switch di accesso è collegato a **entrambi** gli switch di distribuzione della sua area, e ogni distribuzione a entrambi i core: se si guasta un cavo fra switch, uno switch di distribuzione o uno switch core, c'è ancora un'altra strada. (Se si guasta uno switch di accesso, restano isolati solo i dispositivi collegati a quello.)
 
 ### Campus a due livelli (*collapsed core*)
 

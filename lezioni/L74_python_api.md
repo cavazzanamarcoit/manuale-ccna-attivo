@@ -193,7 +193,7 @@ Nella risposta di `curl` qui sopra, che cosa dice che il contenuto va letto come
 
 Occhio alla differenza fra PUT e PATCH. Se con un PUT mandi solo `{"descrizione": "cassa 3"}`, stai dicendo «la scheda **intera** è questa»: gli altri campi possono sparire.
 
-La risposta comincia sempre con un numero di tre cifre. La prima cifra basta a orientarsi.
+La prima riga della risposta contiene sempre un numero di tre cifre, il codice di stato (`200` nell'esempio qui sopra). La sua prima cifra basta a orientarsi.
 
 <a id="t-l74-03"></a>
 **Tabella 74.3 · T-L74-03** · i codici di stato

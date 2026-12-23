@@ -109,7 +109,7 @@ Un nome come `www.officinarossi.example` si legge **da destra a sinistra**, dal 
 
 Il nome completo, dalla foglia fino alla radice, si chiama **FQDN** (*Fully Qualified Domain Name*, nome di dominio completo).
 
-Nessun server conosce tutti i nomi. L'albero è diviso in **zone**, e ogni zona ha i suoi server **autorevoli** (*authoritative*): quelli che hanno l'elenco ufficiale dei suoi nomi. I server della radice sanno solo chi gestisce ogni TLD; i server del TLD `.example` sanno solo chi gestisce `officinarossi.example`; i server autorevoli di `officinarossi.example`, quelli del provider di Marta (`ns1.provider.example` e `ns2.provider.example`), conoscono `www`, `prenota` e gli altri nomi della zona. È una catena di **deleghe**.
+Nessun server conosce tutti i nomi. L'albero è diviso in **zone**, e ogni zona ha i suoi server **autorevoli** (*authoritative*): quelli che hanno l'elenco ufficiale dei suoi nomi. I server della radice sanno solo chi gestisce ogni TLD; i server del TLD `.example` sanno solo chi gestisce ciascun dominio sotto di loro, per esempio `officinarossi.example`; i server autorevoli di `officinarossi.example`, quelli del provider di Marta (`ns1.provider.example` e `ns2.provider.example`), conoscono `www`, `prenota` e gli altri nomi della zona. È una catena di **deleghe**.
 
 > **Nel mondo reale · `.example`.** Il dominio `.example` è riservato agli esempi e **non esiste** su Internet, come gli indirizzi `203.0.113.0/24`. Nella storia fai finta che esista; nel tuo laboratorio di casa usa nomi veri solo per leggere, mai per configurare.
 
@@ -264,7 +264,7 @@ Una zona è un elenco di **record** (*resource record*). Ogni record ha un nome,
 | --- | --- | --- |
 | **A** | nome → indirizzo **IPv4** | `www.officinarossi.example` → `203.0.113.200` |
 | **AAAA** | nome → indirizzo **IPv6** | `www.officinarossi.example` → `2001:db8:c0de::200` |
-| **CNAME** | nome → **un altro nome** (alias, *canonical name*) | `prenota.officinarossi.example` → `rossi.agenda.example` |
+| **CNAME** | nome → **un altro nome** (il primo è un alias, il secondo è il *canonical name*) | `prenota.officinarossi.example` → `rossi.agenda.example` |
 | **MX** | dominio → **server di posta** che riceve, con una **preferenza** | `officinarossi.example` → `10 mail.provider.example` |
 | **NS** | zona → i suoi **server autorevoli** | `officinarossi.example` → `ns1.provider.example`, `ns2.provider.example` |
 | **PTR** | indirizzo → nome (risoluzione **inversa**) | `200.113.0.203.in-addr.arpa` → `www.officinarossi.example` |
@@ -275,7 +275,7 @@ Qualche dettaglio che conta:
 
 - **CNAME.** Un nome con un CNAME non può avere altri record: è solo un rimando. Il resolver segue la catena (`prenota` → `rossi.agenda.example` → il suo record A). Marta lo usa per la pagina di prenotazione dei tagliandi, che sta su una piattaforma esterna: se la piattaforma cambia indirizzo, Marta non deve cambiare niente.
 - **MX.** Il numero è una **preferenza**: si prova prima il server con il valore **più basso**; gli altri sono riserve. Un MX punta a un **nome** (che avrà il suo record A o AAAA), mai direttamente a un indirizzo.
-- **PTR.** Per la risoluzione inversa l'indirizzo si scrive **al contrario**, seguito da `in-addr.arpa` (per IPv6, `ip6.arpa`, una cifra esadecimale alla volta). `192.168.10.170` diventa `170.10.168.192.in-addr.arpa`. I record PTR di un indirizzo pubblico li gestisce di solito chi possiede l'indirizzo, cioè il provider o il fornitore del server.
+- **PTR.** Per la risoluzione inversa gli ottetti dell'indirizzo si scrivono **in ordine inverso**, seguiti da `in-addr.arpa` (per IPv6, `ip6.arpa`, una cifra esadecimale alla volta). `192.168.10.170` diventa `170.10.168.192.in-addr.arpa`. I record PTR di un indirizzo pubblico li gestisce di solito chi possiede l'indirizzo, cioè il provider o il fornitore del server.
 - **TXT.** Il più noto è **SPF**, che dice quali server possono **spedire** posta a nome del dominio; i server dei destinatari lo controllano per riconoscere i falsi.
 
 La zona di Marta, dopo le correzioni di oggi, si legge così (il formato è quello standard dei file di zona; TTL in secondi):
@@ -613,7 +613,7 @@ pasticceriabianchi.example.         3600  IN  MX     10 mx1.posta.example.
 pasticceriabianchi.example.         3600  IN  MX     20 mx2.posta.example.
 ```
 
-Il **CNAME** per `ordini` evita di inseguire gli indirizzi della piattaforma. I due **MX** con preferenze diverse: il valore più basso è il principale. Qualsiasi coppia di numeri con `mx1` più basso va bene. Per il trasloco: abbassare il TTL di `www` (per esempio a 300 secondi) **almeno un'ora prima**, cioè prima che passi il vecchio TTL; farlo il giorno prima è più comodo e più prudente; cambiare i record A e AAAA il giorno del trasloco; dopo qualche giorno, rialzarlo a 3600. Così le cache dimenticano l'indirizzo vecchio in pochi minuti, invece che in un'ora. Una buona risposta potrebbe aggiungere anche un record A per il dominio senza `www`, se la pasticceria vuole che funzioni anche quello.
+Il **CNAME** per `ordini` evita di inseguire gli indirizzi della piattaforma. I due **MX** con preferenze diverse: il valore più basso è il principale. Qualsiasi coppia di numeri con `mx1` più basso va bene. Per il trasloco: abbassare il TTL di `www` (per esempio a 300 secondi) **almeno un'ora prima**, cioè con un anticipo pari almeno al vecchio TTL, così tutte le copie vecchie fanno in tempo a scadere; farlo il giorno prima è più comodo e più prudente; cambiare i record A e AAAA il giorno del trasloco; dopo qualche giorno, rialzarlo a 3600. Così le cache dimenticano l'indirizzo vecchio in pochi minuti, invece che in un'ora. Una buona risposta potrebbe aggiungere anche un record A per il dominio senza `www`, se la pasticceria vuole che funzioni anche quello.
 
 </details>
 
@@ -794,7 +794,7 @@ Sulla stazione di diagnosi (Linux), quale comando mostra il server DNS che il si
 
 **Risposta corretta: B.**
 
-- **A.** Le cifre vanno **al contrario**: il nome va dal particolare al generale, l'indirizzo dal generale al particolare.
+- **A.** Gli ottetti vanno **in ordine inverso**: il nome va dal particolare al generale, l'indirizzo dal generale al particolare.
 - **B.** Corretta.
 - **C.** `ip6.arpa` è per IPv6.
 - **D.** Il suffisso sta in fondo, come in ogni nome.

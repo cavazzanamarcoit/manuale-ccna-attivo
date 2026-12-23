@@ -1472,7 +1472,7 @@ router ospf 1
 | --- | --- | --- |
 | Nessun vicino sul segmento | wildcard sbagliata, o G0/0/0 resa passiva per errore | [39.7](../lezioni/L39_ospf.md#l39_7) |
 | R-CENTRO non è DR nonostante la priorità 200 | l'elezione era già fatta | [40.4](../lezioni/L40_ospf_reti.md#l40_4) |
-| Sul ponte radio il vicino può anche essere `FULL`, ma a cavo rotto mancano le route | tipo di rete diverso ai due capi | [40.6](../lezioni/L40_ospf_reti.md#l40_6) |
+| Sul ponte radio il vicino può anche essere `FULL`, ma quando si rompe il cavo dell'anello mancano le route che passano dalla radio | tipo di rete diverso ai due capi | [40.6](../lezioni/L40_ospf_reti.md#l40_6) |
 | Costi diversi da quelli attesi | riferimento cambiato solo su qualche router, o `ip ospf cost` dimenticato su una porta | [39.5](../lezioni/L39_ospf.md#l39_5) |
 | Il vicino sul ponte radio non torna dopo `point-to-point` | in Packet Tracer serve salvare e riavviare i due router | [40.9](../lezioni/L40_ospf_reti.md#l40_9) |
 | Nord e Sud senza `O*E2` | su R-CENTRO manca `default-information originate`, o la default statica | [39.7](../lezioni/L39_ospf.md#l39_7) |
@@ -1738,7 +1738,7 @@ line vty 0 15
 **Perché così.**
 
 - **`INTERNET-IN` cita `203.0.113.3`**, non `172.28.63.2`. In ingresso da fuori l'ACL lavora **prima** della traduzione: il pacchetto ha ancora l'indirizzo pubblico.
-- **`VISITATORI-IN`, l'ordine.** I due permessi stretti stanno prima del divieto largo. La riga 30 copre in una volta `172.28.0.0`–`172.28.255.255`, quindi tutte le reti interne, anche quelle che verranno.
+- **`VISITATORI-IN`, l'ordine.** I due permessi stretti stanno prima del divieto largo. La riga 30 copre in una volta `172.28.0.0`–`172.28.255.255`, quindi tutte le reti interne, anche quelle che aggiungerai in questo intervallo.
 - **`SOLO-UFFICIO` è in uscita** dalla `.690`: una standard conosce solo l'origine e va vicino alla destinazione. La riga 20 ripete il `deny` implicito, per avere un contatore.
 - **Effetto collaterale.** Un ping da PC-UFFICIO a PC-VISITA parte e arriva, ma la risposta entra dalla `.620` e trova la riga 30: per l'ufficio il PC dei visitatori sembra spento. È accettabile; basta saperlo.
 - **Che cosa manca.** Le risposte **UDP** (DNS, per esempio) non sono previste dalle consegne: con un DNS esterno servirebbe una riga come quella di [56.7](../lezioni/L56_acl_estese.md#l56_7). Anche SRV-OPERE risponde a chi lo chiama, ma non può aprire connessioni verso Internet: le risposte tornerebbero a `203.0.113.3` su una porta diversa dalla 80. Se gli servono aggiornamenti, aggiungi `permit tcp any host 203.0.113.3 established`.

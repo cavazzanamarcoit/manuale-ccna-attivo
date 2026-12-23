@@ -108,7 +108,7 @@ Fra `SW1-UFFICIO` e `SW2-MAGAZZINO` devono passare almeno quattro VLAN: ufficio 
 
 **Soluzione vera: un trunk.** Un **trunk** è un collegamento che porta i frame di **molte** VLAN sullo stesso cavo. Perché lo switch che riceve sappia a quale VLAN appartiene ogni frame, lo switch che lo spedisce gli attacca un'**etichetta** (*tag*) con il numero della VLAN. Chi riceve legge l'etichetta, la toglie e consegna il frame solo alle porte di quella VLAN.
 
-Torna l'analogia del condominio di L27: il trunk è l'ascensore di servizio fra due palazzi gemelli. Ogni pacco che sale porta un cartellino con il numero dell'appartamento; all'arrivo il portiere legge il cartellino, lo stacca e consegna il pacco solo nell'appartamento giusto.
+Torna l'analogia del condominio di L27: il trunk è il passaggio di servizio fra due palazzi gemelli. Ogni pacco che ci passa porta un cartellino con il numero dell'appartamento; all'arrivo il portiere legge il cartellino, lo stacca e consegna il pacco solo nell'appartamento giusto.
 
 <a id="t-l28-01"></a>
 **Tabella 28.1 · T-L28-01** · porta di accesso e porta trunk
@@ -136,7 +136,7 @@ Su quale collegamento serve un trunk?
 - **A.** Fra lo switch e la stampante dell'ufficio.
 - **B.** Fra lo switch e un PC che deve stare in una VLAN diversa dalla 1.
 - **C.** Fra due PC della stessa VLAN.
-- **D.** Fra due switch che hanno porte nelle VLAN 10, 20 e 99, e devono farle comunicare.
+- **D.** Fra due switch che hanno porte nelle VLAN 10, 20 e 99, quando ogni VLAN deve funzionare su entrambi.
 
 <details>
 <summary>Riscontro</summary>
@@ -363,7 +363,7 @@ Sending 5, 100-byte ICMP Echos to 192.168.10.227, timeout is 2 seconds:
 Success rate is 80 percent (4/5), round-trip min/avg/max = 1/1/3 ms
 ```
 
-Il primo punto è la richiesta ARP (L20); poi tutto risponde. L'interfaccia `Vlan99` di SW2, che prima del trunk era `up` / `down`, ora è `up` / `up`: il trunk porta la VLAN 99 (R-L28-03). Per la stessa ragione quella di SW1 resta su anche se il tecnico stacca il portatile dalla Fa0/22; e, finché è collegato lì, dal portatile raggiunge **tutti e due** gli switch. Anche il ping fra PC-MAG3 e PC-MAG1, quello del problema di oggi, ora funziona.
+Il primo punto è il ping perso durante la richiesta ARP (L20); poi tutto risponde. L'interfaccia `Vlan99` di SW2, che prima del trunk era `up` / `down`, ora è `up` / `up`: il trunk porta la VLAN 99 (R-L28-03). Per la stessa ragione quella di SW1 resta su anche se il tecnico stacca il portatile dalla Fa0/22; e, finché è collegato lì, dal portatile raggiunge **tutti e due** gli switch. Anche il ping fra PC-MAG3 e PC-MAG1, quello del problema di oggi, ora funziona.
 
 > **Errore tipico · `switchport trunk allowed vlan` senza `add`.** Il comando **sostituisce** l'elenco. Se domani, per aggiungere la VLAN 50, scrivi `switchport trunk allowed vlan 50`, il trunk porterà **solo** la 50: ufficio, magazzino e anche la gestione 99 spariscono, e se eri collegato in SSH attraverso quel trunk perdi la sessione. Per aggiungere si scrive `switchport trunk allowed vlan add 50`; per togliere, `remove`. Esistono anche `all`, `none` ed `except`.
 
@@ -570,7 +570,7 @@ Che cosa non va?
 
 5. *Administrative Mode: dynamic auto*, *Operational Mode: static access*: è P-L28-01. I due ping falliscono: il collegamento porta solo la VLAN 1.
 6. Sì: Packet Tracer mostra il messaggio `%CDP-4-NATIVE_VLAN_MISMATCH` sulla console di SW1 (può volerci un minuto: CDP manda i suoi messaggi a intervalli). Appena configuri SW2, smette.
-7. `show interfaces trunk` come in 28.5, con nativa 999 su entrambi. In `show vlan brief` la `Gi0/1` **non compare** più: è un trunk. La `Vlan99` di SW2 è `up` / `up` e il ping verso `.227` riesce (il primo punto è l'ARP). I ping fra i PC ora funzionano, VLAN 10 con VLAN 10 e VLAN 20 con VLAN 20. Un PC della VLAN 10 non raggiunge comunque uno della VLAN 20: per quello serve il router (L36).
+7. `show interfaces trunk` come in 28.5, con nativa 999 su entrambi. In `show vlan brief` la `Gi0/1` **non compare** più: è un trunk. La `Vlan99` di SW2 è `up` / `up` e il ping verso `.227` riesce (il primo ping può andare perso durante la richiesta ARP). I ping fra i PC ora funzionano, VLAN 10 con VLAN 10 e VLAN 20 con VLAN 20. Un PC della VLAN 10 non raggiunge comunque uno della VLAN 20: per quello serve il router (L36).
 8. `Negotiation of Trunking: Off`. Il trunk resta su, perché entrambi i lati sono `trunk`.
 
 Se il trunk non sale, segui i quattro guasti di 28.7 confrontando i due `show interfaces trunk`. In alcune versioni di Packet Tracer `show interfaces trunk` mostra blocchi leggermente diversi: i campi principali sono gli stessi.
@@ -646,7 +646,7 @@ Rispondi a Marta in 5–7 righe: «Con un solo cavo fra ufficio e magazzino, com
 - spiega l'**etichetta** con il numero della VLAN, messa da uno switch e tolta dall'altro;
 - cita la **VLAN nativa** come l'eccezione senza etichetta, e perché all'officina non ha nessun dispositivo.
 
-**Esempio:** «Il cavo fra i due switch è un trunk: ci passano i messaggi di tutti i gruppi, ma ognuno con un'etichetta che dice a quale gruppo appartiene. Lo switch dell'ufficio attacca l'etichetta, quello del magazzino la legge, la stacca e consegna il messaggio solo alle prese di quel gruppo. Così sullo stesso filo viaggiano ufficio, magazzino e gestione senza mescolarsi. C'è un solo gruppo che viaggia senza etichetta, la VLAN nativa: per prudenza le abbiamo dato un numero tutto suo, 999, e non ci colleghiamo niente.»
+**Esempio:** «Il cavo fra i due switch è un trunk: ci passano i messaggi di tutti i gruppi, ma ognuno con un'etichetta che dice a quale gruppo appartiene. Lo switch dell'ufficio attacca l'etichetta, quello del magazzino la legge, la stacca e consegna il messaggio solo alle prese di quel gruppo. Così sullo stesso filo viaggiano ufficio, magazzino, officina e gestione senza mescolarsi. C'è un solo gruppo che viaggia senza etichetta, la VLAN nativa: per prudenza le abbiamo dato un numero tutto suo, 999, e non ci colleghiamo niente.»
 
 </details>
 
@@ -833,7 +833,7 @@ La VLAN nativa deve esistere prima. Con SW1 in `trunk` e SW2 ancora in *dynamic 
 <a id="s-v-l28-08"></a>
 ### Soluzione V-L28-08
 
-La porta era in modo dinamico (*dynamic auto* o *desirable*): il portatile, con un software apposito, si è finto uno switch e ha chiesto il trunk con **DTP**, ottenendolo (*switch spoofing*). Lo avrebbero evitato `switchport mode access` (con la VLAN giusta) sulla porta, e in generale `switchport nonegotiate` sui trunk. Le porte inutilizzate, poi, andrebbero spente (L29). Rileggi [28.6](#l28_6).
+La porta era in modo dinamico (*dynamic auto* o *desirable*): il portatile, con un software apposito, si è finto uno switch e ha chiesto il trunk con **DTP**, ottenendolo (*switch spoofing*). Lo avrebbe evitato `switchport mode access` (con la VLAN giusta) sulla porta. In generale, sui trunk si aggiunge anche `switchport nonegotiate`. Le porte inutilizzate, poi, andrebbero spente (L29). Rileggi [28.6](#l28_6).
 
 <a id="s-v-l28-09"></a>
 ### Soluzione V-L28-09

@@ -339,7 +339,7 @@ R2-OFFICINA(config-subif)# end
 Riga per riga:
 
 - `standby version 2`: la versione si sceglie **per interfaccia**, e deve essere uguale sui due router;
-- `standby 10 ip 192.168.10.161`: entra nel gruppo 10, con questo VIP. Su R2 potresti anche omettere l'indirizzo (`standby 10`): lo imparerebbe dagli hello di R1 (è lo stato *Learn*). Scriverlo è più chiaro;
+- `standby 10 ip 192.168.10.161`: entra nel gruppo 10, con questo VIP. Su R2 potresti anche omettere l'indirizzo (`standby 10 ip`): lo imparerebbe dagli hello di R1 (è lo stato *Learn*). Scriverlo è più chiaro;
 - `standby 10 priority 110`: R1 batte R2, che ha 100;
 - `standby 10 preempt`: se R1 si riaccende dopo un guasto, si riprende il ruolo di attivo.
 
@@ -509,7 +509,7 @@ Risposta da 192.168.10.170: byte=32 durata<1ms TTL=127
 …
 ```
 
-Fra la seconda e la terza riga, il tecnico stacca l'alimentazione di R1. Due richieste perse, una decina di secondi, poi tutto riprende. Che cosa è successo dietro le quinte?
+Fra la seconda risposta e la prima richiesta scaduta, il tecnico stacca l'alimentazione di R1. Due richieste perse, una decina di secondi, poi tutto riprende. Che cosa è successo dietro le quinte?
 
 <a id="f-l42-03"></a>
 **Figura 42.3**

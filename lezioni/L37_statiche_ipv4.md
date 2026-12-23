@@ -844,7 +844,7 @@ Luca ti chiede: «Il router dell'officina sapeva la strada per la carrozzeria. P
 <a id="l37_v"></a>
 ## 37.10 Verifica della lezione
 
-Dodici domande; le ultime quattro ripassano L34, L17, L21 e L20. Annota la sicurezza, poi controlla nel paragrafo 37.11.
+Dodici domande; le quattro prima dell'ultima ripassano L34, L17, L21 e L20. Annota la sicurezza, poi controlla nel paragrafo 37.11.
 
 <a id="v-l37-01"></a>
 ### V-L37-01 · scelta singola
@@ -1038,7 +1038,7 @@ Rileggi [21.4 in L21](L21_icmp_ping_traceroute.md#l21_4) e ES-L37-01.
 **Risposta corretta: C.**
 
 - **A.** Il PC di Luca non è sul collegamento `.240/30`: il frame va al router vicino.
-- **B.** L'IP di destinazione non cambia mai lungo la strada: resta quello del PC di Luca.
+- **B.** L'IP di destinazione qui non cambia (lo cambierebbe solo un NAT): resta quello del PC di Luca.
 - **C.** Corretta: il MAC cambia a ogni salto (ora è quello del next hop), l'IP resta quello finale.
 - **D.** Il broadcast si usa per la richiesta ARP, non per i dati.
 

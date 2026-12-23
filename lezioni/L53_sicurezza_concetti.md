@@ -442,7 +442,7 @@ La mappa attacchi-difese dell'officina: a sinistra gli attacchi, a destra le dif
 <a id="cg-l53-01"></a>
 **Caso guidato · CG-L53-01** · le decisioni di Marta
 
-Il tecnico e tu presentate a Marta i quattro rischi più alti. Completa la colonna mancante, poi metti in ordine di priorità.
+Il tecnico e tu presentate a Marta i quattro rischi più alti. Completa le due colonne mancanti, poi metti in ordine di priorità.
 
 | Rischio | Proprietà colpita | Difesa proposta |
 | --- | --- | --- |
@@ -497,7 +497,7 @@ Authentication-Results: mail.provider.example;
 <details>
 <summary>Che cosa aspettarsi</summary>
 
-1. Da `provider-supporto.example` (lo dicono `From`, `Return-Path` e `Received`). **Non** è `provider.example`: è un dominio registrato apposta per sembrare simile.
+1. Da `provider-supporto.example` (lo dicono `From`, `Return-Path` e `Received`). Il mittente può falsificare `From` e `Return-Path`, ma qui il controllo SPF, fatto dal server del provider, conferma che il server che ha spedito è autorizzato per quel dominio. **Non** è `provider.example`: è un dominio registrato apposta per sembrare simile.
 2. A `posta-rapida.example`, un terzo dominio: il `Reply-To` sposta le risposte altrove. Un altro segnale.
 3. **No.** SPF (*Sender Policy Framework*) controlla solo che il server che ha spedito fosse autorizzato a spedire **per quel dominio**. Il dominio è dell'attaccante, e l'attaccante ha autorizzato il suo server: il controllo passa. SPF, DKIM e DMARC servono a smascherare chi **falsifica** un dominio altrui, non chi ne registra uno simile. Il segnale decisivo resta il **nome del dominio**, che va letto con attenzione.
 
@@ -787,7 +787,7 @@ Rileggi [20.6 in L20](L20_arp.md#l20_6).
 <a id="s-v-l53-11"></a>
 ### Soluzione V-L53-11
 
-Un host può **filtrare** l'ICMP (molti firewall dei PC lo fanno) e intanto offrire servizi su porte TCP o UDP. Il ping dice solo se l'host risponde all'ICMP, non se è acceso né se è protetto: per questo una ricognizione seria prosegue con una **scansione delle porte**. È lo stesso ragionamento del caso della cooperativa in L21. Rileggi [21.5 in L21](L21_icmp_ping_traceroute.md#l21_5).
+Un host può **filtrare** l'ICMP (molti firewall dei PC lo fanno) e intanto offrire servizi su porte TCP o UDP. Una mancata risposta al ping dice solo che l'host non ha risposto all'ICMP, non che sia spento né che sia protetto: per questo una ricognizione seria prosegue con una **scansione delle porte**. È lo stesso ragionamento del caso della cooperativa in L21. Rileggi [21.5 in L21](L21_icmp_ping_traceroute.md#l21_5).
 
 ---
 

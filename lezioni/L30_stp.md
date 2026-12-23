@@ -21,13 +21,13 @@
 ---
 
 <a id="l30_1"></a>
-## 30.1 Il problema di oggi: il cavo «di sicurezza» che blocca tutto
+## 30.1 Il problema di oggi: il cavo «di sicurezza» che spegne una porta
 
 Sul banco di prova arriva il terzo switch, `SW3-OFFICINA`: un Catalyst compatto che, a migrazione fatta, starà nell'area dei ponti sollevatori, vicino alla stazione di diagnosi. Lo colleghi a `SW1-UFFICIO` con un trunk, come hai imparato in L28: la `Fa0/23` di SW1, che in L29 avevi lasciato parcheggiata e spenta proprio per questo, alla `Gi0/1` di SW3.
 
 Il tecnico guarda lo schema e scuote la testa. «Se quel cavo si rompe, l'officina resta isolata. Mettiamone un secondo, da `SW2-MAGAZZINO` a SW3: un cavo di sicurezza.» Colleghi la `Fa0/23` di SW2 alla `Gi0/2` di SW3 e configuri anche quella come trunk. Ora i tre switch formano un **triangolo**.
 
-Per circa mezzo minuto le spie delle porte nuove restano arancioni, poi diventano verdi. Tutte tranne una. E non è sul cavo nuovo: è la `Gi0/1` di SW2, il collegamento **da 1 Gbit/s** con l'ufficio, che fino a ieri funzionava benissimo.
+Per circa mezzo minuto le spie delle porte nuove restano arancioni, poi diventano verdi. Ora sono verdi tutte le spie tranne una. E quella non è sul cavo nuovo: è la `Gi0/1` di SW2, il collegamento **da 1 Gbit/s** con l'ufficio, che fino a ieri funzionava benissimo.
 
 Marta passa con il caffè. «Avete messo un cavo in più e se n'è spento un altro? Mi sembra un pessimo affare.»
 

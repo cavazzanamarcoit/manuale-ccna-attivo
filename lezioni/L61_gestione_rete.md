@@ -54,7 +54,7 @@ In una rete gestita da un **controller**, chi inoltra materialmente i frame e i 
 - **C.** Il cloud del fornitore.
 - **D.** Il server su cui girano gli script di automazione.
 
-Le risposte arriveranno nei paragrafi 61.2 e 61.3.
+Le risposte arriveranno nei paragrafi 61.2 e 61.4.
 
 <a id="l61_r"></a>
 ### Cosa ti serve già sapere
@@ -185,7 +185,7 @@ L'architettura con controller: le applicazioni parlano al controller con l'API n
 **Un esempio concreto: Catalyst Center.** Il controller per le reti aziendali di Cisco si chiama **Cisco Catalyst Center**; fino al 2023 si chiamava **Cisco DNA Center**, e trovi ancora entrambi i nomi in documenti e domande. Gira su un server dedicato o su una VM, e fa, fra le altre cose:
 
 - **scoperta e inventario**: trova gli apparati (con CDP, LLDP o intervalli di indirizzi) e ne tiene l'elenco, con modelli e versioni;
-- **gestione del software**: sceglie la versione «approvata» e la installa su molti apparati;
+- **gestione del software**: tu indichi la versione «approvata» (*golden image*) e il controller la installa su molti apparati;
 - **modelli di configurazione** (*template*): una configurazione scritta una volta, con variabili, applicata a tanti apparati;
 - **monitoraggio** (*assurance*): lo stato di salute di apparati, client e applicazioni, con suggerimenti per i problemi;
 - **politiche**: si dice al controller **che cosa** si vuole («gli ospiti non vedono i server»), e lui traduce in configurazioni. È l'idea delle **reti basate sull'intento** (*intent-based networking*).
@@ -362,7 +362,7 @@ Completa i ragionamenti del tecnico.
 
 1. **Officina Rossi**, 3 switch e 3 router, un tecnico che li conosce uno per uno, modifiche rare. Approccio principale: **____**. Ma conviene già **salvare le configurazioni** e iniziare a scrivere le modifiche ricorrenti in un **____** (L62), perché la rete crescerà (terza sede in L66).
 2. **Supermercati Valli**, 300 switch in 100 negozi, nessun tecnico nei negozi, un piccolo ufficio informatico centrale. Per mettere in servizio un negozio nuovo senza mandare nessuno: **____**, oppure un controller con messa in servizio automatica. Per le modifiche uguali su tutti: **____**, meglio se con i file sotto **____**.
-3. In entrambi i casi, quando uno switch di un negozio non risponde più, il tecnico di zona si collega in **____**.
+3. In entrambi i casi, quando uno switch non risponde più, il tecnico di zona si collega in **____**.
 
 <details>
 <summary>Riscontro</summary>

@@ -4,15 +4,15 @@
 
 Il programma ufficiale dell'esame CCNA 200-301 v2.0 ha **29 obiettivi**, divisi in cinque domini. Questa appendice ti dice, per ognuno, dove lo studi e con che cosa ti eserciti. Usala così: quando un obiettivo ti sembra chiaro, fai gli esercizi indicati **senza guardare le soluzioni**; se li risolvi, metti una crocetta nella casella «Lo so fare» (sul quaderno, o stampando la pagina). Se dopo una simulazione di [L68](../lezioni/L68_verso_esame.md#l68) un dominio va male, riparti da qui.
 
-**Come si leggono le colonne.** *Lezioni*: prima le principali, poi, dopo «anche», quelle che riprendono l'obiettivo; le lettere (a, b…) sono i sotto-obiettivi. *Sezioni*: le sezioni da rileggere per prime, comprese quelle indicate dalle soluzioni di L68 (**40.4** è la lezione 40, sezione 4). Alcune stanno fuori dalle lezioni principali, perché riprendono l'argomento da un altro lato. *Pratica*: gli esercizi guidati (ES), i casi di troubleshooting (CT) e le attività (A) delle lezioni principali; **V** porta alla verifica di ogni lezione principale; **Sim.** sono le domande delle due simulazioni di L68 su quell'obiettivo.
+**Come si leggono le colonne.** *Lezioni*: prima le principali, poi, dopo «anche», quelle che riprendono l'obiettivo; le lettere (a, b…) sono i sotto-obiettivi. *Sezioni*: le sezioni da rileggere per prime, comprese quelle indicate dalle soluzioni di L68 (**40.4** è la lezione 40, sezione 4). Alcune stanno fuori dalle lezioni principali, perché riprendono l'argomento da un altro lato. *Pratica*: gli esempi svolti (ES), i casi da risolvere da solo, «Caso tuo» (CT), e le attività (A) delle lezioni principali; **V** porta alla verifica di ogni lezione principale; **Sim.** sono le domande delle due simulazioni di L68 su quell'obiettivo.
 
 I nomi degli obiettivi sono riassunti in italiano; il testo ufficiale, in inglese, è il documento di Cisco *Exam Topics* del CCNA v2.0, citato fra le fonti di [L68](../lezioni/L68_verso_esame.md#l68).
 
-**I domini:** [1 · Infrastruttura e connettività di rete](#d_1) · [2 · Switching e accesso alla rete](#d_2) · [3 · Routing IP](#d_3) · [4 · Servizi di rete e sicurezza](#d_4) · [5 · AI, operazioni e gestione della rete](#d_5)
+**I domini:** [1 · Infrastruttura di rete e connettività](#d_1) · [2 · Switching e accesso alla rete](#d_2) · [3 · Routing IP](#d_3) · [4 · Servizi di rete e sicurezza](#d_4) · [5 · AI, operazioni e gestione della rete](#d_5)
 
 <a id="d_1"></a>
 
-## Dominio 1 · Infrastruttura e connettività di rete
+## Dominio 1 · Infrastruttura di rete e connettività
 
 | Obiettivo | Lezioni | Sezioni | Pratica | Lo so fare |
 | --- | --- | --- | --- | --- |

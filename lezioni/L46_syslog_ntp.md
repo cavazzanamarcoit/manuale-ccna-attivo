@@ -237,7 +237,7 @@ Configuri un server syslog con il livello `notifications`. Quale di questi messa
 
 </details>
 
-> **Errore tipico · «Il livello 7 è il più grave».** È l'errore più comune all'esame. Il 7 (*debugging*) è il **meno** grave e il più chiacchierone. E ricordati che il livello scelto è una soglia: «livello 3» vuol dire «da 0 a 3», non «solo il 3».
+> **Errore tipico · «Il livello 7 è il più grave».** È un errore molto comune. Il 7 (*debugging*) è il **meno** grave e il più chiacchierone. E ricordati che il livello scelto è una soglia: «livello 3» vuol dire «da 0 a 3», non «solo il 3».
 
 ---
 
@@ -351,7 +351,7 @@ La marca temporale è l'ora **dell'orologio dell'apparato**, non l'ora vera. Se 
 - **`SW-UFFICI`** prende l'ora giusta da un server, ma nessuno gli ha detto il fuso orario: le sue marche temporali sono in **UTC**, il tempo universale, che con l'ora legale è due ore **indietro** rispetto all'Italia. Il suo `01:12:30` è in realtà il `03:12:30` italiano.
 - **`SW-STAMPA`** non ha nessun orologio impostato. Quando un apparato Cisco non sa che ora è, al riavvio fa partire il conto da una data convenzionale (su molti modelli il **1° marzo**, a mezzanotte), e l'**asterisco** davanti alla marca temporale avverte: «quest'ora non è affidabile». `*Mar  1 00:00:52` vuol dire soltanto «52 secondi dopo che l'orologio è ripartito». Al posto dell'asterisco puoi trovare un **punto**: l'orologio era stato sincronizzato, ma ha perso il contatto con la sua fonte.
 
-Ecco la risposta a **P-L46-01**: è la **B**. I tre log raccontano **un solo** evento: alle 03:12:30 (ora italiana) `SW-STAMPA` si è spento, il router e `SW-UFFICI` hanno visto cadere nello **stesso istante** le loro porte verso di lui, e quasi quattro minuti dopo `SW-STAMPA` si è riacceso e i collegamenti sono tornati. L'anticipo del router (**A**) e il fuso di `SW-UFFICI` creano l'illusione di eventi separati; il router non ha avuto un guasto suo (**C**): ha solo visto cadere la porta; e i log non sono corrotti (**D**), sono solo misurati con orologi diversi. Lo dimostrerai passo passo in 46.7.
+Ecco la risposta a **P-L46-01**: è la **B**. I tre log raccontano **un solo** evento: alle 03:12:30 (ora italiana) `SW-STAMPA` si è spento, il router e `SW-UFFICI` hanno visto cadere nello **stesso istante** le loro porte verso di lui, due minuti dopo `SW-STAMPA` si è riacceso e, quasi quattro minuti dopo lo spegnimento, i collegamenti sono tornati. L'anticipo del router (**A**) e il fuso di `SW-UFFICI` creano l'illusione di eventi separati; il router non ha avuto un guasto suo (**C**): ha solo visto cadere la porta; e i log non sono corrotti (**D**), sono solo misurati con orologi diversi. Lo dimostrerai passo passo in 46.7.
 
 Per evitare tutto questo servono tre cose: un orologio **giusto** su ogni apparato (NTP, nel prossimo paragrafo), il **fuso orario** giusto, e marche temporali **complete**.
 
@@ -468,7 +468,7 @@ La prima riga è quella che conta: **sincronizzato**, stratum **2** (uno in più
 
 **`ntp master`, in breve.** Il comando `ntp master` (con un numero di stratum facoltativo; senza, vale 8) dice a un apparato: «fidati del tuo orologio interno e fallo da server agli altri». È utile in laboratorio o in una rete isolata, dove non si può raggiungere un server esterno: almeno gli apparati sono d'accordo **fra loro**, anche se l'ora non è quella vera. In una rete collegata a Internet è meglio una fonte vera, come in officina.
 
-> **Nel mondo reale · Un orologio di cui fidarsi.** Un falso server NTP può spostare l'ora di tutta la rete e rendere i log inutili, o far scadere certificati e chiavi. Per questo NTP permette l'**autenticazione** fra client e server, con chiavi condivise (`ntp authenticate`, `ntp authentication-key`, `ntp trusted-key`), e su IOS si può limitare chi può chiedere l'ora (`ntp access-group`). Il tecnico lo annota per la Parte VIII.
+> **Nel mondo reale · Un orologio di cui fidarsi.** Un falso server NTP può spostare l'ora di tutta la rete e rendere i log inutili, o far sembrare scaduti certificati e chiavi ancora validi. Per questo NTP permette l'**autenticazione** fra client e server, con chiavi condivise (`ntp authenticate`, `ntp authentication-key`, `ntp trusted-key`), e su IOS si può limitare chi può chiedere l'ora (`ntp access-group`). Il tecnico lo annota per la Parte VIII.
 
 <a id="q-l46-05"></a>
 **Ferma e prova · Q-L46-05** · *vero o falso, con motivazione*
@@ -478,7 +478,7 @@ La prima riga è quella che conta: **sincronizzato**, stratum **2** (uno in più
 <details>
 <summary>Riscontro</summary>
 
-**Falso**, o almeno: non è quello che dice lo stratum. Lo stratum conta i **passaggi** dalla fonte di riferimento: `SW3-OFFICINA` è a tre passaggi perché prende l'ora da `R1-OFFICINA`, che è a due. La precisione dipende dal ritardo e dalla sua variabilità sulla rete, che in una LAN sono minimi: `SW3-OFFICINA` sarà quasi certamente entro un millisecondo da `R1-OFFICINA`.
+**Falso**, o almeno: non è quello che dice lo stratum. Lo stratum conta i **passaggi** dalla fonte di riferimento: `SW3-OFFICINA` è a tre passaggi perché prende l'ora da `R1-OFFICINA`, che è a due. La precisione dipende dal ritardo e dalla sua variabilità sulla rete, che in una LAN sono minimi: `SW3-OFFICINA` sarà quasi certamente entro pochi millisecondi da `R1-OFFICINA`.
 
 </details>
 

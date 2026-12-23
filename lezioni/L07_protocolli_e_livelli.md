@@ -368,7 +368,7 @@ Ogni domanda che riguardi il livello giusto va bene. Il metodo «dal basso» ha 
 <details>
 <summary>Che cosa aspettarsi</summary>
 
-Su PC0 dovresti vedere attivi i livelli 3, 2 e 1: ping usa un protocollo che sta al livello di rete (ICMP, L21), quindi i livelli superiori non c'entrano. Sullo switch dovresti vedere solo i livelli **2 e 1**: legge il frame e lo inoltra, senza aprire il pacchetto. Proprio come in 7.7.
+Su PC0 dovresti vedere attivi i livelli 3, 2 e 1: ping usa un protocollo che sta al livello di rete (ICMP, L21), quindi i livelli superiori non c'entrano. Sullo switch dovresti vedere solo i livelli **2 e 1**: legge il frame e lo inoltra, senza aprire il pacchetto. Proprio come in 7.7. Se su PC0 il livello 1 non è attivo, probabilmente il PC sta ancora cercando il MAC di PC1 con ARP (L20) e il ping deve aspettare: lascia finire il ping, rilancialo e guarda la nuova busta.
 
 I nomi delle schede possono cambiare leggermente fra le versioni di Packet Tracer; cerca quella che mostra i livelli numerati.
 

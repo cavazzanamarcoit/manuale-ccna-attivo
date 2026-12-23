@@ -521,7 +521,7 @@ Si chiama **discard route**, route di scarto. La regola vale oltre OSPF, e la ri
 
 > Chi annuncia un riassunto deve avere, per quel riassunto, una route verso `Null0`.
 
-Quando il riassunto lo fa OSPF con `area … range`, la route di scarto nasce da sola. Quando lo annunci con una statica, la scrivi tu: `ip route 172.16.0.0 255.255.252.0 Null0`. Era anche il modo di spegnere l'anello di L37 fra R1 e la scatoletta: una statica `ip route 192.168.10.0 255.255.255.0 Null0` su R1 avrebbe mandato nel cestino i pacchetti per gli indirizzi non usati, mentre le sottoreti vere, più lunghe, continuavano a funzionare. La route `192.168.0.0/16` verso `Null0` di R-GOMME, in 66.7, applica la stessa idea a tutte le reti private.
+Quando il riassunto lo fa OSPF con `area … range`, la route di scarto nasce da sola. Quando lo annunci con una statica, la scrivi tu: `ip route 172.16.0.0 255.255.252.0 Null0`. Era anche il modo di spegnere l'anello di L37 fra R1 e la scatoletta: una statica `ip route 192.168.10.0 255.255.255.0 Null0` su R1 avrebbe mandato nel cestino i pacchetti per gli indirizzi non usati, mentre le sottoreti vere, più lunghe, continuavano a funzionare. La route `192.168.0.0/16` verso `Null0` di R-GOMME, in 66.7, applica la stessa idea a tutte le reti private che cominciano con `192.168`.
 
 <a id="f-l69-02"></a>
 **Figura 69.2**
@@ -670,7 +670,7 @@ Fin qui il laboratorio è completo. **I passi 8 e 9 sono facoltativi**: in Packe
 <summary>Che cosa aspettarsi</summary>
 
 4. Vicini 1.1.1.1 su G0/0/0 (`FULL/  -`) e 3.3.3.3 su G0/0/2 (`FULL/BDR`, se hai rispettato l'ordine). In Packet Tracer lo stato della G0/0/0 può essere scritto `POINT` invece di `P2P`.
-5. No: 1.1.1.1 compare come **autore** del tipo 5 e come voce del tipo 4, mai fra i Router Link States dell'area 1. Su R1 vale il contrario: 3.3.3.3 non compare da nessuna parte.
+5. No: 1.1.1.1 compare come **autore** del tipo 5 e come voce del tipo 4, mai fra i Router Link States dell'area 1. Nell'altro verso succede lo stesso, e ancora di più: su R1, 3.3.3.3 non compare da nessuna parte.
 6. **Cinque** `O IA`: le quattro `172.16.x.0` e `10.0.23.0`. La LAN della carrozzeria è `O`, perché sta in area 0. Se il simulatore non accetta `point-to-point` sulle loopback, tre righe compaiono come `/32` (per esempio `172.16.0.1/32`): il conto non cambia, e il ping del passo 7 riesce lo stesso.
 7. Rispondono tutti e due.
 8. Su R1 le quattro righe diventano una, `172.16.0.0/22`, e le `O IA` sono due. Su R-CARROZZERIA compare `172.16.0.0/22 is a summary, … Null0`.

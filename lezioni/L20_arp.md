@@ -94,7 +94,7 @@ Quello del **gateway**. L'IP di destinazione nel pacchetto resta quello finale. 
 
 Riassumiamo che cosa sa il PC di Marta quando deve stampare:
 
-- l'**IP** della stampante, `192.168.10.31`: l'ha configurato il tecnico nelle impostazioni della stampante;
+- l'**IP** della stampante, `192.168.10.31`: l'ha scritto il tecnico nel PC, quando ha installato la stampante;
 - che la stampante è **locale** (L13): va consegnata direttamente;
 - che per consegnare sulla rete locale serve un **frame**, e un frame ha bisogno del **MAC** di destinazione (L11).
 
@@ -165,7 +165,7 @@ Quali affermazioni su ARP sono vere? Seleziona tutte le risposte corrette.
 
 Fare una domanda a tutti per ogni pacchetto sarebbe uno spreco. Così ogni dispositivo tiene una **tabella ARP** (o *cache* ARP): l'elenco delle corrispondenze IP → MAC che ha scoperto di recente. Prima di chiedere, guarda lì. Se trova la riga, usa subito il MAC; se non la trova, chiede.
 
-Le righe non restano per sempre: scadono, perché un dispositivo può cambiare scheda o indirizzo. Sui PC durano da pochi secondi a qualche minuto, a seconda del sistema e di quanto vengono usate; sugli apparati Cisco, per impostazione predefinita, **4 ore**.
+Le righe non restano per sempre: scadono, perché un dispositivo può cambiare scheda o indirizzo. Sui PC durano da pochi secondi a diversi minuti, a seconda del sistema e di quanto vengono usate; sugli apparati Cisco, per impostazione predefinita, **4 ore**.
 
 Ecco spiegato il «rito» di Marta: al mattino la tabella ARP del suo PC è vuota (il PC è stato spento), la prima stampa provoca una richiesta, e per il resto della giornata il PC non riparte da zero: quando la riga della stampante invecchia, il sistema può ricontrollarla con una domanda rivolta **solo** alla stampante, non a tutti (Linux, per esempio, comincia così). Ed ecco perché in L02 il primo ping a volte va perso: mentre PC0 aspetta la risposta ARP, la prima richiesta di ping può andare persa.
 

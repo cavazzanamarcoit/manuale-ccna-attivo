@@ -645,7 +645,7 @@ Lo switch vero del magazzino, `SW2-MAGAZZINO`, usa queste porte: Fa0/1 etichetta
 | Porta | Snooping | DAI | Perché |
 | --- | --- | --- | --- |
 | Port-channel1 | **sì** | **sì** | da lì arrivano le risposte di R1 e gli ARP già controllati da SW1 |
-| Fa0/23 | **sì** | **sì** | collegamento fra switch: SW3 fa gli stessi controlli dove i messaggi entrano. Per la DAI è necessario: se il cavo fra SW3 e SW1 si rompe, gli ARP dell'officina passano di qui, e la stazione di diagnosi non è nel registro di SW2. Per lo snooping è una regola di ordine: le risposte di R1 arrivano da Port-channel1, mai di qui (la root guard di L32 non lo permette) |
+| Fa0/23 | **sì** | **sì** | collegamento fra switch: SW3 fa gli stessi controlli dove i messaggi entrano. Per la DAI diventa indispensabile quando la accendi anche nella VLAN dell'officina (VLAN 30), come sugli altri due switch: se il cavo fra SW3 e SW1 si rompe, gli ARP dell'officina passano di qui, e la stazione di diagnosi non è nel registro di SW2. Per lo snooping è una regola di ordine: le risposte di R1 arrivano da Port-channel1, mai di qui (la root guard di L32 non lo permette) |
 | Fa0/24 | no | **sì** | R2 non distribuisce indirizzi, ma i suoi indirizzi fissi non sono nel registro: senza fiducia DAI, i suoi ARP verrebbero scartati e il giorno del guasto di R1 la riserva non funzionerebbe |
 | Fa0/1 | no | no | è un dispositivo finale: ci pensa l'ACL ARP |
 | Fa0/2 | no | no | è in DHCP: ci pensa il registro |
@@ -871,12 +871,12 @@ Rileggi [58.5](#l58_5).
 <a id="s-v-l58-05"></a>
 ### Soluzione V-L58-05
 
-**Ordine corretto: C, D, B, E, A.** La DAI si accende per ultima, quando registro, ACL ARP e fiducia sono pronti. Accesa prima, scarterebbe gli ARP veri di chi non è ancora nel registro.
+**Ordine corretto: C, D, B, E, A.** La DAI si accende per ultima, quando registro, ACL ARP e fiducia sono pronti. Accesa prima, scarterebbe gli ARP veri di chi non è ancora nel registro. Il passo E si può fare anche prima, purché sia finito prima di A: qui seguiamo l'ordine del paragrafo 58.6.
 
 <a id="s-v-l58-06"></a>
 ### Soluzione V-L58-06
 
-**Non è un attacco**: IP e MAC sono proprio quelli dell'etichettatrice, che sta chiedendo il MAC del gateway (`.193`). È un falso allarme con due spiegazioni possibili: manca la riga nell'ACL ARP, oppure la riga c'è ma l'ACL non è collegata alla VLAN 20. Nota la porta: **Fa0/11**, mentre nel piano l'etichettatrice sta sulla Fa0/1 di SW2: qualcuno l'ha spostata, oppure sei su un altro switch, che non ha quell'ACL. Verifichi dov'è, poi aggiungi `permit ip host 192.168.10.201 mac host 0080.92c4.2201` e `ip arp inspection filter … vlan 20` sullo switch a cui è collegata. Rileggi [58.6](#l58_6).
+**Non sembra un attacco**: IP e MAC sono proprio quelli dell'etichettatrice, che sta chiedendo il MAC del gateway (`.193`). Molto probabilmente è un falso allarme, con due spiegazioni possibili: manca la riga nell'ACL ARP, oppure la riga c'è ma l'ACL non è collegata alla VLAN 20. Nota la porta: **Fa0/11**, mentre nel piano l'etichettatrice sta sulla Fa0/1 di SW2: qualcuno l'ha spostata, oppure sei su un altro switch, che non ha quell'ACL. Prima controlla che dietro quella porta ci sia davvero l'etichettatrice, perché un MAC si può copiare. Poi aggiungi `permit ip host 192.168.10.201 mac host 0080.92c4.2201` e `ip arp inspection filter … vlan 20` sullo switch a cui è collegata. Rileggi [58.6](#l58_6).
 
 <a id="s-v-l58-07"></a>
 ### Soluzione V-L58-07

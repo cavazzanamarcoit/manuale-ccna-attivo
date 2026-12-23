@@ -278,7 +278,7 @@ Riportate l'orario alle 20:00. Il giorno dopo l'upload del mattino sta fra 4 e 6
 
 I clienti in sala d'attesa pesavano per il 4,7%. Il Wi-Fi resta acceso. Marta ride: «E io che stavo per togliere i video ai clienti».
 
-> **Nel mondo reale · Perché la QoS non bastava.** In L71 la voce ha la precedenza, e infatti al telefono nessuno si è lamentato. Il gestionale di Nadia, invece, sta nella classe comune, insieme al backup, che apriva molte connessioni in parallelo e si prendeva molti posti nella stessa coda. La QoS ordina il traffico; non ti dice se quel traffico **doveva esserci**.
+> **Nel mondo reale · Perché la QoS non bastava.** In L71 la voce ha la precedenza, e infatti al telefono nessuno si è lamentato. Il gestionale di Nadia, invece, sta nella classe comune, insieme al backup, che apriva molte connessioni in parallelo e quindi si prendeva molte delle quote di banda di quella classe. La QoS ordina il traffico; non ti dice se quel traffico **doveva esserci**.
 
 > **Pausa.** Se ti serve, fermati qui. Quando riprendi, rispondi: che cosa contiene la riga di un flusso? Perché il monitor va in ingresso sulle interfacce interne?
 

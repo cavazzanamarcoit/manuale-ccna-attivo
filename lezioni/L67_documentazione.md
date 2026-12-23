@@ -740,7 +740,7 @@ Verificata il: 16/06/2028, da: tu
 1. La VLAN nativa dei trunk è la **999**, ma sulla **Fa0/21** è la **99**: il controller manda senza etichetta il traffico della propria gestione (L50). Non «correggerla».
 2. Sulla **Fa0/23** c'è **root guard**: se SW3 pretende di essere root, la porta si blocca di proposito (L31, L32).
 3. La **Fa0/22** è spenta, ma non è una porta qualunque: è quella di servizio. Si riapre in VLAN 99 per il tempo che serve, poi si richiude.
-4. Le telecamere hanno CDP e LLDP **spenti**: se non compaiono fra i vicini è normale.
+4. Sulle porte delle telecamere CDP e LLDP sono **spenti**: se non compaiono fra i vicini è normale.
 5. La VLAN 99 non ha indirizzi liberi.
 6. `Gi0/1` e `Gi0/2` si configurano **sul** `Port-channel1`, mai una alla volta (L32). Sono in **fibra** multimodale (L37): il ricambio è un modulo SFP 1000BASE-SX, e ai due capi va lo stesso tipo.
 7. Da quel canale passano ogni sera le copie verso il disco di rete `192.168.10.173`, che sta su **SW2** Fa0/4: non è una porta di questo switch, ma se il canale si ferma si fermano anche le copie.

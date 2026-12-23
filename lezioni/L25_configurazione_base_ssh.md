@@ -877,7 +877,7 @@ enable password 7 112C0A001A02020349192428277E1923114A4E
 <a id="v-l25-06"></a>
 ### V-L25-06 · scenario
 
-Lo switch ha la SVI `192.168.10.226/28` `up/up`. Dal portatile `192.168.10.233` SSH funziona. Da un PC dell'ufficio, che in futuro starà in un'altra rete, nessuna risposta, anche se il router fra le due reti funziona. Che cosa controlli per primo sullo switch?
+Lo switch ha la SVI `192.168.10.226/28` `up/up`. Dal portatile `192.168.10.233` SSH funziona. Più avanti un PC dell'ufficio viene spostato in un'altra rete: da lì nessuna risposta, anche se il router fra le due reti funziona. Che cosa controlli per primo sullo switch?
 
 <a id="v-l25-07"></a>
 ### V-L25-07 · riordino

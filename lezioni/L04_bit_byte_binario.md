@@ -341,7 +341,7 @@ Torniamo agli interruttori di **P-L04-01**. Con **1** bit hai 2 possibilità: 0 
 | 16 | 65.536 | da 0 a 65.535 |
 | 32 | 4.294.967.296 | circa 4,3 miliardi |
 
-In formula: con *n* bit ci sono **2ⁿ** combinazioni (2 moltiplicato per sé stesso *n* volte). Il valore più grande è **2ⁿ − 1**, perché si parte a contare da 0.
+In formula: con *n* bit ci sono **2ⁿ** combinazioni (il prodotto di *n* fattori uguali a 2). Il valore più grande è **2ⁿ − 1**, perché si parte a contare da 0.
 
 Ecco quindi la risposta a **P-L04-01**: è la **D**, **256**. Chi risponde **A** (8) conta gli interruttori, non le combinazioni. Chi risponde **B** (16) di solito ha fatto 8 × 2 invece di raddoppiare otto volte. Chi risponde **C** (255) confonde il numero di combinazioni con il valore più grande: 256 combinazioni, da 0 a 255. È una distinzione che nel subnetting tornerà spesso, quindi vale la pena fissarla: **256 combinazioni, la più grande vale 255**.
 
@@ -450,7 +450,7 @@ Non serve impararla come una poesia: basta saperla **ricostruire**. Si parte da 
 <a id="q-l04-06"></a>
 **Ferma e prova · Q-L04-06** · *scelta singola*
 
-Quale di questi numeri, scritto in binario, ha **quattro uni a sinistra seguiti da quattro zeri**?
+Quale di questi numeri, scritto in binario a 8 bit, ha **quattro uni a sinistra seguiti da quattro zeri**?
 
 - **A.** 15
 - **B.** 128
@@ -577,7 +577,7 @@ Scrivi in decimale puntato l'indirizzo `10101100.00010000.00000101.11111110`.
 <a id="v-l04-07"></a>
 ### V-L04-07 · scelta multipla (più risposte giuste)
 
-Quali di questi numeri, in binario, hanno gli uni **tutti a sinistra**, uno dopo l'altro, seguiti solo da zeri? Seleziona tutte le risposte corrette.
+Quali di questi numeri, in binario a 8 bit, hanno gli uni **tutti a sinistra**, uno dopo l'altro, seguiti solo da zeri? Seleziona tutte le risposte corrette.
 
 - **A.** 192
 - **B.** 200
@@ -672,7 +672,7 @@ L'errore è che lo studente **si è fermato** quando è rimasto 0, senza scriver
 **Risposte corrette: A, C, D.**
 
 - **A.** Corretta: 192 = `11000000`.
-- **B.** 200 = `11001000`: dopo i due uni c'è uno 0 e poi un altro 1, quindi non sono tutti a sinistra.
+- **B.** 200 = `11001000`: dopo i due uni ci sono due zeri e poi un altro 1, quindi non sono tutti a sinistra.
 - **C.** Corretta: 248 = `11111000`.
 - **D.** Corretta: 252 = `11111100`.
 - **E.** 127 = `01111111`: gli uni sono a **destra**, c'è uno zero in testa.

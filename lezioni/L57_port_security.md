@@ -28,7 +28,7 @@ Lasciamo l'officina per un caso inventato. Lo **Studio di architettura Sarti** h
 
 Lunedì mattina Davide, l'ultimo arrivato, vuole usare il portatile **e** la piccola stampante che si è portato da casa. La presa è una sola. Così porta da casa anche uno switch da cinque porte, non gestito: presa a muro → switch di casa → portatile e stampante. Il PC fisso dello studio lo stacca, «tanto oggi non mi serve».
 
-Dopo un secondo, il portatile dice «Rete non identificata, nessun accesso a Internet»: il cavo verso lo switch di casa funziona, ma oltre non risponde nessuno. Il LED della porta, nell'armadio, è **spento**. Davide prova a ricollegare il PC fisso dello studio: niente nemmeno lì.
+Dopo un secondo, il portatile dice «Rete non identificata, nessun accesso a Internet»: il cavo verso lo switch di casa funziona, ma oltre non risponde nessuno. Il LED della porta, nell'armadio, **non è più verde** (su molti Catalyst diventa ambra). Davide prova a ricollegare il PC fisso dello studio: niente nemmeno lì.
 
 <a id="l57_p"></a>
 ### Prova a indovinare
@@ -780,7 +780,7 @@ Perché una tempesta di broadcast, in un anello senza STP, non si esaurisce da s
 <a id="v-l57-12"></a>
 ### V-L57-12 · ripasso L56 · scelta singola
 
-Vuoi che i PC della VLAN 10 (`192.168.10.160/27`) non possano aprire sessioni Telnet verso lo switch di gestione `192.168.10.226`, mantenendo tutto il resto. Quale riga, seguita da `permit ip any any`, fa al caso tuo in un'ACL estesa?
+Vuoi che i PC della VLAN 10 (`192.168.10.160/27`) non possano aprire sessioni Telnet verso l'indirizzo di gestione dello switch dell'ufficio, `192.168.10.226`, mantenendo tutto il resto. Quale riga, seguita da `permit ip any any`, fa al caso tuo in un'ACL estesa?
 
 - **A.** `deny tcp host 192.168.10.226 eq 23 192.168.10.160 0.0.0.31`
 - **B.** `deny tcp 192.168.10.160 0.0.0.31 host 192.168.10.226 eq 23`

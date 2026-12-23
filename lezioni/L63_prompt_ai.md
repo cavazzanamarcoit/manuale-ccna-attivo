@@ -338,7 +338,7 @@ Per l'officina il tecnico usa questa:
 | `MAGAZZINO-IN` | `ACL-ZONA-B` | il fatto che sia un nome |
 | ogni segreto | `<RIMOSSO>` | niente, ed è giusto così |
 
-Perché funziona con le wildcard? `192.168.10.192 0.0.0.15` va da `.192` a `.207`. `172.16.50.192 0.0.0.15` va da `172.16.50.192` a `172.16.50.207`: stessa dimensione, stesso confine. Se avessi messo `172.16.50.200` al posto di `.192`, la rete sarebbe cambiata, e la risposta sarebbe stata sbagliata **per colpa tua**.
+Perché funziona con le wildcard? `192.168.10.192 0.0.0.15` va da `.192` a `.207`. `172.16.50.192 0.0.0.15` va da `172.16.50.192` a `172.16.50.207`: stessa dimensione, stesso confine. Se avessi messo `172.16.50.208` al posto di `.192`, la rete sarebbe cambiata, e la risposta sarebbe stata sbagliata **per colpa tua**.
 
 Su un computer Linux la parte meccanica si può affidare a `sed`, che cerca e sostituisce testo in un file:
 
@@ -869,7 +869,7 @@ Rileggi [62.7 in L62](L62_ansible.md#l62_7).
 | K-L63-06 | Come si anonimizzano gli indirizzi? | In modo coerente, conservando prefissi e confini; la tabella resta in azienda |
 | K-L63-07 | Un segreto è uscito: che cosa fai? | Lo consideri perso: lo cambi e avvisi il responsabile |
 | K-L63-08 | Le cinque domande sulla risposta? | La capisco? Esiste? Fa solo quello? Che cosa non sapeva? Provata e reversibile? |
-| K-L63-09 | IOS accetta la riga: è giusta? | No: IOS controlla la sintassi, non l'intenzione |
+| K-L63-09 | IOS accetta la riga: è giusta? | Non è detto: IOS controlla la sintassi, non l'intenzione |
 | K-L63-10 | I quattro componenti nominati dall'obiettivo 5.2, e quale prompt scarti per primo? | Classificazione dei dati, formato dell'output, persona, istruzioni. Si scarta quello con segreti o dati interni in chiaro |
 
 ---

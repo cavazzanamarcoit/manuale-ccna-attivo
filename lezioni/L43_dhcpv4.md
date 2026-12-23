@@ -198,7 +198,7 @@ Perché il client manda il **Request** in broadcast, anche se ormai sa chi è il
 Il server Cisco presta gli indirizzi, per impostazione predefinita, per **un giorno**. Il client non aspetta l'ultimo minuto:
 
 - a **metà** del lease (il tempo **T1**, 50%) manda un **Request** direttamente al server, in **unicast**: «posso tenerlo?». Di solito il server risponde con un Ack e il lease riparte da capo;
-- se il server non risponde, al **87,5%** del lease (il tempo **T2**) il client riprova in **broadcast**, rivolto a qualunque server;
+- se il server non risponde, all'**87,5%** del lease (il tempo **T2**) il client riprova in **broadcast**, rivolto a qualunque server;
 - se il lease scade senza risposta, il client deve abbandonare l'indirizzo e ricomincia da capo con un Discover.
 
 Ci sono anche altri messaggi, meno famosi: **Release** (il client restituisce l'indirizzo, per esempio con `ipconfig /release`), **Decline** (il client rifiuta l'indirizzo perché scopre che qualcun altro lo usa già, con un ARP: L20), **NAK** (il server rifiuta una richiesta, per esempio di un indirizzo che non appartiene a quella rete), **Inform** (un client con indirizzo fisso chiede solo gli altri parametri).

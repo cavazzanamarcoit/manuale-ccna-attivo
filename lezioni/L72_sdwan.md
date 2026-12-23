@@ -133,7 +133,7 @@ Cinque sedi, maglia completa. Quanti tunnel, e quanti «capi» da configurare?
 
 E se ogni sede ha **due** linee, e le vuoi usare entrambe, i tunnel raddoppiano come minimo.
 
-**Il ragionamento in breve:** le sedi raddoppiano, i tunnel quasi **quadruplicano**. Per questo di solito si ripiega su un disegno **a stella** (*hub-and-spoke*, mozzo e raggi): tutti i tunnel vanno verso la sede centrale. Cinque sedi, quattro tunnel.
+**Il ragionamento in breve:** le sedi raddoppiano, i tunnel **più che quadruplicano**. Per questo di solito si ripiega su un disegno **a stella** (*hub-and-spoke*, mozzo e raggi): tutti i tunnel vanno verso la sede centrale. Cinque sedi, quattro tunnel.
 
 **3. La stella allunga la strada.** Se il negozio 4 chiama il negozio 5, il traffico va in officina e torna fuori: due volte sulla stessa linea. Peggio ancora quando **tutta** l'uscita su Internet passa dalla sede centrale, per farla controllare da un solo firewall: un negozio che apre un'applicazione nel cloud fa il giro dall'officina e ritorno. Si chiama *backhaul*.
 
@@ -330,7 +330,7 @@ Sono le 10. Fra l'officina e un negozio ci sono due tunnel, misurati così:
 Le politiche:
 
 - **voce**: perdita ≤ 1%, latenza ≤ 150 ms, jitter ≤ 30 ms; preferita `biz-internet`;
-- **copia notturna dei file**: nessuna classe SLA; preferita `biz-internet`.
+- **copia dei file**: nessuna classe SLA; preferita `biz-internet`.
 
 Completa.
 
