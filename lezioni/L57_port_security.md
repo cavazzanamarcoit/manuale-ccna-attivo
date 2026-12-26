@@ -475,7 +475,7 @@ Su alcuni switch il MAC del telefono può essere imparato anche nella VLAN dei d
 
 In [30.2](L30_stp.md#l30_2) hai visto che cos'è una **tempesta di broadcast** (*broadcast storm*): un anello di cavi, frame che girano senza fine, switch e PC sommersi. STP previene gli anelli fra switch, ma non tutto: una scheda di rete guasta che urla broadcast, un anello creato con uno switch non gestito sotto una scrivania, un software impazzito.
 
-Lo **storm control** mette un tetto. Per ogni porta, e per ciascun tipo di traffico (broadcast, multicast, unicast), misura **ogni secondo** il traffico **in ingresso**. Se supera la soglia, reagisce. Attenzione: sui Catalyst 9300 `storm-control unicast` conta tutto l'unicast, anche quello normale; per limitare solo l'unicast sconosciuto (L12) c'è la parola chiave `unknown-unicast`.
+Lo **storm control** mette un tetto. Per ogni porta, e per ciascun tipo di traffico (broadcast, multicast, unicast), misura **ogni secondo** il traffico **in ingresso**. Se raggiunge la soglia, reagisce. Attenzione: sui Catalyst 9300 `storm-control unicast` conta tutto l'unicast, anche quello normale; per limitare solo l'unicast sconosciuto (L12) c'è la parola chiave `unknown-unicast`.
 
 ```
 SW-STUDIO(config)# interface GigabitEthernet1/0/7
@@ -529,7 +529,7 @@ Una porta ha `storm-control broadcast level 10.00` e nessuna `storm-control acti
 
 **Risposta corretta: A.**
 
-- **A.** Corretta: l'azione predefinita è filtrare il tipo di traffico che ha superato la soglia, finché non torna sotto la soglia bassa (qui uguale all'alta, 10%). La porta resta accesa e il resto del traffico passa.
+- **A.** Corretta: l'azione predefinita è filtrare il tipo di traffico che ha raggiunto la soglia, finché non torna sotto la soglia bassa (qui uguale all'alta, 10%). La porta resta accesa e il resto del traffico passa.
 - **B.** L'err-disabled arriva solo con `storm-control action shutdown`.
 - **C.** La trap si aggiunge solo con `action trap`, e comunque non sostituisce il filtro.
 - **D.** Il filtro funziona anche senza azioni configurate.
@@ -745,7 +745,7 @@ Abbina il comando a ciò che fa.
 | 1. `errdisable recovery cause psecure-violation` | a. elenca le porte in err-disabled e la causa |
 | 2. `show interfaces status err-disabled` | b. riaccende da sole le porte spente dalla port security |
 | 3. `clear port-security sticky interface Gi1/0/7` | c. toglie gli indirizzi sticky della porta |
-| 4. `storm-control action shutdown` | d. mette la porta in err-disabled quando la soglia è superata |
+| 4. `storm-control action shutdown` | d. mette la porta in err-disabled quando la soglia è raggiunta |
 
 <a id="v-l57-09"></a>
 ### V-L57-09 · ripasso L12 · scelta singola
@@ -849,7 +849,7 @@ Togli il MAC sticky del vecchio PC (o usa `clear port-security sticky interface 
 
 **Risposta corretta: B.**
 
-- **A.** Il filtro scatta sopra la soglia alta (20%) e si toglie solo sotto la **bassa** (10%): 150 Mbit/s sono il 15%.
+- **A.** Il filtro scatta alla soglia alta (20%) e si toglie solo sotto la **bassa** (10%): 150 Mbit/s sono il 15%.
 - **B.** Corretta: fra le due soglie lo stato non cambia; resta `Blocking` finché il broadcast non scende sotto il 10%.
 - **C.** Senza `action shutdown` la porta resta accesa.
 - **D.** Lo storm control filtra solo il tipo di traffico configurato, qui il broadcast.

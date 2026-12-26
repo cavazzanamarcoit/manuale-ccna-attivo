@@ -427,7 +427,7 @@ Se hai scritto solo `1010.0.0.1`, il valore è giusto ma il formato no: ogni ott
 ---
 
 <a id="l04_7"></a>
-## 4.7 Otto numeri da conoscere a memoria
+## 4.7 Otto numeri da riconoscere al volo
 
 Nel subnetting (L15) incontrerai di continuo un piccolo gruppo di numeri. Sono gli ottetti formati da **uni a sinistra, uno dopo l'altro, seguiti da zeri**. Conviene riconoscerli a colpo d'occhio.
 

@@ -330,7 +330,7 @@ Marta vuole un PC nel fondo del magazzino. La scatoletta del provider, con le su
 <details>
 <summary>Soluzione</summary>
 
-Un cavo in rame unico **non va bene**: 120 m superano il limite di 100 m, qualunque sia la categoria.
+Un cavo in rame unico **non va bene**: 120 m superano il limite di 100 m, e nessuna categoria va oltre.
 
 Soluzioni possibili:
 
@@ -495,7 +495,7 @@ Attenzione, però: le porte di un router Cisco nascono **spente**. In Packet Tra
 <a id="s-v-l09-04"></a>
 ### Soluzione V-L09-04
 
-**Falso.** Il limite dei **100 m** vale per Ethernet su rame a coppie intrecciate, qualunque sia la categoria e anche a velocità più basse. La categoria migliore permette velocità più alte entro i 100 m, non distanze maggiori.
+**Falso.** Nessuna categoria porta Ethernet su rame a coppie intrecciate oltre i **100 m**, nemmeno a velocità più basse. Una categoria migliore permette velocità più alte, non distanze maggiori. Anzi, alle velocità più alte la distanza può scendere: il Cat8 a 25 e 40 Gbit/s si ferma a 30 m.
 
 <a id="s-v-l09-05"></a>
 ### Soluzione V-L09-05

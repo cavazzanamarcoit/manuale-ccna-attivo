@@ -667,7 +667,7 @@ Rispondi a Marta in 5–7 righe: «Con un solo cavo fra ufficio e magazzino, com
 <a id="l28_v"></a>
 ## 28.10 Verifica della lezione
 
-Dodici domande; le ultime quattro ripassano L27, L11, L05 e L12. Annota la sicurezza, poi controlla nel paragrafo 28.11.
+Dodici domande; le ultime tre ripassano L11, L05 e L12. Annota la sicurezza, poi controlla nel paragrafo 28.11.
 
 <a id="v-l28-01"></a>
 ### V-L28-01 · scelta singola
@@ -737,7 +737,7 @@ Metti in ordine i passi per creare il trunk fra SW1 e SW2 senza mai passare per 
 Un portatile collegato a una presa dell'ufficio riesce a ricevere il traffico di tutte le VLAN. La porta era stata lasciata nella configurazione predefinita. Che cosa è probabilmente successo, e quali comandi lo avrebbero evitato?
 
 <a id="v-l28-09"></a>
-### V-L28-09 · ripasso L27 · scelta singola
+### V-L28-09 · scelta singola
 
 La `Gi0/1` di SW1 è un trunk attivo. Quale comando ti mostra quali VLAN sono **ammesse** su quel trunk?
 
@@ -816,7 +816,7 @@ Rileggi [28.4](#l28_4).
 <a id="s-v-l28-05"></a>
 ### Soluzione V-L28-05
 
-La porta `Gi0/1` è un trunk attivo (`trunking`) ottenuto per **negoziazione**: il suo modo è *dynamic auto* e l'altro lato ha chiesto il trunk. La nativa è la predefinita, **1**. Seguendo le buone pratiche: `switchport mode trunk`, `switchport trunk native vlan 999` (uguale all'altro capo), `switchport trunk allowed vlan` con l'elenco necessario, `switchport nonegotiate`. Rileggi [28.6](#l28_6).
+La porta `Gi0/1` è un trunk attivo (`trunking`) ottenuto per **negoziazione**: il suo modo è *dynamic auto* e l'altro lato ha chiesto il trunk. La nativa è la predefinita, **1**. Seguendo le buone pratiche: `switchport mode trunk`, `switchport trunk native vlan 999` (uguale all'altro capo), `switchport trunk allowed vlan` con l'elenco necessario, `switchport nonegotiate`. Rileggi [28.4](#l28_4), [28.5](#l28_5) e [28.6](#l28_6).
 
 <a id="s-v-l28-06"></a>
 ### Soluzione V-L28-06
@@ -845,7 +845,7 @@ La porta era in modo dinamico (*dynamic auto* o *desirable*): il portatile, con 
 - **C.** Corretta: il secondo blocco, *Vlans allowed on trunk*, è l'elenco delle VLAN ammesse.
 - **D.** Mostra indirizzo IP e stato delle interfacce: di VLAN ammesse non parla.
 
-Rileggi [27.5 in L27](L27_vlan.md#l27_5) e [28.5](#l28_5).
+Rileggi [28.5](#l28_5).
 
 <a id="s-v-l28-10"></a>
 ### Soluzione V-L28-10

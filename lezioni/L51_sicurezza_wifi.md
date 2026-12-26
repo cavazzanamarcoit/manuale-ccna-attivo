@@ -201,8 +201,8 @@ Ecco la risposta a **P-L51-01**: è la **B**. Il cliente curioso conosce la pass
 
 Un computer prova un milione di password al secondo (una cifra modesta: con schede grafiche potenti si fa molto di più).
 
-1. **8 lettere minuscole a caso.** Ogni posizione ha 26 possibilità: 26⁸ = 208.827.064.576 combinazioni. Diviso 1.000.000 al secondo fa 208.827 secondi, circa **58 ore**.
-2. **12 lettere minuscole a caso.** 26¹² è circa 95 milioni di miliardi. Allo stesso ritmo servono circa **3.000 anni**.
+1. **8 lettere minuscole a caso.** Ogni posizione ha 26 possibilità: 26⁸ = 208.827.064.576 combinazioni. Diviso 1.000.000 al secondo fa 208.827 secondi: per provarle tutte servono circa **58 ore**.
+2. **12 lettere minuscole a caso.** 26¹² è circa 95 milioni di miliardi. Allo stesso ritmo, per provarle tutte servono circa **3.000 anni**. (Sono i tempi massimi: in media la password si trova a metà strada.)
 3. **`officina2026`**: anche questa ha 12 caratteri, ma non è a caso. È una parola seguita da un anno, fra le prime cose che un dizionario prova: **pochi secondi**.
 
 **Il ragionamento in breve:** conta la lunghezza, ma solo se i caratteri sono imprevedibili. Quattro o cinque parole scelte a caso vanno bene e si ricordano.

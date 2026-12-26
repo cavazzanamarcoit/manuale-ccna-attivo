@@ -603,7 +603,7 @@ Hai applicato `SOLO-NOSTRI` in uscita **solo** verso il provider B. Che cosa res
 <a id="l70_9"></a>
 ## 70.9 Chi garantisce che dici la verità? RPKI
 
-BGP è nato in un'Internet piccola, dove tutti si conoscevano: chi annuncia un prefisso viene creduto sulla parola. Se qualcuno annuncia per errore, o apposta, una rete **non sua**, e magari con un prefisso più lungo, il traffico va da lui. Si chiama **dirottamento** (*prefix hijacking*). È successo davvero: nel febbraio del 2008 un operatore pakistano, che voleva bloccare YouTube nel proprio paese, annunciò per errore al mondo un pezzo della sua rete, e per circa due ore il servizio fu irraggiungibile da gran parte di Internet.
+BGP è nato in un'Internet piccola, dove tutti si conoscevano: chi annuncia un prefisso viene creduto sulla parola. Se qualcuno annuncia per errore, o apposta, una rete **non sua**, una parte del traffico per quella rete va da lui; se il suo prefisso è più lungo, ci va quasi tutto. Si chiama **dirottamento** (*prefix hijacking*). È successo davvero: nel febbraio del 2008 un operatore pakistano, che voleva bloccare YouTube nel proprio paese, annunciò per errore al mondo un pezzo della sua rete, e per circa due ore il servizio fu irraggiungibile da gran parte di Internet.
 
 La difesa più diffusa oggi è la **RPKI** (*Resource Public Key Infrastructure*). L'idea, senza i dettagli:
 
@@ -713,7 +713,7 @@ La Clinica Santa Chiara (inventata) ospita **in sede** il portale dei referti: i
 
 Torni da Marta con il quadro chiaro. L'officina:
 
-- **non ospita niente** che si debba raggiungere da fuori a un indirizzo fisso: il sito sta presso un fornitore, la posta dal provider, il centralino su Internet;
+- **non ospita servizi per il pubblico**: il sito sta presso un fornitore, la posta dal provider, il centralino su Internet. Da fuori arrivano solo le sue VPN, che puntano all'indirizzo di A: un limite che trovi in fondo a questo paragrafo;
 - **non ha** un blocco né un ASN, e procurarseli costerebbe più del problema.
 
 Quindi: seconda linea **sì**, BGP **no**. Il provider B arriva su **`R2-OFFICINA`**, porta G0/0/0, con `198.51.100.201/30` e gateway `198.51.100.202` (gli stessi numeri del laboratorio: immagina anche qui un pezzetto della rete di B). Così un solo router guasto non porta via tutte e due le linee. Ecco che cosa cambia, router per router.
@@ -758,7 +758,7 @@ R1-OFFICINA(config)# ip route 192.168.0.0 255.255.0.0 Null0 250
 - L'indirizzo sorvegliato è il server NTP preferito (L46). La route host lo fa raggiungere **sempre** dalla linea A, ed è scritta con porta **e** next hop: con il solo next hop, la route resta in tabella finché R1 trova una strada qualsiasi per `198.51.100.38`, anche attraverso un'altra linea; con la porta scritta, sparisce appena la porta si spegne ([37.6](L37_statiche_ipv4.md#l37_6)). Senza la route host, quando la default passa a R2 il ping uscirebbe da B con l'indirizzo di A come origine: B potrebbe scartarlo, e il router non si accorgerebbe mai che A è tornata a funzionare. Il prezzo: con A guasta R1 non sente quel server NTP, e usa il secondo, `192.0.2.123`.
 - La route verso `Null0` evita un rimbalzo raro ma possibile: se cadono insieme la linea A, il punto-punto e `Tunnel1`, R1 manderebbe a R2 i pacchetti per la carrozzeria e R2, con la sua statica, glieli rimanderebbe.
 
-**3. Se si guasta R1.** HSRP passa il gateway a R2, che adesso **ha** un'uscita sua. Ma DNS e DHCP stanno su R1 ([44.7](L44_dns.md#l44_7), L43): senza nomi, Internet servirebbe a poco. Il tecnico realizza la proposta rimasta in sospeso in 44.7: R2 diventa anche server DNS, con le stesse righe `ip name-server`, `ip host` e `ip dns server` di R1, e ogni pool riceve un secondo DNS, l'indirizzo reale di R2 nella stessa VLAN (per l'ufficio `dns-server 192.168.10.189 192.168.10.190`). In `OSPITI-IN`, identica su R1 e R2, una riga lascia passare il DNS anche verso `.126`. Il DHCP invece resta solo su R1: con R1 fermo, chi è già in rete tiene l'indirizzo fino alla scadenza del lease, un dispositivo nuovo no. Limite già noto da L43, accettato.
+**3. Se si guasta R1.** HSRP passa il gateway a R2, che adesso **ha** un'uscita sua. Ma DNS e DHCP stanno su R1 ([44.7](L44_dns.md#l44_7), L43): senza nomi, Internet servirebbe a poco. Il tecnico realizza la proposta rimasta in sospeso in 44.7: R2 diventa anche server DNS, con le stesse righe `ip name-server`, `ip host` e `ip dns server` di R1, e ogni pool riceve un secondo DNS, l'indirizzo reale di R2 nella stessa VLAN (per l'ufficio `dns-server 192.168.10.189 192.168.10.190`). In `OSPITI-IN`, identica su R1 e R2, due righe (UDP e TCP) lasciano passare il DNS anche verso `.126`. Il DHCP invece resta solo su R1: con R1 fermo, chi è già in rete tiene l'indirizzo fino alla scadenza del lease, un dispositivo nuovo no. Limite già noto da L43, accettato.
 
 Non serve far seguire a HSRP lo stato della linea, come suggeriva il box di [42.6](L42_hsrp_vrrp.md#l42_6): se cade solo la linea A, R1 resta il gateway e passa il traffico a R2. Ed è meglio così, perché carrozzeria, tunnel e IPv6 arrivano soltanto a R1.
 
@@ -794,7 +794,7 @@ Scrivi a Marta, in 7–9 righe, che cos'è BGP e perché voi potete avere due pr
 - distingue chi **esce** (voi) da chi deve **essere raggiunto**;
 - conclude con la scelta e il suo piccolo prezzo.
 
-**Esempio:** «Internet è fatta di tante reti di aziende diverse. BGP è il modo in cui si passano la voce: "questo blocco di indirizzi si raggiunge da me". Chi ha indirizzi propri può farli annunciare da due provider, e se una strada si interrompe il mondo lo trova dall'altra. Noi gli indirizzi li abbiamo in prestito dal provider: il secondo non può annunciare quelli del primo. Ma a noi nessuno deve "trovarci": sito, posta e centralino stanno fuori, siamo noi che usciamo a cercarli. Per uscire bastano due linee e un router che, se la prima non va, usa la seconda. Al massimo, nel momento del cambio, cade una telefonata.»
+**Esempio:** «Internet è fatta di tante reti di aziende diverse. BGP è il modo in cui si passano la voce: "questo blocco di indirizzi si raggiunge da me". Chi ha indirizzi propri può farli annunciare da due provider, e se una strada si interrompe il mondo lo trova dall'altra. Noi gli indirizzi li abbiamo in prestito dal provider: il secondo non può annunciare quelli del primo. Ma il pubblico non ha bisogno di "trovarci": sito, posta e centralino stanno fuori, siamo noi che usciamo a cercarli. Da fuori arrivano solo le nostre VPN, e per quelle accettiamo un limite: puntano alla prima linea. Per uscire bastano due linee e un router che, se la prima non va, usa la seconda. Al massimo, nel momento del cambio, cade una telefonata.»
 
 </details>
 

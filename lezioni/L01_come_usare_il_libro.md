@@ -86,7 +86,7 @@ Questo libro presuppone pochissimo:
 <a id="l01_3"></a>
 ## 1.3 Com'è fatta una lezione
 
-Tutte le lezioni hanno la stessa struttura. Ti conviene conoscerla subito, così saprai sempre dove ti trovi e perché un certo pezzo è lì.
+Quasi tutte le lezioni hanno la stessa struttura (la più diversa è L68, che è una prova d'esame). Ti conviene conoscerla subito, così saprai sempre dove ti trovi e perché un certo pezzo è lì.
 
 <a id="f-l01-01"></a>
 **Figura 1.1**

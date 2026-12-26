@@ -153,7 +153,7 @@ Le reti che usiamo tutti i giorni seguono il **modello TCP/IP**, che prende il n
 | N. | Livello | Che cosa fa | Esempi di protocolli | Apparato tipico | Nel paragone della posta |
 | --- | --- | --- | --- | --- | --- |
 | 5 | **Applicazione** | Il contenuto e il «dialogo» fra programmi | HTTP (web), DNS (nomi), SMTP (e-mail) | — (gli host) | La lettera con l'ordine |
-| 4 | **Trasporto** | Consegna al **programma** giusto; se serve, recupera i pezzi persi | TCP, UDP | — (gli host) | La busta «all'attenzione dell'ufficio acquisti» |
+| 4 | **Trasporto** | Consegna al **programma** giusto; con TCP, recupera anche i pezzi persi | TCP, UDP | — (gli host) | La busta «all'attenzione dell'ufficio acquisti» |
 | 3 | **Rete** | Indirizzi **IP** e strada **fra reti** diverse | IP (IPv4, IPv6) | **Router** | Il pacco con l'indirizzo del magazzino |
 | 2 | **Collegamento dati** | Consegna al vicino, **nello stesso tratto** di rete; indirizzi **MAC** | Ethernet, Wi-Fi | **Switch**, access point | L'etichetta del furgone per una sola tappa |
 | 1 | **Fisico** | I bit come segnali: tensioni, luce, onde radio | Le parti «fisiche» di Ethernet e Wi-Fi | Cavi, connettori, fibre | La strada su cui corre il furgone |

@@ -488,7 +488,7 @@ Standard IP access list PROTEGGI-UFFICIO
 - I `remark` cercali in `show running-config`: qui contano le righe che filtrano.
 - Il `deny` **implicito** non compare e non ha un contatore. Se ti interessa contarlo, in una ACL senza `permit any` scrivi un `deny any` esplicito in fondo.
 
-Gli 87 pacchetti della riga 20 sono i tentativi del magazzino. Se quel contatore restasse a zero mentre un tablet prova, la ACL sarebbe nel posto sbagliato, nel verso sbagliato o su un altro router. `clear access-list counters PROTEGGI-UFFICIO` azzera i contatori prima di una prova.
+Gli 87 pacchetti della riga 20 vengono dal magazzino e andavano verso l'ufficio: sono i tentativi dei tablet, ma anche le loro **risposte** a chi li cerca dall'ufficio. Se quel contatore restasse a zero mentre un tablet prova, la ACL sarebbe nel posto sbagliato, nel verso sbagliato o su un altro router. `clear access-list counters PROTEGGI-UFFICIO` azzera i contatori prima di una prova.
 
 **Dove è applicata.** `show access-lists` **non** lo dice. Serve `show ip interface` (output abbreviato):
 
@@ -498,6 +498,7 @@ GigabitEthernet0/0/1.10 is up, line protocol is up
   Internet address is 192.168.10.189/27
   …
   Outgoing access list is PROTEGGI-UFFICIO
+  …
   Inbound  access list is not set
   …
 ```

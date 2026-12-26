@@ -591,10 +591,10 @@ Perché il server DHCP non sa degli indirizzi scritti a mano: se l'indirizzo del
 
 - **A.** In ascolto ci sarebbe `LISTENING`, e la porta locale di un server è di solito nota, non 52011.
 - **B.** Corretta: porta locale temporanea, porta remota 443, stato `ESTABLISHED`.
-- **C.** È una riga TCP, con uno stato: UDP non ha stato.
+- **C.** È una riga TCP: `ESTABLISHED` è lo stato di una connessione, e UDP non apre connessioni. (Su Linux una riga UDP può mostrare `ESTAB`, ma non indica una vera connessione.)
 - **D.** `ESTABLISHED` vuol dire aperta.
 
-Rileggi [22.2 in L22](L22_tcp_udp.md#l22_2).
+Rileggi [22.2 in L22](L22_tcp_udp.md#l22_2) e [22.7 in L22](L22_tcp_udp.md#l22_7).
 
 <a id="s-v-l23-09"></a>
 ### Soluzione V-L23-09

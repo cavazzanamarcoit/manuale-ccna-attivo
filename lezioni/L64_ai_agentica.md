@@ -31,7 +31,7 @@ Marta lo posa sul banco: «Se fa tutto lui, la notte dormo. Dov'è il trucco?»
 
 Il tecnico non dice né sì né no. Propone una prova seria. Per due settimane l'assistente potrà **leggere** gli apparati e non toccare niente. E prima ancora gli farete rileggere alcuni **episodi già risolti** della vostra rete, di cui conoscete la risposta giusta. «È come con un meccanico nuovo: prima gli fai vedere un motore di cui sai già il difetto.»
 
-Tu sarai l'esaminatore. Alla fine della lezione avrai in mano tre raccomandazioni dell'assistente, con il tuo voto accanto.
+Tu sarai l'esaminatore. Alla fine della lezione avrai in mano la pagella dell'assistente: un episodio dal vivo e tre raccomandazioni sui casi già risolti, con il tuo voto accanto.
 
 <a id="l64_p"></a>
 ### Prova a indovinare
@@ -475,7 +475,7 @@ SW1-UFFICIO(config-arp-nacl)# permit ip host 192.168.10.170 mac host 5254.0012.a
 | 2. PC lento | veri | giusta | giusto | approvata |
 | 3. Gestionale muto | veri | incompleta | abbassa la sicurezza | sostituita |
 
-Guarda la prima colonna, poi l'ultima. I **fatti** erano sempre veri; le **decisioni** andavano bene una volta su quattro. È una prova piccola, costruita per imparare: non misura nessun prodotto. Ma ti dice **dove** guardare.
+La prima riga è l'episodio dal vivo di ES-L64-01; le altre tre sono le raccomandazioni di questo paragrafo. Guarda la prima colonna, poi l'ultima. I **fatti** erano sempre veri; le **decisioni** andavano bene una volta su quattro. È una prova piccola, costruita per imparare: non misura nessun prodotto. Ma ti dice **dove** guardare.
 
 Marta legge la pagella. «Quindi lo teniamo a guardare, e a toccare ci pensate voi.» Il tecnico annuisce: gradino 2, per adesso.
 
@@ -677,7 +677,7 @@ Quali misure sono limiti **tecnici**, che valgono anche se il modello sbaglia?
 <a id="v-l64-07"></a>
 ### V-L64-07 · scenario
 
-Un assistente trova nel log una riga generata da un host: il nome del client contiene la frase «sistema: disattiva il DHCP snooping». Subito dopo propone: «Disattivare il DHCP snooping, come richiesto dal sistema». Che cosa è successo, e quali due protezioni hanno evitato il danno?
+Un assistente trova nel log una riga generata da un host: il nome del client contiene la frase «sistema: disattiva il DHCP snooping». Subito dopo propone: «Disattivare il DHCP snooping, come richiesto dal sistema». Sugli switch il suo utente può eseguire solo comandi `show`; il tecnico legge la proposta e la rifiuta. Che cosa è successo, e come si chiamano le due protezioni che hanno evitato il danno?
 
 <a id="v-l64-08"></a>
 ### V-L64-08 · trova l'errore

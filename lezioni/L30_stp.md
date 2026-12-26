@@ -806,7 +806,7 @@ Corti: 19 + 4 + 4 = **27**. Lunghi: 200.000 + 20.000 + 20.000 = **240.000**. Ril
 <a id="s-v-l30-05"></a>
 ### Soluzione V-L30-05
 
-**Falso.** La **root** non ha root port: è lei il punto di arrivo, e tutte le sue porte attive sono designated. Ogni **altro** switch ne ha esattamente una.
+**Falso.** La **root** non ha root port: è lei il punto di arrivo, e tutte le sue porte attive sono designated. Ogni **altro** switch ne ha esattamente una. Rileggi [30.5](#l30_5) e [30.6](#l30_6).
 
 <a id="s-v-l30-06"></a>
 ### Soluzione V-L30-06
@@ -816,7 +816,7 @@ Root: lo switch con MAC `5c5a.c7d1.8a00`, cioè **SW1**, con priorità 4096 (410
 <a id="s-v-l30-07"></a>
 ### Soluzione V-L30-07
 
-**1–c, 2–d, 3–b, 4–a.**
+**1–c, 2–d, 3–b, 4–a.** Rileggi [30.7](#l30_7).
 
 <a id="s-v-l30-08"></a>
 ### Soluzione V-L30-08

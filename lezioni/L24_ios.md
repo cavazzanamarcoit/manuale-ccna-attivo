@@ -519,7 +519,7 @@ Fai attenzione alla domanda del `reload`, se compare: se rispondi `yes`, IOS **r
 <a id="q-l24-05"></a>
 **Ferma e prova · Q-L24-05** · *scelta singola*
 
-Hai configurato lo switch per un'ora e non hai mai salvato. Scrivi `reload` e alla domanda `Save? [yes/no]` rispondi `no`. Che cosa succede?
+Hai configurato lo switch per un'ora senza salvare. Scrivi `reload` e alla domanda `Save? [yes/no]` rispondi `no`. Che cosa succede?
 
 - **A.** Lo switch si riavvia con tutte le modifiche dell'ultima ora.
 - **B.** Lo switch si riavvia con l'ultima configurazione salvata, senza le modifiche dell'ultima ora.

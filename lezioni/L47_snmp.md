@@ -176,7 +176,7 @@ SNMP lavora in due modi.
 
 Ecco la risposta a **P-L47-01**: è la **B**. Quando l'interfaccia `G0/0/2` è caduta, `R1-OFFICINA` ha mandato subito una **Trap** (*linkDown*) al pannello, che ha colorato la linea senza aspettare il giro successivo di domande. Che il giro di domande cadesse proprio in quel secondo (**A**) è possibile, ma sarebbe una coincidenza: con un giro ogni cinque minuti, di solito il ritardo sarebbe stato di minuti. Il pannello non legge i syslog (**C**), come ha detto il tecnico; e non fa ping ogni secondo (**D**).
 
-Ecco la risposta a **P-L47-02**: è la **D**. Ogni interfaccia ha un **contatore** di byte entrati e usciti, che cresce sempre (`ifHCInOctets`, `ifHCOutOctets`). Il pannello lo legge ogni cinque minuti con una Get e divide la differenza per il tempo: ottiene la velocità media. Un avviso per ogni pacchetto (**A**) sommergerebbe la rete; catturare tutto (**C**) sarebbe un altro mestiere, molto più pesante; e il provider (**B**) non c'entra con il pannello dell'officina.
+Ecco la risposta a **P-L47-02**: è la **D**. Ogni interfaccia ha un **contatore** di byte entrati e usciti, che cresce a ogni byte (`ifHCInOctets`, `ifHCOutOctets`). Di solito torna a zero solo se l'apparato si riavvia o se arriva al suo massimo. Il pannello lo legge ogni cinque minuti con una Get e divide la differenza per il tempo: ottiene la velocità media. Un avviso per ogni pacchetto (**A**) sommergerebbe la rete; catturare tutto (**C**) sarebbe un altro mestiere, molto più pesante; e il provider (**B**) non c'entra con il pannello dell'officina.
 
 <a id="t-l47-02"></a>
 **Tabella 47.2 · T-L47-02** · chi parla, verso quale porta

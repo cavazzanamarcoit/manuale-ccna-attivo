@@ -299,7 +299,7 @@ Uno switch ha 5 porte usate: su quattro c'è un PC, sulla quinta un vecchio hub 
 <details>
 <summary>Riscontro</summary>
 
-**Cinque**: uno per ogni cavo collegato allo switch. I 3 PC dell'hub e la porta dello switch a cui è collegato formano insieme **un** dominio, perché l'hub ripete tutto a tutti. Se hai risposto 7 (uno per PC), hai contato l'hub come se fosse uno switch.
+**Cinque**: uno per ogni cavo collegato allo switch. I 3 PC dell'hub e la porta dello switch a cui è collegato formano insieme **un** dominio, perché l'hub ripete tutto a tutti. Se hai risposto 7, hai contato un dominio per ogni PC; se hai risposto 8, hai contato tutti i cavi, come se l'hub fosse uno switch.
 
 </details>
 

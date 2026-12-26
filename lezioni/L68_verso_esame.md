@@ -2433,7 +2433,7 @@ Leggi anche le soluzioni delle domande giuste, se eri incerto: la spiegazione de
 - **D.** `BLK` con ruolo *Altn* è il funzionamento normale: STP evita l'anello.
 - **E.** La root non ha root port, e qui la Gi1/0/1 lo è; inoltre *Root ID* e *Bridge ID* sono diversi.
 
-*Obiettivo 2.5.* Rileggi [31.4 in L31](L31_rapid_pvst.md#l31_4), [30.4 in L30](L30_stp.md#l30_4) e [30.5 in L30](L30_stp.md#l30_5).
+*Obiettivo 2.5.* Rileggi [31.2](L31_rapid_pvst.md#l31_2), [31.4](L31_rapid_pvst.md#l31_4) e [31.5 in L31](L31_rapid_pvst.md#l31_5), [30.4](L30_stp.md#l30_4) e [30.5 in L30](L30_stp.md#l30_5).
 
 <a id="s-v-l68-09"></a>
 ### Soluzione V-L68-09
@@ -2458,7 +2458,7 @@ Non serve una riga di divieto: il `deny` implicito chiude a tutti gli altri. **E
 - **C.** Con `unreachable=1` Ansible non si è nemmeno collegato.
 - **D.** Un comando rifiutato darebbe `failed=1`.
 
-*Obiettivo 5.5.* Rileggi [62.7 in L62](L62_ansible.md#l62_7) e [62.8 in L62](L62_ansible.md#l62_8).
+*Obiettivo 5.5.* Rileggi [62.8](L62_ansible.md#l62_8) e [62.9 in L62](L62_ansible.md#l62_9).
 
 <a id="s-v-l68-11"></a>
 ### Soluzione V-L68-11
@@ -2565,7 +2565,7 @@ Il punto che inganna è il **giaddr**: lo scrive il relay **prima** di spedire, 
 - **C.** Copre soltanto da 10.61.0.0 a 10.61.0.255.
 - **D.** Corretta. Con la maschera /22 i blocchi vanno di 4 in 4: la rete comincia a `10.61.0.0`. Il 10.61.2.0 è un indirizzo interno al blocco, e per questo IOS protesta.
 
-*Obiettivo 3.2.* Rileggi [37.5 in L37](L37_statiche_ipv4.md#l37_5) e [15.7 in L15](L15_subnetting_1.md#l15_7).
+*Obiettivo 3.2.* Rileggi [37.2 in L37](L37_statiche_ipv4.md#l37_2) e [15.7 in L15](L15_subnetting_1.md#l15_7).
 
 <a id="s-v-l68-19"></a>
 ### Soluzione V-L68-19
@@ -2714,7 +2714,7 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **C.** Serve perché lo switch instradi fra le reti, ma non cambia la natura della porta: il comando verrebbe ancora rifiutato.
 - **D.** Crea una SVI, cioè un'interfaccia logica della VLAN 24. La porta fisica resterebbe di livello 2.
 
-*Obiettivo 2.1.* Rileggi [35.2 in L35](L35_primo_router.md#l35_2) e [36.5 in L36](L36_inter_vlan.md#l36_5).
+*Obiettivo 2.1.* Rileggi [36.5 in L36](L36_inter_vlan.md#l36_5).
 
 <a id="s-v-l68-31"></a>
 ### Soluzione V-L68-31
@@ -2786,7 +2786,7 @@ Perdita: −2,3 − (−19,8) = **17,5 dB**. Mancano 5,4 dB per arrivare al mini
 - **C.** Corretta. Per esempio con il numero di sequenza 5. Decide la **prima corrispondenza**: oggi la riga 10 fa passare tutto, e la 20 ha zero corrispondenze.
 - **D.** Controllerebbe la porta di **origine**, che nel client è temporanea. Quella di destinazione è già al posto giusto.
 
-*Obiettivo 4.6.* Rileggi [56.2 in L56](L56_acl_estese.md#l56_2) e [55.7 in L55](L55_acl_standard.md#l55_7).
+*Obiettivo 4.6.* Rileggi [55.2](L55_acl_standard.md#l55_2) e [55.7 in L55](L55_acl_standard.md#l55_7), [56.2 in L56](L56_acl_estese.md#l56_2).
 
 <a id="s-v-l68-37"></a>
 ### Soluzione V-L68-37
@@ -2828,7 +2828,7 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **C.** La /26 coincide con quella del router. Allargandola, il PC crederebbe locali anche indirizzi che stanno dietro il router.
 - **D.** Corretta. Con la /26 il PC sta nella rete `10.44.6.64`, che va da .64 a .127. L'indirizzo .62 è nel blocco precedente: il PC non può usarlo come vicino.
 
-*Obiettivo 1.3.* Rileggi [23.6 in L23](L23_client.md#l23_6) e [13.5 in L13](L13_ipv4.md#l13_5).
+*Obiettivo 1.3.* Rileggi [13.5 in L13](L13_ipv4.md#l13_5), [15.6 in L15](L15_subnetting_1.md#l15_6) e [23.6 in L23](L23_client.md#l23_6).
 
 <a id="s-v-l68-40"></a>
 ### Soluzione V-L68-40
@@ -3015,7 +3015,7 @@ Un servizio **filtrato** di solito lascia i SYN senza risposta. Qui la risposta 
 - **D.** 50 è un numero di **protocollo IP**, come 6 per TCP: non è una porta.
 - **E.** Corretta. In modalità tunnel l'intestazione IP originale è dentro la parte cifrata.
 
-*Obiettivo 4.5.* Rileggi [59.4 in L59](L59_vpn_ipsec.md#l59_4) e [59.5 in L59](L59_vpn_ipsec.md#l59_5).
+*Obiettivo 4.5.* Rileggi [59.4 in L59](L59_vpn_ipsec.md#l59_4).
 
 <a id="s-v-l68-55"></a>
 ### Soluzione V-L68-55
@@ -3219,7 +3219,7 @@ L'ultima riga è quella che **accende** la port security: senza, le altre restan
 
 **Errore tipico:** fermarsi alla riga che sembra parlare del servizio, senza leggere quelle prima.
 
-*Obiettivo 4.6.* Rileggi [56.2 in L56](L56_acl_estese.md#l56_2) e [56.3 in L56](L56_acl_estese.md#l56_3).
+*Obiettivo 4.6.* Rileggi [55.2 in L55](L55_acl_standard.md#l55_2) e [56.4 in L56](L56_acl_estese.md#l56_4).
 
 <a id="s-v-l68-70"></a>
 ### Soluzione V-L68-70
@@ -3462,7 +3462,7 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Corretta. La domanda ARP è un broadcast e resta nella VLAN della porta. Se la presa nuova è in un'altra VLAN, il gateway della 40 non la sente.
 - **D.** Il PC non è ancora arrivato a chiedere un nome: non ha nemmeno il MAC del gateway.
 
-*Obiettivo 2.4.* Rileggi [20.3 in L20](L20_arp.md#l20_3) e [65.6 in L65](L65_troubleshooting.md#l65_6).
+*Obiettivo 2.4.* Rileggi [20.3 in L20](L20_arp.md#l20_3), [27.5 in L27](L27_vlan.md#l27_5) e [65.6 in L65](L65_troubleshooting.md#l65_6).
 
 <a id="s-v-l68-89"></a>
 ### Soluzione V-L68-89
@@ -3567,7 +3567,7 @@ Nella realtà questa tabella indica quasi sempre un errore di indirizzamento: un
 - **C.** Con velocità diverse il collegamento resterebbe giù, e qui è `up/up`.
 - **D.** Corretta. Con duplex uguale ai due capi, le late collision indicano che il segnale impiega troppo a percorrere il cavo; gli errori CRC e lo spostamento della centralina lo confermano.
 
-*Obiettivo 1.1.* Rileggi [26.5 in L26](L26_interfacce.md#l26_5) e [9.3 in L09](L09_rame.md#l09_3).
+*Obiettivo 1.1.* Rileggi [26.5](L26_interfacce.md#l26_5), [26.7 in L26](L26_interfacce.md#l26_7) e [9.3 in L09](L09_rame.md#l09_3).
 
 <a id="s-v-l68-97"></a>
 ### Soluzione V-L68-97
@@ -3730,7 +3730,7 @@ Con i tempi predefiniti (hello 3 s, hold 10 s) l'interruzione dura una decina di
 - **D.** Una /20 occupa 16 valori del terzo ottetto: finisce a `10.75.79.255`.
 - **E.** Corretta. Fra parentesi ci sono distanza amministrativa, 110, e metrica, 12.
 
-*Obiettivo 3.1.* Rileggi [34.3 in L34](L34_router_decide.md#l34_3) e [39.5 in L39](L39_ospf.md#l39_5).
+*Obiettivo 3.1.* Rileggi [34.3 in L34](L34_router_decide.md#l34_3), [39.5](L39_ospf.md#l39_5) e [39.10 in L39](L39_ospf.md#l39_10).
 
 <a id="s-v-l68-110"></a>
 ### Soluzione V-L68-110

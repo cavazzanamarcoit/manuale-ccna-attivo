@@ -800,6 +800,8 @@ Perché PortFast non va configurato sui trunk fra SW1, SW2 e SW3? E in quale cas
 - **C.** Corretta.
 - **D.** Edge è il tipo di una porta verso un dispositivo finale, non un ruolo di riserva.
 
+Rileggi [31.2](#l31_2).
+
 <a id="s-v-l31-02"></a>
 ### Soluzione V-L31-02
 
@@ -813,7 +815,7 @@ La root ha 8192, meno di 24576: la macro imposta **4096 in meno**, cioè **4096*
 <a id="s-v-l31-04"></a>
 ### Soluzione V-L31-04
 
-IOS rifiuta il comando: la priorità va a passi di 4096, e 20000 non è un multiplo di 4096. Per battere SW1 (24576) serve un valore più basso e ammesso: **`spanning-tree vlan 30 priority 20480`** (o meno: 16384, 12288…). In alternativa, `spanning-tree vlan 30 root primary` farebbe il calcolo da solo e imposterebbe proprio 20480.
+IOS rifiuta il comando: la priorità va a passi di 4096, e 20000 non è un multiplo di 4096. Per battere SW1 (24576) serve un valore più basso e ammesso: **`spanning-tree vlan 30 priority 20480`** (o meno: 16384, 12288…). In alternativa, `spanning-tree vlan 30 root primary` farebbe il calcolo da solo e imposterebbe proprio 20480. Rileggi [31.4](#l31_4).
 
 <a id="s-v-l31-05"></a>
 ### Soluzione V-L31-05
@@ -834,6 +836,8 @@ Sulla `Fa0/12`, porta con BPDU Guard, è arrivata una **BPDU**: qualcuno ha coll
 - **B.** È il contrario: loop guard è pensata per i collegamenti punto-punto, cioè full duplex.
 - **C.** Le porte della root sono tutte designated: mandano BPDU, non le aspettano.
 - **D.** Corretta: sono le porte che **ricevono** BPDU e che non devono mettersi a inoltrare se spariscono.
+
+Rileggi [31.7](#l31_7).
 
 <a id="s-v-l31-08"></a>
 ### Soluzione V-L31-08

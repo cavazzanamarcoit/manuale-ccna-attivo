@@ -638,7 +638,7 @@ Che cosa fa uno switch con un broadcast entrato da una porta di accesso della VL
 
 - **A.** Lo inonda su tutte le porte tranne quella di ingresso.
 - **B.** Lo manda al router, che decide.
-- **C.** Lo inonda solo sulle porte della VLAN 20, tranne quella di ingresso.
+- **C.** Lo inonda solo sulle porte che portano la VLAN 20, tranne quella di ingresso.
 - **D.** Lo scarta: i broadcast non attraversano le VLAN.
 
 <a id="v-l27-02"></a>
@@ -666,7 +666,7 @@ Che cosa non va? Scrivi la sequenza giusta.
 <a id="v-l27-04"></a>
 ### V-L27-04 · lettura di un output
 
-In `show vlan brief` la riga della VLAN 20 è `20   MAGAZZINO   active   Fa0/11`. Hai configurato anche la Fa0/12 nella VLAN 20, e il suo cavo è scollegato. Che cosa puoi concludere dall'assenza della Fa0/12?
+In `show vlan brief` la riga della VLAN 20 è `20   MAGAZZINO   active   Fa0/11`. Hai scritto i comandi per mettere anche la Fa0/12 nella VLAN 20, e il suo cavo è scollegato. Che cosa puoi concludere dall'assenza della Fa0/12?
 
 - **A.** Che è normale: le porte senza cavo non compaiono.
 - **B.** Che la Fa0/12 è nella VLAN 20 ma spenta con `shutdown`.
@@ -752,7 +752,7 @@ Un PC collegato a una porta di accesso della VLAN 10 manda un frame. Che cosa c'
 
 - **A.** Era il comportamento senza VLAN (L12): ora il flooding resta nella VLAN.
 - **B.** Lo switch non manda i broadcast al router per farli decidere; e il router non li inoltra comunque.
-- **C.** Corretta.
+- **C.** Corretta: le porte di accesso della VLAN 20 e, se ci sono, i collegamenti fra switch che la trasportano (i trunk, L28).
 - **D.** Non li scarta: li inonda, ma solo dentro la loro VLAN.
 
 Rileggi [27.2](#l27_2).

@@ -721,7 +721,7 @@ Se ti sei bloccato, rileggi [1.5](L01_come_usare_il_libro.md#l01_5) e [1.7](L01_
 - Cisco Networking Academy, guida in linea di Packet Tracer, *Realtime Mode*, <https://tutorials.ptnetacad.net/help/default/mode_realtime.htm>: *Fast Forward Time*.
 - J. Postel, *Internet Control Message Protocol*, RFC 792, 1981: messaggi Echo Request ed Echo Reply usati da ping.
 - *Special-Purpose IP Address Registries*, RFC 6890, 2013: 127.0.0.0/8 come blocco di loopback.
-- Microsoft, documentazione dei comandi `ipconfig` e `ping`; pagine di manuale `ip(8)` e `ping(8)` per Linux; `ipconfig(8)` per macOS; `ipconfig(8)` di macOS (non riscontrato).
+- Microsoft, documentazione dei comandi `ipconfig` e `ping`; pagine di manuale `ip(8)` e `ping(8)` per Linux; `ipconfig(8)` per macOS; `ipconfig(8)` di macOS (sorgenti pubblicati da Apple).
 
 Gli output sono esempi costruiti per la lezione: indirizzi, tempi e nomi delle schede del tuo computer saranno diversi.
 

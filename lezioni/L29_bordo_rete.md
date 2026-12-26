@@ -802,7 +802,7 @@ Gi1/0/17  static on         30.0    Ieee PD             3     30.0
 Gi1/0/18  off    off        0.0     n/a                 n/a   30.0
 ```
 
-Quale porta **non** darà energia nemmeno se ci colleghi un dispositivo PoE, per come è configurata?
+Quale porta **non** darà energia nemmeno se ci colleghi un dispositivo PoE funzionante, per come è impostato il suo PoE?
 
 - **A.** Gi1/0/7
 - **B.** Gi1/0/8
@@ -923,7 +923,7 @@ Telefoni: 10 × 7,0 = 70 W. Access point: 8 × 30 = 240 W. Totale **310 W**: **n
 **Risposta corretta: D.**
 
 - **A.** Gi1/0/7 sta già alimentando un dispositivo di classe 4.
-- **B.** Gi1/0/8 è in `auto`: è `off` solo perché non c'è un PD collegato; collegandolo, lo alimenterà.
+- **B.** Gi1/0/8 è in `auto`: il rilevamento è attivo. È `off` di solito perché non c'è un PD collegato, ma può dipendere anche da una porta in `shutdown`, dal cavo o dal dispositivo. Tolti questi ostacoli, alimenterà un PD.
 - **C.** Gi1/0/17 è in `static`: ha la potenza massima riservata in anticipo, 30 W anche se il dispositivo è di classe 3, e sta alimentando.
 - **D.** Corretta: Admin `off` vuol dire `power inline never`. Nessun rilevamento, nessuna energia.
 

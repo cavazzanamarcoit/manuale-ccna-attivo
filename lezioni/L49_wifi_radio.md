@@ -340,7 +340,7 @@ I 13 canali della banda a 2,4 GHz: centri a 5 MHz l'uno dall'altro, fette larghe
 
 A **5 GHz** i canali sono numerati in modo che ogni canale da 20 MHz **non** si sovrapponga ai vicini: 36, 40, 44, 48, poi 52–64, poi 100–140 (il centro del canale n è a 5.000 + 5 × n MHz: il 36 è a 5.180 MHz). In Europa sono circa **19** canali da 20 MHz; il numero esatto dipende dal paese (negli Stati Uniti si usano anche i canali dal 149 in su). Cambiano anche i limiti: in Europa i canali dal 36 al 64 sono pensati per l'uso **all'interno**, fino a 200 mW; quelli dal 100 al 140 si possono usare anche **all'aperto**, con più potenza. Su molti canali (in Europa dal 52 al 140) l'access point deve ascoltare se ci sono **radar** (meteo, aeroporti, navi) e, se ne sente uno, cambiare canale: è il **DFS** (*Dynamic Frequency Selection*). Per un client vuol dire, ogni tanto, una breve interruzione.
 
-A **6 GHz** c'è spazio nuovo, usato solo dai dispositivi più recenti (Wi-Fi 6E e 7). In Europa oggi è aperta la parte bassa, da 5.945 a 6.425 MHz: **24 canali** da 20 MHz. Negli Stati Uniti la banda arriva fino a 7.125 MHz (59 canali da 20 MHz). Il destino della parte alta in Europa è **ancora in discussione** fra Wi-Fi e reti mobili: è un fatto che può cambiare, verificalo quando leggi. A 6 GHz gli AP comuni in Europa si usano solo **all'interno** degli edifici, a potenza ridotta (200 mW); all'aperto sono ammessi solo apparecchi a potenza bassissima (25 mW). A 6 GHz sono ammesse solo le protezioni più moderne (WPA3, L51).
+A **6 GHz** c'è spazio nuovo, usato solo dai dispositivi più recenti (Wi-Fi 6E e 7). In Europa oggi è aperta la parte bassa, da 5.945 a 6.425 MHz: **24 canali** da 20 MHz. Negli Stati Uniti la banda arriva fino a 7.125 MHz (59 canali da 20 MHz). Il destino della parte alta in Europa è **ancora in discussione** fra Wi-Fi e reti mobili: è un fatto che può cambiare, verificalo quando leggi. A 6 GHz gli AP comuni in Europa si usano solo **all'interno** degli edifici, a potenza ridotta (200 mW); all'aperto sono ammessi solo apparecchi a potenza bassissima (25 mW). A 6 GHz sono ammesse solo le protezioni più moderne: WPA3 oppure, per le reti senza password, Enhanced Open (L51).
 
 ### La larghezza dei canali
 
@@ -405,12 +405,12 @@ Tre BSS formano un ESS: lo stesso SSID su tre AP, ciascuno con il suo BSSID e il
 <a id="q-l49-04"></a>
 **Ferma e prova · Q-L49-04** · *scelta singola*
 
-Sul portatile vedi due reti dello stesso AP: `Rossi-Staff` con BSSID `…:4e:21:a1` e `Rossi-Clienti` con BSSID `…:4e:21:a2`. Che cosa ti dice?
+Sul portatile vedi due reti: `Rossi-Staff` con BSSID `…:4e:21:a1` e `Rossi-Clienti` con BSSID `…:4e:21:a2`. Qual è la spiegazione più probabile?
 
-- **A.** Che sono due access point diversi.
-- **B.** Che le due reti formano un ESS.
-- **C.** Che è un solo AP che trasmette due SSID, ciascuno con il suo BSSID.
-- **D.** Che c'è un conflitto di indirizzi MAC.
+- **A.** Sono due access point diversi.
+- **B.** Le due reti formano un ESS.
+- **C.** È un solo AP che trasmette due SSID, ciascuno con il suo BSSID.
+- **D.** C'è un conflitto di indirizzi MAC.
 
 <details>
 <summary>Riscontro</summary>

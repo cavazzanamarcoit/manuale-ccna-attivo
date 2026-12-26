@@ -693,7 +693,7 @@ ip access-list extended OSPITI-IN
  30 permit ip 192.168.10.0 0.0.0.127 any
 ```
 
-`192.168.10.0 0.0.1.255` copre in una riga sola `192.168.10.0`–`192.168.11.255` (è un `/23`). L'ospite apre la pagina su `198.51.100.38`, ma non fa ping al server `.170`, né al PC dell'ufficio, né al **proprio gateway** `.1`, che sta anch'esso nel `/23`. Se vuoi lasciare il ping al gateway, aggiungi prima della 20 una riga `permit icmp 192.168.10.0 0.0.0.127 host 192.168.10.1 echo`. All'officina vera gli ospiti ricevono come DNS l'indirizzo di R1 nella loro VLAN, `192.168.10.125` (L44), che sta anch'esso nel `/23`: serve, prima della 20, anche `permit udp 192.168.10.0 0.0.0.127 host 192.168.10.125 eq domain`. Dimenticarla è proprio il «blocca troppo» di 56.7.
+`192.168.10.0 0.0.1.255` copre in una riga sola `192.168.10.0`–`192.168.11.255` (è un `/23`). L'ospite apre la pagina su `198.51.100.38`, ma non fa ping al server `.170`, né al PC dell'ufficio, né al **proprio gateway** `.1`, che sta anch'esso nel `/23`. Se vuoi lasciare il ping al gateway, aggiungi prima della 20 una riga `permit icmp 192.168.10.0 0.0.0.127 host 192.168.10.1 echo`. All'officina vera gli ospiti ricevono come DNS l'indirizzo di R1 nella loro VLAN, `192.168.10.125` (L44), che sta anch'esso nel `/23`: servono, prima della 20, anche `permit udp 192.168.10.0 0.0.0.127 host 192.168.10.125 eq domain` e la stessa riga con `tcp`, per le risposte grandi. Dimenticarle è proprio il «blocca troppo» di 56.7.
 
 </details>
 
@@ -703,6 +703,7 @@ ip access-list extended OSPITI-IN
 R1-OFFICINA(config)# ip access-list extended OSPITI-IN
 R1-OFFICINA(config-ext-nacl)# 10 permit udp any any eq bootps
 R1-OFFICINA(config-ext-nacl)# 15 permit udp 192.168.10.0 0.0.0.127 host 192.168.10.125 eq domain
+R1-OFFICINA(config-ext-nacl)# 16 permit tcp 192.168.10.0 0.0.0.127 host 192.168.10.125 eq domain
 R1-OFFICINA(config-ext-nacl)# 20 deny ip 192.168.10.0 0.0.0.127 192.168.10.0 0.0.1.255
 R1-OFFICINA(config-ext-nacl)# 30 permit ip 192.168.10.0 0.0.0.127 any
 R1-OFFICINA(config-ext-nacl)# exit
@@ -1015,7 +1016,7 @@ Rileggi [43.4 in L43](L43_dhcpv4.md#l43_4).
 | K-L56-06 | Che cosa riconosce `established`? | Segmenti TCP con ACK o RST attivi (risposte) |
 | K-L56-07 | Come si inserisce una riga fra la 10 e la 20 di un'ACL nominata? | Nella modalità dell'ACL, `15 permit …` |
 | K-L56-08 | Comandi per verificare un'ACL? | `show access-lists`, `show ip interface` |
-| K-L56-09 | Tre servizi «invisibili» che un'ACL dimentica spesso? | DNS (UDP 53), DHCP (UDP 67), ICMP |
+| K-L56-09 | Tre servizi «invisibili» che un'ACL dimentica spesso? | DNS (UDP 53, e TCP 53 per le risposte grandi), DHCP (UDP 67), ICMP |
 | K-L56-10 | ACL IPv6: come si applica? Che cosa permette in modo implicito? | `ipv6 traffic-filter NOME in/out`; `nd-ns` e `nd-na`, ma non su tutte le piattaforme |
 
 ---

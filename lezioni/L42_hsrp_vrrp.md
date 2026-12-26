@@ -531,8 +531,8 @@ Il failover di HSRP: R2 non sente più gli hello di R1, aspetta il tempo di hold
 
 Ora il tecnico ti chiede di aprire un sito dal portatile. Non va. E nemmeno la carrozzeria risponde. È un guasto della prova? No: è la **pianta della rete**. La scatoletta e il collegamento con la carrozzeria sono collegati **solo a R1** (F-L42-02). HSRP ha protetto il **primo salto**, il gateway delle VLAN; non può inventare un'uscita verso Internet che R2 non ha. Prima di parlarne con Marta, fai l'elenco onesto di che cosa va e che cosa no.
 
-<a id="t-l42-05"></a>
-**Tabella 42.4 · T-L42-05** · l'officina con R1 spento
+<a id="t-l42-04"></a>
+**Tabella 42.4 · T-L42-04** · l'officina con R1 spento
 
 | Servizio | Con R1 spento | Perché |
 | --- | --- | --- |
@@ -546,7 +546,7 @@ Ora il tecnico ti chiede di aprire un sito dal portatile. Non va. E nemmeno la c
 
 Il tecnico riattacca l'alimentazione di R1. Dopo l'avvio (qualche minuto), R1 entra nei gruppi, sente R2 attivo con priorità 100 e, avendo priorità 110 e il **preempt**, si riprende il ruolo. Il ping, nel frattempo, perde di solito pochissimi pacchetti, o nessuno: questo passaggio è pianificato, e i due router se lo scambiano con un messaggio apposito invece di aspettare il tempo di hold. `show standby brief` su R1 torna come in 42.5.
 
-> **Nel mondo reale · e se si guasta solo l'uscita?** Se si rompe il collegamento fra R1 e la scatoletta, R1 è vivo e resta attivo: il gateway funziona, ma porta il traffico verso un'uscita morta. HSRP può **seguire** (*track*) lo stato di un'interfaccia o di una route e abbassare la priorità del router quando l'uscita cade, così l'altro diventa attivo. All'officina non servirebbe, perché R2 non ha un'uscita sua; in una rete con due uscite è la regola. Un altro accorgimento comune è `standby 10 preempt delay minimum 60`: R1 aspetta un minuto dopo l'avvio prima di riprendersi il ruolo, per dare tempo al resto (routing, trunk) di essere pronto.
+> **Nel mondo reale · e se si guasta solo l'uscita?** Se si rompe il collegamento fra R1 e la scatoletta, R1 è vivo e resta attivo: il gateway funziona, ma porta il traffico verso un'uscita morta. HSRP può **seguire** (*track*) lo stato di un'interfaccia o di una route e abbassare la priorità del router quando l'uscita cade. Perché l'altro prenda il suo posto servono due cose: la priorità deve scendere **sotto** quella dell'altro, e l'altro deve avere il **preempt**. Senza preempt resterebbe di riserva, perché il primo router è ancora vivo e manda i suoi hello. All'officina non servirebbe, perché R2 non ha un'uscita sua; in una rete con due uscite è la regola. Un altro accorgimento comune è `standby 10 preempt delay minimum 60`: R1 aspetta un minuto dopo l'avvio prima di riprendersi il ruolo, per dare tempo al resto (routing, trunk) di essere pronto.
 
 <a id="q-l42-05"></a>
 **Ferma e prova · Q-L42-05** · *scelta singola*
@@ -640,8 +640,8 @@ Quale conclusione è giusta?
 
 **GLBP**, solo per riconoscerlo. HSRP e VRRP lasciano il router di riserva a guardare: lavora uno solo per gruppo. **GLBP**, di Cisco, fa lavorare tutti: un router del gruppo, l'**AVG** (*Active Virtual Gateway*), risponde alle richieste ARP per il VIP dando a PC diversi MAC virtuali diversi, ciascuno di un router diverso (gli **AVF**, *Active Virtual Forwarder*, fino a quattro). Così il traffico si **divide** fra i router. I suoi MAC virtuali cominciano per `0007.b400`. Con HSRP e VRRP si ottiene un effetto simile in modo più grossolano: più gruppi, con un attivo diverso per ciascuno (per esempio R1 attivo per le VLAN 10 e 30, R2 per la 20).
 
-<a id="t-l42-04"></a>
-**Tabella 42.5 · T-L42-04** · i tre FHRP a confronto
+<a id="t-l42-05"></a>
+**Tabella 42.5 · T-L42-05** · i tre FHRP a confronto
 
 | | HSRP | VRRP | GLBP |
 | --- | --- | --- | --- |
@@ -948,7 +948,7 @@ Su R2 il gruppo è **`2`** invece di **`20`**. I due router sono in gruppi diver
 <a id="s-v-l42-07"></a>
 ### Soluzione V-L42-07
 
-**Falso.** R1 resta vivo nelle VLAN e quindi resta **attivo**: i PC continuano a consegnargli il traffico, che non ha più un'uscita. E anche se R2 diventasse attivo, all'officina R2 **non ha** un collegamento verso la scatoletta. Nelle reti con due uscite si usa il **tracciamento** dell'interfaccia per abbassare la priorità dell'attivo quando l'uscita cade. Rileggi [42.6](#l42_6).
+**Falso.** R1 resta vivo nelle VLAN e quindi resta **attivo**: i PC continuano a consegnargli il traffico, che non ha più un'uscita. E anche se R2 diventasse attivo, all'officina R2 **non ha** un collegamento verso la scatoletta. Nelle reti con due uscite si usa il **tracciamento** dell'interfaccia per abbassare la priorità dell'attivo sotto quella dell'altro router quando l'uscita cade; l'altro deve avere il **preempt**, altrimenti resta di riserva. Rileggi [42.6](#l42_6).
 
 <a id="s-v-l42-08"></a>
 ### Soluzione V-L42-08

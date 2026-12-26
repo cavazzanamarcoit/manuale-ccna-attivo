@@ -1174,7 +1174,7 @@ logging host 192.168.10.234
 
 Seguono gli stessi blocchi di SNMP, AAA e linee di R-GOMME, con `GESTIONE-VTY` identica (la gemella IPv6 non serve: lo switch non ha indirizzi IPv6); come interfaccia sorgente si usa `Vlan99`. La DAI si accende per ultima, quando le porte fidate e le ACL ARP ci sono già.
 
-**In officina, passo 1: le ACL, su R1-OFFICINA e, identiche, su R2-OFFICINA.** Prima `show access-lists`: la riga nuova deve cadere **prima** del `permit` finale. In `MAGAZZINO-IN` oggi ci sono la 5, la 10, la 15 della stampante (L63), la 20 e la 30; in `OSPITI-IN` la 10, la 15, la 20 e la 30. In tutte e due è libera la 25:
+**In officina, passo 1: le ACL, su R1-OFFICINA e, identiche, su R2-OFFICINA.** Prima `show access-lists`: la riga nuova deve cadere **prima** del `permit` finale. In `MAGAZZINO-IN` oggi ci sono la 5, la 10, la 15 della stampante (L63), la 20 e la 30; in `OSPITI-IN` la 10, la 15, la 16, la 20 e la 30. In tutte e due è libera la 25:
 
 ```
 ip access-list extended MAGAZZINO-IN

@@ -1,6 +1,6 @@
 # Manuale CCNA attivo
 
-**Accademia Attiva** · versione 0.9.1 in italiano · dicembre 2026
+**Accademia Attiva** · versione 0.9.2 in italiano · dicembre 2026
 
 Un manuale gratuito per preparare da zero l'esame **CCNA 200-301 v2.0**. Segui la rete dell'Officina Rossi mentre cresce: da tre computer e una scatoletta del provider fino a più sedi, Wi-Fi, sicurezza e automazione.
 
@@ -27,7 +27,7 @@ PDF ed EPUB si scaricano dalla sezione [Releases](https://github.com/cavazzanama
 
 ## A che punto è
 
-È una versione **0.9.1**: il testo è completo, ma cerchiamo lettori che lo mettano alla prova.
+È una versione **0.9.2**: il testo è completo, ma cerchiamo lettori che lo mettano alla prova.
 
 - **Intelligenza artificiale.** Testo, figure e domande sono stati preparati e controllati con l'aiuto dell'AI, confrontandoli con 600 fonti registrate. Una persona esperta non li ha ancora riletti per intero.
 - **Laboratori.** Non sono stati eseguiti su apparati o in Packet Tracer: configurazioni e risultati sono simulati con programmi o verificati sulla documentazione. Se il tuo output è diverso, vale quello che vedi tu.
@@ -162,7 +162,7 @@ Hai trovato un errore? [Ecco come segnalarlo](CONTRIBUTING.md): è l'aiuto più 
 
 © 2026 Accademia Attiva. Testo e figure sono distribuiti con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it): puoi condividerli e adattarli citando la fonte, senza fini commerciali e con la stessa licenza. Il testo integrale è in [LICENSE](LICENSE).
 
-Citazione consigliata: *Manuale CCNA attivo*, Accademia Attiva, versione 0.9.1, 2026, CC BY-NC-SA 4.0.
+Citazione consigliata: *Manuale CCNA attivo*, Accademia Attiva, versione 0.9.2, 2026, CC BY-NC-SA 4.0.
 
 ## Marchi
 

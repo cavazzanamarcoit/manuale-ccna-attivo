@@ -28,7 +28,7 @@ Lunedì 4 settembre 2028, ore 8:30. Nell'ufficio di Marta c'è una scrivania in 
 
 > «Tre sedi, quattro router, quattro switch, telefoni, telecamere, un controller, un server di gestione. Il tecnico viene due giorni al mese. Così non si regge più.»
 
-Ha assunto **Sara Galli**, sistemista. Ha qualche anno di lavoro in un'azienda di trasporti, ha preso il CCNA l'anno scorso, conosce bene i server Linux e meno le reti di una piccola impresa. Marta la presenta, poi si volta verso di te: «La prima settimana la passa con te».
+Ha assunto **Sara Galli**, sistemista. Ha qualche anno di lavoro in un'azienda di trasporti, ha preso il CCNA l'anno scorso, conosce bene i server Linux e meno le reti di una piccola impresa. Marta la presenta, poi si volta verso di te: «Le prime settimane le passa con te».
 
 Sara ha già letto la cartella della documentazione (L67). Ha una domanda pronta: «Ho visto che sulla scrivania di Marta c'è 802.1X in modalità di osservazione da quasi tre mesi. Lo chiudiamo?».
 
@@ -214,7 +214,7 @@ Fine? Quasi. Il guasto è riparato; la **causa** è ancora lì. Il prossimo tele
 
 | Domanda | Risposta |
 | --- | --- |
-| **Che cosa è successo** | telefono della scrivania 3 muto dalle 8:00 alle 8:30 |
+| **Che cosa è successo** | telefono della scrivania 3 muto dalla sostituzione di sabato pomeriggio; in orario di lavoro, dalle 8:00 alle 8:30 di lunedì |
 | **Impatto** | una linea per mezz'ora; nessuna chiamata persa (inoltro sul cellulare di Marta) |
 | **Come ce ne siamo accorti** | una telefonata dell'utente. Nessun allarme |
 | **Causa diretta** | MAC del telefono nuovo non registrato nel server RADIUS |
@@ -256,7 +256,7 @@ Quali sono buone **azioni** di una revisione? Seleziona tutte le risposte corret
 <a id="l76_4"></a>
 ## 76.4 Documentare il perché
 
-Mercoledì Sara ha già verificato metà della documentazione sugli apparati, come avevi fatto tu con il quaderno a quadretti ([67.1](L67_documentazione.md#l67_1)). Ha trovato due descrizioni vecchie, e le ha corrette con una richiesta ciascuna. Poi arriva una domanda che nessun documento risolve:
+Mercoledì 27 Sara ha già verificato metà della documentazione sugli apparati, come avevi fatto tu con il quaderno a quadretti ([67.1](L67_documentazione.md#l67_1)). Ha trovato due descrizioni vecchie, e le ha corrette con una richiesta ciascuna. Poi arriva una domanda che nessun documento risolve:
 
 > «Perché `R2-OFFICINA` non ha IPv6? Perché la gestione è un /28, se è già piena? Non dico che sia sbagliato. Vorrei sapere se posso cambiarlo.»
 
@@ -518,7 +518,7 @@ Sara ti chiede: «Come hai imparato tutto questo, senza averlo mai fatto prima?�
 - Si decide sui **dati** (l'osservazione), non sulla speranza. Tornare indietro secondo il piano è il piano che funziona.
 - Dopo un problema, una **revisione senza colpe**: che cosa, impatto, causa, perché le difese non hanno funzionato, azioni con chi e quando.
 - Tre tipi di documenti: **stato**, **procedure**, **decisioni**. Il registro delle decisioni dice perché, quali alternative, e quando rivedere.
-- Le certificazioni durano tre anni e si rinnovano **prima** della scadenza con esame o crediti. I dati cambiano: si controllano sul sito ufficiale.
+- Il CCNA e le CCNP durano tre anni e si rinnovano **prima** della scadenza con esame o crediti; le CCST ottenute dal 15 luglio 2025 durano cinque anni e si rinnovano solo con un esame. I dati cambiano: si controllano sul sito ufficiale.
 - Nessuna certificazione garantisce un lavoro. Guarda annunci veri, prova laboratori, scegli il lavoro che vuoi fare.
 - La rete non finisce con il libro: ora sai da dove cominciare.
 

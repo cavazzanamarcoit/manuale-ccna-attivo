@@ -168,7 +168,7 @@ Nota una cosa che confonde all'inizio: in OSPF all'area appartiene l'**interfacc
 
 | Ruolo | Che cos'è | Nel laboratorio |
 | --- | --- | --- |
-| Router **interno** (*internal router*) | tutte le interfacce OSPF in una sola area | `R3-LAB` (area 1) |
+| Router **interno** (*internal router*) | tutte le interfacce OSPF in una sola area | `R3-LAB` (area 1), `R1-OFFICINA` (area 0) |
 | Router di **dorsale** (*backbone router*) | almeno un'interfaccia nell'area 0 | `R1-OFFICINA`, `R-CARROZZERIA` |
 | **ABR** (*Area Border Router*, router di confine fra aree) | interfacce in due o più aree, una delle quali è la 0 | `R-CARROZZERIA` |
 | **ASBR** (*Autonomous System Boundary Router*) | porta dentro OSPF route che vengono **da fuori** OSPF | `R1-OFFICINA`, che annuncia la default |

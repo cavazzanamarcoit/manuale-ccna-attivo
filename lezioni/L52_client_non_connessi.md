@@ -21,7 +21,7 @@
 ---
 
 <a id="l52_1"></a>
-## 52.1 Cinque persone, un solo messaggio: «Internet non va»
+## 52.1 Cinque persone, una sola frase: «La rete non va»
 
 L'officina oggi può aspettare. Un consulente di rete, amico del tecnico, gestisce la rete del **Coworking Ponte Vecchio** (caso inventato), e ti chiede di affiancarlo un lunedì mattina. Alle nove e mezza ci sono già cinque segnalazioni.
 

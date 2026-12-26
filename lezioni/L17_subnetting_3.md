@@ -304,7 +304,7 @@ Un piano ben fatto ha un vantaggio nascosto. Le tre reti piccole dell'officina, 
 
 Un router lontano, per esempio quello della seconda sede, non ha bisogno di conoscere le reti una per una: gli basta sapere che «tutto `192.168.10.192/26` si raggiunge da quella parte». Una sola riga invece di tre, una per il magazzino, una per l'officina e una per la gestione (il collegamento lo conosce già, perché ci è attaccato). Si chiama **riassunto** o **aggregazione** (*summarization*), ed è uno dei motivi per cui i piani si progettano con reti contigue e allineate.
 
-La regola per riconoscere un riassunto **esatto**: più reti contigue diventano un solo blocco, senza niente in più, **solo se** insieme riempiono per intero un blocco allineato. Quattro `/28` consecutive che cominciano a un multiplo di 64 formano un `/26`; le due metà `/25` dello stesso `/24` formano il `/24`. Un riassunto può comprendere anche indirizzi liberi, come qui quelli da `.244` a `.255`, ma non reti che stanno da un'altra parte.
+La regola per riconoscere un riassunto **esatto**: più reti contigue diventano un solo blocco, senza niente in più, **solo se** insieme riempiono per intero un blocco allineato. Quattro `/28` consecutive che cominciano a un multiplo di 64 formano un `/26`; le due metà `/25` dello stesso `/24` formano il `/24`. Nel nostro caso le reti in uso non riempiono tutto il `/26`: gli indirizzi da `.244` a `.255` sono liberi. Il riassunto si può usare lo stesso, perché quegli indirizzi fanno parte del nostro piano e nessun altro li usa. Non deve invece comprendere reti che stanno **da un'altra parte**: il traffico per loro potrebbe arrivare a noi.
 
 Userai i riassunti nelle tabelle di routing (L34, L37). Per ora basta riconoscerli.
 

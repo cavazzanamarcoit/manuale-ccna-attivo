@@ -694,7 +694,7 @@ utente@automazione:~/valli$ ansible-playbook -i valli.yml syslog.yml --ask-pass 
 utente@automazione:~/valli$ ansible-playbook -i valli.yml syslog.yml --ask-pass
 ```
 
-Con i 5 *forks* predefiniti, Ansible lavora su 5 switch alla volta: per i 20 switch, ogni task si fa in 4 «ondate». Il valore si può alzare con `--forks` (o `-f`) se il nodo di controllo e la rete reggono.
+Con i 5 *forks* predefiniti, Ansible lavora su **al massimo** 5 switch alla volta: appena uno finisce, comincia il successivo. Se tutti impiegano lo stesso tempo, i 20 switch equivalgono a 4 giri per ogni task. Il valore si può alzare con `--forks` (o `-f`) se il nodo di controllo e la rete reggono.
 
 <a id="es-l62-02"></a>
 **Esempio svolto · ES-L62-02** · leggere un riepilogo che non è tutto verde
@@ -925,7 +925,7 @@ Quali righe YAML vanno **messe fra virgolette** per ottenere la stringa voluta? 
 <a id="v-l62-08"></a>
 ### V-L62-08 · scenario
 
-Con l'inventario dei Valli di 62.9, quanti switch contiene il gruppo `negozi`, e quali nomi corrispondono a `--limit 'sw-n02-*'`? Con 5 *forks*, in quante «ondate» Ansible esegue un task su tutto l'inventario?
+Con l'inventario dei Valli di 62.9, quanti switch contiene il gruppo `negozi`, e quali nomi corrispondono a `--limit 'sw-n02-*'`? Con il numero di *forks* predefinito, su quanti switch al massimo lavora Ansible nello stesso momento? E a quanti giri equivale un task su tutto l'inventario, se ogni switch impiega lo stesso tempo?
 
 <a id="v-l62-09"></a>
 ### V-L62-09 · ripasso L61 · scelta singola
@@ -1036,7 +1036,7 @@ Rileggi [T-L62-02](#t-l62-02).
 <a id="s-v-l62-08"></a>
 ### Soluzione V-L62-08
 
-`negozi` contiene **15** switch (5 negozi × 3). `--limit 'sw-n02-*'` seleziona i tre switch del negozio 2: `sw-n02-1.valli.example`, `sw-n02-2.valli.example`, `sw-n02-3.valli.example`. Su tutto l'inventario (20 switch) con 5 *forks*: 20 ÷ 5 = **4** ondate per task. Rileggi [62.9](#l62_9).
+`negozi` contiene **15** switch (5 negozi × 3). `--limit 'sw-n02-*'` seleziona i tre switch del negozio 2: `sw-n02-1.valli.example`, `sw-n02-2.valli.example`, `sw-n02-3.valli.example`. Con i 5 *forks* predefiniti Ansible lavora su **5** switch al massimo nello stesso momento; con tempi uguali, i 20 switch equivalgono a 20 ÷ 5 = **4** giri per task. In realtà non aspetta la fine di un giro: appena uno switch finisce, comincia il successivo. Rileggi [62.9](#l62_9).
 
 <a id="s-v-l62-09"></a>
 ### Soluzione V-L62-09
